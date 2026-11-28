@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {reviewedMunicipalityPages as pages,municipalityHref} from '@/lib/municipal-pages';
+import {availableMunicipalityPages as pages,municipalityHref} from '@/lib/municipal-pages';
 import {projectCoastLabel,hasProjectCoastLabel,PROJECT_COAST_LABEL_NOTE} from '@/lib/project-coast-labels';
 import type {Map as LeafletMap} from 'leaflet';
 import 'leaflet/dist/leaflet.css';

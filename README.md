@@ -23,7 +23,7 @@ corepack pnpm install --frozen-lockfile
 corepack pnpm dev
 ```
 
-Abre `http://127.0.0.1:4173/`. Las imágenes de proveedores externos necesitan conexión a Internet y conservan su atribución.
+En esta rama, el menú de `http://127.0.0.1:4173/` ofrece únicamente Telchac Puerto. También puedes abrir el municipio directamente en `http://127.0.0.1:4173/municipio/telchac-puerto/`. Las imágenes de proveedores externos necesitan conexión a Internet y conservan su atribución.
 
 ## Compilar y revisar
 
