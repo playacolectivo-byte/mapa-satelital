@@ -32,6 +32,7 @@ import {validateCoastalScenario,type CoastalScenario} from '@/lib/coastal-scenar
 import {scenarioReferencePhoto,type CoastalResultView} from '@/lib/coastal-result-view';
 import {createCoastalImageAlignment,type CoastalAlignedFrame} from '@/lib/coastal-image-alignment';
 import { applyMarkedShorelineReview, inProgresoMarkedSeptemberSector } from '@/lib/marked-shoreline-review';
+import { applyTelchacReferenceReview } from '@/lib/telchac-reference-review';
 import {applyCoastal100mGrid,ixilSamplingSegments,sampleObservedCoast,type Coastal100mGrid} from '@/lib/coastal-100m-grid';
 import {hasRegionalAlternativeYear} from '@/lib/regional-shoreline-alternatives';
 import previousCoastalGrid from '@/public/data/shorelines/photo-alignment/coastal-100m-grid-20261106.json';
@@ -427,8 +428,9 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const alignedCoastCandidate=useMemo(()=>{
     if(!scenarioActive||coastalResultView!=='scenario'||alignmentPending)return null;
     if(imageSource==='detail'&&displayedAlignmentRelease===null&&!showAlternativeLocators)return null;
-    return alignedCoastCache?.read(backgroundYear,displayedAlignmentRelease,displayedAlignmentZoom)??null;
-  },[scenarioActive,coastalResultView,alignmentPending,alignedCoastCache,backgroundYear,displayedAlignmentRelease,displayedAlignmentZoom,imageSource,showAlternativeLocators]);
+    const frame=alignedCoastCache?.read(backgroundYear,displayedAlignmentRelease,displayedAlignmentZoom)??null;
+    return frame&&alignmentScope==='telchac-puerto'?applyTelchacReferenceReview(frame):frame;
+  },[scenarioActive,coastalResultView,alignmentPending,alignedCoastCache,backgroundYear,displayedAlignmentRelease,displayedAlignmentZoom,imageSource,showAlternativeLocators,alignmentScope]);
   const [retainedAlignedCoast,setRetainedAlignedCoast]=useState<{scope:string;tileZoom:number|undefined;frame:CoastalAlignedFrame}|null>(null);
   const retainedOnDisplayedImage=retainedAlignedCoast?.scope===alignmentScope&&
     retainedAlignedCoast.frame.release===displayedAlignmentRelease&&retainedAlignedCoast.tileZoom===displayedAlignmentZoom;

@@ -1,0 +1,406 @@
+{
+  "version": "telchac-puerto-2011-20261128",
+  "municipality": "Telchac Puerto",
+  "municipality_slug": "telchac-puerto",
+  "extent_description": "Primeros siete perfiles de playa de oeste a este. Seis marcas y un perfil confirmado.",
+  "year": 2011,
+  "coordinate_reference_system": "EPSG:4326",
+  "coordinate_order": [
+    "longitude",
+    "latitude"
+  ],
+  "source": {
+    "date": "2011-08-01",
+    "release": 11019,
+    "provider": "DigitalGlobe",
+    "source": "WV02",
+    "resolution_m": 0.5,
+    "accuracy_m": 10.2,
+    "native_tile_zoom": 17,
+    "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/11019/{level}/{row}/{col}",
+    "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6"
+  },
+  "method": "Registro de seis recortes por cuadrícula y rasgos fijos de la tesela, con comprobaciones independientes en los sectores izquierdo y derecho de cada recorte. El centro rojo registrado fija el cruce. La futura lectura de comparación usa un eje con la orientación original que pasa por la referencia fija.",
+  "limitations": "La resolución declarada y la exactitud de posición provienen del proveedor. La concordancia de registro entre tesela y recorte verifica la identificación de la marca. La lectura estima la orilla visible en esa fecha con las condiciones de marea, oleaje y registro de la imagen.",
+  "profiles": [
+    {
+      "profile": "SC-88-0-298",
+      "status": "corrected",
+      "previous": [
+        -89.32505911504256,
+        21.338197762184336
+      ],
+      "fixed": [
+        -89.32508195,
+        21.33836873
+      ],
+      "axis": {
+        "original_origin": [
+          -89.3250436,
+          21.33810001
+        ],
+        "comparison_origin": [
+          -89.32508195,
+          21.33836873
+        ],
+        "seaward_unit_east_north": [
+          -0.14624829,
+          0.98924791
+        ],
+        "lateral_shift_m": 0.43
+      },
+      "adjustment_distance_m": 19.08,
+      "evidence": {
+        "tile_xyz": [
+          33013,
+          57580,
+          17
+        ],
+        "screenshot_order": 1,
+        "screenshot_sha256": "462cb042f1d5cec8ad0b7c8432c736b84e6018f0bce41ff7b9ffba530bf0944c",
+        "screenshot_size_px": [
+          150,
+          197
+        ],
+        "red_center_px": [
+          82.667,
+          71.889
+        ],
+        "screenshot_origin_native_world_px": [
+          8451422.514,
+          14740617.688
+        ],
+        "screenshot_to_native_scale": 0.9,
+        "registration_correlations": [
+          0.9981,
+          0.99723,
+          0.99486
+        ],
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.3250819524388%2C%22y%22%3A21.338368734166664%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "screenshot_local_path": "work/telchac-puerto-2011-20261128/marca-01.png"
+      }
+    },
+    {
+      "profile": "SC-88-0-299",
+      "status": "corrected",
+      "previous": [
+        -89.32408778246516,
+        21.33825936737579
+      ],
+      "fixed": [
+        -89.32407523,
+        21.33841188
+      ],
+      "axis": {
+        "original_origin": [
+          -89.32408182,
+          21.33817871
+        ],
+        "comparison_origin": [
+          -89.32407523,
+          21.33841188
+        ],
+        "seaward_unit_east_north": [
+          -0.06869318,
+          0.99763783
+        ],
+        "lateral_shift_m": 2.46
+      },
+      "adjustment_distance_m": 16.94,
+      "evidence": {
+        "tile_xyz": [
+          33014,
+          57580,
+          17
+        ],
+        "screenshot_order": 2,
+        "screenshot_sha256": "47ff9c8b64a88698056fbced103309e48fbae7f2ba7594a8b0aa79f53c8a87a6",
+        "screenshot_size_px": [
+          127,
+          300
+        ],
+        "red_center_px": [
+          67.2,
+          104
+        ],
+        "screenshot_origin_native_world_px": [
+          8451533.533,
+          14740577.692
+        ],
+        "screenshot_to_native_scale": 0.9,
+        "registration_correlations": [
+          0.99801,
+          0.99574,
+          0.99593
+        ],
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32407523062658%2C%22y%22%3A21.338411877381297%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "screenshot_local_path": "work/telchac-puerto-2011-20261128/marca-02.png"
+      }
+    },
+    {
+      "profile": "SC-88-0-300",
+      "status": "corrected",
+      "previous": [
+        -89.32312224628383,
+        21.33827241009983
+      ],
+      "fixed": [
+        -89.3231238,
+        21.33841908
+      ],
+      "axis": {
+        "original_origin": [
+          -89.32312721,
+          21.33829896
+        ],
+        "comparison_origin": [
+          -89.3231238,
+          21.33841908
+        ],
+        "seaward_unit_east_north": [
+          -0.17155983,
+          0.9851737
+        ],
+        "lateral_shift_m": 2.63
+      },
+      "adjustment_distance_m": 16.24,
+      "evidence": {
+        "tile_xyz": [
+          33014,
+          57580,
+          17
+        ],
+        "screenshot_order": 3,
+        "screenshot_sha256": "e7785457824b7fbb0078eb5a99e1c4fb4ffbb7b0c17dcd65ecad73bc42008b3d",
+        "screenshot_size_px": [
+          311,
+          457
+        ],
+        "red_center_px": [
+          154.8,
+          164
+        ],
+        "screenshot_origin_native_world_px": [
+          8451611.157,
+          14740601.693
+        ],
+        "screenshot_to_native_scale": 1.8,
+        "registration_correlations": [
+          0.99822,
+          0.99696,
+          0.99586
+        ],
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32312379748639%2C%22y%22%3A21.33841908267357%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "screenshot_local_path": "work/telchac-puerto-2011-20261128/marca-03.png"
+      }
+    },
+    {
+      "profile": "SC-88-0-301",
+      "status": "corrected",
+      "previous": [
+        -89.32216851702997,
+        21.33848723696311
+      ],
+      "fixed": [
+        -89.32217146,
+        21.3384246
+      ],
+      "axis": {
+        "original_origin": [
+          -89.32216651,
+          21.33838844
+        ],
+        "comparison_origin": [
+          -89.32217146,
+          21.3384246
+        ],
+        "seaward_unit_east_north": [
+          -0.01891868,
+          0.99982103
+        ],
+        "lateral_shift_m": -0.44
+      },
+      "adjustment_distance_m": 6.94,
+      "evidence": {
+        "tile_xyz": [
+          33014,
+          57580,
+          17
+        ],
+        "screenshot_order": 4,
+        "screenshot_sha256": "2e4fbcafb2964e3579a24b92902858e05c6bb459f8dbb3bb75f76c14fceefc77",
+        "screenshot_size_px": [
+          162,
+          267
+        ],
+        "red_center_px": [
+          91.2,
+          115
+        ],
+        "screenshot_origin_native_world_px": [
+          8451735.254,
+          14740628.363
+        ],
+        "screenshot_to_native_scale": 1.8,
+        "registration_correlations": [
+          0.99832,
+          0.99648,
+          0.99551
+        ],
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32217146498795%2C%22y%22%3A21.33842460159366%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "screenshot_local_path": "work/telchac-puerto-2011-20261128/marca-04.png"
+      }
+    },
+    {
+      "profile": "SC-C88-0-1",
+      "status": "corrected",
+      "previous": [
+        -89.32168447796907,
+        21.338511835477657
+      ],
+      "fixed": [
+        -89.32167574,
+        21.33846568
+      ],
+      "axis": {
+        "original_origin": [
+          -89.32168374,
+          21.33837709
+        ],
+        "comparison_origin": [
+          -89.32167574,
+          21.33846568
+        ],
+        "seaward_unit_east_north": [
+          -0.00510125,
+          0.99998699
+        ],
+        "lateral_shift_m": 0.88
+      },
+      "adjustment_distance_m": 5.19,
+      "evidence": {
+        "tile_xyz": [
+          33014,
+          57580,
+          17
+        ],
+        "screenshot_order": 5,
+        "screenshot_sha256": "b6c893c386d46d7fc9dd8905eebb7e418f24ba458f027a46a76ff299646ea63e",
+        "screenshot_size_px": [
+          120,
+          207
+        ],
+        "red_center_px": [
+          62.5,
+          91.5
+        ],
+        "screenshot_origin_native_world_px": [
+          8451797.404,
+          14740637.308
+        ],
+        "screenshot_to_native_scale": 1.8,
+        "registration_correlations": [
+          0.99877,
+          0.99897,
+          0.99856
+        ],
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32167573702347%2C%22y%22%3A21.338465683709483%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "screenshot_local_path": "work/telchac-puerto-2011-20261128/marca-05.png"
+      }
+    },
+    {
+      "profile": "SC-88-0-302",
+      "status": "confirmed",
+      "previous": [
+        -89.32120125142495,
+        21.33850797592937
+      ],
+      "fixed": [
+        -89.32120125142495,
+        21.33850797592937
+      ],
+      "axis": {
+        "original_origin": [
+          -89.32120009,
+          21.3383912
+        ],
+        "comparison_origin": [
+          -89.32120125142495,
+          21.33850797592937
+        ],
+        "seaward_unit_east_north": [
+          -0.00926355,
+          0.99995709
+        ],
+        "lateral_shift_m": 0
+      },
+      "adjustment_distance_m": 0,
+      "evidence": {
+        "tile_xyz": [
+          33015,
+          57580,
+          17
+        ],
+        "visual_check": "Cruce existente cotejado sobre la tesela nativa. El usuario dejó este perfil sin marca.",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32120125142495%2C%22y%22%3A21.33850797592937%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+      }
+    },
+    {
+      "profile": "SC-88-0-303",
+      "status": "corrected",
+      "previous": [
+        -89.32023690874777,
+        21.338444707375135
+      ],
+      "fixed": [
+        -89.32024179,
+        21.33851672
+      ],
+      "axis": {
+        "original_origin": [
+          -89.32023341,
+          21.33839991
+        ],
+        "comparison_origin": [
+          -89.32024179,
+          21.33851672
+        ],
+        "seaward_unit_east_north": [
+          -0.07255582,
+          0.99736435
+        ],
+        "lateral_shift_m": 0.07
+      },
+      "adjustment_distance_m": 7.99,
+      "evidence": {
+        "tile_xyz": [
+          33015,
+          57580,
+          17
+        ],
+        "screenshot_order": 6,
+        "screenshot_sha256": "81398ed12d2fb85c2ab9618a5d06e528733d889a6e04b02fa0c3d0efdbd5e22e",
+        "screenshot_size_px": [
+          411,
+          391
+        ],
+        "red_center_px": [
+          179.889,
+          138.333
+        ],
+        "screenshot_origin_native_world_px": [
+          8451915.95,
+          14740644.747
+        ],
+        "screenshot_to_native_scale": 3.6,
+        "registration_correlations": [
+          0.99931,
+          0.99921,
+          0.99836
+        ],
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32024178733857%2C%22y%22%3A21.338516721914218%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "screenshot_local_path": "work/telchac-puerto-2011-20261128/marca-06.png"
+      }
+    }
+  ]
+}
