@@ -3,10 +3,10 @@ import {useId,useRef,useState,type ReactNode,type CSSProperties,type PointerEven
 import {researchSeries,type ResearchSeries} from '@/lib/problems';
 export type {CoastalChapter} from '@/lib/coastal-chapters';
 import type {CoastalChapter} from '@/lib/coastal-chapters';
-export function CoastalPeriodSections({chapter,onChapter,children,series,onSeries,count,status,onRetry,historicalEvidence,onPartialYear}:{
+export function CoastalPeriodSections({chapter,onChapter,children,series,onSeries,count,status,onRetry,historicalEvidence,onPartialYear,onlyYears}:{
  chapter:CoastalChapter;onChapter:(chapter:CoastalChapter)=>void;children:ReactNode;
  series:ResearchSeries;onSeries:(series:ResearchSeries)=>void;count:number;status:'loading'|'ready'|'error';onRetry:()=>void;
- historicalEvidence?:ReactNode;onPartialYear?:(year:number)=>void;
+ historicalEvidence?:ReactNode;onPartialYear?:(year:number)=>void;onlyYears?:readonly number[];
 }){
  const panel=useRef<HTMLElement>(null);
  const panelId=useId();
@@ -45,11 +45,16 @@ export function CoastalPeriodSections({chapter,onChapter,children,series,onSerie
   if(chapter===id)setCollapsedChapter(expanded?id:null);
   else{setCollapsedChapter(null);onChapter(id);}
  };
- const entries=[['current','2010–2026','Comparaciones del proyecto'],['alec','1986–2021 · Alec et al.','Investigación publicada'],['historical','1910–1985','Dinámica catastral, almanaques y fototecas']] as const;
+ const entries=[
+  ['current',onlyYears?.join(' y ')??'2010–2026','Comparaciones del proyecto'],
+  ['alec','1986–2021 · Alec et al.','Investigación publicada'],
+  ['historical','1910–1985','Dinámica catastral, almanaques y fototecas'],
+ ] as const;
+ const visibleEntries=onlyYears?entries.filter(([id])=>id==='current'):entries;
  return <aside ref={panel} className={'coastal-period-sections'+(minimized?' is-minimized':'')+(!expanded?' is-folded':'')} aria-label="Periodos de investigación costera" style={size?{'--coastal-panel-width':size.width+'px','--coastal-panel-height':size.height+'px'} as CSSProperties:undefined}>
   <header className="coastal-period-toolbar"><span>Estudios</span><button type="button" aria-label={minimized?'Ampliar panel de estudios':'Minimizar panel de estudios'} title={minimized?'Ampliar panel':'Minimizar panel'} aria-expanded={!minimized} aria-controls={panelId} onClick={()=>setMinimized(value=>!value)}>{minimized?'+':'−'}</button></header>
   <div id={panelId} className="coastal-period-items" hidden={minimized}>
-  {entries.map(([id,title,subtitle])=><section key={id} className={chapter===id&&expanded?'is-expanded':undefined}>
+  {visibleEntries.map(([id,title,subtitle])=><section key={id} className={chapter===id&&expanded?'is-expanded':undefined}>
    <button type="button" className="coastal-period-heading" aria-label={(chapter===id&&expanded?'Minimizar ':'Ampliar ')+title} aria-expanded={chapter===id&&expanded} aria-controls={'coastal-chapter-'+id} onClick={()=>toggleChapter(id)}><span>{title}<small>{subtitle}</small></span><span className="coastal-period-toggle" aria-hidden="true">{chapter===id&&expanded?'−':'+'}</span></button>
    <div id={'coastal-chapter-'+id} hidden={chapter!==id||!expanded} className="coastal-period-content">
     {chapter===id&&(id==='current'?children:id==='alec'?<>
