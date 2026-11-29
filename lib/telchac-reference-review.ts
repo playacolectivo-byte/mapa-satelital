@@ -5,7 +5,6 @@ import comparisonRegister from '../public/data/municipalities/telchac-puerto/com
 
 const profiles = new Map(reference.profiles.map(profile => [profile.profile, profile]));
 const comparisons = new Map(comparisonRegister.profiles.map(comparison => [comparison.profile, comparison]));
-const comparisonReleases = new Set<number | null>(comparisonRegister.profiles.map(comparison => comparison.source.release));
 const referenceUrl = '/data/municipalities/telchac-puerto/reference-2011-20261128.json';
 const comparisonUrl = '/data/municipalities/telchac-puerto/comparison-2025-20261128.json';
 
@@ -17,7 +16,7 @@ export function telchacFixedReference(profile: string): [number, number] | undef
 export function applyTelchacReferenceReview(frame: CoastalAlignedFrame): CoastalAlignedFrame {
   const { year, municipality, source, version } = reference;
   const referenceFrame = frame.year === year && frame.release === source.release;
-  const comparisonFrame = frame.year === comparisonRegister.year && comparisonReleases.has(frame.release);
+  const comparisonFrame = frame.year === comparisonRegister.year;
   if (!referenceFrame && !comparisonFrame) return frame;
 
   const summary = { ...frame.summary };
@@ -28,6 +27,10 @@ export function applyTelchacReferenceReview(frame: CoastalAlignedFrame): Coastal
       ? profiles.get(String(properties.profile_id))
       : undefined;
     if (!review) return feature;
+    applied = true;
+
+    const start = review.fixed as [number, number];
+    const baseProbe = { release: source.release, date: source.date, coordinate: start };
     const comparison = comparisonFrame ? comparisons.get(review.profile) : undefined;
     // A new municipal revision may leave this profile intact. Apply the measured
     // endpoint only while its actual point and axis still match the saved base.
@@ -36,9 +39,45 @@ export function applyTelchacReferenceReview(frame: CoastalAlignedFrame): Coastal
       || source.release !== comparison.reference.release
       || !review.fixed.every((value, i) => value === comparison.reference.coordinate[i])
       || !review.axis.seaward_unit_east_north.every((value, i) => value === comparison.axis.seaward_unit_east_north[i]))) {
-      return feature;
+      // Keep a legacy endpoint as a visual guide while the new axis awaits a reading.
+      const line = feature.geometry.type === 'LineString' ? feature.geometry.coordinates : undefined;
+      const hasGuide = line?.length === 2 && line[0].some((value, i) => value !== line[1][i]);
+      const end = hasGuide ? line[1] : start;
+      if (properties.photo_interpretation === true) summary.photoComparisons--;
+      return {
+        ...feature,
+        geometry: { type: 'LineString' as const, coordinates: [start, end] },
+        properties: {
+          ...properties,
+          baseline_year: year,
+          baseline_requested_year: year,
+          baseline_date: source.date,
+          baseline_coordinate: start,
+          baseline_fixed: true,
+          comparison_start_year: year,
+          date_before: source.date,
+          date_after: null,
+          photo_date: null,
+          photo_interpretation: false,
+          photo_review_pending: true,
+          photo_sources: [source],
+          photo_source_releases: [source.release],
+          photo_metadata_points: [baseProbe],
+          marked_pending_reason: 'El perfil parte del punto fijo de 2011. El cruce de la orilla de 2025 está pendiente de revisión sobre ese eje.',
+          reference_only: false,
+          spacing_eligible: true,
+          estimated: true,
+          direction_unresolved: true,
+          delta_m: null,
+          scenario_delta_m: null,
+          registration_proxy_m: null,
+          user_reference_method: version,
+          fixed_reference_review_version: version,
+          reference_method_url: referenceUrl,
+          method_url: referenceUrl,
+        },
+      };
     }
-    applied = true;
 
     if (properties.image_alignment !== 'photo') {
       summary.photoPositions++;
@@ -50,7 +89,6 @@ export function applyTelchacReferenceReview(frame: CoastalAlignedFrame): Coastal
       summary.photoComparisons++;
     }
 
-    const start = review.fixed as [number, number];
     const end = (comparison?.endpoint ?? start) as [number, number];
     const endSource = comparison?.source ?? source;
     const referenceVersion = comparison?.reference.version ?? version;
@@ -58,7 +96,6 @@ export function applyTelchacReferenceReview(frame: CoastalAlignedFrame): Coastal
     const [east, north] = coastalLocalVector(start, end);
     const delta = Math.hypot(east, north) * Math.sign(east * axis[0] + north * axis[1]);
     const error = comparison?.combined_position_proxy_m;
-    const baseProbe = { release: source.release, date: source.date, coordinate: start };
     return {
       ...feature,
       geometry: { type: 'LineString' as const, coordinates: [start, end] },
