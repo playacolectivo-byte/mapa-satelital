@@ -32,7 +32,7 @@ import {validateCoastalScenario,type CoastalScenario} from '@/lib/coastal-scenar
 import {scenarioReferencePhoto,type CoastalResultView} from '@/lib/coastal-result-view';
 import {createCoastalImageAlignment,type CoastalAlignedFrame} from '@/lib/coastal-image-alignment';
 import { applyMarkedShorelineReview, inProgresoMarkedSeptemberSector } from '@/lib/marked-shoreline-review';
-import { applyTelchacReferenceReview } from '@/lib/telchac-reference-review';
+import { applyTelchacReferenceReview, telchacFixedReference } from '@/lib/telchac-reference-review';
 import {applyCoastal100mGrid,ixilSamplingSegments,sampleObservedCoast,type Coastal100mGrid} from '@/lib/coastal-100m-grid';
 import {hasRegionalAlternativeYear} from '@/lib/regional-shoreline-alternatives';
 import previousCoastalGrid from '@/public/data/shorelines/photo-alignment/coastal-100m-grid-20261106.json';
@@ -81,6 +81,7 @@ import progresoDirectStations from '@/public/data/shorelines/photo-alignment/pro
 import {chapterBounds,initialChapterYears,withChapterYear} from '@/lib/coastal-chapters';
 const municipalPhotoCatalogueJson=reviewedMunicipalPhotoCatalogueJson as unknown as MunicipalPhotoCatalogue;
 const TELCHAC_COMPARISON_YEARS = [2011, 2025];
+const REVIEW_ZOOMS = [11, 13, 15, 16, 17, 18, 19];
 const currentPhotoOptions=(location:PhotoLocation,resultView:CoastalResultView,chuburnaInlet=false,sectorLongitude?:number)=>{
   const items=receivedPhotoCatalogueJson.items as WaybackItem[];
   const {municipality,coordinates}=location;
@@ -191,8 +192,25 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const [roadSearchRecords,setRoadSearchRecords]=useState<RoadSearchRecord[]>([]);
   const [roadSearchSelection,setRoadSearchSelection]=useState<RoadSearchRecord|null>(null);
   useEffect(()=>{if(!municipalityScope)return;const controller=new AbortController();void scopeAsset<{records:RoadSearchRecord[]}>(municipalityScope.road_search,controller.signal).then(d=>{if(!controller.signal.aborted)setRoadSearchRecords(d.records);}).catch(()=>{});return()=>controller.abort();},[municipalityScope]);
-  const [reviewProfile,setReviewProfile]=useState('');
-  const [reviewZoom,setReviewZoom]=useState(17);
+  const isTelchacReview = reviewMode && municipalityScope?.municipality.slug === 'telchac-puerto';
+  const [linkedReview] = useState(() => {
+    if (!isTelchacReview) return null;
+    const params = new URLSearchParams(window.location.search);
+    const profile = params.get('profile')?.trim() ?? '';
+    const coordinate = telchacFixedReference(profile);
+    if (!coordinate) return null;
+    const zoom = Number(params.get('zoom'));
+    const year = Number(params.get('year'));
+    return {
+      profile,
+      coordinate,
+      zoom: REVIEW_ZOOMS.includes(zoom) ? zoom : 19,
+      year: TELCHAC_COMPARISON_YEARS.includes(year) ? year : undefined,
+    };
+  });
+  const restoredLinkedReview = useRef(false);
+  const [reviewProfile,setReviewProfile]=useState(linkedReview?.profile ?? '');
+  const [reviewZoom,setReviewZoom]=useState(linkedReview?.zoom ?? 17);
   const [reviewError,setReviewError]=useState('');
   const [attempt, setAttempt] = useState(0);
   const [config, setConfig] = useState<MapConfig | null>(null);
@@ -333,7 +351,10 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const [archiveKind, setArchiveKind] = useState<ArchiveKind>('geomedian');
   const [archiveManifests, setArchiveManifests] = useState<Record<ArchiveKind, HistoricalManifest | null>>({ landsat: null, inegi: null, nasa: null, geomedian: null });
   // Current studies offer only years with compatible dated photo pairs.
-  const [chapterYears,setChapterYears]=useState(initialChapterYears);
+  const [chapterYears,setChapterYears]=useState(() => {
+    const years = initialChapterYears();
+    return linkedReview?.year === undefined ? years : withChapterYear(years, 'current', linkedReview.year);
+  });
   const activeYearBounds=chapterBounds(coastalChapter);
   const exactProgresoPhotos=coastalChapter==='current'&&photoLocation?.municipality==='Progreso';
   const chuburnaInlet = exactProgresoPhotos && !pilotMode && viewCentersOnChuburnaInlet(center);
@@ -372,6 +393,15 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const selectedPilotYear = pilotYear ?? (pilotSeries ? littoralYearBounds(pilotSeries).lastYear : new Date().getUTCFullYear());
   const pilotCut = useMemo(() => pilotSeries ? (pilotSeries.cuts.find((cut) => cut.id === pilotCutId) ?? littoralCutForYear(pilotSeries, selectedPilotYear)) : null, [pilotSeries, pilotCutId, selectedPilotYear]);
   const backgroundYear = pilotMode ? selectedPilotYear : imageYear;
+  useEffect(() => {
+    if (!isTelchacReview) return;
+    const url = new URL(window.location.href);
+    const profile = url.searchParams.get('profile');
+    const year = String(backgroundYear);
+    if (!profile || !telchacFixedReference(profile) || url.searchParams.get('year') === year) return;
+    url.searchParams.set('year', year);
+    window.history.replaceState(window.history.state, '', url);
+  }, [isTelchacReview, backgroundYear]);
   const progresoPhotoSector = backgroundYear === 2019
     ? { name: 'Chicxulub Puerto', action: 'Ver resultados de Chicxulub Puerto' }
     : null;
@@ -1184,9 +1214,13 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
     };
   }, [sentinelAttempt, imageSource]);
   const onReady = useCallback(() => {
+    if (linkedReview && !restoredLinkedReview.current && map.current) {
+      map.current.restore({ center: linkedReview.coordinate, zoom: linkedReview.zoom, bearing: 0 });
+      restoredLinkedReview.current = true;
+    }
     setReady(true);
     setError('');
-  }, []);
+  }, [linkedReview]);
   const onError = useCallback((s: string) => setError(s), []);
   const onView = useCallback((p: [number, number], z: number, bounds: Bounds) => {
     setCenter(previous => previous?.[0] === p[0] && previous?.[1] === p[1] ? previous : p);
@@ -1259,15 +1293,27 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
       </a>
       {reviewMode&&<form aria-label="Recorrido local de revisión" style={{position:'absolute',right:12,top:72,zIndex:1100,background:'rgba(13,38,43,.94)',border:'1px solid #78908c',borderRadius:12,padding:10,color:'#fff',fontSize:11,maxWidth:290}} onSubmit={event=>{
         event.preventDefault();const id=reviewProfile.trim();
+        const fixed = isTelchacReview ? telchacFixedReference(id) : undefined;
         const target=scenarioModel?.targets.find(t=>t.id===id);
         const direct=activeRegional?.features.find(f=>f.properties.profile_id===id&&f.properties.direct_marked_profile===true);
         const station=observedSampling?.flatMap<{id:string;coordinate:[number,number]}>(segment=>segment.stations).find(row=>row.id===id);
-        const location=target?.p??(direct?.geometry.type==='LineString'?direct.geometry.coordinates[0] as [number,number]:station?.coordinate);
+        const location=fixed??target?.p??(direct?.geometry.type==='LineString'?direct.geometry.coordinates[0] as [number,number]:station?.coordinate);
         if(!location){setReviewError('Perfil no encontrado');return;}
         setReviewError('');map.current?.restore({center:location,zoom:reviewZoom,bearing:0});
+        if (isTelchacReview) {
+          const url = new URL(window.location.href);
+          if (fixed) {
+            url.searchParams.set('profile', id);
+            url.searchParams.set('year', String(backgroundYear));
+            url.searchParams.set('zoom', String(reviewZoom));
+          } else {
+            for (const key of ['profile', 'year', 'zoom']) url.searchParams.delete(key);
+          }
+          if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
+        }
       }}>
         <label>Perfil de revisión <input aria-label="Perfil de revisión" value={reviewProfile} onChange={e=>setReviewProfile(e.target.value)} style={{color:'#183c41',width:140,background:'#fff',padding:4,margin:4}}/></label>
-        <label>Zoom <select aria-label="Zoom de revisión" value={reviewZoom} onChange={e=>setReviewZoom(Number(e.target.value))} style={{background:'#183c41',padding:4}}>{[11,13,15,16,17,18,19].map(z=><option key={z}>{z}</option>)}</select></label>
+        <label>Zoom <select aria-label="Zoom de revisión" value={reviewZoom} onChange={e=>setReviewZoom(Number(e.target.value))} style={{background:'#183c41',padding:4}}>{REVIEW_ZOOMS.map(z=><option key={z}>{z}</option>)}</select></label>
         <button type="submit" style={{padding:5,border:'1px solid #abc',borderRadius:6,margin:4}}>Revisar punto</button>
         <output style={{display:'block'}} aria-label="Estado del recorrido">{reviewError||`${photoLocation?.municipality??'Panorámica'} · año ${backgroundYear} · visible ${coastalResultView==='scenario'?backgroundYear:photoComparisonPresentation?.year??'pendiente'} · ${activeRegional?.features.length??0} resultados · ${displayedRasterKey??'sin imagen'} · centro ${center?.map(n=>n.toFixed(6)).join(',')??'pendiente'} · zoom ${viewZoom.toFixed(1)}`}</output>
       </form>}

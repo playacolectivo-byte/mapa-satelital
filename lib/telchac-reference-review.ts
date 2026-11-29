@@ -7,6 +7,11 @@ const profiles = new Map(reference.profiles.map(profile => [profile.profile, pro
 const referenceUrl = '/data/municipalities/telchac-puerto/reference-2011-20261128.json';
 const comparisonUrl = '/data/municipalities/telchac-puerto/comparison-2025-20261128.json';
 
+export function telchacFixedReference(profile: string): [number, number] | undefined {
+  const point = profiles.get(profile)?.fixed;
+  return point ? [point[0], point[1]] : undefined;
+}
+
 export function applyTelchacReferenceReview(frame: CoastalAlignedFrame): CoastalAlignedFrame {
   const { year, municipality, source, version } = reference;
   const referenceFrame = frame.year === year && frame.release === source.release;
