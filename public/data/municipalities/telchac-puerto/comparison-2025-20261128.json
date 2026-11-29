@@ -1,108 +1,226 @@
 {
-  "version": "telchac-puerto-2025-20261128",
+  "version": "telchac-puerto-2025-20261128-r2",
   "municipality": "Telchac Puerto",
   "municipality_slug": "telchac-puerto",
-  "profile": "SC-88-0-298",
   "year": 2025,
-  "coordinate_reference_system": "EPSG:4326",
-  "coordinate_order": [
-    "longitude",
-    "latitude"
-  ],
-  "reference": {
-    "year": 2011,
-    "date": "2011-08-01",
-    "release": 11019,
-    "version": "telchac-puerto-2011-20261128-r5",
-    "coordinate": [
-      -89.32507876,
-      21.33833878
-    ],
-    "path": "/data/municipalities/telchac-puerto/reference-2011-20261128.json"
-  },
-  "axis": {
-    "original_origin": [
-      -89.3250436,
-      21.33810001
-    ],
-    "comparison_origin": [
-      -89.32507876,
-      21.33833878
-    ],
-    "seaward_unit_east_north": [
-      -0.14624829,
-      0.98924791
-    ],
-    "lateral_shift_m": 0.26
-  },
-  "endpoint": [
-    -89.3250366,
-    21.33807159
-  ],
-  "source": {
-    "date": "2025-04-10",
-    "release": 22252,
-    "provider": "Vantor",
-    "source": "WV03",
-    "resolution_m": 0.6,
-    "accuracy_m": 5,
-    "native_tile_zoom": 18,
-    "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/22252/{level}/{row}/{col}",
-    "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5"
-  },
-  "apparent_change_m": -29.905,
-  "combined_position_proxy_m": 11.36,
-  "method": "La marca roja identifica el borde visible. Se siguió ese mismo borde hasta el eje de la referencia fija, conservando el punto de 2011 y su orientación. Los metros se calculan entre los dos cruces en coordenadas WGS84.",
-  "limitations": "El indicador combina las exactitudes declaradas por los proveedores. El desplazamiento aparente corresponde a las fotos utilizadas y conserva la influencia de marea, oleaje y registro entre imágenes.",
-  "previous_estimate": {
-    "start": [
-      -89.32505911504256,
-      21.338197762184336
-    ],
-    "end": [
-      -89.32503795816636,
-      21.338064463735005
-    ]
-  },
-  "evidence": {
-    "screenshot_local_path": "work/telchac-puerto-2025-20261128/marca-SC-88-0-298.png",
-    "screenshot_sha256": "ad65681389f749692efc3474b2df9485bbdd732fcd16f6d794cf9985a9ae2235",
-    "screenshot_size_px": [
-      473,
-      442
-    ],
-    "red_center_px": [
-      246.111,
-      204.111
-    ],
-    "red_coordinate": [
-      -89.32505514,
-      21.33807003
-    ],
-    "mark_to_axis_crossing_m": 1.931,
-    "screenshot_origin_native_world_px": [
-      16902897.836,
-      29481342.348
-    ],
-    "screenshot_to_native_scale": 1.8,
-    "registration_correlations": [
-      0.99906,
-      0.9995,
-      0.99926
-    ],
-    "tile_xyz": [
-      66027,
-      115161,
-      18
-    ],
-    "shoreline_slope_native_px": -0.09028,
-    "shoreline_fit_residual_px": 1.005,
-    "metadata_queries": {
-      "axis_crossing": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32503659870936%2C%22y%22%3A21.33807159084488%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
-      "axis_footnote": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32503659870936%2C%22y%22%3A21.33807159084488%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
-      "red_mark": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32505513704224%2C%22y%22%3A21.338070031971206%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
-      "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32503659870936%2C%22y%22%3A21.33809859084488%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
-      "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32503659870936%2C%22y%22%3A21.33804459084488%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+  "profiles": [
+    {
+      "version": "telchac-puerto-2025-20261128",
+      "municipality": "Telchac Puerto",
+      "municipality_slug": "telchac-puerto",
+      "profile": "SC-88-0-298",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "telchac-puerto-2011-20261128-r5",
+        "coordinate": [
+          -89.32507876,
+          21.33833878
+        ],
+        "path": "/data/municipalities/telchac-puerto/reference-2011-20261128.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.3250436,
+          21.33810001
+        ],
+        "comparison_origin": [
+          -89.32507876,
+          21.33833878
+        ],
+        "seaward_unit_east_north": [
+          -0.14624829,
+          0.98924791
+        ],
+        "lateral_shift_m": 0.26
+      },
+      "endpoint": [
+        -89.3250366,
+        21.33807159
+      ],
+      "source": {
+        "date": "2025-04-10",
+        "release": 22252,
+        "provider": "Vantor",
+        "source": "WV03",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/22252/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5"
+      },
+      "apparent_change_m": -29.905,
+      "combined_position_proxy_m": 11.36,
+      "method": "La marca roja identifica el borde visible. Se siguió ese mismo borde hasta el eje de la referencia fija, conservando el punto de 2011 y su orientación. Los metros se calculan entre los dos cruces en coordenadas WGS84.",
+      "limitations": "El indicador combina las exactitudes declaradas por los proveedores. El desplazamiento aparente corresponde a las fotos utilizadas y conserva la influencia de marea, oleaje y registro entre imágenes.",
+      "previous_estimate": {
+        "start": [
+          -89.32505911504256,
+          21.338197762184336
+        ],
+        "end": [
+          -89.32503795816636,
+          21.338064463735005
+        ]
+      },
+      "evidence": {
+        "screenshot_local_path": "work/telchac-puerto-2025-20261128/marca-SC-88-0-298.png",
+        "screenshot_sha256": "ad65681389f749692efc3474b2df9485bbdd732fcd16f6d794cf9985a9ae2235",
+        "screenshot_size_px": [
+          473,
+          442
+        ],
+        "red_center_px": [
+          246.111,
+          204.111
+        ],
+        "red_coordinate": [
+          -89.32505514,
+          21.33807003
+        ],
+        "mark_to_axis_crossing_m": 1.931,
+        "screenshot_origin_native_world_px": [
+          16902897.836,
+          29481342.348
+        ],
+        "screenshot_to_native_scale": 1.8,
+        "registration_correlations": [
+          0.99906,
+          0.9995,
+          0.99926
+        ],
+        "tile_xyz": [
+          66027,
+          115161,
+          18
+        ],
+        "shoreline_slope_native_px": -0.09028,
+        "shoreline_fit_residual_px": 1.005,
+        "metadata_queries": {
+          "axis_crossing": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32503659870936%2C%22y%22%3A21.33807159084488%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "axis_footnote": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32503659870936%2C%22y%22%3A21.33807159084488%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "red_mark": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32505513704224%2C%22y%22%3A21.338070031971206%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32503659870936%2C%22y%22%3A21.33809859084488%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32503659870936%2C%22y%22%3A21.33804459084488%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "telchac-puerto-2025-20261128-r2",
+      "municipality": "Telchac Puerto",
+      "municipality_slug": "telchac-puerto",
+      "profile": "SC-88-0-299",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "telchac-puerto-2011-20261128-r5",
+        "coordinate": [
+          -89.32407523,
+          21.33841188
+        ],
+        "path": "/data/municipalities/telchac-puerto/reference-2011-20261128.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.32408182,
+          21.33817871
+        ],
+        "comparison_origin": [
+          -89.32407523,
+          21.33841188
+        ],
+        "seaward_unit_east_north": [
+          -0.06869318,
+          0.99763783
+        ],
+        "lateral_shift_m": 2.46
+      },
+      "endpoint": [
+        -89.32405825,
+        21.3381808
+      ],
+      "source": {
+        "date": "2025-04-10",
+        "release": 22252,
+        "provider": "Vantor",
+        "source": "WV03",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/22252/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5"
+      },
+      "apparent_change_m": -25.646,
+      "combined_position_proxy_m": 11.36,
+      "method": "Se comprobó el punto fijo en la toma de 2011. La imagen de 2025 se registró con rasgos fijos del recorte para identificar el perfil. Se leyó el contacto agua-arena de 2025 sobre el eje de la referencia y se midió entre los dos cruces WGS84.",
+      "limitations": "El indicador combina las exactitudes declaradas por los proveedores. El desplazamiento aparente corresponde a las fotos utilizadas y conserva la influencia de marea, oleaje y registro entre imágenes.",
+      "previous_estimate": {
+        "start": [
+          -89.32408778246516,
+          21.33825936737579
+        ],
+        "end": [
+          -89.32408248249612,
+          21.33818767193284
+        ],
+        "rendered_tip": [
+          -89.32408737,
+          21.33818823
+        ]
+      },
+      "evidence": {
+        "screenshot_local_path": "work/telchac-puerto-2025-20261128-r2/captura-SC-88-0-299.png",
+        "screenshot_sha256": "f3e9c03bec07310fdeb103236989194bed49c696fc3e6f637e8f172bac821901",
+        "screenshot_size_px": [
+          266,
+          252
+        ],
+        "screenshot_to_native_scale": 1.8,
+        "screenshot_origin_native_world_px": [
+          16903157.301,
+          29481369.642
+        ],
+        "registration_correlations": [
+          0.9995,
+          0.99931,
+          0.99971
+        ],
+        "previous_tip_to_observed_crossing_m": 3.131,
+        "shoreline_slope_native_px": -0.13643,
+        "shoreline_fit_residual_px": 1.478,
+        "reference_offset_from_local_gradient_px": -1.317,
+        "reference_tile_xyz": [
+          33014,
+          57580,
+          17
+        ],
+        "tile_xyz": [
+          66028,
+          115161,
+          18
+        ],
+        "metadata_queries": {
+          "2011": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32407523%2C%22y%22%3A21.33841188%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "2025": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32405824736749%2C%22y%22%3A21.3381808040933%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "2025_card": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32405824736749%2C%22y%22%3A21.3381808040933%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "2025_north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32405824736749%2C%22y%22%3A21.3382078040933%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "2025_south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.32405824736749%2C%22y%22%3A21.338153804093302%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
     }
-  }
+  ]
 }
