@@ -1,5 +1,5 @@
 {
-  "version": "telchac-puerto-2011-20261128-r7",
+  "version": "telchac-puerto-2011-20261128-r8",
   "municipality": "Telchac Puerto",
   "municipality_slug": "telchac-puerto",
   "extent_description": "44 perfiles revisados en varios tramos de Telchac Puerto. Incluye marcas de usuario y cruces comprobados directamente en las teselas.",
@@ -2704,7 +2704,65 @@
         ],
         "screenshot_local_path": "work/telchac-puerto-2011-20261128-r5/marca-04.png"
       }
+    },
+    {
+      "profile": "SC-87-0-0",
+      "status": "confirmed",
+      "previous": [
+        -89.31657471699057,
+        21.339116039121407
+      ],
+      "fixed": [
+        -89.31657471699057,
+        21.339116039121407
+      ],
+      "axis": {
+        "original_origin": [
+          -89.3165621,
+          21.33897279
+        ],
+        "comparison_origin": [
+          -89.31657471699057,
+          21.339116039121407
+        ],
+        "seaward_unit_east_north": [
+          0,
+          1
+        ],
+        "lateral_shift_m": 1.31
+      },
+      "adjustment_distance_m": 0,
+      "interpretation_note": "El punto de 2011 se confirmó en la transición de la franja húmeda y se conservó como origen de la vertical.",
+      "evidence": {
+        "native_panel_local_path": "work/telchac-puerto-2025-20261128-r7/lectura-SC-87-0-0.png",
+        "native_panel_sha256": "9511502b0f7e744358ebc2ae04c5c8fed1dd11b065cfe40978ef06e6314e048f",
+        "inspection_offsets_eastward_across_axis_m": [
+          -4,
+          -2,
+          0,
+          2,
+          4
+        ],
+        "reference_window_m": [
+          -7,
+          4
+        ],
+        "reference_samples_m": [
+          -2.35,
+          -2.15,
+          -1.8,
+          -1.75,
+          -1.75
+        ],
+        "tile_xyz": [
+          33016,
+          57580,
+          17
+        ],
+        "native_tile_sha256": "bf2c5eae32b1ba242791ed35f1f8f4126d3b57e4de73a7c56edf696176d2d5b8",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.31657471699057%2C%22y%22%3A21.339116039121407%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+      }
     }
   ],
-  "previous_version": "telchac-puerto-2011-20261128-r6"
+  "previous_version": "telchac-puerto-2011-20261128-r7"
 }
