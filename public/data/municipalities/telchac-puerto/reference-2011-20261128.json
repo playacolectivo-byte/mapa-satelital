@@ -1,5 +1,5 @@
 {
-  "version": "telchac-puerto-2011-20261128-r6",
+  "version": "telchac-puerto-2011-20261128-r7",
   "municipality": "Telchac Puerto",
   "municipality_slug": "telchac-puerto",
   "extent_description": "44 perfiles revisados en varios tramos de Telchac Puerto. Incluye marcas de usuario y cruces comprobados directamente en las teselas.",
@@ -707,13 +707,13 @@
           21.34266902
         ],
         "seaward_unit_east_north": [
-          0.13170344,
-          0.99128916
+          0,
+          1
         ],
-        "lateral_shift_m": 10.55
+        "lateral_shift_m": 1.68
       },
       "adjustment_distance_m": 87.83,
-      "interpretation_note": "Cruce marcado junto a la escollera. La edición se comprobó en el cruce y unos 3 m al norte y al sur.",
+      "interpretation_note": "Cruce marcado junto a la escollera. La edición se comprobó en el cruce y unos 3 m al norte y al sur. La revisión de 2025 usa la vertical que pasa por este mismo cruce.",
       "evidence": {
         "tile_xyz": [
           33019,
@@ -2706,5 +2706,5 @@
       }
     }
   ],
-  "previous_version": "telchac-puerto-2011-20261128-r5"
+  "previous_version": "telchac-puerto-2011-20261128-r6"
 }
