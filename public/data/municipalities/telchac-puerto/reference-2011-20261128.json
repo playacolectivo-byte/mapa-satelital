@@ -1,5 +1,5 @@
 {
-  "version": "telchac-puerto-2011-20261128-r8",
+  "version": "telchac-puerto-2011-20261128-r9",
   "municipality": "Telchac Puerto",
   "municipality_slug": "telchac-puerto",
   "extent_description": "44 perfiles revisados en varios tramos de Telchac Puerto. Incluye marcas de usuario y cruces comprobados directamente en las teselas.",
@@ -639,13 +639,13 @@
           21.3406759
         ],
         "seaward_unit_east_north": [
-          -0.29871976,
-          0.95434088
+          0,
+          1
         ],
-        "lateral_shift_m": 4.1
+        "lateral_shift_m": 20.03
       },
       "adjustment_distance_m": 14.12,
-      "interpretation_note": "Cruce marcado junto a la escollera. La edición se comprobó en el cruce y unos 3 m al norte y al sur.",
+      "interpretation_note": "Cruce marcado junto a la escollera. La edición se comprobó en el cruce y unos 3 m al norte y al sur. La comparación de 2025 usa la vertical por el mismo cruce.",
       "evidence": {
         "tile_xyz": [
           33019,
@@ -683,7 +683,45 @@
             "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.30971844312558%2C%22y%22%3A21.340648897962012%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
           }
         ],
-        "screenshot_local_path": "work/telchac-puerto-2011-20261128-r2/marca-03.png"
+        "screenshot_local_path": "work/telchac-puerto-2011-20261128-r2/marca-03.png",
+        "previous_axis": {
+          "original_origin": [
+            -89.3095253,
+            21.33997397
+          ],
+          "comparison_origin": [
+            -89.30971844,
+            21.3406759
+          ],
+          "seaward_unit_east_north": [
+            -0.29871976,
+            0.95434088
+          ],
+          "lateral_shift_m": 4.1
+        },
+        "vertical_axis_check": {
+          "native_panel_local_path": "work/telchac-puerto-2025-20261128-r8/lectura-SC-87-0-8.png",
+          "native_panel_sha256": "f4d4016377c738ed25aaefe6dc0ba6db02b646c657c3b3ad6605fa481f77a287",
+          "tile_xyz": [
+            33019,
+            57579,
+            17
+          ],
+          "native_tile_sha256": "4b1d23ef6084747b7a9e582e345e4748c4661a1a5e49411e53431c7602984a78",
+          "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.30971844%2C%22y%22%3A21.3406759%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "axis_transition_offsets_m": {
+            "intensity": [
+              -1,
+              -8,
+              -4.8
+            ],
+            "red_green": [
+              -1.7,
+              -5.1,
+              4.6
+            ]
+          }
+        }
       }
     },
     {
@@ -2762,7 +2800,266 @@
         "native_tile_sha256": "bf2c5eae32b1ba242791ed35f1f8f4126d3b57e4de73a7c56edf696176d2d5b8",
         "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.31657471699057%2C%22y%22%3A21.339116039121407%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
       }
+    },
+    {
+      "profile": "SC-87-0-1",
+      "status": "confirmed",
+      "previous": [
+        -89.31569038464096,
+        21.339205264413636
+      ],
+      "fixed": [
+        -89.31569038464096,
+        21.339205264413636
+      ],
+      "axis": {
+        "original_origin": [
+          -89.31568089,
+          21.33909783
+        ],
+        "comparison_origin": [
+          -89.31569038464096,
+          21.339205264413636
+        ],
+        "seaward_unit_east_north": [
+          0,
+          1
+        ],
+        "lateral_shift_m": 0.98
+      },
+      "adjustment_distance_m": 0,
+      "interpretation_note": "Se confirmó el punto de 2011 en la transición visible entre el agua y la arena húmeda. El cruce se conservó como origen de la vertical.",
+      "evidence": {
+        "native_panel_local_path": "work/telchac-puerto-2025-20261128-r8/lectura-SC-87-0-1.png",
+        "native_panel_sha256": "63329c21db53875722cf6b5179347b75a597ab4fd9237b0d0900faab52a1237b",
+        "tile_xyz": [
+          33017,
+          57580,
+          17
+        ],
+        "native_tile_sha256": "58aaab0e249f0c66c39ba4bce2262b68d66ea254c7510444adf8ef5f8685204a",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.31569038464096%2C%22y%22%3A21.339205264413636%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "axis_transition_offsets_m": {
+          "intensity": [
+            -8.5,
+            -1.2,
+            -3.7
+          ],
+          "red_green": [
+            4.2,
+            0.4,
+            -1
+          ]
+        }
+      }
+    },
+    {
+      "profile": "SC-87-0-2",
+      "status": "confirmed",
+      "previous": [
+        -89.31479110520009,
+        21.339367347597836
+      ],
+      "fixed": [
+        -89.31479110520009,
+        21.339367347597836
+      ],
+      "axis": {
+        "original_origin": [
+          -89.31478402,
+          21.33910692
+        ],
+        "comparison_origin": [
+          -89.31479110520009,
+          21.339367347597836
+        ],
+        "seaward_unit_east_north": [
+          0,
+          1
+        ],
+        "lateral_shift_m": 0.73
+      },
+      "adjustment_distance_m": 0,
+      "interpretation_note": "Se confirmó el punto de 2011 en la transición visible entre el agua y la arena húmeda. El cruce se conservó como origen de la vertical.",
+      "evidence": {
+        "native_panel_local_path": "work/telchac-puerto-2025-20261128-r8/lectura-SC-87-0-2.png",
+        "native_panel_sha256": "1f708411fe3f5dd5c563cbbfa36201b90c0a5bf6a006f5841faf779998f6f61c",
+        "tile_xyz": [
+          33017,
+          57580,
+          17
+        ],
+        "native_tile_sha256": "58aaab0e249f0c66c39ba4bce2262b68d66ea254c7510444adf8ef5f8685204a",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.31479110520009%2C%22y%22%3A21.339367347597836%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "axis_transition_offsets_m": {
+          "intensity": [
+            -1.9,
+            -4.2,
+            1.4
+          ],
+          "red_green": [
+            -1.9,
+            -7.6,
+            0.1
+          ]
+        }
+      }
+    },
+    {
+      "profile": "SC-87-0-4",
+      "status": "confirmed",
+      "previous": [
+        -89.31308129212005,
+        21.339838682066873
+      ],
+      "fixed": [
+        -89.31308129212005,
+        21.339838682066873
+      ],
+      "axis": {
+        "original_origin": [
+          -89.31299978,
+          21.33924162
+        ],
+        "comparison_origin": [
+          -89.31308129212005,
+          21.339838682066873
+        ],
+        "seaward_unit_east_north": [
+          0,
+          1
+        ],
+        "lateral_shift_m": 8.46
+      },
+      "adjustment_distance_m": 0,
+      "interpretation_note": "Se confirmó el punto de 2011 en la transición visible entre el agua y la arena húmeda. El cruce se conservó como origen de la vertical.",
+      "evidence": {
+        "native_panel_local_path": "work/telchac-puerto-2025-20261128-r8/lectura-SC-87-0-4.png",
+        "native_panel_sha256": "e6c3164427ece792e9d57b8d278253025c9d36ce34c2e9064bbe24ddd6c7f481",
+        "tile_xyz": [
+          33018,
+          57580,
+          17
+        ],
+        "native_tile_sha256": "a9531d246e16d183607fe3364041bf3bf868dea21bf15d35e03ebf441a3ec80f",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.31308129212005%2C%22y%22%3A21.339838682066873%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "axis_transition_offsets_m": {
+          "intensity": [
+            0.6,
+            -2.8,
+            4.6
+          ],
+          "red_green": [
+            -1.1,
+            4,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "profile": "SC-87-0-6",
+      "status": "confirmed",
+      "previous": [
+        -89.31138058546527,
+        21.340173744570535
+      ],
+      "fixed": [
+        -89.31138058546527,
+        21.340173744570535
+      ],
+      "axis": {
+        "original_origin": [
+          -89.31122343,
+          21.33947016
+        ],
+        "comparison_origin": [
+          -89.31138058546527,
+          21.340173744570535
+        ],
+        "seaward_unit_east_north": [
+          0,
+          1
+        ],
+        "lateral_shift_m": 16.3
+      },
+      "adjustment_distance_m": 0,
+      "interpretation_note": "Se confirmó el punto de 2011 en la transición visible entre el agua y la arena húmeda. El cruce se conservó como origen de la vertical.",
+      "evidence": {
+        "native_panel_local_path": "work/telchac-puerto-2025-20261128-r8/lectura-SC-87-0-6.png",
+        "native_panel_sha256": "2adb3e6cf68664f4929986e5b5de483cb123346315a7fc598131b7de6a85b07e",
+        "tile_xyz": [
+          33018,
+          57580,
+          17
+        ],
+        "native_tile_sha256": "a9531d246e16d183607fe3364041bf3bf868dea21bf15d35e03ebf441a3ec80f",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.31138058546527%2C%22y%22%3A21.340173744570535%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "axis_transition_offsets_m": {
+          "intensity": [
+            -0.9,
+            -5.6,
+            2.5
+          ],
+          "red_green": [
+            -2.4,
+            5.1,
+            2.8
+          ]
+        }
+      }
+    },
+    {
+      "profile": "SC-87-0-7",
+      "status": "confirmed",
+      "previous": [
+        -89.31055334280161,
+        21.34025098329052
+      ],
+      "fixed": [
+        -89.31055334280161,
+        21.34025098329052
+      ],
+      "axis": {
+        "original_origin": [
+          -89.31036608,
+          21.33969374
+        ],
+        "comparison_origin": [
+          -89.31055334280161,
+          21.34025098329052
+        ],
+        "seaward_unit_east_north": [
+          0,
+          1
+        ],
+        "lateral_shift_m": 19.43
+      },
+      "adjustment_distance_m": 0,
+      "interpretation_note": "Se confirmó el punto de 2011 en la transición visible entre el agua y la arena húmeda. El cruce se conservó como origen de la vertical.",
+      "evidence": {
+        "native_panel_local_path": "work/telchac-puerto-2025-20261128-r8/lectura-SC-87-0-7.png",
+        "native_panel_sha256": "6e93fa1c2b86138b330e54021595c69f1b42c5549a8761ec0e28024fbf83deb0",
+        "tile_xyz": [
+          33019,
+          57580,
+          17
+        ],
+        "native_tile_sha256": "05774a1a58d2c0f1da9f868bb63eb73e4eb7dad2a404660a48b7fa305edc4374",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.31055334280161%2C%22y%22%3A21.34025098329052%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "axis_transition_offsets_m": {
+          "intensity": [
+            -6.9,
+            -1,
+            -9.6
+          ],
+          "red_green": [
+            0.6,
+            4.7
+          ]
+        }
+      }
     }
   ],
-  "previous_version": "telchac-puerto-2011-20261128-r7"
+  "previous_version": "telchac-puerto-2011-20261128-r8"
 }
