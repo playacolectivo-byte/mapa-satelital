@@ -163,7 +163,9 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
     if(reviewedReference)addText(details,'El punto blanco indica el cruce verificado en esta foto. Es el punto de partida para la comparación.');
     else if(markedComparison)addText(details,p.reference_only===true
       ? 'El punto blanco marca el borde visible de la arena en la foto de 2011 y es el inicio de la barra de comparación.'
-      : 'La barra une el punto blanco de 2011 con la marca de 2025 sobre la misma vertical. Los metros y el sentido se calculan entre esas dos marcas.');
+      : p.fixed_reference_review_version
+        ? 'La barra une la referencia fija con el cruce de la orilla de comparación sobre el eje del perfil.'
+        : 'La barra une el punto blanco de 2011 con la marca de 2025 sobre la misma vertical. Los metros y el sentido se calculan entre esas dos marcas.');
     else addDirectionQuality(details);
     if(p.direct_marked_profile===true)addText(details,p.sampling_station===true
       ? 'Los cruces de esta estación se leyeron directamente en las dos fotos a partir de la marca.'
