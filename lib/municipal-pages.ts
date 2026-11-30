@@ -2,7 +2,7 @@ import type {Bounds} from './view';
 import allMunicipalityPages from './generated/municipality-pages.json' with {type:'json'};
 import reviewedMunicipalitySlugs from './generated/reviewed-municipality-slugs.json' with {type:'json'};
 export type MunicipalityPage={name:string;slug:string;bounds:Bounds;navigation_bounds:Bounds;coordinates:[number,number]};
-const availableSlugs=new Set(import.meta.env?.DEV?['telchac-puerto']:reviewedMunicipalitySlugs);
+const availableSlugs=new Set(import.meta.env?.DEV?['telchac-puerto','sinanche']:reviewedMunicipalitySlugs);
 export const availableMunicipalityPages=allMunicipalityPages.filter(page=>availableSlugs.has(page.slug));
 type Asset={url:string;gzip_url:string;sha256:string;bytes:number};
 export type MunicipalityScope={municipality:MunicipalityPage;assets:Record<string,Asset>;model:Asset;photos:Asset;road_search:Asset;original_photo_sha256:string;reviews_applied:true;reviewed_context?:{profile_ids:string[];municipalities:string[];bounds:Bounds}};
