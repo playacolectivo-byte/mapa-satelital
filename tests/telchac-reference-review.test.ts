@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createCoastalImageAlignment } from '../lib/coastal-image-alignment.ts';
 import { coastalApparentDirection } from '../lib/coastal-direction.ts';
-import { applyTelchacReferenceReview } from '../lib/telchac-reference-review.ts';
+import { applyTelchacReferenceReview, telchacReviewedPhoto } from '../lib/telchac-reference-review.ts';
 
 const read = (path: string) =>
   JSON.parse(readFileSync(new URL('../public/data/' + path, import.meta.url), 'utf8'));
@@ -61,4 +61,34 @@ test('reanchored guides have no measured change and measured tips require their 
   assert.deepEqual(otherEdition.coordinates[0], measured.coordinates[0]);
   assert.equal(otherEdition.properties.photo_review_pending, true);
   assert.equal(otherEdition.properties.delta_m, null);
+});
+
+test('the eastern Telchac profiles select their verified 2025 edition and the mosaic seam stays pending', () => {
+  const { items } = read('history/esri-local-captures.json');
+  for (const [longitude, release, date] of [
+    [-89.26711608, 22252, '2025-04-10'],
+    [-89.26614678, 26334, '2025-09-15'],
+    [-89.25271265, 26334, '2025-07-21'],
+  ] as const) {
+    const photo = telchacReviewedPhoto(items, longitude);
+    assert.equal(photo?.item.releaseNum, release);
+    assert.equal(photo?.date, date);
+  }
+
+  const byProfile = (release: number, id: string) =>
+    applyTelchacReferenceReview(alignment.read(2025, release, 18)).layer.features
+      .find(feature => feature.id === id);
+  const old = byProfile(22252, 'SC-29-0-46');
+  const measured = byProfile(26334, 'SC-29-0-46');
+  assert.equal(old?.properties.delta_m, null);
+  assert.equal(measured?.properties.photo_date, '2025-09-15');
+  assert.equal(coastalApparentDirection(measured.properties), 'toward-land');
+  assert.equal(coastalApparentDirection(byProfile(26334, 'SC-28-0-6')!.properties), 'toward-water');
+
+  const seam = byProfile(26334, 'SC-28-0-5');
+  assert.equal(seam?.geometry.type, 'LineString');
+  assert.deepEqual(seam.geometry.coordinates[0], seam.geometry.coordinates[1]);
+  assert.equal(seam.properties.delta_m, null);
+  assert.equal(seam.properties.photo_review_pending, true);
+  assert.match(String(seam.properties.marked_pending_reason), /21 de julio.*15 de septiembre/);
 });

@@ -1,16 +1,46 @@
+import type { WaybackItem } from '@esri/wayback-core';
 import type { CoastalAlignedFrame } from './coastal-image-alignment';
+import type { CoastalPhotoOption } from './esri-coastal-photos';
 import { coastalLocalVector } from './coastal-100m-grid.ts';
 import reference from '../public/data/municipalities/telchac-puerto/reference-2011-20261128.json' with { type: 'json' };
 import comparisonRegister from '../public/data/municipalities/telchac-puerto/comparison-2025-20261128.json' with { type: 'json' };
 
 const profiles = new Map(reference.profiles.map(profile => [profile.profile, profile]));
 const comparisons = new Map(comparisonRegister.profiles.map(comparison => [comparison.profile, comparison]));
+const pendingComparisons = new Map(comparisonRegister.pending_profiles.map(profile => [profile.profile, profile]));
 const referenceUrl = '/data/municipalities/telchac-puerto/reference-2011-20261128.json';
 const comparisonUrl = '/data/municipalities/telchac-puerto/comparison-2025-20261128.json';
 
 export function telchacFixedReference(profile: string): [number, number] | undefined {
   const point = profiles.get(profile)?.fixed;
   return point ? [point[0], point[1]] : undefined;
+}
+
+export function telchacReviewedPhoto(items: WaybackItem[], longitude: number): CoastalPhotoOption | null {
+  const distance = (comparison: (typeof comparisonRegister.profiles)[number]) =>
+    Math.abs(comparison.reference.coordinate[0] - longitude);
+  const closest = comparisonRegister.profiles.reduce((nearest, candidate) =>
+    distance(candidate) < distance(nearest) ? candidate : nearest);
+  const item = items.find(edition => edition.releaseNum === closest.source.release);
+  if (!item) return null;
+
+  const { source, profile, endpoint, year, municipality } = closest;
+  return {
+    key: 'esri-capture:' + source.date,
+    date: source.date,
+    year,
+    item,
+    editions: [item],
+    metadata: {
+      date: Date.parse(source.date + 'T00:00:00Z'),
+      provider: source.provider,
+      source: source.source,
+      resolution: source.resolution_m,
+      accuracy: source.accuracy_m,
+    },
+    reference: { name: municipality + ' · ' + profile, coordinates: [endpoint[0], endpoint[1]], zoom: 17 },
+    local: false,
+  };
 }
 
 export function applyTelchacReferenceReview(frame: CoastalAlignedFrame): CoastalAlignedFrame {
@@ -32,6 +62,7 @@ export function applyTelchacReferenceReview(frame: CoastalAlignedFrame): Coastal
     const start = review.fixed as [number, number];
     const baseProbe = { release: source.release, date: source.date, coordinate: start };
     const comparison = comparisonFrame ? comparisons.get(review.profile) : undefined;
+    const pending = comparisonFrame ? pendingComparisons.get(review.profile) : undefined;
     // A new municipal revision may leave this profile intact. Apply the measured
     // endpoint only while its actual point and axis still match the saved base.
     if (comparisonFrame && (!comparison || frame.release !== comparison.source.release
@@ -42,7 +73,7 @@ export function applyTelchacReferenceReview(frame: CoastalAlignedFrame): Coastal
       // Keep a legacy endpoint as a visual guide while the new axis awaits a reading.
       const line = feature.geometry.type === 'LineString' ? feature.geometry.coordinates : undefined;
       const hasGuide = line?.length === 2 && line[0].some((value, i) => value !== line[1][i]);
-      const end = hasGuide ? line[1] : start;
+      const end = !pending && hasGuide ? line[1] : start;
       if (properties.photo_interpretation === true) summary.photoComparisons--;
       return {
         ...feature,
@@ -63,7 +94,8 @@ export function applyTelchacReferenceReview(frame: CoastalAlignedFrame): Coastal
           photo_sources: [source],
           photo_source_releases: [source.release],
           photo_metadata_points: [baseProbe],
-          marked_pending_reason: 'El perfil parte del punto fijo de 2011. El cruce de la orilla de 2025 está pendiente de revisión sobre ese eje.',
+          marked_pending_reason: pending?.release === frame.release ? pending.reason
+            : 'El perfil parte del punto fijo de 2011. El cruce de la orilla de 2025 está pendiente de revisión sobre ese eje.',
           reference_only: false,
           spacing_eligible: true,
           estimated: true,
@@ -74,7 +106,7 @@ export function applyTelchacReferenceReview(frame: CoastalAlignedFrame): Coastal
           user_reference_method: version,
           fixed_reference_review_version: version,
           reference_method_url: referenceUrl,
-          method_url: referenceUrl,
+          method_url: pending ? comparisonUrl : referenceUrl,
         },
       };
     }
