@@ -33,6 +33,8 @@ import {scenarioReferencePhoto,type CoastalResultView} from '@/lib/coastal-resul
 import {createCoastalImageAlignment,type CoastalAlignedFrame} from '@/lib/coastal-image-alignment';
 import { applyMarkedShorelineReview, inProgresoMarkedSeptemberSector } from '@/lib/marked-shoreline-review';
 import { applyTelchacReferenceReview, telchacFixedReference, telchacReviewedPhoto } from '@/lib/telchac-reference-review';
+import { municipalReferenceReview } from '@/lib/municipal-reference-review';
+import sinancheReference from '@/public/data/municipalities/sinanche/reference-2011-20261201.json';
 import {applyCoastal100mGrid,ixilSamplingSegments,sampleObservedCoast,type Coastal100mGrid} from '@/lib/coastal-100m-grid';
 import {hasRegionalAlternativeYear} from '@/lib/regional-shoreline-alternatives';
 import previousCoastalGrid from '@/public/data/shorelines/photo-alignment/coastal-100m-grid-20261106.json';
@@ -82,6 +84,7 @@ import {chapterBounds,initialChapterYears,withChapterYear} from '@/lib/coastal-c
 const municipalPhotoCatalogueJson=reviewedMunicipalPhotoCatalogueJson as unknown as MunicipalPhotoCatalogue;
 const TELCHAC_COMPARISON_YEARS = [2011, 2025];
 const REVIEW_ZOOMS = [11, 13, 15, 16, 17, 18, 19];
+const sinancheReview = municipalReferenceReview(sinancheReference, '/data/municipalities/sinanche/reference-2011-20261201.json');
 const currentPhotoOptions=(location:PhotoLocation,resultView:CoastalResultView,chuburnaInlet=false,sectorLongitude?:number)=>{
   const items=receivedPhotoCatalogueJson.items as WaybackItem[];
   const {municipality,coordinates}=location;
@@ -193,7 +196,9 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const [roadSearchSelection,setRoadSearchSelection]=useState<RoadSearchRecord|null>(null);
   useEffect(()=>{if(!municipalityScope)return;const controller=new AbortController();void scopeAsset<{records:RoadSearchRecord[]}>(municipalityScope.road_search,controller.signal).then(d=>{if(!controller.signal.aborted)setRoadSearchRecords(d.records);}).catch(()=>{});return()=>controller.abort();},[municipalityScope]);
   const isMunicipalReview = reviewMode && municipalityScope !== undefined;
-  const isTelchacReview = isMunicipalReview && municipalityScope.municipality.slug === 'telchac-puerto';
+  const reviewSlug = isMunicipalReview ? municipalityScope.municipality.slug : null;
+  const fixedReviewLocation = reviewSlug === 'telchac-puerto' ? telchacFixedReference
+    : reviewSlug === 'sinanche' ? sinancheReview.fixedReference : undefined;
   const [linkedReview] = useState(() => {
     if (!isMunicipalReview) return null;
     const params = new URLSearchParams(window.location.search);
@@ -463,7 +468,10 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
     if(!scenarioActive||coastalResultView!=='scenario'||alignmentPending)return null;
     if(imageSource==='detail'&&displayedAlignmentRelease===null&&!showAlternativeLocators)return null;
     const frame=alignedCoastCache?.read(backgroundYear,displayedAlignmentRelease,displayedAlignmentZoom)??null;
-    return frame&&alignmentScope==='telchac-puerto'?applyTelchacReferenceReview(frame):frame;
+    if (!frame) return null;
+    if (alignmentScope === 'telchac-puerto') return applyTelchacReferenceReview(frame);
+    if (alignmentScope === 'sinanche') return sinancheReview.apply(frame);
+    return frame;
   },[scenarioActive,coastalResultView,alignmentPending,alignedCoastCache,backgroundYear,displayedAlignmentRelease,displayedAlignmentZoom,imageSource,showAlternativeLocators,alignmentScope]);
   const [retainedAlignedCoast,setRetainedAlignedCoast]=useState<{scope:string;tileZoom:number|undefined;frame:CoastalAlignedFrame}|null>(null);
   const retainedOnDisplayedImage=retainedAlignedCoast?.scope===alignmentScope&&
@@ -523,7 +531,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   },[sourceScenarioLayer,coastalResultView,showAlternativeLocators,alternativeScope,observedSampling,sampledYear,samplingMunicipality,displayedAlignmentRelease,displayedAlignmentZoom,progresoRecentEdition]);
   const activeRegional=scenarioActive?scenarioLayer:receivedRegional;
   const reviewProfileLocation = useCallback((id: string): [number, number] | undefined => {
-    const fixed = isTelchacReview ? telchacFixedReference(id) : undefined;
+    const fixed = fixedReviewLocation?.(id);
     if (fixed) return fixed;
     const feature = activeRegional?.features.find(f => f.id === id || f.properties.profile_id === id);
     const geometry = feature?.geometry;
@@ -532,7 +540,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
     return scenarioModel?.targets.find(target => target.id === id)?.p
       ?? observedSampling?.flatMap<{id:string;coordinate:[number,number]}>(segment => segment.stations)
         .find(row => row.id === id)?.coordinate;
-  }, [isTelchacReview, activeRegional, scenarioModel, observedSampling]);
+  }, [fixedReviewLocation, activeRegional, scenarioModel, observedSampling]);
   const useComparisonEndpoints=['2010','2015','2020'].includes(coastalAnalysisMode)||(coastalAnalysisMode==='regional'&&backgroundYear>=2015);
   const referenceShorelines = useMemo<ShorelinePair|null>(()=>{
     if(scenarioActive||!useComparisonEndpoints || !activeRegional)return null;
@@ -1231,12 +1239,12 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   useEffect(() => {
     if (!ready || !linkedReview || restoredLinkedReview.current || !map.current) return;
     // For unreviewed profiles, use the position actually drawn on the selected photo.
-    if (!activeRegional && !(isTelchacReview && telchacFixedReference(linkedReview.profile))) return;
+    if (!activeRegional && !fixedReviewLocation?.(linkedReview.profile)) return;
     const location = reviewProfileLocation(linkedReview.profile);
     restoredLinkedReview.current = true;
     if (location) map.current.restore({ center: location, zoom: linkedReview.zoom, bearing: 0 });
     else setReviewError('Perfil no encontrado');
-  }, [ready, linkedReview, activeRegional, isTelchacReview, reviewProfileLocation]);
+  }, [ready, linkedReview, activeRegional, fixedReviewLocation, reviewProfileLocation]);
   const onReady = useCallback(() => {
     setReady(true);
     setError('');
