@@ -1,5 +1,5 @@
 {
-  "version": "sinanche-2025-20261202-r3",
+  "version": "sinanche-2025-20261202-r4",
   "municipality": "Sinanché",
   "municipality_slug": "sinanche",
   "year": 2025,
@@ -16,10 +16,11 @@
     {
       "profile": "SC-28-0-42",
       "release": 26334,
-      "reason": "La barra gris une el punto provisional de 2011 con la marca en la foto del 15 de junio de 2022. Para medir el cambio queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
+      "reason": "La guía punteada une el punto provisional de 2011 con la marca en la foto del 15 de junio de 2022. Para medir el cambio queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
       "reference_fixed": null,
       "axis": null,
       "visual_guide": {
+        "seaward_unit_east_north": [-0.03094904, 0.99952096],
         "endpoint": [-89.22324240957172, 21.348387929861175],
         "capture_date": "2022-06-15",
         "screenshot_local_path": "work/sinanche-2025-20261201/SC-28-0-42-marca-20261202.png",
@@ -101,7 +102,7 @@
     {
       "profile": "SC-28-0-43",
       "release": 26334,
-      "reason": "La barra gris va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
+      "reason": "La guía punteada va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
       "reference_fixed": [
         -89.22228018,
         21.34848999
@@ -198,7 +199,7 @@
     {
       "profile": "SC-28-0-44",
       "release": 26334,
-      "reason": "La barra gris va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
+      "reason": "La guía punteada va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
       "reference_fixed": [
         -89.22132015,
         21.34850354
@@ -294,10 +295,11 @@
     {
       "profile": "SC-28-0-45",
       "release": 26334,
-      "reason": "La barra gris va del punto provisional de 2011 a la marca en la foto del 15 de junio de 2022. Queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
+      "reason": "La guía punteada va del punto provisional de 2011 a la marca en la foto del 15 de junio de 2022. Queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
       "reference_fixed": null,
       "axis": null,
       "visual_guide": {
+        "seaward_unit_east_north": [-0.05972656, 0.99821478],
         "endpoint": [-89.22035878717864, 21.348480603867056]
       },
       "previous_geometry": [
@@ -373,10 +375,11 @@
     {
       "profile": "SC-28-0-46",
       "release": 26334,
-      "reason": "La barra gris va del punto provisional de 2011 a la marca en la foto del 15 de junio de 2022. Queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
+      "reason": "La guía punteada va del punto provisional de 2011 a la marca en la foto del 15 de junio de 2022. Queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
       "reference_fixed": null,
       "axis": null,
       "visual_guide": {
+        "seaward_unit_east_north": [-0.09084068, 0.99586544],
         "endpoint": [-89.21940237293931, 21.348550026275195]
       },
       "previous_geometry": [
@@ -452,10 +455,11 @@
     {
       "profile": "SC-28-0-47",
       "release": 26334,
-      "reason": "La barra gris va del punto provisional de 2011 a la marca en la foto del 15 de junio de 2022. Queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
+      "reason": "La guía punteada va del punto provisional de 2011 a la marca en la foto del 15 de junio de 2022. Queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
       "reference_fixed": null,
       "axis": null,
       "visual_guide": {
+        "seaward_unit_east_north": [-0.07746941, 0.99699473],
         "endpoint": [-89.21844583435212, 21.34866327102461]
       },
       "previous_geometry": [
@@ -532,10 +536,11 @@
     {
       "profile": "SC-28-0-48",
       "release": 26334,
-      "reason": "La barra gris va del punto provisional de 2011 a la marca en la foto del 15 de junio de 2022. Queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
+      "reason": "La guía punteada va del punto provisional de 2011 a la marca en la foto del 15 de junio de 2022. Queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
       "reference_fixed": null,
       "axis": null,
       "visual_guide": {
+        "seaward_unit_east_north": [-0.15365512, 0.98812454],
         "endpoint": [-89.21749785611891, 21.348765007952203]
       },
       "previous_geometry": [
@@ -611,7 +616,7 @@
     {
       "profile": "SC-28-0-49",
       "release": 26334,
-      "reason": "La barra gris llega a la marca en la unión de las tomas del 15 de junio de 2022 y del 15 de septiembre de 2025. Falta una toma de 2025 que cubra la orilla continua del perfil.",
+      "reason": "La guía punteada llega a la marca en la unión de las tomas del 15 de junio de 2022 y del 15 de septiembre de 2025. Falta una toma de 2025 que cubra la orilla continua del perfil.",
       "reference_fixed": [
         -89.21654149,
         21.34891601
@@ -712,7 +717,7 @@
     {
       "profile": "SC-28-0-50",
       "release": 26334,
-      "reason": "La barra gris va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
+      "reason": "La guía punteada va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
       "reference_fixed": [
         -89.21560192,
         21.34908061
@@ -808,7 +813,7 @@
     {
       "profile": "SC-28-0-51",
       "release": 26334,
-      "reason": "La barra gris va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
+      "reason": "La guía punteada va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
       "reference_fixed": [
         -89.21464249,
         21.34922487
@@ -904,7 +909,7 @@
     {
       "profile": "SC-28-0-52",
       "release": 26334,
-      "reason": "La barra gris va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
+      "reason": "La guía punteada va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
       "reference_fixed": [
         -89.21367735,
         21.34930863

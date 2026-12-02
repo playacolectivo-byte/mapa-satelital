@@ -117,7 +117,8 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
   }
   if(p.photo_review_pending===true){
     const markedReason=typeof p.marked_pending_reason==='string'?p.marked_pending_reason:null;
-    const title=document.createElement('strong');title.textContent=markedReason?'Marca pendiente de medición':p.baseline_fixed===false?'Referencia de 2011 pendiente':'Sin comparación fotográfica revisada';el.appendChild(title);
+    const guideDirection=p.visual_guide_direction==='toward-land'?'hacia tierra':p.visual_guide_direction==='toward-water'?'hacia el mar':null;
+    const title=document.createElement('strong');title.textContent=guideDirection?'Guía visual '+guideDirection:markedReason?'Marca pendiente de medición':p.baseline_fixed===false?'Referencia de 2011 pendiente':'Sin comparación fotográfica revisada';el.appendChild(title);
     addText(el,markedReason??`${p.year}: sin cambio cuantificable con las fotos revisadas.`);
     addText(el,coastalValue(feature,'municipality')+(p.photo_date?' · foto '+coastalValue(feature,'photo_date'):'')+'.');
     const pendingDetails=document.createElement('details'),pendingSummary=document.createElement('summary');pendingSummary.textContent='Datos y método';pendingDetails.appendChild(pendingSummary);addUserReference(pendingDetails);

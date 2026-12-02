@@ -27,7 +27,12 @@ type ComparisonRegister = {
   year: number;
   show_unreviewed_guides?: boolean;
   profiles: ComparisonProfile[];
-  pending_profiles: { profile: string; release: number; reason: string; visual_guide?: { endpoint: number[] } }[];
+  pending_profiles: {
+    profile: string;
+    release: number;
+    reason: string;
+    visual_guide?: { endpoint: number[]; seaward_unit_east_north?: number[] };
+  }[];
 };
 
 export function municipalReferenceReview(
@@ -74,11 +79,18 @@ export function municipalReferenceReview(
         const line = geometry.type === 'LineString' ? geometry.coordinates : undefined;
         const start = review?.fixed ?? line?.[0] ?? (geometry.type === 'Point' ? geometry.coordinates : undefined);
         if (!start) return feature;
-        const markedGuide = pending?.release === frame.release ? pending.visual_guide?.endpoint : undefined;
+        const markedGuide = pending?.release === frame.release ? pending.visual_guide : undefined;
         // Keep a legacy endpoint as a visual guide while the new axis awaits a reading.
         const hasGuide = line?.length === 2 && line[0].some((value, i) => value !== line[1][i]);
         const legacyGuide = comparisonRegister && comparisonRegister.show_unreviewed_guides !== false && !pending && hasGuide ? line[1] : undefined;
-        const end = markedGuide ?? legacyGuide ?? start;
+        const end = markedGuide?.endpoint ?? legacyGuide ?? start;
+        const guideAxis = markedGuide && (review?.axis.seaward_unit_east_north ?? markedGuide.seaward_unit_east_north);
+        let guideDirection: 'toward-land' | 'toward-water' | null = null;
+        if (guideAxis) {
+          const [east, north] = coastalLocalVector([start[0], start[1]], [end[0], end[1]]);
+          const alongAxis = east * guideAxis[0] + north * guideAxis[1];
+          if (alongAxis !== 0) guideDirection = alongAxis < 0 ? 'toward-land' : 'toward-water';
+        }
         if (properties.photo_interpretation === true) summary.photoComparisons--;
         return {
           ...feature,
@@ -96,7 +108,7 @@ export function municipalReferenceReview(
             photo_date: null,
             photo_interpretation: false,
             photo_review_pending: true,
-            ...(markedGuide && { visual_guide: true }),
+            ...(markedGuide && { visual_guide: true, visual_guide_direction: guideDirection }),
             photo_sources: review ? [source] : [],
             photo_source_releases: review ? [source.release] : [],
             photo_metadata_points: review ? [{ release: source.release, date: source.date, coordinate: start }] : [],

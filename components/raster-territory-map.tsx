@@ -242,7 +242,8 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
         };
         const paint = (feature: GeoJSON.Feature | undefined) => {
           if(!bars)return color;
-          const direction=coastalApparentDirection(feature?.properties??{});
+          const properties=feature?.properties??{};
+          const direction=coastalApparentDirection(properties)??properties.visual_guide_direction;
           return direction==='toward-land'?'#ff695b':direction==='toward-water'?'#67d793':direction==='unchanged'?'#c8cbc0':'#becdd4';
         };
         const layer = L.geoJSON(undefined, {

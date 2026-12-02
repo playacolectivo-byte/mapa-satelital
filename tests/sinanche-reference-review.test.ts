@@ -35,9 +35,11 @@ test('Sinanché marks at an incompatible capture stay pending with no measured b
     assert.deepEqual(coordinates, [profile(history, id).coordinates[0], pending.visual_guide.endpoint], id);
     assert.notDeepEqual(coordinates[0], coordinates[1], id);
     assert.equal(properties.visual_guide, true, id);
+    assert.equal(properties.visual_guide_direction, 'toward-land', id);
     const alternative = profile(otherEdition, id);
     assert.deepEqual(alternative.coordinates[0], alternative.coordinates[1], id);
     assert.equal(alternative.properties.visual_guide, undefined, id);
+    assert.equal(alternative.properties.visual_guide_direction, undefined, id);
     assert.equal(properties.baseline_fixed, !!fixed, id);
     assert.equal(properties.photo_review_pending, true, id);
     assert.equal(properties.delta_m, null, id);
