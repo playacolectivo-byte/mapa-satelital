@@ -96,6 +96,7 @@ export function municipalReferenceReview(
             photo_date: null,
             photo_interpretation: false,
             photo_review_pending: true,
+            ...(markedGuide && { visual_guide: true }),
             photo_sources: review ? [source] : [],
             photo_source_releases: review ? [source.release] : [],
             photo_metadata_points: review ? [{ release: source.release, date: source.date, coordinate: start }] : [],

@@ -1,5 +1,5 @@
 {
-  "version": "sinanche-2025-20261202-r2",
+  "version": "sinanche-2025-20261202-r3",
   "municipality": "Sinanché",
   "municipality_slug": "sinanche",
   "year": 2025,
@@ -101,7 +101,7 @@
     {
       "profile": "SC-28-0-43",
       "release": 26334,
-      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla.",
+      "reason": "La barra gris va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
       "reference_fixed": [
         -89.22228018,
         21.34848999
@@ -120,6 +120,9 @@
           0.99940345
         ],
         "lateral_shift_m": 0.05
+      },
+      "visual_guide": {
+        "endpoint": [-89.22227623360502, 21.34838362554921]
       },
       "previous_geometry": [
         [
@@ -195,7 +198,7 @@
     {
       "profile": "SC-28-0-44",
       "release": 26334,
-      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla.",
+      "reason": "La barra gris va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
       "reference_fixed": [
         -89.22132015,
         21.34850354
@@ -214,6 +217,9 @@
           0.99888573
         ],
         "lateral_shift_m": 0.01
+      },
+      "visual_guide": {
+        "endpoint": [-89.22131450726353, 21.348392303958374]
       },
       "previous_geometry": [
         [
@@ -288,9 +294,12 @@
     {
       "profile": "SC-28-0-45",
       "release": 26334,
-      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla. El perfil también requiere una referencia de 2011 revisada.",
+      "reason": "La barra gris va del punto provisional de 2011 a la marca en la foto del 15 de junio de 2022. Queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
       "reference_fixed": null,
       "axis": null,
+      "visual_guide": {
+        "endpoint": [-89.22035878717864, 21.348480603867056]
+      },
       "previous_geometry": [
         [
           -89.2203586660601,
@@ -364,9 +373,12 @@
     {
       "profile": "SC-28-0-46",
       "release": 26334,
-      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla. El perfil también requiere una referencia de 2011 revisada.",
+      "reason": "La barra gris va del punto provisional de 2011 a la marca en la foto del 15 de junio de 2022. Queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
       "reference_fixed": null,
       "axis": null,
+      "visual_guide": {
+        "endpoint": [-89.21940237293931, 21.348550026275195]
+      },
       "previous_geometry": [
         [
           -89.21940232,
@@ -440,9 +452,12 @@
     {
       "profile": "SC-28-0-47",
       "release": 26334,
-      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla. El perfil también requiere una referencia de 2011 revisada.",
+      "reason": "La barra gris va del punto provisional de 2011 a la marca en la foto del 15 de junio de 2022. Queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
       "reference_fixed": null,
       "axis": null,
+      "visual_guide": {
+        "endpoint": [-89.21844583435212, 21.34866327102461]
+      },
       "previous_geometry": [
         [
           -89.21844787032863,
@@ -517,9 +532,12 @@
     {
       "profile": "SC-28-0-48",
       "release": 26334,
-      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla. El perfil también requiere una referencia de 2011 revisada.",
+      "reason": "La barra gris va del punto provisional de 2011 a la marca en la foto del 15 de junio de 2022. Queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
       "reference_fixed": null,
       "axis": null,
+      "visual_guide": {
+        "endpoint": [-89.21749785611891, 21.348765007952203]
+      },
       "previous_geometry": [
         [
           -89.21750133599595,
@@ -593,7 +611,7 @@
     {
       "profile": "SC-28-0-49",
       "release": 26334,
-      "reason": "El cruce cae en la unión de las tomas del 15 de junio de 2022 y del 15 de septiembre de 2025. Falta una toma de 2025 que cubra la orilla continua del perfil.",
+      "reason": "La barra gris llega a la marca en la unión de las tomas del 15 de junio de 2022 y del 15 de septiembre de 2025. Falta una toma de 2025 que cubra la orilla continua del perfil.",
       "reference_fixed": [
         -89.21654149,
         21.34891601
@@ -612,6 +630,9 @@
           0.9975044
         ],
         "lateral_shift_m": 0
+      },
+      "visual_guide": {
+        "endpoint": [-89.21653675403314, 21.348853691118844]
       },
       "previous_geometry": [
         [
@@ -691,7 +712,7 @@
     {
       "profile": "SC-28-0-50",
       "release": 26334,
-      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla.",
+      "reason": "La barra gris va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
       "reference_fixed": [
         -89.21560192,
         21.34908061
@@ -710,6 +731,9 @@
           0.99372172
         ],
         "lateral_shift_m": -0.28
+      },
+      "visual_guide": {
+        "endpoint": [-89.21558695814157, 21.348956837429878]
       },
       "previous_geometry": [
         [
@@ -784,7 +808,7 @@
     {
       "profile": "SC-28-0-51",
       "release": 26334,
-      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla.",
+      "reason": "La barra gris va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
       "reference_fixed": [
         -89.21464249,
         21.34922487
@@ -803,6 +827,9 @@
           0.99895677
         ],
         "lateral_shift_m": -0.66
+      },
+      "visual_guide": {
+        "endpoint": [-89.21462970728896, 21.348964431701404]
       },
       "previous_geometry": [
         [
@@ -877,7 +904,7 @@
     {
       "profile": "SC-28-0-52",
       "release": 26334,
-      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla.",
+      "reason": "La barra gris va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
       "reference_fixed": [
         -89.21367735,
         21.34930863
@@ -896,6 +923,9 @@
           0.9968954
         ],
         "lateral_shift_m": 1.04
+      },
+      "visual_guide": {
+        "endpoint": [-89.2136493268449, 21.348978175302875]
       },
       "previous_geometry": [
         [

@@ -288,7 +288,10 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
           signature=next;
           overview.clearLayers();
           referenceMarks.clearLayers();
-          const references=entries.flatMap(({feature})=>feature.geometry.type==='LineString'&&feature.properties?.baseline_fixed===true?[feature.geometry.coordinates[0]]:[]);
+          const references=entries.flatMap(({feature})=>
+            feature.geometry.type==='LineString' &&
+            (feature.properties?.baseline_fixed===true || feature.properties?.visual_guide===true)
+              ? [feature.geometry.coordinates[0]] : []);
           if(references.length){
             const markers=L.polyline(references.map(p=>[[p[1],p[0]],[p[1],p[0]]] as Leaflet.LatLngTuple[]),{pane:'coastal-fixed-reference',color:'#f1f7f5',weight:6,lineCap:'round',opacity:.85,interactive:false,className:'coastal-fixed-reference-marks'}).addTo(referenceMarks);
             markers.getElement()?.setAttribute('data-reference-count',String(references.length));
