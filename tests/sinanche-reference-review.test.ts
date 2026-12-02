@@ -18,6 +18,7 @@ test('Sinanché marks at an incompatible capture stay pending with no measured b
   const original = alignment.read(2025, 26334, 18);
   const recent = apply(original);
   const history = apply(alignment.read(2011, 11019, 18));
+  const otherEdition = apply(alignment.read(2025, 22252, 18));
   const profile = (frame: typeof original, id: string) => {
     const feature = frame.layer.features.find(candidate => candidate.id === id);
     assert.ok(feature);
@@ -31,7 +32,14 @@ test('Sinanché marks at an incompatible capture stay pending with no measured b
     const { profile: id, reason } = pending;
     const { properties, coordinates } = profile(recent, id);
     const fixed = fixedReference(id);
-    assert.deepEqual(coordinates[0], coordinates[1], id);
+    if (pending.visual_guide) {
+      assert.deepEqual(coordinates, [profile(history, id).coordinates[0], pending.visual_guide.endpoint], id);
+      const other = profile(otherEdition, id).coordinates;
+      assert.deepEqual(other[0], other[1], id);
+      assert.notDeepEqual(coordinates[0], coordinates[1], id);
+    } else {
+      assert.deepEqual(coordinates[0], coordinates[1], id);
+    }
     assert.equal(properties.baseline_fixed, !!fixed, id);
     assert.equal(properties.photo_review_pending, true, id);
     assert.equal(properties.delta_m, null, id);

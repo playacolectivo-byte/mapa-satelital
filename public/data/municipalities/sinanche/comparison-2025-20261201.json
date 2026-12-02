@@ -1,5 +1,5 @@
 {
-  "version": "sinanche-2025-20261201-r1",
+  "version": "sinanche-2025-20261202-r2",
   "municipality": "Sinanché",
   "municipality_slug": "sinanche",
   "year": 2025,
@@ -16,9 +16,18 @@
     {
       "profile": "SC-28-0-42",
       "release": 26334,
-      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla. El perfil también requiere una referencia de 2011 revisada.",
+      "reason": "La barra gris une el punto provisional de 2011 con la marca en la foto del 15 de junio de 2022. Para medir el cambio queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
       "reference_fixed": null,
       "axis": null,
+      "visual_guide": {
+        "endpoint": [-89.22324240957172, 21.348387929861175],
+        "capture_date": "2022-06-15",
+        "screenshot_local_path": "work/sinanche-2025-20261201/SC-28-0-42-marca-20261202.png",
+        "screenshot_sha256": "716fa93a0fc37df954b4fc284b8863b46b1b99e5daaf5cb78fbffdf8cf39c38b",
+        "red_center_px": [309, 380.5],
+        "registration_correlation": 0.999965,
+        "point_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.22324240957172%2C%22y%22%3A21.348387929861175%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+      },
       "previous_geometry": [
         [
           -89.22324034250968,

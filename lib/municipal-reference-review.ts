@@ -27,7 +27,7 @@ type ComparisonRegister = {
   year: number;
   show_unreviewed_guides?: boolean;
   profiles: ComparisonProfile[];
-  pending_profiles: { profile: string; release: number; reason: string }[];
+  pending_profiles: { profile: string; release: number; reason: string; visual_guide?: { endpoint: number[] } }[];
 };
 
 export function municipalReferenceReview(
@@ -74,9 +74,11 @@ export function municipalReferenceReview(
         const line = geometry.type === 'LineString' ? geometry.coordinates : undefined;
         const start = review?.fixed ?? line?.[0] ?? (geometry.type === 'Point' ? geometry.coordinates : undefined);
         if (!start) return feature;
+        const markedGuide = pending?.release === frame.release ? pending.visual_guide?.endpoint : undefined;
         // Keep a legacy endpoint as a visual guide while the new axis awaits a reading.
         const hasGuide = line?.length === 2 && line[0].some((value, i) => value !== line[1][i]);
-        const end = comparisonRegister && comparisonRegister.show_unreviewed_guides !== false && !pending && hasGuide ? line[1] : start;
+        const legacyGuide = comparisonRegister && comparisonRegister.show_unreviewed_guides !== false && !pending && hasGuide ? line[1] : undefined;
+        const end = markedGuide ?? legacyGuide ?? start;
         if (properties.photo_interpretation === true) summary.photoComparisons--;
         return {
           ...feature,
