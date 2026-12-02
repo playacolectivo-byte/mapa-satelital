@@ -1,0 +1,1001 @@
+{
+  "version": "sinanche-2025-20261201-r1",
+  "municipality": "Sinanché",
+  "municipality_slug": "sinanche",
+  "year": 2025,
+  "reference_version": "sinanche-2011-20261201-r5",
+  "coordinate_reference_system": "EPSG:4326",
+  "coordinate_order": [
+    "longitude",
+    "latitude"
+  ],
+  "method": "Las marcas rojas se ubicaron sobre la edición 26334 con las teselas nativas y rasgos del terreno a ambos lados de cada perfil. Se cotejaron las fechas de adquisición de Esri en la marca, sobre el eje cuando hay base fija y a tres metros del cruce. La búsqueda de otras ediciones cubrió las 22 publicaciones de Wayback de 2025 y 2026 presentes en el catálogo del proyecto, en los niveles de metadatos 5 y 6.",
+  "show_unreviewed_guides": false,
+  "profiles": [],
+  "pending_profiles": [
+    {
+      "profile": "SC-28-0-42",
+      "release": 26334,
+      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla. El perfil también requiere una referencia de 2011 revisada.",
+      "reference_fixed": null,
+      "axis": null,
+      "previous_geometry": [
+        [
+          -89.22324034250968,
+          21.34843851424088
+        ],
+        [
+          -89.22323317846312,
+          21.34822302175925
+        ]
+      ],
+      "evidence": {
+        "screenshot_local_path": "work/sinanche-2025-20261201/01-SC-28-0-42.png",
+        "screenshot_sha256": "7e7fefe287cc0153d30f396c2193ca9d6c96491178d056c0fbc7b4c5577da333",
+        "screenshot_size_px": [
+          745,
+          897
+        ],
+        "red_center_px": [
+          361.1666666666667,
+          362.8333333333333
+        ],
+        "red_coordinate": [
+          -89.22324320263375,
+          21.34838607818194
+        ],
+        "checked_coordinate": [
+          -89.22324320263375,
+          21.34838607818194
+        ],
+        "screenshot_origin_native_world_px": [
+          16921853.221,
+          29479229.888
+        ],
+        "screenshot_to_native_scale": 2.25,
+        "registration_correlation": 0.999972,
+        "registration_checks": {
+          "west": 0.99997,
+          "east": 0.99997,
+          "land": 0.99994
+        },
+        "native_tile_zoom": 18,
+        "metadata_dates": {
+          "axis": [
+            "2022-06-15"
+          ],
+          "detail": [
+            "2022-06-15"
+          ],
+          "red": [
+            "2022-06-15"
+          ],
+          "north": [
+            "2022-06-15"
+          ],
+          "south": [
+            "2022-06-15"
+          ],
+          "west": [
+            "2022-06-15"
+          ],
+          "east": [
+            "2022-06-15"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ]
+        },
+        "point_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.22324320263375%2C%22y%22%3A21.34838607818194%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+      }
+    },
+    {
+      "profile": "SC-28-0-43",
+      "release": 26334,
+      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla.",
+      "reference_fixed": [
+        -89.22228018,
+        21.34848999
+      ],
+      "axis": {
+        "original_origin": [
+          -89.2222781,
+          21.3484196
+        ],
+        "comparison_origin": [
+          -89.22228018,
+          21.34848999
+        ],
+        "seaward_unit_east_north": [
+          -0.03453611,
+          0.99940345
+        ],
+        "lateral_shift_m": 0.05
+      },
+      "previous_geometry": [
+        [
+          -89.22228018,
+          21.34848999
+        ],
+        [
+          -89.22228018,
+          21.34848999
+        ]
+      ],
+      "evidence": {
+        "screenshot_local_path": "work/sinanche-2025-20261201/02-SC-28-0-43.png",
+        "screenshot_sha256": "c2deb8c7399e9d635627e682064d24369bd93fa072f13b0cfcdb82442015a803",
+        "screenshot_size_px": [
+          572,
+          576
+        ],
+        "red_center_px": [
+          309.8333333333333,
+          312.8333333333333
+        ],
+        "red_coordinate": [
+          -89.22227721340323,
+          21.348383594013722
+        ],
+        "checked_coordinate": [
+          -89.22227623360502,
+          21.34838362554921
+        ],
+        "screenshot_origin_native_world_px": [
+          16922056.109,
+          29479252.608
+        ],
+        "screenshot_to_native_scale": 2.25,
+        "registration_correlation": 0.999379,
+        "registration_checks": {
+          "west": 0.99997,
+          "east": 0.99857,
+          "land": 0.99994
+        },
+        "native_tile_zoom": 18,
+        "metadata_dates": {
+          "axis": [
+            "2022-06-15"
+          ],
+          "detail": [
+            "2022-06-15"
+          ],
+          "red": [
+            "2022-06-15"
+          ],
+          "north": [
+            "2022-06-15",
+            "2025-09-15"
+          ],
+          "south": [
+            "2022-06-15"
+          ],
+          "west": [
+            "2022-06-15"
+          ],
+          "east": [
+            "2022-06-15"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ]
+        },
+        "point_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.22227623360502%2C%22y%22%3A21.34838362554921%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+      }
+    },
+    {
+      "profile": "SC-28-0-44",
+      "release": 26334,
+      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla.",
+      "reference_fixed": [
+        -89.22132015,
+        21.34850354
+      ],
+      "axis": {
+        "original_origin": [
+          -89.22131744,
+          21.34844842
+        ],
+        "comparison_origin": [
+          -89.22132015,
+          21.34850354
+        ],
+        "seaward_unit_east_north": [
+          -0.04719419,
+          0.99888573
+        ],
+        "lateral_shift_m": 0.01
+      },
+      "previous_geometry": [
+        [
+          -89.22132015,
+          21.34850354
+        ],
+        [
+          -89.22132015,
+          21.34850354
+        ]
+      ],
+      "evidence": {
+        "screenshot_local_path": "work/sinanche-2025-20261201/03-SC-28-0-44.png",
+        "screenshot_sha256": "99d041c1473f98059de3fa7919abb7ef96bd9774e404d6a1ff7215cd86da21e4",
+        "screenshot_size_px": [
+          942,
+          802
+        ],
+        "red_center_px": [
+          486.1666666666667,
+          505.8333333333333
+        ],
+        "red_coordinate": [
+          -89.22131503403202,
+          21.348392280777208
+        ],
+        "checked_coordinate": [
+          -89.22131450726353,
+          21.348392303958374
+        ],
+        "screenshot_origin_native_world_px": [
+          16922265.25,
+          29479277.61
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999832,
+        "registration_checks": {
+          "west": 0.99971,
+          "east": 0.99996,
+          "land": 0.99993
+        },
+        "native_tile_zoom": 18,
+        "metadata_dates": {
+          "axis": [
+            "2022-06-15"
+          ],
+          "detail": [
+            "2022-06-15"
+          ],
+          "red": [
+            "2022-06-15"
+          ],
+          "north": [
+            "2022-06-15"
+          ],
+          "south": [
+            "2022-06-15"
+          ],
+          "west": [
+            "2022-06-15"
+          ],
+          "east": [
+            "2022-06-15"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ]
+        },
+        "point_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.22131450726353%2C%22y%22%3A21.348392303958374%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+      }
+    },
+    {
+      "profile": "SC-28-0-45",
+      "release": 26334,
+      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla. El perfil también requiere una referencia de 2011 revisada.",
+      "reference_fixed": null,
+      "axis": null,
+      "previous_geometry": [
+        [
+          -89.2203586660601,
+          21.348509907115666
+        ],
+        [
+          -89.22034714485805,
+          21.348330564698195
+        ]
+      ],
+      "evidence": {
+        "screenshot_local_path": "work/sinanche-2025-20261201/04-SC-28-0-45.png",
+        "screenshot_sha256": "936f5bac318e1792ee0ec0bc6bad42d5d4f430aa7b0a76f43dbf6e0812403fbb",
+        "screenshot_size_px": [
+          837,
+          707
+        ],
+        "red_center_px": [
+          527.2,
+          419.4
+        ],
+        "red_coordinate": [
+          -89.22035878717864,
+          21.348480603867056
+        ],
+        "checked_coordinate": [
+          -89.22035878717864,
+          21.348480603867056
+        ],
+        "screenshot_origin_native_world_px": [
+          16922434.389,
+          29479279.14
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999964,
+        "registration_checks": {
+          "west": 0.99996,
+          "east": 0.99997,
+          "land": 0.99996
+        },
+        "native_tile_zoom": 18,
+        "metadata_dates": {
+          "axis": [
+            "2022-06-15"
+          ],
+          "detail": [
+            "2022-06-15"
+          ],
+          "red": [
+            "2022-06-15"
+          ],
+          "north": [
+            "2022-06-15"
+          ],
+          "south": [
+            "2022-06-15"
+          ],
+          "west": [
+            "2022-06-15"
+          ],
+          "east": [
+            "2022-06-15"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ]
+        },
+        "point_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.22035878717864%2C%22y%22%3A21.348480603867056%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+      }
+    },
+    {
+      "profile": "SC-28-0-46",
+      "release": 26334,
+      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla. El perfil también requiere una referencia de 2011 revisada.",
+      "reference_fixed": null,
+      "axis": null,
+      "previous_geometry": [
+        [
+          -89.21940232,
+          21.34858973
+        ],
+        [
+          -89.21937691150555,
+          21.348330295438178
+        ]
+      ],
+      "evidence": {
+        "screenshot_local_path": "work/sinanche-2025-20261201/05-SC-28-0-46.png",
+        "screenshot_sha256": "22aa60022961be5e259ff344cd60255556645d2c779464ebd3906863adb1a087",
+        "screenshot_size_px": [
+          545,
+          387
+        ],
+        "red_center_px": [
+          262.5,
+          203.5
+        ],
+        "red_coordinate": [
+          -89.21940237293931,
+          21.348550026275195
+        ],
+        "checked_coordinate": [
+          -89.21940237293931,
+          21.348550026275195
+        ],
+        "screenshot_origin_native_world_px": [
+          16922671.5,
+          29479313.223
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999964,
+        "registration_checks": {
+          "west": 0.99996,
+          "east": 0.99997,
+          "land": 0.99995
+        },
+        "native_tile_zoom": 18,
+        "metadata_dates": {
+          "axis": [
+            "2022-06-15"
+          ],
+          "detail": [
+            "2022-06-15"
+          ],
+          "red": [
+            "2022-06-15"
+          ],
+          "north": [
+            "2022-06-15"
+          ],
+          "south": [
+            "2022-06-15"
+          ],
+          "west": [
+            "2022-06-15"
+          ],
+          "east": [
+            "2022-06-15"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ]
+        },
+        "point_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21940237293931%2C%22y%22%3A21.348550026275195%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+      }
+    },
+    {
+      "profile": "SC-28-0-47",
+      "release": 26334,
+      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla. El perfil también requiere una referencia de 2011 revisada.",
+      "reference_fixed": null,
+      "axis": null,
+      "previous_geometry": [
+        [
+          -89.21844787032863,
+          21.34869572307888
+        ],
+        [
+          -89.21842993777342,
+          21.34848077526822
+        ]
+      ],
+      "evidence": {
+        "screenshot_local_path": "work/sinanche-2025-20261201/06-SC-28-0-47.png",
+        "screenshot_sha256": "2974c66b7a1675b97869a7b2c7adb06c1a7898ba50c09a378cecb2add6fecc80",
+        "screenshot_size_px": [
+          362,
+          566
+        ],
+        "red_center_px": [
+          151.5,
+          243.5
+        ],
+        "red_coordinate": [
+          -89.21844583435212,
+          21.34866327102461
+        ],
+        "checked_coordinate": [
+          -89.21844583435212,
+          21.34866327102461
+        ],
+        "screenshot_origin_native_world_px": [
+          16922874.478,
+          29479281.668
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999837,
+        "registration_checks": {
+          "west": 0.99965,
+          "east": 0.99995,
+          "land": 0.99985
+        },
+        "native_tile_zoom": 18,
+        "metadata_dates": {
+          "axis": [
+            "2022-06-15"
+          ],
+          "detail": [
+            "2022-06-15"
+          ],
+          "red": [
+            "2022-06-15"
+          ],
+          "north": [
+            "2022-06-15",
+            "2025-09-15"
+          ],
+          "south": [
+            "2022-06-15"
+          ],
+          "west": [
+            "2022-06-15"
+          ],
+          "east": [
+            "2022-06-15"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ]
+        },
+        "point_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21844583435212%2C%22y%22%3A21.34866327102461%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+      }
+    },
+    {
+      "profile": "SC-28-0-48",
+      "release": 26334,
+      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla. El perfil también requiere una referencia de 2011 revisada.",
+      "reference_fixed": null,
+      "axis": null,
+      "previous_geometry": [
+        [
+          -89.21750133599595,
+          21.348816371772955
+        ],
+        [
+          -89.21747614200456,
+          21.348665471714313
+        ]
+      ],
+      "evidence": {
+        "screenshot_local_path": "work/sinanche-2025-20261201/07-SC-28-0-48.png",
+        "screenshot_sha256": "f3595a1f4f33aada68b5ca3d2bdc6a64fbaa9c9e6509c6892254b593f438eb85",
+        "screenshot_size_px": [
+          537,
+          596
+        ],
+        "red_center_px": [
+          357.5,
+          295.5
+        ],
+        "red_coordinate": [
+          -89.21749785611891,
+          21.348765007952203
+        ],
+        "checked_coordinate": [
+          -89.21749785611891,
+          21.348765007952203
+        ],
+        "screenshot_origin_native_world_px": [
+          16923005.417,
+          29479249.75
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999947,
+        "registration_checks": {
+          "west": 0.99995,
+          "east": 0.99995,
+          "land": 0.99997
+        },
+        "native_tile_zoom": 18,
+        "metadata_dates": {
+          "axis": [
+            "2022-06-15"
+          ],
+          "detail": [
+            "2022-06-15"
+          ],
+          "red": [
+            "2022-06-15"
+          ],
+          "north": [
+            "2022-06-15"
+          ],
+          "south": [
+            "2022-06-15"
+          ],
+          "west": [
+            "2022-06-15"
+          ],
+          "east": [
+            "2022-06-15"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ]
+        },
+        "point_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21749785611891%2C%22y%22%3A21.348765007952203%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+      }
+    },
+    {
+      "profile": "SC-28-0-49",
+      "release": 26334,
+      "reason": "El cruce cae en la unión de las tomas del 15 de junio de 2022 y del 15 de septiembre de 2025. Falta una toma de 2025 que cubra la orilla continua del perfil.",
+      "reference_fixed": [
+        -89.21654149,
+        21.34891601
+      ],
+      "axis": {
+        "original_origin": [
+          -89.21653698,
+          21.34885584
+        ],
+        "comparison_origin": [
+          -89.21654149,
+          21.34891601
+        ],
+        "seaward_unit_east_north": [
+          -0.07060429,
+          0.9975044
+        ],
+        "lateral_shift_m": 0
+      },
+      "previous_geometry": [
+        [
+          -89.21654149,
+          21.34891601
+        ],
+        [
+          -89.21654149,
+          21.34891601
+        ]
+      ],
+      "evidence": {
+        "screenshot_local_path": "work/sinanche-2025-20261201/08-SC-28-0-49.png",
+        "screenshot_sha256": "42a7ea2c040a687e960d9e9d354b03a56aac164661ce443280b89591d82fd333",
+        "screenshot_size_px": [
+          537,
+          437
+        ],
+        "red_center_px": [
+          221.5,
+          222.5
+        ],
+        "red_coordinate": [
+          -89.21653881993893,
+          21.348853554925686
+        ],
+        "checked_coordinate": [
+          -89.21653675403314,
+          21.348853691118844
+        ],
+        "screenshot_origin_native_world_px": [
+          16923214.416,
+          29479248.25
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999698,
+        "registration_checks": {
+          "west": 0.99995,
+          "east": 0.99951,
+          "land": 0.99996
+        },
+        "native_tile_zoom": 18,
+        "metadata_dates": {
+          "axis": [
+            "2022-06-15",
+            "2025-09-15"
+          ],
+          "detail": [
+            "2022-06-15",
+            "2025-09-15"
+          ],
+          "red": [
+            "2022-06-15",
+            "2025-09-15"
+          ],
+          "north": [
+            "2025-09-15"
+          ],
+          "south": [
+            "2022-06-15"
+          ],
+          "west": [
+            "2022-06-15",
+            "2025-09-15"
+          ],
+          "east": [
+            "2022-06-15",
+            "2025-09-15"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ]
+        },
+        "point_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21653675403314%2C%22y%22%3A21.348853691118844%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+      }
+    },
+    {
+      "profile": "SC-28-0-50",
+      "release": 26334,
+      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla.",
+      "reference_fixed": [
+        -89.21560192,
+        21.34908061
+      ],
+      "axis": {
+        "original_origin": [
+          -89.21558445,
+          21.34895776
+        ],
+        "comparison_origin": [
+          -89.21560192,
+          21.34908061
+        ],
+        "seaward_unit_east_north": [
+          -0.11188006,
+          0.99372172
+        ],
+        "lateral_shift_m": -0.28
+      },
+      "previous_geometry": [
+        [
+          -89.21560192,
+          21.34908061
+        ],
+        [
+          -89.21560192,
+          21.34908061
+        ]
+      ],
+      "evidence": {
+        "screenshot_local_path": "work/sinanche-2025-20261201/09-SC-28-0-50.png",
+        "screenshot_sha256": "be574a0889f30659e187f8c7a9a5bd4ec21cf41d1535fac9d9fe5255870d8e34",
+        "screenshot_size_px": [
+          991,
+          837
+        ],
+        "red_center_px": [
+          514.6,
+          507.2
+        ],
+        "red_coordinate": [
+          -89.21559993167125,
+          21.348955477011003
+        ],
+        "checked_coordinate": [
+          -89.21558695814157,
+          21.348956837429878
+        ],
+        "screenshot_origin_native_world_px": [
+          16923324.304,
+          29479164.584
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999631,
+        "registration_checks": {
+          "west": 0.99904,
+          "east": 0.99994,
+          "land": 0.99995
+        },
+        "native_tile_zoom": 18,
+        "metadata_dates": {
+          "axis": [
+            "2022-06-15"
+          ],
+          "detail": [
+            "2022-06-15"
+          ],
+          "red": [
+            "2022-06-15"
+          ],
+          "north": [
+            "2022-06-15"
+          ],
+          "south": [
+            "2022-06-15"
+          ],
+          "west": [
+            "2022-06-15"
+          ],
+          "east": [
+            "2022-06-15"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ]
+        },
+        "point_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21558695814157%2C%22y%22%3A21.348956837429878%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+      }
+    },
+    {
+      "profile": "SC-28-0-51",
+      "release": 26334,
+      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla.",
+      "reference_fixed": [
+        -89.21464249,
+        21.34922487
+      ],
+      "axis": {
+        "original_origin": [
+          -89.21462559,
+          21.34900808
+        ],
+        "comparison_origin": [
+          -89.21464249,
+          21.34922487
+        ],
+        "seaward_unit_east_north": [
+          -0.04566581,
+          0.99895677
+        ],
+        "lateral_shift_m": -0.66
+      },
+      "previous_geometry": [
+        [
+          -89.21464249,
+          21.34922487
+        ],
+        [
+          -89.21464249,
+          21.34922487
+        ]
+      ],
+      "evidence": {
+        "screenshot_local_path": "work/sinanche-2025-20261201/10-SC-28-0-51.png",
+        "screenshot_sha256": "62af6423ca4be557a5b55c0b6205a6a4ce6f9cb357846e660538fd385162a0da",
+        "screenshot_size_px": [
+          936,
+          787
+        ],
+        "red_center_px": [
+          527.5,
+          498.5
+        ],
+        "red_coordinate": [
+          -89.21463263792127,
+          21.348964306923662
+        ],
+        "checked_coordinate": [
+          -89.21462970728896,
+          21.348964431701404
+        ],
+        "screenshot_origin_native_world_px": [
+          16923501.754,
+          29479164.75
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999911,
+        "registration_checks": {
+          "west": 0.99995,
+          "east": 0.99987,
+          "land": 0.9999
+        },
+        "native_tile_zoom": 18,
+        "metadata_dates": {
+          "axis": [
+            "2022-06-15"
+          ],
+          "detail": [
+            "2022-06-15"
+          ],
+          "red": [
+            "2022-06-15"
+          ],
+          "north": [
+            "2022-06-15"
+          ],
+          "south": [
+            "2022-06-15"
+          ],
+          "west": [
+            "2022-06-15"
+          ],
+          "east": [
+            "2022-06-15"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ]
+        },
+        "point_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21462970728896%2C%22y%22%3A21.348964431701404%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+      }
+    },
+    {
+      "profile": "SC-28-0-52",
+      "release": 26334,
+      "reason": "La marca cae en la foto del 15 de junio de 2022. La toma de 2025 no cubre ese cruce de la orilla.",
+      "reference_fixed": [
+        -89.21367735,
+        21.34930863
+      ],
+      "axis": {
+        "original_origin": [
+          -89.21366616,
+          21.3490566
+        ],
+        "comparison_origin": [
+          -89.21367735,
+          21.34930863
+        ],
+        "seaward_unit_east_north": [
+          -0.07873735,
+          0.9968954
+        ],
+        "lateral_shift_m": 1.04
+      },
+      "previous_geometry": [
+        [
+          -89.21367735,
+          21.34930863
+        ],
+        [
+          -89.21367735,
+          21.34930863
+        ]
+      ],
+      "evidence": {
+        "screenshot_local_path": "work/sinanche-2025-20261201/11-SC-28-0-52.png",
+        "screenshot_sha256": "bef2c836127de8580c16acc5743e8301f1203c6eca7d9ee14c78cce5fedce6ce",
+        "screenshot_size_px": [
+          847,
+          732
+        ],
+        "red_center_px": [
+          497.0,
+          512.7142857142857
+        ],
+        "red_coordinate": [
+          -89.21365618241153,
+          21.348977670992234
+        ],
+        "checked_coordinate": [
+          -89.2136493268449,
+          21.348978175302875
+        ],
+        "screenshot_origin_native_world_px": [
+          16923690.556,
+          29479158.917
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999936,
+        "registration_checks": {
+          "west": 0.99993,
+          "east": 0.99994,
+          "land": 0.99992
+        },
+        "native_tile_zoom": 18,
+        "metadata_dates": {
+          "axis": [
+            "2022-06-15"
+          ],
+          "detail": [
+            "2022-06-15"
+          ],
+          "red": [
+            "2022-06-15"
+          ],
+          "north": [
+            "2022-06-15"
+          ],
+          "south": [
+            "2022-06-15"
+          ],
+          "west": [
+            "2022-06-15"
+          ],
+          "east": [
+            "2022-06-15"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ]
+        },
+        "point_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2136493268449%2C%22y%22%3A21.348978175302875%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+      }
+    }
+  ],
+  "archive_coverage": {
+    "provider": "Esri World Imagery / Wayback",
+    "editions_checked": [
+      3692,
+      6543,
+      10842,
+      13192,
+      20512,
+      22252,
+      22869,
+      25285,
+      26334,
+      27982,
+      32246,
+      34007,
+      36557,
+      43291,
+      48925,
+      49059,
+      49999,
+      51127,
+      52304,
+      58924,
+      63116,
+      64001
+    ],
+    "metadata_layers": [
+      5,
+      6
+    ],
+    "editions_with_2025_footprint": [
+      3692,
+      26334,
+      43291,
+      63116
+    ],
+    "shared_capture": "2025-09-15",
+    "note": "Las cuatro ediciones devuelven la misma huella de septiembre en el tramo. La marca 49 cruza su límite y la cobertura de las demás marcas se comprobó en sus coordenadas."
+  }
+}

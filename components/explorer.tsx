@@ -35,6 +35,7 @@ import { applyMarkedShorelineReview, inProgresoMarkedSeptemberSector } from '@/l
 import { applyTelchacReferenceReview, telchacFixedReference, telchacReviewedPhoto } from '@/lib/telchac-reference-review';
 import { municipalReferenceReview } from '@/lib/municipal-reference-review';
 import sinancheReference from '@/public/data/municipalities/sinanche/reference-2011-20261201.json';
+import sinancheComparison from '@/public/data/municipalities/sinanche/comparison-2025-20261201.json';
 import {applyCoastal100mGrid,ixilSamplingSegments,sampleObservedCoast,type Coastal100mGrid} from '@/lib/coastal-100m-grid';
 import {hasRegionalAlternativeYear} from '@/lib/regional-shoreline-alternatives';
 import previousCoastalGrid from '@/public/data/shorelines/photo-alignment/coastal-100m-grid-20261106.json';
@@ -82,16 +83,22 @@ import progresoPendingStations from '@/lib/generated/progreso-estaciones-pendien
 import progresoDirectStations from '@/public/data/shorelines/photo-alignment/progreso-estaciones-directas-20261116.json';
 import {chapterBounds,initialChapterYears,withChapterYear} from '@/lib/coastal-chapters';
 const municipalPhotoCatalogueJson=reviewedMunicipalPhotoCatalogueJson as unknown as MunicipalPhotoCatalogue;
-const TELCHAC_COMPARISON_YEARS = [2011, 2025];
+const SHORELINE_COMPARISON_YEARS = [2011, 2025];
 const REVIEW_ZOOMS = [11, 13, 15, 16, 17, 18, 19];
-const sinancheReview = municipalReferenceReview(sinancheReference, '/data/municipalities/sinanche/reference-2011-20261201.json');
+const sinancheReview = municipalReferenceReview(
+  sinancheReference, '/data/municipalities/sinanche/reference-2011-20261201.json',
+  sinancheComparison, '/data/municipalities/sinanche/comparison-2025-20261201.json',
+);
 const currentPhotoOptions=(location:PhotoLocation,resultView:CoastalResultView,chuburnaInlet=false,sectorLongitude?:number)=>{
   const items=receivedPhotoCatalogueJson.items as WaybackItem[];
-  const {municipality,coordinates}=location;
-  if(municipality==='Progreso')return progresoReviewedPhotoOptions(items,municipalPhotoCatalogueJson,coordinates,chuburnaInlet,sectorLongitude);
+  const {municipality}=location;
+  if(municipality==='Progreso')return progresoReviewedPhotoOptions(items,municipalPhotoCatalogueJson,location.coordinates,chuburnaInlet,sectorLongitude);
+  const coordinates=municipality==='Sinanché'
+    ? municipalPhotoLocation(municipalPhotoCatalogueJson,municipality)?.coordinates??location.coordinates
+    : location.coordinates;
   const options=(resultView==='scenario'?municipalDatedOptions:municipalComparisonOptions)(items,municipalPhotoCatalogueJson,municipality,coordinates,17,coordinates);
-  return municipality === 'Telchac Puerto'
-    ? options.filter(photo => TELCHAC_COMPARISON_YEARS.includes(photo.year))
+  return ['Telchac Puerto','Sinanché'].includes(municipality)
+    ? options.filter(photo => SHORELINE_COMPARISON_YEARS.includes(photo.year))
     : options;
 };
 const regionalGridScopes=new Set(regionalCoastalGrid.segments.map(segment=>segment.municipality));
@@ -1448,7 +1455,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
       </nav>
       {coastalChapter==='current' && evolutionMode && coastalAnalysisMode === '1993' && researchVisible && <CoastalEvolutionLegend index={evolutionIndex} year={backgroundYear} status={evolutionStatus} historicalContext={!!historicalContext?.features.length} trendStatus={trendStatus} />}
       {!evolutionMode && pilotMode && pilotCut && pilotSeries && <LittoralLegend cut={pilotCut} count={pilotSeries.pilot.transects.features.length} />}
-      <CoastalPeriodSections onlyYears={municipalitySlug === 'telchac-puerto' ? TELCHAC_COMPARISON_YEARS : undefined}
+      <CoastalPeriodSections onlyYears={municipalitySlug === 'telchac-puerto' || municipalitySlug === 'sinanche' ? SHORELINE_COMPARISON_YEARS : undefined}
         historicalEvidence={<Suspense fallback={<p>Cargando cálculo histórico…</p>}><HistoricalErosionSummary year={backgroundYear} onYear={setImageYear}/></Suspense>} onPartialYear={year=>{setImageYear(year);setPhotoYear(year,'archive');setImageSourceState('archive');setArchiveKind('inegi');setPanel(null);setSatelliteStatus('loading');const epoch=historicalEpochForYear(archiveManifests.inegi,year);const bounds=historicalEpochBounds(archiveManifests.inegi,epoch?.id??null);if(bounds)map.current?.coverage(bounds);}} chapter={coastalChapter} onChapter={chapter=>{setCoastalChapter(chapter);setPanel(null);setEvidenceSelected(null);setResearchSelectedId(null);setPilotMode(false);setEvolutionMode(chapter!=='alec');if(chapter==='alec'){setResearchFollowsTime(false);}}} series={researchSeriesId} onSeries={series=>{setManualResearchSeries(series);setImageYear(series==='L5'?2011:2021);setResearchFollowsTime(false);setResearchSelectedId(null);}} count={researchData?.features.length??0} status={researchStatus} onRetry={()=>setResearchAttempt(n=>n+1)}>
         <CoastalAnalysisControls reviewedMunicipality={['Progreso','Hunucmá','Dzemul','Yobaín'].includes(municipalityScope?.municipality.name??photoLocation?.municipality??'')} scopeLabel={municipalityScope?.municipality.name} resultView={coastalResultView} alignmentSummary={alignedCoast?.summary} visibleCount={viewResults.profiles} pendingStations={observedSampling?viewResults.pendingStations:undefined} displayedYear={coastalResultView==='scenario'?alignedCoast?.year??null:photoComparisonPresentation?.year??null} year={backgroundYear} years={availableAnalysisYears} referenceYear={exactProgresoPhotos?availableComparisonPhotos.find(photo=>photo.referenceOnly)?.year:undefined} municipality={photoLocation?.municipality??null} onYearChange={setImageYear} comparableCount={activeRegional?.features.filter(f=>f.properties.reference_only!==true).length??0} referenceCount={activeRegional?.features.filter(f=>f.properties.reference_only===true).length??0} status={alignmentPending?'loading':scenarioStatus!=='ready'?scenarioStatus:photoComparisonStatus==='ready'&&coastalResultView==='photos'&&imageSource==='detail'&&photoComparisonCandidate!==photoComparisonPresentation?'loading':photoComparisonStatus} onRetry={()=>setAttempt(n=>n+1)}/>
         {chicxulubGeotube && (

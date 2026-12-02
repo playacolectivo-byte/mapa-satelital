@@ -25,6 +25,7 @@ type ComparisonProfile = {
 };
 type ComparisonRegister = {
   year: number;
+  show_unreviewed_guides?: boolean;
   profiles: ComparisonProfile[];
   pending_profiles: { profile: string; release: number; reason: string }[];
 };
@@ -54,27 +55,28 @@ export function municipalReferenceReview(
     let applied = false;
     const features = frame.layer.features.map(feature => {
       const properties = feature.properties;
-      const review = properties.municipality === municipality
-        ? profiles.get(String(properties.profile_id))
-        : undefined;
-      if (!review) return feature;
+      if (properties.municipality !== municipality) return feature;
+      const id = String(properties.profile_id);
+      const review = profiles.get(id);
+      const pending = comparisonFrame ? pendingComparisons.get(id) : undefined;
+      if (!review && !pending) return feature;
       applied = true;
 
-      const start = review.fixed as [number, number];
-      const baseProbe = { release: source.release, date: source.date, coordinate: start };
-      const comparison = comparisonFrame ? comparisons.get(review.profile) : undefined;
-      const pending = comparisonFrame ? pendingComparisons.get(review.profile) : undefined;
+      const comparison = comparisonFrame ? comparisons.get(id) : undefined;
       // A new municipal revision may leave this profile intact. Apply the measured
       // endpoint only while its actual point and axis still match the saved base.
-      if (comparisonFrame && (!comparison || frame.release !== comparison.source.release
+      if (!review || (comparisonFrame && (!comparison || frame.release !== comparison.source.release
         || year !== comparison.reference.year || source.date !== comparison.reference.date
         || source.release !== comparison.reference.release
         || !review.fixed.every((value, i) => value === comparison.reference.coordinate[i])
-        || !review.axis.seaward_unit_east_north.every((value, i) => value === comparison.axis.seaward_unit_east_north[i]))) {
+        || !review.axis.seaward_unit_east_north.every((value, i) => value === comparison.axis.seaward_unit_east_north[i])))) {
+        const geometry = feature.geometry;
+        const line = geometry.type === 'LineString' ? geometry.coordinates : undefined;
+        const start = review?.fixed ?? line?.[0] ?? (geometry.type === 'Point' ? geometry.coordinates : undefined);
+        if (!start) return feature;
         // Keep a legacy endpoint as a visual guide while the new axis awaits a reading.
-        const line = feature.geometry.type === 'LineString' ? feature.geometry.coordinates : undefined;
         const hasGuide = line?.length === 2 && line[0].some((value, i) => value !== line[1][i]);
-        const end = comparisonRegister && !pending && hasGuide ? line[1] : start;
+        const end = comparisonRegister && comparisonRegister.show_unreviewed_guides !== false && !pending && hasGuide ? line[1] : start;
         if (properties.photo_interpretation === true) summary.photoComparisons--;
         return {
           ...feature,
@@ -83,22 +85,23 @@ export function municipalReferenceReview(
             ...properties,
             baseline_year: year,
             baseline_requested_year: year,
-            baseline_date: source.date,
-            baseline_coordinate: start,
-            baseline_fixed: true,
+            baseline_date: review ? source.date : null,
+            baseline_coordinate: review ? start : null,
+            baseline_fixed: !!review,
             comparison_start_year: year,
-            date_before: source.date,
+            date_before: review ? source.date : null,
             date_after: null,
             photo_date: null,
             photo_interpretation: false,
             photo_review_pending: true,
-            photo_sources: [source],
-            photo_source_releases: [source.release],
-            photo_metadata_points: [baseProbe],
+            photo_sources: review ? [source] : [],
+            photo_source_releases: review ? [source.release] : [],
+            photo_metadata_points: review ? [{ release: source.release, date: source.date, coordinate: start }] : [],
             marked_pending_reason: pending?.release === frame.release ? pending.reason
-              : 'El perfil parte del punto fijo de ' + year + '. El cruce de la orilla de ' + frame.year + ' está pendiente de revisión sobre ese eje.',
+              : review ? 'El perfil parte del punto fijo de ' + year + '. El cruce de la orilla de ' + frame.year + ' está pendiente de revisión sobre ese eje.'
+                : 'El perfil sigue pendiente de una referencia de ' + year + ' revisada.',
             reference_only: false,
-            spacing_eligible: true,
+            spacing_eligible: !!review,
             estimated: true,
             direction_unresolved: true,
             delta_m: null,
@@ -112,6 +115,8 @@ export function municipalReferenceReview(
         };
       }
 
+      const start = review.fixed as [number, number];
+      const baseProbe = { release: source.release, date: source.date, coordinate: start };
       if (properties.image_alignment !== 'photo') {
         summary.photoPositions++;
         if (properties.image_alignment === 'spatial_estimate') summary.spatialPositions--;
