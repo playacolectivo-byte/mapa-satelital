@@ -1,5 +1,5 @@
 {
-  "version": "sinanche-2011-20261201-r3",
+  "version": "sinanche-2011-20261201-r4",
   "municipality": "Sinanché",
   "municipality_slug": "sinanche",
   "year": 2011,
@@ -3629,8 +3629,1468 @@
         ],
         "native_tile_sha256": "f04618dd6103282c7a001a539a09bd6f0d308e6e542b6abb93451d7553b6a4a8"
       }
+    },
+    {
+      "profile": "SC-28-0-81",
+      "status": "corrected",
+      "previous": [
+        -89.18624254361724,
+        21.35328451810771
+      ],
+      "fixed": [
+        -89.18624282,
+        21.35325234
+      ],
+      "axis": {
+        "original_origin": [
+          -89.18623529,
+          21.353222
+        ],
+        "comparison_origin": [
+          -89.18624282,
+          21.35325234
+        ],
+        "seaward_unit_east_north": [
+          -0.10743414,
+          0.9942122
+        ],
+        "lateral_shift_m": -0.42
+      },
+      "adjustment_distance_m": 3.56,
+      "along_axis_adjustment_m": -3.54,
+      "evidence": {
+        "screenshot_order": 1,
+        "screenshot_local_path": "work/sinanche-2011-20261201-r4/01-0d1e76c8.png",
+        "screenshot_sha256": "df5b4dcdce333b87040497089f972ea80144ff2255771e02ca2b851e65c22bbe",
+        "screenshot_size_px": [
+          505,
+          562
+        ],
+        "white_center_px": [
+          307,
+          317
+        ],
+        "red_center_px": [
+          307,
+          331
+        ],
+        "screenshot_origin_native_world_px": [
+          8464387.334,
+          14739135.027
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.99994,
+        "independent_correlations": {
+          "west": 0.99993,
+          "east": 0.99996,
+          "dry_land": 0.99996
+        },
+        "registered_white_coordinate": [
+          -89.18624282,
+          21.35328342
+        ],
+        "registered_red_coordinate": [
+          -89.18624282,
+          21.35325234
+        ],
+        "registration_panel_local_path": "work/sinanche-2011-20261201-r4/dec01-sin-d-panel-1.png",
+        "registration_panel_sha256": "26adb86c505beccffdb541ec6f651ea14c3967bfebd483f6c1ec387d5ed5d313",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18624281655754%2C%22y%22%3A21.353252335261665%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "adjacent_metadata_queries": [
+          {
+            "direction": "west_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1862717545338%2C%22y%22%3A21.353252335261665%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "east_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18621387858127%2C%22y%22%3A21.353252335261665%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "sea_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18624281655754%2C%22y%22%3A21.35327942819041%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "land_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18624281655754%2C%22y%22%3A21.35322524233292%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          }
+        ],
+        "tile_xyz": [
+          33064,
+          57575,
+          17
+        ],
+        "native_tile_sha256": "4a0ce4f14d1f16c209aad282768bbede93b68311e452b19e9a5365e39df1ccd9"
+      }
+    },
+    {
+      "profile": "SC-28-0-82",
+      "status": "corrected",
+      "previous": [
+        -89.18529388942848,
+        21.353403361754673
+      ],
+      "fixed": [
+        -89.18529132,
+        21.35336622
+      ],
+      "axis": {
+        "original_origin": [
+          -89.18528377,
+          21.35334119
+        ],
+        "comparison_origin": [
+          -89.18529132,
+          21.35336622
+        ],
+        "seaward_unit_east_north": [
+          -0.14987987,
+          0.98870422
+        ],
+        "lateral_shift_m": -0.36
+      },
+      "adjustment_distance_m": 4.12,
+      "along_axis_adjustment_m": -4.11,
+      "evidence": {
+        "screenshot_order": 2,
+        "screenshot_local_path": "work/sinanche-2011-20261201-r4/02-8d564201.png",
+        "screenshot_sha256": "afb074e4b87295ec032cb6f90979002cb9e0e2355b048fd46e88b20fd9d295bb",
+        "screenshot_size_px": [
+          752,
+          716
+        ],
+        "white_center_px": [
+          427,
+          306
+        ],
+        "red_center_px": [
+          428.3,
+          338.3
+        ],
+        "screenshot_origin_native_world_px": [
+          8464496.708,
+          14739159.653
+        ],
+        "screenshot_to_native_scale": 9,
+        "registration_correlation": 0.99994,
+        "independent_correlations": {
+          "west": 0.99994,
+          "east": 0.99993,
+          "dry_land": 0.99992
+        },
+        "registered_white_coordinate": [
+          -89.18529287,
+          21.35340208
+        ],
+        "registered_red_coordinate": [
+          -89.18529132,
+          21.35336622
+        ],
+        "registration_panel_local_path": "work/sinanche-2011-20261201-r4/dec01-sin-d-panel-1.png",
+        "registration_panel_sha256": "26adb86c505beccffdb541ec6f651ea14c3967bfebd483f6c1ec387d5ed5d313",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1852913219804%2C%22y%22%3A21.353366217984703%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "adjacent_metadata_queries": [
+          {
+            "direction": "west_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18532025995667%2C%22y%22%3A21.353366217984703%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "east_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18526238400413%2C%22y%22%3A21.353366217984703%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "sea_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1852913219804%2C%22y%22%3A21.35339331091345%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "land_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1852913219804%2C%22y%22%3A21.353339125055957%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          }
+        ],
+        "tile_xyz": [
+          33064,
+          57574,
+          17
+        ],
+        "native_tile_sha256": "d2cbe54e6b3040081f56d395a3b321a74b988acb8cc0ffa6f36cb1319b3363cc"
+      }
+    },
+    {
+      "profile": "SC-28-0-83",
+      "status": "corrected",
+      "previous": [
+        -89.18432813227282,
+        21.353500293404856
+      ],
+      "fixed": [
+        -89.18432699,
+        21.3534567
+      ],
+      "axis": {
+        "original_origin": [
+          -89.1843276,
+          21.35340148
+        ],
+        "comparison_origin": [
+          -89.18432699,
+          21.3534567
+        ],
+        "seaward_unit_east_north": [
+          -0.0050168,
+          0.99998742
+        ],
+        "lateral_shift_m": 0.09
+      },
+      "adjustment_distance_m": 4.83,
+      "along_axis_adjustment_m": -4.83,
+      "evidence": {
+        "screenshot_order": 3,
+        "screenshot_local_path": "work/sinanche-2011-20261201-r4/03-5008ba40.png",
+        "screenshot_sha256": "308641dcf878977b43b537b87248db0c8f2278feb36b576fed5d194cd23ba03b",
+        "screenshot_size_px": [
+          800,
+          692
+        ],
+        "white_center_px": [
+          504,
+          316
+        ],
+        "red_center_px": [
+          505,
+          354.8
+        ],
+        "screenshot_origin_native_world_px": [
+          8464578.068,
+          14739148.764
+        ],
+        "screenshot_to_native_scale": 9,
+        "registration_correlation": 0.99987,
+        "independent_correlations": {
+          "west": 0.99991,
+          "east": 0.99982,
+          "dry_land": 0.99988
+        },
+        "registered_white_coordinate": [
+          -89.18432818,
+          21.35349978
+        ],
+        "registered_red_coordinate": [
+          -89.18432699,
+          21.3534567
+        ],
+        "registration_panel_local_path": "work/sinanche-2011-20261201-r4/dec01-sin-d-panel-1.png",
+        "registration_panel_sha256": "26adb86c505beccffdb541ec6f651ea14c3967bfebd483f6c1ec387d5ed5d313",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18432699169803%2C%22y%22%3A21.353456697861052%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "adjacent_metadata_queries": [
+          {
+            "direction": "west_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1843559296743%2C%22y%22%3A21.353456697861052%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "east_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18429805372176%2C%22y%22%3A21.353456697861052%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "sea_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18432699169803%2C%22y%22%3A21.3534837907898%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "land_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18432699169803%2C%22y%22%3A21.353429604932305%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          }
+        ],
+        "tile_xyz": [
+          33064,
+          57574,
+          17
+        ],
+        "native_tile_sha256": "d2cbe54e6b3040081f56d395a3b321a74b988acb8cc0ffa6f36cb1319b3363cc"
+      }
+    },
+    {
+      "profile": "SC-28-0-84",
+      "status": "corrected",
+      "previous": [
+        -89.18337492523584,
+        21.353504930158657
+      ],
+      "fixed": [
+        -89.18338718,
+        21.35354132
+      ],
+      "axis": {
+        "original_origin": [
+          -89.18336665,
+          21.35342445
+        ],
+        "comparison_origin": [
+          -89.18338718,
+          21.35354132
+        ],
+        "seaward_unit_east_north": [
+          -0.09532855,
+          0.99544586
+        ],
+        "lateral_shift_m": -0.89
+      },
+      "adjustment_distance_m": 4.22,
+      "along_axis_adjustment_m": 4.13,
+      "evidence": {
+        "screenshot_order": 4,
+        "screenshot_local_path": "work/sinanche-2011-20261201-r4/04-b6c3886c.png",
+        "screenshot_sha256": "bbeba3791df87dedeb7bf6f068679079872ed66f5fcbf8d19a97718778430472",
+        "screenshot_size_px": [
+          665,
+          457
+        ],
+        "white_center_px": [
+          364,
+          299
+        ],
+        "red_center_px": [
+          358.1111111111111,
+          281.3333333333333
+        ],
+        "screenshot_origin_native_world_px": [
+          8464642.14,
+          14739117.144
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.99975,
+        "independent_correlations": {
+          "west": 0.99966,
+          "east": 0.99985,
+          "dry_land": 0.99963
+        },
+        "registered_white_coordinate": [
+          -89.18337314,
+          21.35350209
+        ],
+        "registered_red_coordinate": [
+          -89.18338718,
+          21.35354132
+        ],
+        "registration_panel_local_path": "work/sinanche-2011-20261201-r4/dec01-sin-d-panel-1.png",
+        "registration_panel_sha256": "26adb86c505beccffdb541ec6f651ea14c3967bfebd483f6c1ec387d5ed5d313",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18338718024329%2C%22y%22%3A21.3535413192082%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "adjacent_metadata_queries": [
+          {
+            "direction": "west_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18341611821955%2C%22y%22%3A21.3535413192082%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "east_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18335824226702%2C%22y%22%3A21.3535413192082%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "sea_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18338718024329%2C%22y%22%3A21.353568412136948%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "land_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18338718024329%2C%22y%22%3A21.353514226279454%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          }
+        ],
+        "tile_xyz": [
+          33065,
+          57574,
+          17
+        ],
+        "native_tile_sha256": "18afc57c353991e7f6bc445596a6f96d2b086d0cd302749ff11fa3e3cd995d12"
+      }
+    },
+    {
+      "profile": "SC-28-0-89",
+      "status": "corrected",
+      "previous": [
+        -89.17861940389201,
+        21.353903414278935
+      ],
+      "fixed": [
+        -89.17861954,
+        21.35387227
+      ],
+      "axis": {
+        "original_origin": [
+          -89.17861611,
+          21.35387664
+        ],
+        "comparison_origin": [
+          -89.17861954,
+          21.35387227
+        ],
+        "seaward_unit_east_north": [
+          -0.11383397,
+          0.99349979
+        ],
+        "lateral_shift_m": -0.41
+      },
+      "adjustment_distance_m": 3.45,
+      "along_axis_adjustment_m": -3.42,
+      "evidence": {
+        "screenshot_order": 5,
+        "screenshot_local_path": "work/sinanche-2011-20261201-r4/05-bbc56313.png",
+        "registration_note": "Se excluyó el panel del visor del registro para cotejar el terreno y la orilla.",
+        "screenshot_sha256": "ef04540d705d919996eff0ba6037955aac89e194368eff862795b61f33cf5ecd",
+        "screenshot_size_px": [
+          712,
+          597
+        ],
+        "white_center_px": [
+          372,
+          259
+        ],
+        "red_center_px": [
+          371.5,
+          286.5
+        ],
+        "screenshot_origin_native_world_px": [
+          8465124.875,
+          14739114.764
+        ],
+        "screenshot_to_native_scale": 9,
+        "registration_correlation": 0.99994,
+        "independent_correlations": {
+          "west": 0.99993,
+          "east": 0.99994,
+          "dry_land": 0.99995
+        },
+        "registered_white_coordinate": [
+          -89.17861894,
+          21.3539028
+        ],
+        "registered_red_coordinate": [
+          -89.17861954,
+          21.35387227
+        ],
+        "registration_panel_local_path": "work/sinanche-2011-20261201-r4/dec01-sin-d-panel-2.png",
+        "registration_panel_sha256": "c17e5990c2d5de75519ac01e3cebcab5769e5bed77a86fb33eba44923e2c9ef0",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17861953677605%2C%22y%22%3A21.35387226703406%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "adjacent_metadata_queries": [
+          {
+            "direction": "west_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17864847475232%2C%22y%22%3A21.35387226703406%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "east_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17859059879979%2C%22y%22%3A21.35387226703406%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "sea_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17861953677605%2C%22y%22%3A21.353899359962806%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "land_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17861953677605%2C%22y%22%3A21.353845174105313%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          }
+        ],
+        "tile_xyz": [
+          33067,
+          57574,
+          17
+        ],
+        "native_tile_sha256": "745679d98b50bec7e99a1a1d2d7c06081747ab8df7667c50268400fc65ed60c8"
+      }
+    },
+    {
+      "profile": "SC-28-0-90",
+      "status": "corrected",
+      "previous": [
+        -89.17765522367849,
+        21.353826555941684
+      ],
+      "fixed": [
+        -89.17771667,
+        21.35407825
+      ],
+      "axis": {
+        "original_origin": [
+          -89.17765914,
+          21.35394328
+        ],
+        "comparison_origin": [
+          -89.17771667,
+          21.35407825
+        ],
+        "seaward_unit_east_north": [
+          -0.03123335,
+          0.99951212
+        ],
+        "lateral_shift_m": -5.5
+      },
+      "adjustment_distance_m": 28.59,
+      "along_axis_adjustment_m": 28.05,
+      "evidence": {
+        "screenshot_order": 6,
+        "screenshot_local_path": "work/sinanche-2011-20261201-r4/06-e6cfb797.png",
+        "screenshot_sha256": "c33099ab384ba109c8bebc44955a3a98c01b1cbeacd9c91611cd173fab46a29f",
+        "screenshot_size_px": [
+          681,
+          730
+        ],
+        "white_center_px": [
+          351,
+          540
+        ],
+        "red_center_px": [
+          325.5,
+          425.8
+        ],
+        "screenshot_origin_native_world_px": [
+          8465177.917,
+          14739031.306
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.99993,
+        "independent_correlations": {
+          "west": 0.9999,
+          "east": 0.99993,
+          "dry_land": 0.99996
+        },
+        "registered_white_coordinate": [
+          -89.17765588,
+          21.35382467
+        ],
+        "registered_red_coordinate": [
+          -89.17771667,
+          21.35407825
+        ],
+        "registration_panel_local_path": "work/sinanche-2011-20261201-r4/dec01-sin-d-panel-2.png",
+        "registration_panel_sha256": "c17e5990c2d5de75519ac01e3cebcab5769e5bed77a86fb33eba44923e2c9ef0",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17771667250423%2C%22y%22%3A21.35407824988362%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "adjacent_metadata_queries": [
+          {
+            "direction": "west_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1777456104805%2C%22y%22%3A21.35407824988362%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "east_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17768773452796%2C%22y%22%3A21.35407824988362%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "sea_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17771667250423%2C%22y%22%3A21.354105342812367%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "land_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17771667250423%2C%22y%22%3A21.354051156954874%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          }
+        ],
+        "tile_xyz": [
+          33067,
+          57574,
+          17
+        ],
+        "native_tile_sha256": "745679d98b50bec7e99a1a1d2d7c06081747ab8df7667c50268400fc65ed60c8"
+      }
+    },
+    {
+      "profile": "SC-28-0-91",
+      "status": "corrected",
+      "previous": [
+        -89.17671842027043,
+        21.354253319004982
+      ],
+      "fixed": [
+        -89.17671264,
+        21.35422964
+      ],
+      "axis": {
+        "original_origin": [
+          -89.17670246,
+          21.35401123
+        ],
+        "comparison_origin": [
+          -89.17671264,
+          21.35422964
+        ],
+        "seaward_unit_east_north": [
+          -0.0612858,
+          0.99812026
+        ],
+        "lateral_shift_m": 0.43
+      },
+      "adjustment_distance_m": 2.69,
+      "along_axis_adjustment_m": -2.65,
+      "evidence": {
+        "screenshot_order": 7,
+        "screenshot_local_path": "work/sinanche-2011-20261201-r4/07-ea40d492.png",
+        "screenshot_sha256": "03bdf11d90bc5980cc78fb6eb21e9d7578cdb28722c956cdbd83c8481376d021",
+        "screenshot_size_px": [
+          335,
+          317
+        ],
+        "white_center_px": [
+          32,
+          75
+        ],
+        "red_center_px": [
+          34,
+          86
+        ],
+        "screenshot_origin_native_world_px": [
+          8465336.277,
+          14739091.666
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.99992,
+        "independent_correlations": {
+          "west": 0.99994,
+          "east": 0.99991,
+          "dry_land": 0.99993
+        },
+        "registered_white_coordinate": [
+          -89.17671741,
+          21.35425406
+        ],
+        "registered_red_coordinate": [
+          -89.17671264,
+          21.35422964
+        ],
+        "registration_panel_local_path": "work/sinanche-2011-20261201-r4/dec01-sin-d-panel-2.png",
+        "registration_panel_sha256": "c17e5990c2d5de75519ac01e3cebcab5769e5bed77a86fb33eba44923e2c9ef0",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17671264496616%2C%22y%22%3A21.354229636071132%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "adjacent_metadata_queries": [
+          {
+            "direction": "west_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17674158294243%2C%22y%22%3A21.354229636071132%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "east_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17668370698989%2C%22y%22%3A21.354229636071132%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "sea_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17671264496616%2C%22y%22%3A21.35425672899988%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "land_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17671264496616%2C%22y%22%3A21.354202543142385%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          }
+        ],
+        "tile_xyz": [
+          33067,
+          57574,
+          17
+        ],
+        "native_tile_sha256": "745679d98b50bec7e99a1a1d2d7c06081747ab8df7667c50268400fc65ed60c8"
+      }
+    },
+    {
+      "profile": "SC-28-0-92",
+      "status": "corrected",
+      "previous": [
+        -89.17573840575686,
+        21.35389320652166
+      ],
+      "fixed": [
+        -89.1757871,
+        21.35423963
+      ],
+      "axis": {
+        "original_origin": [
+          -89.17574139,
+          21.35401894
+        ],
+        "comparison_origin": [
+          -89.1757871,
+          21.35423963
+        ],
+        "seaward_unit_east_north": [
+          -0.02209986,
+          0.99975577
+        ],
+        "lateral_shift_m": -4.2
+      },
+      "adjustment_distance_m": 38.69,
+      "along_axis_adjustment_m": 38.46,
+      "evidence": {
+        "screenshot_order": 8,
+        "screenshot_local_path": "work/sinanche-2011-20261201-r4/08-3ef1e2ac.png",
+        "screenshot_sha256": "022be1bc7642cebba019a11c354a221c712254e33001909adcb31197240bd839",
+        "screenshot_size_px": [
+          601,
+          702
+        ],
+        "white_center_px": [
+          320,
+          477
+        ],
+        "red_center_px": [
+          299.2,
+          320.5
+        ],
+        "screenshot_origin_native_world_px": [
+          8465363.61,
+          14739038.556
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.99908,
+        "independent_correlations": {
+          "west": 0.99989,
+          "east": 0.99803,
+          "dry_land": 0.99993
+        },
+        "registered_white_coordinate": [
+          -89.17573751,
+          21.35389212
+        ],
+        "registered_red_coordinate": [
+          -89.1757871,
+          21.35423963
+        ],
+        "registration_panel_local_path": "work/sinanche-2011-20261201-r4/dec01-sin-d-panel-2.png",
+        "registration_panel_sha256": "c17e5990c2d5de75519ac01e3cebcab5769e5bed77a86fb33eba44923e2c9ef0",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17578710180489%2C%22y%22%3A21.35423962517105%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "adjacent_metadata_queries": [
+          {
+            "direction": "west_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17581603978115%2C%22y%22%3A21.35423962517105%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "east_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17575816382862%2C%22y%22%3A21.35423962517105%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "sea_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17578710180489%2C%22y%22%3A21.354266718099797%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "land_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17578710180489%2C%22y%22%3A21.354212532242304%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          }
+        ],
+        "tile_xyz": [
+          33068,
+          57574,
+          17
+        ],
+        "native_tile_sha256": "b5f33c08c020f5a3b5c2afb72348147e8535d87d58ae1de97591dab95356336c"
+      }
+    },
+    {
+      "profile": "SC-28-0-95",
+      "status": "corrected",
+      "previous": [
+        -89.17291763921222,
+        21.35440539925173
+      ],
+      "fixed": [
+        -89.17291582,
+        21.35435592
+      ],
+      "axis": {
+        "original_origin": [
+          -89.17291846,
+          21.35436049
+        ],
+        "comparison_origin": [
+          -89.17291582,
+          21.35435592
+        ],
+        "seaward_unit_east_north": [
+          0.01701936,
+          0.99985516
+        ],
+        "lateral_shift_m": 0.28
+      },
+      "adjustment_distance_m": 5.48,
+      "along_axis_adjustment_m": -5.47,
+      "evidence": {
+        "screenshot_order": 9,
+        "screenshot_local_path": "work/sinanche-2011-20261201-r4/09-a7860b4d.png",
+        "screenshot_sha256": "52f6d938631e6fdfb03af65cad1fbbccd11730dac68d60da64faeeebdf5512c0",
+        "screenshot_size_px": [
+          635,
+          582
+        ],
+        "white_center_px": [
+          307,
+          320
+        ],
+        "red_center_px": [
+          307.5,
+          342.5
+        ],
+        "screenshot_origin_native_world_px": [
+          8465629.389,
+          14739022.028
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.99961,
+        "independent_correlations": {
+          "west": 0.99936,
+          "east": 0.9998,
+          "dry_land": 0.99994
+        },
+        "registered_white_coordinate": [
+          -89.17291701,
+          21.35440588
+        ],
+        "registered_red_coordinate": [
+          -89.17291582,
+          21.35435592
+        ],
+        "registration_panel_local_path": "work/sinanche-2011-20261201-r4/dec01-sin-d-panel-3.png",
+        "registration_panel_sha256": "190d88a7a6eac79b8b84a22f37f9c2492d482566dc4bef8aa853e8ec83cd4f32",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17291581538618%2C%22y%22%3A21.35435592150977%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "adjacent_metadata_queries": [
+          {
+            "direction": "west_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17294475336244%2C%22y%22%3A21.35435592150977%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "east_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17288687740991%2C%22y%22%3A21.35435592150977%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "sea_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17291581538618%2C%22y%22%3A21.35438301443852%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "land_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17291581538618%2C%22y%22%3A21.354328828581025%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          }
+        ],
+        "tile_xyz": [
+          33069,
+          57574,
+          17
+        ],
+        "native_tile_sha256": "acdfc194516d37d840d331801802fd2180967c7900d440f4626e05f357d47616"
+      }
+    },
+    {
+      "profile": "SC-28-0-96",
+      "status": "corrected",
+      "previous": [
+        -89.17196633335593,
+        21.35441997271316
+      ],
+      "fixed": [
+        -89.17197121,
+        21.35437535
+      ],
+      "axis": {
+        "original_origin": [
+          -89.17196554,
+          21.35441102
+        ],
+        "comparison_origin": [
+          -89.17197121,
+          21.35437535
+        ],
+        "seaward_unit_east_north": [
+          -0.08225272,
+          0.9966115
+        ],
+        "lateral_shift_m": -0.91
+      },
+      "adjustment_distance_m": 4.97,
+      "along_axis_adjustment_m": -4.88,
+      "evidence": {
+        "screenshot_order": 10,
+        "screenshot_local_path": "work/sinanche-2011-20261201-r4/10-8b5f3ed0.png",
+        "screenshot_sha256": "1ee533e8e980ec580ecc73f2660ea17f97cd905a43c2805a7125255a82cdef72",
+        "screenshot_size_px": [
+          696,
+          812
+        ],
+        "white_center_px": [
+          100,
+          471
+        ],
+        "red_center_px": [
+          98.2,
+          491
+        ],
+        "screenshot_origin_native_world_px": [
+          8465763.944,
+          14738987.083
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.99992,
+        "independent_correlations": {
+          "west": 0.99981,
+          "east": 0.99994,
+          "dry_land": 0.99995
+        },
+        "registered_white_coordinate": [
+          -89.17196691,
+          21.35441976
+        ],
+        "registered_red_coordinate": [
+          -89.17197121,
+          21.35437535
+        ],
+        "registration_panel_local_path": "work/sinanche-2011-20261201-r4/dec01-sin-d-panel-3.png",
+        "registration_panel_sha256": "190d88a7a6eac79b8b84a22f37f9c2492d482566dc4bef8aa853e8ec83cd4f32",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1719712061236%2C%22y%22%3A21.354375353856348%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "adjacent_metadata_queries": [
+          {
+            "direction": "west_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17200014409987%2C%22y%22%3A21.354375353856348%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "east_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17194226814733%2C%22y%22%3A21.354375353856348%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "sea_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1719712061236%2C%22y%22%3A21.354402446785095%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "land_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1719712061236%2C%22y%22%3A21.3543482609276%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          }
+        ],
+        "tile_xyz": [
+          33069,
+          57574,
+          17
+        ],
+        "native_tile_sha256": "acdfc194516d37d840d331801802fd2180967c7900d440f4626e05f357d47616",
+        "mark_in_screenshot": "izquierda"
+      }
+    },
+    {
+      "profile": "SC-28-0-97",
+      "status": "corrected",
+      "previous": [
+        -89.17103258003782,
+        21.354563067144518
+      ],
+      "fixed": [
+        -89.17102755,
+        21.35453745
+      ],
+      "axis": {
+        "original_origin": [
+          -89.17103566,
+          21.35457158
+        ],
+        "comparison_origin": [
+          -89.17102755,
+          21.35453745
+        ],
+        "seaward_unit_east_north": [
+          -0.31932072,
+          0.94764671
+        ],
+        "lateral_shift_m": -0.41
+      },
+      "adjustment_distance_m": 2.88,
+      "along_axis_adjustment_m": -2.85,
+      "evidence": {
+        "screenshot_order": 10,
+        "screenshot_local_path": "work/sinanche-2011-20261201-r4/10-8b5f3ed0.png",
+        "screenshot_sha256": "1ee533e8e980ec580ecc73f2660ea17f97cd905a43c2805a7125255a82cdef72",
+        "screenshot_size_px": [
+          696,
+          812
+        ],
+        "white_center_px": [
+          492,
+          406
+        ],
+        "red_center_px": [
+          494,
+          418
+        ],
+        "screenshot_origin_native_world_px": [
+          8465763.944,
+          14738987.083
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.99993,
+        "independent_correlations": {
+          "west": 0.99993,
+          "east": 0.99994,
+          "dry_land": 0.99995
+        },
+        "registered_white_coordinate": [
+          -89.17103232,
+          21.3545641
+        ],
+        "registered_red_coordinate": [
+          -89.17102755,
+          21.35453745
+        ],
+        "registration_panel_local_path": "work/sinanche-2011-20261201-r4/dec01-sin-d-panel-3.png",
+        "registration_panel_sha256": "190d88a7a6eac79b8b84a22f37f9c2492d482566dc4bef8aa853e8ec83cd4f32",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17102754745784%2C%22y%22%3A21.35453745330224%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "adjacent_metadata_queries": [
+          {
+            "direction": "west_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17105648543411%2C%22y%22%3A21.35453745330224%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "east_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17099860948157%2C%22y%22%3A21.35453745330224%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "sea_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17102754745784%2C%22y%22%3A21.354564546230986%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "land_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17102754745784%2C%22y%22%3A21.354510360373492%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          }
+        ],
+        "tile_xyz": [
+          33069,
+          57574,
+          17
+        ],
+        "native_tile_sha256": "acdfc194516d37d840d331801802fd2180967c7900d440f4626e05f357d47616",
+        "mark_in_screenshot": "derecha"
+      }
+    },
+    {
+      "profile": "SC-28-0-98",
+      "status": "corrected",
+      "previous": [
+        -89.17010249983838,
+        21.35473383327462
+      ],
+      "fixed": [
+        -89.17009449,
+        21.35467672
+      ],
+      "axis": {
+        "original_origin": [
+          -89.17012599,
+          21.35485768
+        ],
+        "comparison_origin": [
+          -89.17009449,
+          21.35467672
+        ],
+        "seaward_unit_east_north": [
+          -0.17395577,
+          0.98475347
+        ],
+        "lateral_shift_m": -0.27
+      },
+      "adjustment_distance_m": 6.38,
+      "along_axis_adjustment_m": -6.37,
+      "evidence": {
+        "screenshot_order": 11,
+        "screenshot_local_path": "work/sinanche-2011-20261201-r4/11-bcd63b8b.png",
+        "screenshot_sha256": "4f5661f74c5c64f0f3991e019d0a39c2c138b878cf9f4552e23fe062d6fcddda",
+        "screenshot_size_px": [
+          765,
+          662
+        ],
+        "white_center_px": [
+          423,
+          259
+        ],
+        "red_center_px": [
+          429.7,
+          310.3
+        ],
+        "screenshot_origin_native_world_px": [
+          8465913,
+          14739031.612
+        ],
+        "screenshot_to_native_scale": 9,
+        "registration_correlation": 0.99933,
+        "independent_correlations": {
+          "west": 0.99932,
+          "east": 0.99927,
+          "dry_land": 0.9996
+        },
+        "registered_white_coordinate": [
+          -89.17010247,
+          21.35473368
+        ],
+        "registered_red_coordinate": [
+          -89.17009449,
+          21.35467672
+        ],
+        "registration_panel_local_path": "work/sinanche-2011-20261201-r4/dec01-sin-d-panel-3.png",
+        "registration_panel_sha256": "190d88a7a6eac79b8b84a22f37f9c2492d482566dc4bef8aa853e8ec83cd4f32",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17009448605694%2C%22y%22%3A21.354676719981295%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "adjacent_metadata_queries": [
+          {
+            "direction": "west_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1701234240332%2C%22y%22%3A21.354676719981295%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "east_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17006554808067%2C%22y%22%3A21.354676719981295%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "sea_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17009448605694%2C%22y%22%3A21.354703812910042%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "land_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17009448605694%2C%22y%22%3A21.35464962705255%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          }
+        ],
+        "tile_xyz": [
+          33070,
+          57574,
+          17
+        ],
+        "native_tile_sha256": "bc05f436d5c4c5a310bb7b3a0ca4665196eeb35cbaf192e5dc35b4f0227fa17a"
+      }
+    },
+    {
+      "profile": "SC-28-0-100",
+      "status": "corrected",
+      "previous": [
+        -89.16822082697902,
+        21.354842560169942
+      ],
+      "fixed": [
+        -89.16821926,
+        21.35478393
+      ],
+      "axis": {
+        "original_origin": [
+          -89.16822135,
+          21.35477968
+        ],
+        "comparison_origin": [
+          -89.16821926,
+          21.35478393
+        ],
+        "seaward_unit_east_north": [
+          0.00774644,
+          0.99997
+        ],
+        "lateral_shift_m": 0.21
+      },
+      "adjustment_distance_m": 6.49,
+      "along_axis_adjustment_m": -6.49,
+      "evidence": {
+        "screenshot_order": 12,
+        "screenshot_local_path": "work/sinanche-2011-20261201-r4/12-e3c4e552.png",
+        "screenshot_sha256": "ba7b949c85beba37412c6380bedf237a0608572805829afe712f22928a952f4f",
+        "screenshot_size_px": [
+          632,
+          512
+        ],
+        "white_center_px": [
+          377,
+          295
+        ],
+        "red_center_px": [
+          376.5,
+          321.5
+        ],
+        "screenshot_origin_native_world_px": [
+          8466051.807,
+          14738983.86
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.99991,
+        "independent_correlations": {
+          "west": 0.99994,
+          "east": 0.99983,
+          "dry_land": 0.99993
+        },
+        "registered_white_coordinate": [
+          -89.16821807,
+          21.35484278
+        ],
+        "registered_red_coordinate": [
+          -89.16821926,
+          21.35478393
+        ],
+        "registration_panel_local_path": "work/sinanche-2011-20261201-r4/dec01-sin-d-panel-4.png",
+        "registration_panel_sha256": "f79817fee6c861a2feadf4a3fad2363f4e4d4117d0ddfd4ce7cdf8c037daefc1",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.16821925727882%2C%22y%22%3A21.35478393283949%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "adjacent_metadata_queries": [
+          {
+            "direction": "west_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.16824819525509%2C%22y%22%3A21.35478393283949%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "east_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.16819031930255%2C%22y%22%3A21.35478393283949%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "sea_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.16821925727882%2C%22y%22%3A21.354811025768235%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "land_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.16821925727882%2C%22y%22%3A21.354756839910742%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          }
+        ],
+        "tile_xyz": [
+          33070,
+          57574,
+          17
+        ],
+        "native_tile_sha256": "bc05f436d5c4c5a310bb7b3a0ca4665196eeb35cbaf192e5dc35b4f0227fa17a"
+      }
+    },
+    {
+      "profile": "SC-28-0-101",
+      "status": "corrected",
+      "previous": [
+        -89.16726610888863,
+        21.354874280868803
+      ],
+      "fixed": [
+        -89.16725906,
+        21.35483028
+      ],
+      "axis": {
+        "original_origin": [
+          -89.1672608,
+          21.35477559
+        ],
+        "comparison_origin": [
+          -89.16725906,
+          21.35483028
+        ],
+        "seaward_unit_east_north": [
+          -0.05003709,
+          0.99874736
+        ],
+        "lateral_shift_m": 0.48
+      },
+      "adjustment_distance_m": 4.93,
+      "along_axis_adjustment_m": -4.9,
+      "evidence": {
+        "screenshot_order": 13,
+        "screenshot_local_path": "work/sinanche-2011-20261201-r4/13-90b76aa9.png",
+        "registration_note": "Se excluyó el panel del visor del registro para cotejar el terreno y la orilla.",
+        "screenshot_sha256": "671346b94a95a5b1c0f8f944fae55d0f08cd6eca4221b65541bda4e78dc07e10",
+        "screenshot_size_px": [
+          476,
+          416
+        ],
+        "white_center_px": [
+          274,
+          160
+        ],
+        "red_center_px": [
+          276.5,
+          179.5
+        ],
+        "screenshot_origin_native_world_px": [
+          8466163.526,
+          14739010.778
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.99988,
+        "independent_correlations": {
+          "west": 0.99981,
+          "east": 0.99994,
+          "dry_land": 0.99988
+        },
+        "registered_white_coordinate": [
+          -89.16726502,
+          21.35487358
+        ],
+        "registered_red_coordinate": [
+          -89.16725906,
+          21.35483028
+        ],
+        "registration_panel_local_path": "work/sinanche-2011-20261201-r4/dec01-sin-d-panel-4.png",
+        "registration_panel_sha256": "f79817fee6c861a2feadf4a3fad2363f4e4d4117d0ddfd4ce7cdf8c037daefc1",
+        "metadata_query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1672590567969%2C%22y%22%3A21.35483028153336%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+        "adjacent_metadata_queries": [
+          {
+            "direction": "west_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.16728799477316%2C%22y%22%3A21.35483028153336%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "east_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.16723011882063%2C%22y%22%3A21.35483028153336%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "sea_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1672590567969%2C%22y%22%3A21.354857374462107%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          },
+          {
+            "direction": "land_3m",
+            "query": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1672590567969%2C%22y%22%3A21.354803188604613%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "dates": [
+              "2011-08-01"
+            ]
+          }
+        ],
+        "tile_xyz": [
+          33071,
+          57574,
+          17
+        ],
+        "native_tile_sha256": "45de55798e0c8270c4c7a1cfd612f3828e6e7e583078474cc56c4ea3234cb212"
+      }
     }
   ],
   "pending_profiles": [],
-  "previous_version": "sinanche-2011-20261201-r2"
+  "previous_version": "sinanche-2011-20261201-r3"
 }
