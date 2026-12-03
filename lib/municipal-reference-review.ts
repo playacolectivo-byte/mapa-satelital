@@ -84,10 +84,11 @@ export function municipalReferenceReview(
         const hasGuide = line?.length === 2 && line[0].some((value, i) => value !== line[1][i]);
         const legacyGuide = comparisonRegister && comparisonRegister.show_unreviewed_guides !== false && !pending && hasGuide ? line[1] : undefined;
         const end = markedGuide?.endpoint ?? legacyGuide ?? start;
-        const guideAxis = markedGuide && (review?.axis.seaward_unit_east_north ?? markedGuide.seaward_unit_east_north);
+        const guideAxis = review?.axis.seaward_unit_east_north ?? markedGuide?.seaward_unit_east_north;
+        const [east, north] = coastalLocalVector([start[0], start[1]], [end[0], end[1]]);
+        const guideDistance = Math.hypot(east, north);
         let guideDirection: 'toward-land' | 'toward-water' | null = null;
         if (guideAxis) {
-          const [east, north] = coastalLocalVector([start[0], start[1]], [end[0], end[1]]);
           const alongAxis = east * guideAxis[0] + north * guideAxis[1];
           if (alongAxis !== 0) guideDirection = alongAxis < 0 ? 'toward-land' : 'toward-water';
         }
@@ -108,7 +109,11 @@ export function municipalReferenceReview(
             photo_date: null,
             photo_interpretation: false,
             photo_review_pending: true,
-            ...(markedGuide && { visual_guide: true, visual_guide_direction: guideDirection }),
+            ...(guideDistance > 0 && {
+              visual_guide: true,
+              visual_guide_direction: guideDirection,
+              visual_guide_distance_m: guideDistance,
+            }),
             photo_sources: review ? [source] : [],
             photo_source_releases: review ? [source.release] : [],
             photo_metadata_points: review ? [{ release: source.release, date: source.date, coordinate: start }] : [],

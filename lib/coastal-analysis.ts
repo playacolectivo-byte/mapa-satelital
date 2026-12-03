@@ -118,12 +118,23 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
   if(p.photo_review_pending===true){
     const markedReason=typeof p.marked_pending_reason==='string'?p.marked_pending_reason:null;
     const guideDirection=p.visual_guide_direction==='toward-land'?'hacia tierra':p.visual_guide_direction==='toward-water'?'hacia el mar':null;
-    const title=document.createElement('strong');title.textContent=guideDirection?'Guía visual '+guideDirection:markedReason?'Marca pendiente de medición':p.baseline_fixed===false?'Referencia de 2011 pendiente':'Sin comparación fotográfica revisada';el.appendChild(title);
-    addText(el,markedReason??`${p.year}: sin cambio cuantificable con las fotos revisadas.`);
+    const guideDistance=p.visual_guide_distance_m;
+    const hasGuideDistance=typeof guideDistance==='number'&&Number.isFinite(guideDistance)&&guideDistance>0;
+    const title=document.createElement('strong');title.textContent=hasGuideDistance?(guideDirection?'Guía visual '+guideDirection:'Guía visual'):markedReason?'Marca pendiente de medición':p.baseline_fixed===false?'Referencia de 2011 pendiente':'Sin comparación fotográfica revisada';el.appendChild(title);
+    if(hasGuideDistance){
+      const metres=guideDistance<1?'menos de 1 m':'≈ '+guideDistance.toLocaleString('es-MX',{maximumFractionDigits:1})+' m';
+      addText(el,'Longitud aproximada de la barra: '+metres+'.');
+    }
+    if(markedReason||!hasGuideDistance)addText(el,markedReason??`${p.year}: sin cambio cuantificable con las fotos revisadas.`);
     addText(el,coastalValue(feature,'municipality')+(p.photo_date?' · foto '+coastalValue(feature,'photo_date'):'')+'.');
     const pendingDetails=document.createElement('details'),pendingSummary=document.createElement('summary');pendingSummary.textContent='Datos y método';pendingDetails.appendChild(pendingSummary);addUserReference(pendingDetails);
-    addText(pendingDetails,p.baseline_fixed===false?'No hay una orilla de 2011 interpretable y verificada en este perfil. El localizador indica el lugar de muestreo.':`Referencia fija: ${String(p.baseline_date??p.baseline_year)}. Para ${p.year} no hay una posición revisada compatible con esta imagen.`);
-    addText(pendingDetails,p.baseline_fixed===false?'Sin esa base no se calcula un cambio en metros.':'Se conserva el punto de referencia y no se le asignan metros mediante interpolación ni mediante el modelo.');
+    if(hasGuideDistance){
+      addText(pendingDetails,p.baseline_fixed===true?`La barra parte de la referencia del ${String(p.baseline_date??p.baseline_year)}.`:'La barra parte de un punto de 2011 pendiente de revisión.');
+      addText(pendingDetails,'La cifra mide la distancia entre los dos extremos dibujados. La comparación de la orilla sigue pendiente.');
+    }else{
+      addText(pendingDetails,p.baseline_fixed===false?'No hay una orilla de 2011 interpretable y verificada en este perfil. El localizador indica el lugar de muestreo.':`Referencia fija: ${String(p.baseline_date??p.baseline_year)}. Para ${p.year} no hay una posición revisada compatible con esta imagen.`);
+      addText(pendingDetails,p.baseline_fixed===false?'Sin esa base no se calcula un cambio en metros.':'Se conserva el punto de referencia y no se le asignan metros mediante interpolación ni mediante el modelo.');
+    }
     const id=coastalValue(feature,'profile_id'),year=String(p.year);
     const alternatives=regionalAlternativeComparisons(id,Number(year));
     const rejected=regionalShorelineAlternatives.pending.filter(row=>row.id===id&&regionalShorelineAlternatives.sources[row.source].date.startsWith(year+'-'));

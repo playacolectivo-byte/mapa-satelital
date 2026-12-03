@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createCoastalImageAlignment } from '../lib/coastal-image-alignment.ts';
 import { coastalApparentDirection } from '../lib/coastal-direction.ts';
+import { coastalLocalDistance } from '../lib/coastal-100m-grid.ts';
 import { municipalReferenceReview } from '../lib/municipal-reference-review.ts';
 
 const read = (path: string) =>
@@ -24,7 +25,7 @@ const profile = (frame: typeof original, id: string) => {
   return { properties: feature.properties, coordinates: feature.geometry.coordinates };
 };
 
-test('Sinanché keeps guides without a verified pair pending and without metres', () => {
+test('Sinanché gives each pending guide a geometric length for its own edition', () => {
   assert.notEqual(profile(original, 'SC-28-0-42').properties.delta_m, null);
   assert.equal(comparison.pending_profiles.length, 26);
 
@@ -35,11 +36,15 @@ test('Sinanché keeps guides without a verified pair pending and without metres'
     assert.deepEqual(coordinates, [profile(history, id).coordinates[0], pending.visual_guide.endpoint], id);
     assert.notDeepEqual(coordinates[0], coordinates[1], id);
     assert.equal(properties.visual_guide, true, id);
+    assert.equal(properties.visual_guide_distance_m, coastalLocalDistance(
+      coordinates[0] as [number, number], coordinates[1] as [number, number],
+    ), id);
     const direction = ['SC-28-0-57', 'SC-28-0-63'].includes(id) ? 'toward-water' : 'toward-land';
     assert.equal(properties.visual_guide_direction, direction, id);
     const alternative = profile(otherEdition, id);
     assert.deepEqual(alternative.coordinates[0], alternative.coordinates[1], id);
     assert.equal(alternative.properties.visual_guide, undefined, id);
+    assert.equal(alternative.properties.visual_guide_distance_m, undefined, id);
     assert.equal(alternative.properties.visual_guide_direction, undefined, id);
     assert.equal(properties.baseline_fixed, !!fixed, id);
     assert.equal(properties.photo_review_pending, true, id);

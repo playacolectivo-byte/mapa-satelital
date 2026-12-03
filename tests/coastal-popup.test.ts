@@ -70,6 +70,18 @@ test('pending, null and invalid readings never fabricate zero metres',()=>{
   assert.match(pending.textContent,/no se le asignan metros/);
 });
 
+test('pending visual guides display their approximate length alongside the image date',()=>{
+  const marked=feature({...base,municipality:'Sinanché',photo_date:null,photo_review_pending:true,
+    baseline_fixed:false,delta_m:null,visual_guide:true,visual_guide_direction:'toward-land',
+    visual_guide_distance_m:3.62,marked_pending_reason:'La toma es del 27 de septiembre de 2023.'});
+  const element=popup(marked);
+  assert.match(visible(element),/Guía visual hacia tierra.*Longitud aproximada de la barra: ≈ 3.6 m.*27 de septiembre de 2023/);
+  assert.doesNotMatch(visible(element),/2011 → 2025/);
+  assert.match(element.textContent,/punto de 2011 pendiente de revisión/);
+  marked.properties.visual_guide_distance_m=.4;
+  assert.match(visible(popup(marked)),/menos de 1 m/);
+});
+
 test('trajectory and legacy model missing values remain missing with model disclosure available',()=>{
   for(const mode of ['trajectory_estimate','scenario_unvalidated']){
     const element=popup(feature({[mode]:true,baseline_year:2011,year:2025,comparison_end_year:2025,municipality:'Ixil',delta_m:null,scenario_delta_m:null,image_alignment_date:'2025-11-25'}));
