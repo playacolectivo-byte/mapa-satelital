@@ -24,9 +24,9 @@ const profile = (frame: typeof original, id: string) => {
   return { properties: feature.properties, coordinates: feature.geometry.coordinates };
 };
 
-test('Sinanché marks at an incompatible capture stay pending with no measured bar', () => {
+test('Sinanché keeps guides without a verified pair pending and without metres', () => {
   assert.notEqual(profile(original, 'SC-28-0-42').properties.delta_m, null);
-  assert.equal(comparison.pending_profiles.length, 17);
+  assert.equal(comparison.pending_profiles.length, 23);
 
   for (const pending of comparison.pending_profiles) {
     const { profile: id, reason } = pending;
@@ -53,25 +53,33 @@ test('Sinanché marks at an incompatible capture stay pending with no measured b
       assert.deepEqual(profile(history, id).coordinates, [fixed, fixed], id);
     }
   }
-  assert.deepEqual(profile(recent, 'SC-28-0-85'), profile(original, 'SC-28-0-85'));
+  const mosaic = comparison.pending_profiles.filter((row: { profile: string }) =>
+    [83, 84, 85, 86, 87, 88].includes(Number(row.profile.split('-').at(-1))));
+  assert.equal(mosaic.length, 6);
+  assert.ok(mosaic.every((row: { evidence: { metadata_at_1_and_2_m: object } }) => row.evidence.metadata_at_1_and_2_m));
+  assert.deepEqual(profile(recent, 'SC-28-0-93'), profile(original, 'SC-28-0-93'));
 });
 
-test('confirmed Sinanché comparisons use their own July capture and fixed 2011 axis', () => {
-  const profileIds = [59, 60, 61, 62, 65, 66, 67].map(id => 'SC-28-0-' + id);
+test('confirmed Sinanché comparisons use their own 2025 capture and fixed 2011 axis', () => {
+  const july = [59, 60, 61, 62, 65, 66, 67, 70, 71, 75, 76, 77, 78, 79, 80];
+  const september = [81, 82, 89, 90];
+  const profileIds = [...july, ...september].map(id => 'SC-28-0-' + id);
+  const uncertain = new Set([60, 61, 62, 70, 71, 75, 76, 77, 78, 80, 81, 82, 89]);
   assert.deepEqual(comparison.profiles.map((row: { profile: string }) => row.profile), profileIds);
 
   for (const row of comparison.profiles) {
     const id = row.profile;
+    const station = Number(id.split('-').at(-1));
     const fixed = fixedReference(id);
     const { properties, coordinates } = profile(recent, id);
     assert.deepEqual(coordinates, [fixed, row.endpoint], id);
     assert.deepEqual(profile(history, id).coordinates, [fixed, fixed], id);
     assert.equal(properties.date_before, '2011-08-01', id);
-    assert.equal(properties.date_after, '2025-07-21', id);
+    assert.equal(properties.date_after, september.includes(station) ? '2025-09-15' : '2025-07-21', id);
     assert.equal(properties.marked_shoreline_comparison, true, id);
     assert.equal(Number(properties.delta_m).toFixed(4), row.apparent_change_m.toFixed(4), id);
     assert.equal(coastalApparentDirection(properties), row.apparent_change_m < 0 ? 'toward-land' : 'toward-water', id);
-    assert.equal(properties.direction_unresolved, [60, 61, 62].map(n => 'SC-28-0-' + n).includes(id), id);
+    assert.equal(properties.direction_unresolved, uncertain.has(station), id);
     assert.equal(profile(otherEdition, id).properties.delta_m, null, id);
   }
 });

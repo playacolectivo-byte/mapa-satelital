@@ -1,5 +1,5 @@
 {
-  "version": "sinanche-2025-20261202-r5",
+  "version": "sinanche-2025-20261202-r6",
   "municipality": "Sinanché",
   "municipality_slug": "sinanche",
   "year": 2025,
@@ -15,6 +15,11 @@
     "source_release": 26334,
     "screenshot_count": 15,
     "coverage_note": "Se volvieron a consultar las 22 ediciones en el nuevo tramo occidental. Ninguna de sus huellas de 2025 cubre los seis cruces marcados del 15 de junio de 2022. Se comprobó la toma del 21 de julio de 2025 en nueve cruces."
+  },
+  "tercera_tanda": {
+    "source_release": 26334,
+    "screenshot_count": 18,
+    "coverage_note": "Doce cruces tienen cobertura continua de 2025, ocho en julio y cuatro en septiembre. En los perfiles 83 a 88 se cotejaron las huellas de 2023 y 2025 y las teselas de otras cuatro ediciones."
   },
   "profiles": [
     {
@@ -1008,6 +1013,1626 @@
           "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19947931562851%2C%22y%22%3A21.351359357537564%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
           "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19950828343812%2C%22y%22%3A21.351359357537564%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
           "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19947524%2C%22y%22%3A21.35119307%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r6",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-70",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.19667661,
+          21.35191127
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.19667984,
+          21.35188366
+        ],
+        "comparison_origin": [
+          -89.19667661,
+          21.35191127
+        ],
+        "seaward_unit_east_north": [
+          -0.12000285,
+          0.99277355
+        ],
+        "lateral_shift_m": 0.7
+      },
+      "endpoint": [
+        -89.19666587962034,
+        21.351828108246153
+      ],
+      "source": {
+        "date": "2025-07-21",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG01",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": -9.2748,
+      "combined_position_proxy_m": 11.36,
+      "method": "El cruce de comparación sigue el contacto visible del mar con la arena continua desde la marca hasta el eje fijo de 2011.",
+      "limitations": "El desplazamiento aparente conserva la influencia de marea, oleaje y registro de las imágenes.",
+      "previous_geometry": [
+        [
+          -89.19667173785675,
+          21.35182123233095
+        ],
+        [
+          -89.19669372938846,
+          21.351990678799364
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 1,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/01-SC-28-0-70.png",
+        "screenshot_sha256": "8b5d52f4be246e8502f9832903a055e7ddee026100906e8472fac3555c4328c4",
+        "screenshot_size_px": [
+          545,
+          407
+        ],
+        "red_center_px": [
+          329.5,
+          152.5
+        ],
+        "red_coordinate": [
+          -89.19667363624461,
+          21.351827308935956
+        ],
+        "checked_coordinate": [
+          -89.19666587962034,
+          21.351828108246153
+        ],
+        "screenshot_to_native_scale": 2.25,
+        "screenshot_origin_native_world_px": [
+          16926820.221,
+          29478634.611
+        ],
+        "registration_correlation": 0.99927,
+        "registration_checks": {
+          "west": 0.99996,
+          "east": 0.99868,
+          "land": 0.99997
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-1.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2019-11-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19666587962034%2C%22y%22%3A21.351828108246153%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19666587962034%2C%22y%22%3A21.351828108246153%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19667661%2C%22y%22%3A21.35191127%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r6",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-71",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.19572488,
+          21.35201058
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.19572297,
+          21.35196629
+        ],
+        "comparison_origin": [
+          -89.19572488,
+          21.35201058
+        ],
+        "seaward_unit_east_north": [
+          -0.07422024,
+          0.99724187
+        ],
+        "lateral_shift_m": 0.17
+      },
+      "endpoint": [
+        -89.19572103354568,
+        21.351962164062538
+      ],
+      "source": {
+        "date": "2025-07-21",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG01",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": -5.3755,
+      "combined_position_proxy_m": 11.36,
+      "method": "El cruce de comparación sigue el contacto visible del mar con la arena continua desde la marca hasta el eje fijo de 2011.",
+      "limitations": "El desplazamiento aparente conserva la influencia de marea, oleaje y registro de las imágenes.",
+      "previous_geometry": [
+        [
+          -89.19572798107565,
+          21.352028998619545
+        ],
+        [
+          -89.19574229843458,
+          21.35220816595613
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 2,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/02-SC-28-0-71.png",
+        "screenshot_sha256": "1c20e108daf553b6ac7f8f45358335947ef2bb23fe213c344bf364e5b57744bd",
+        "screenshot_size_px": [
+          560,
+          371
+        ],
+        "red_center_px": [
+          313.8333333333333,
+          177.83333333333334
+        ],
+        "red_coordinate": [
+          -89.19572365837645,
+          21.351961500144164
+        ],
+        "checked_coordinate": [
+          -89.19572103354568,
+          21.351962164062538
+        ],
+        "screenshot_to_native_scale": 2.25,
+        "screenshot_origin_native_world_px": [
+          16927004.273,
+          29478596.493
+        ],
+        "registration_correlation": 0.998426,
+        "registration_checks": {
+          "west": 0.99856,
+          "east": 0.99824,
+          "land": 0.99997
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-1.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2019-11-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19572103354568%2C%22y%22%3A21.351962164062538%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19572103354568%2C%22y%22%3A21.351962164062538%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19572488%2C%22y%22%3A21.35201058%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r6",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-75",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.19190359,
+          21.35224521
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.19189134,
+          21.35221724
+        ],
+        "comparison_origin": [
+          -89.19190359,
+          21.35224521
+        ],
+        "seaward_unit_east_north": [
+          -0.13541609,
+          0.99078882
+        ],
+        "lateral_shift_m": -0.84
+      },
+      "endpoint": [
+        -89.19189177577998,
+        21.352164232419764
+      ],
+      "source": {
+        "date": "2025-07-21",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG01",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": -9.0493,
+      "combined_position_proxy_m": 11.36,
+      "method": "El cruce de comparación sigue el contacto visible del mar con la arena continua desde la marca hasta el eje fijo de 2011.",
+      "limitations": "El desplazamiento aparente conserva la influencia de marea, oleaje y registro de las imágenes.",
+      "previous_geometry": [
+        [
+          -89.19190048280834,
+          21.352279542838584
+        ],
+        [
+          -89.19188742165356,
+          21.352190538775353
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 3,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/03-SC-28-0-75.png",
+        "screenshot_sha256": "bda3542c0886ba0897f3060249a0b434b538c4642ae832c6984984848a7981b5",
+        "screenshot_size_px": [
+          460,
+          427
+        ],
+        "red_center_px": [
+          250.5,
+          256.5
+        ],
+        "red_coordinate": [
+          -89.1918915574629,
+          21.352164259007417
+        ],
+        "checked_coordinate": [
+          -89.19189177577998,
+          21.352164232419764
+        ],
+        "screenshot_to_native_scale": 2.25,
+        "screenshot_origin_native_world_px": [
+          16927746.777,
+          29478520.947
+        ],
+        "registration_correlation": 0.999957,
+        "registration_checks": {
+          "west": 0.99994,
+          "east": 0.99997,
+          "land": 0.99995
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-1.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19189177577998%2C%22y%22%3A21.352164232419764%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19189177577998%2C%22y%22%3A21.352164232419764%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19190359%2C%22y%22%3A21.35224521%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r6",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-76",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.19094682,
+          21.35239243
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.19094706,
+          21.35237868
+        ],
+        "comparison_origin": [
+          -89.19094682,
+          21.35239243
+        ],
+        "seaward_unit_east_north": [
+          -0.242217,
+          0.9702221
+        ],
+        "lateral_shift_m": 0.39
+      },
+      "endpoint": [
+        -89.19093642091542,
+        21.35235340794612
+      ],
+      "source": {
+        "date": "2025-07-21",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG01",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": -4.4532,
+      "combined_position_proxy_m": 11.36,
+      "method": "El cruce de comparación sigue el contacto visible del mar con la arena continua desde la marca hasta el eje fijo de 2011.",
+      "limitations": "El desplazamiento aparente conserva la influencia de marea, oleaje y registro de las imágenes.",
+      "previous_geometry": [
+        [
+          -89.19096574987485,
+          21.352448405210726
+        ],
+        [
+          -89.19094355085498,
+          21.352365588636488
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 4,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/04-SC-28-0-76.png",
+        "screenshot_sha256": "784a765c6bacbacd086c55b37f33dfbc1ed1c87326a08f4c4a8e9416024b3100",
+        "screenshot_size_px": [
+          617,
+          460
+        ],
+        "red_center_px": [
+          391.5,
+          290.5
+        ],
+        "red_coordinate": [
+          -89.19093459876714,
+          21.352353851764754
+        ],
+        "checked_coordinate": [
+          -89.19093642091542,
+          21.35235340794612
+        ],
+        "screenshot_to_native_scale": 2.25,
+        "screenshot_origin_native_world_px": [
+          16927862.5,
+          29478467.889
+        ],
+        "registration_correlation": 0.999976,
+        "registration_checks": {
+          "west": 0.99997,
+          "east": 0.99997,
+          "land": 0.99997
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-1.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19093642091542%2C%22y%22%3A21.35235340794612%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19093642091542%2C%22y%22%3A21.35235340794612%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19094682%2C%22y%22%3A21.35239243%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r6",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-77",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.19001356,
+          21.3525995
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.19002407,
+          21.35262967
+        ],
+        "comparison_origin": [
+          -89.19001356,
+          21.3525995
+        ],
+        "seaward_unit_east_north": [
+          -0.23396065,
+          0.97224607
+        ],
+        "lateral_shift_m": 0.28
+      },
+      "endpoint": [
+        -89.19002645018806,
+        21.352649681135183
+      ],
+      "source": {
+        "date": "2025-07-21",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG01",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": 5.7147,
+      "combined_position_proxy_m": 11.36,
+      "method": "El cruce de comparación sigue el contacto visible del mar con la arena continua desde la marca hasta el eje fijo de 2011.",
+      "limitations": "El desplazamiento aparente conserva la influencia de marea, oleaje y registro de las imágenes.",
+      "previous_geometry": [
+        [
+          -89.19002407000002,
+          21.352629670000002
+        ],
+        [
+          -89.19002407000002,
+          21.352629670000002
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 5,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/05-SC-28-0-77.png",
+        "screenshot_sha256": "925ea99097b2bbc6421fde3898c1e014ed260b6933d1533c571a0dd6b2f3f007",
+        "screenshot_size_px": [
+          537,
+          442
+        ],
+        "red_center_px": [
+          278.5,
+          226.5
+        ],
+        "red_coordinate": [
+          -89.19002502699612,
+          21.352650014447477
+        ],
+        "checked_coordinate": [
+          -89.19002645018806,
+          21.352649681135183
+        ],
+        "screenshot_to_native_scale": 2.25,
+        "screenshot_origin_native_world_px": [
+          16928082.279,
+          29478437.056
+        ],
+        "registration_correlation": 0.999974,
+        "registration_checks": {
+          "west": 0.99998,
+          "east": 0.99995,
+          "land": 0.99996
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-2.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19002645018806%2C%22y%22%3A21.352649681135183%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19002645018806%2C%22y%22%3A21.352649681135183%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19001356%2C%22y%22%3A21.3525995%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r6",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-78",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.18908415,
+          21.35283719
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.18907986,
+          21.35279394
+        ],
+        "comparison_origin": [
+          -89.18908415,
+          21.35283719
+        ],
+        "seaward_unit_east_north": [
+          -0.14936836,
+          0.98878162
+        ],
+        "lateral_shift_m": 0.28
+      },
+      "endpoint": [
+        -89.18907278691808,
+        21.352766723119075
+      ],
+      "source": {
+        "date": "2025-07-21",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG01",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": -7.8907,
+      "combined_position_proxy_m": 11.36,
+      "method": "El cruce de comparación sigue el contacto visible del mar con la arena continua desde la marca hasta el eje fijo de 2011.",
+      "limitations": "El desplazamiento aparente conserva la influencia de marea, oleaje y registro de las imágenes.",
+      "previous_geometry": [
+        [
+          -89.18909138554882,
+          21.35286499899413
+        ],
+        [
+          -89.18907697861282,
+          21.352776175246085
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 6,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/06-SC-28-0-78.png",
+        "screenshot_sha256": "baeb550d0beb7ef0ef3380347623d5fcb3f13f2e390aadc2332f52d8f6ccb640",
+        "screenshot_size_px": [
+          552,
+          466
+        ],
+        "red_center_px": [
+          313.5,
+          246.5
+        ],
+        "red_coordinate": [
+          -89.18907642077973,
+          21.35276631461464
+        ],
+        "checked_coordinate": [
+          -89.18907278691808,
+          21.352766723119075
+        ],
+        "screenshot_to_native_scale": 2.25,
+        "screenshot_origin_native_world_px": [
+          16928243.556,
+          29478404.889
+        ],
+        "registration_correlation": 0.999977,
+        "registration_checks": {
+          "west": 0.99997,
+          "east": 0.99998,
+          "land": 0.99997
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-2.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18907278691808%2C%22y%22%3A21.352766723119075%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18907278691808%2C%22y%22%3A21.352766723119075%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18908415%2C%22y%22%3A21.35283719%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r6",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-79",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.18813973,
+          21.35305915
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.18813032,
+          21.35293057
+        ],
+        "comparison_origin": [
+          -89.18813973,
+          21.35305915
+        ],
+        "seaward_unit_east_north": [
+          -0.18391056,
+          0.98294298
+        ],
+        "lateral_shift_m": 1.66
+      },
+      "endpoint": [
+        -89.1881084908162,
+        21.352902738813686
+      ],
+      "source": {
+        "date": "2025-07-21",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG01",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": -17.6186,
+      "combined_position_proxy_m": 11.36,
+      "method": "El cruce de comparación sigue el contacto visible del mar con la arena continua desde la marca hasta el eje fijo de 2011.",
+      "limitations": "El desplazamiento aparente conserva la influencia de marea, oleaje y registro de las imágenes.",
+      "previous_geometry": [
+        [
+          -89.1881108075065,
+          21.352833440770556
+        ],
+        [
+          -89.18813032,
+          21.35293057
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 7,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/07-SC-28-0-79.png",
+        "screenshot_sha256": "6ee4b5444271deca00edb9f38bdc8ae4f91a953f479cc89d43611496b01d1455",
+        "screenshot_size_px": [
+          496,
+          370
+        ],
+        "red_center_px": [
+          341.5,
+          279.5
+        ],
+        "red_coordinate": [
+          -89.1881102344001,
+          21.352902330466723
+        ],
+        "checked_coordinate": [
+          -89.1881084908162,
+          21.352902738813686
+        ],
+        "screenshot_to_native_scale": 2.25,
+        "screenshot_origin_native_world_px": [
+          16928411.222,
+          29478362.998
+        ],
+        "registration_correlation": 0.999363,
+        "registration_checks": {
+          "west": 0.99985,
+          "east": 0.99921,
+          "land": 0.99996
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-2.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1881084908162%2C%22y%22%3A21.352902738813686%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1881084908162%2C%22y%22%3A21.352902738813686%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18813973%2C%22y%22%3A21.35305915%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r6",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-80",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.18720251,
+          21.35318434
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.18718807,
+          21.3531062
+        ],
+        "comparison_origin": [
+          -89.18720251,
+          21.35318434
+        ],
+        "seaward_unit_east_north": [
+          -0.16743206,
+          0.98588362
+        ],
+        "lateral_shift_m": -0.03
+      },
+      "endpoint": [
+        -89.18719134366394,
+        21.353122745232174
+      ],
+      "source": {
+        "date": "2025-07-21",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG01",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": -6.9175,
+      "combined_position_proxy_m": 11.36,
+      "method": "El cruce de comparación sigue el contacto visible del mar con la arena continua desde la marca hasta el eje fijo de 2011.",
+      "limitations": "El desplazamiento aparente conserva la influencia de marea, oleaje y registro de las imágenes.",
+      "previous_geometry": [
+        [
+          -89.18719129985153,
+          21.35312391268542
+        ],
+        [
+          -89.18719129985153,
+          21.35312391268542
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 8,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/08-SC-28-0-80.png",
+        "screenshot_sha256": "52378d563c6cdbde3a72c290aabafa81007f12e5e4cf73cad13fad90142314a5",
+        "screenshot_size_px": [
+          770,
+          521
+        ],
+        "red_center_px": [
+          475.5,
+          333.5
+        ],
+        "red_coordinate": [
+          -89.18719500299466,
+          21.35312202534066
+        ],
+        "checked_coordinate": [
+          -89.18719134366394,
+          21.353122745232174
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "screenshot_origin_native_world_px": [
+          16928628.056,
+          29478369.248
+        ],
+        "registration_correlation": 0.999444,
+        "registration_checks": {
+          "west": 0.99936,
+          "east": 0.99946,
+          "land": 0.99996
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-2.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18719134366394%2C%22y%22%3A21.353122745232174%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18719134366394%2C%22y%22%3A21.353122745232174%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18720251%2C%22y%22%3A21.35318434%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r6",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-81",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.18624282,
+          21.35325234
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.18623529,
+          21.353222
+        ],
+        "comparison_origin": [
+          -89.18624282,
+          21.35325234
+        ],
+        "seaward_unit_east_north": [
+          -0.10743414,
+          0.9942122
+        ],
+        "lateral_shift_m": -0.42
+      },
+      "endpoint": [
+        -89.18623644894073,
+        21.35319710754904
+      ],
+      "source": {
+        "date": "2025-09-15",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG05",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": -6.151,
+      "combined_position_proxy_m": 11.36,
+      "method": "El cruce de comparación sigue el contacto visible del mar con la arena continua desde la marca hasta el eje fijo de 2011.",
+      "limitations": "El desplazamiento aparente conserva la influencia de marea, oleaje y registro de las imágenes.",
+      "previous_geometry": [
+        [
+          -89.18624254361724,
+          21.35328451810771
+        ],
+        [
+          -89.18625394215863,
+          21.353382760794513
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 9,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/09-SC-28-0-81.png",
+        "screenshot_sha256": "abe7c1187bd59a1e6be5268c376eb308ea4475429c151c1402e7ec0e0a940844",
+        "screenshot_size_px": [
+          477,
+          427
+        ],
+        "red_center_px": [
+          217.5,
+          203.5
+        ],
+        "red_coordinate": [
+          -89.18623627090864,
+          21.353197122559248
+        ],
+        "checked_coordinate": [
+          -89.18623644894073,
+          21.35319710754904
+        ],
+        "screenshot_to_native_scale": 2.25,
+        "screenshot_origin_native_world_px": [
+          16928815.665,
+          29478337.773
+        ],
+        "registration_correlation": 0.999453,
+        "registration_checks": {
+          "west": 0.99884,
+          "east": 0.99998,
+          "land": 0.99998
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-3.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-09-15"
+          ],
+          "detail": [
+            "2025-09-15"
+          ],
+          "red": [
+            "2025-09-15"
+          ],
+          "north": [
+            "2025-09-15"
+          ],
+          "south": [
+            "2025-09-15"
+          ],
+          "west": [
+            "2025-09-15"
+          ],
+          "east": [
+            "2025-09-15"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18623644894073%2C%22y%22%3A21.35319710754904%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18623644894073%2C%22y%22%3A21.35319710754904%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18624282%2C%22y%22%3A21.35325234%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r6",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-82",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.18529132,
+          21.35336622
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.18528377,
+          21.35334119
+        ],
+        "comparison_origin": [
+          -89.18529132,
+          21.35336622
+        ],
+        "seaward_unit_east_north": [
+          -0.14987987,
+          0.98870422
+        ],
+        "lateral_shift_m": -0.36
+      },
+      "endpoint": [
+        -89.18528098228167,
+        21.353302335819574
+      ],
+      "source": {
+        "date": "2025-09-15",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG05",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": -7.1542,
+      "combined_position_proxy_m": 11.36,
+      "method": "El cruce de comparación sigue el contacto visible del mar con la arena continua desde la marca hasta el eje fijo de 2011.",
+      "limitations": "El desplazamiento aparente conserva la influencia de marea, oleaje y registro de las imágenes.",
+      "previous_geometry": [
+        [
+          -89.18529388942848,
+          21.353403361754673
+        ],
+        [
+          -89.18528232436738,
+          21.353332308318606
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 10,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/10-SC-28-0-82.png",
+        "screenshot_sha256": "cc6b3b6e866f01c26ff742b19c105d60eba99722563dc3b844fe3e317899c60e",
+        "screenshot_size_px": [
+          876,
+          647
+        ],
+        "red_center_px": [
+          474.0,
+          334.2857142857143
+        ],
+        "red_coordinate": [
+          -89.18528318708708,
+          21.353301964037605
+        ],
+        "checked_coordinate": [
+          -89.18528098228167,
+          21.353302335819574
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "screenshot_origin_native_world_px": [
+          16928984.777,
+          29478333.058
+        ],
+        "registration_correlation": 0.999938,
+        "registration_checks": {
+          "west": 0.99995,
+          "east": 0.99993,
+          "land": 0.99994
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-3.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-09-15"
+          ],
+          "detail": [
+            "2025-09-15"
+          ],
+          "red": [
+            "2025-09-15"
+          ],
+          "north": [
+            "2025-09-15"
+          ],
+          "south": [
+            "2025-09-15"
+          ],
+          "west": [
+            "2025-09-15"
+          ],
+          "east": [
+            "2025-09-15"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18528098228167%2C%22y%22%3A21.353302335819574%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18528098228167%2C%22y%22%3A21.353302335819574%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18529132%2C%22y%22%3A21.35336622%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r6",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-89",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.17861954,
+          21.35387227
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.17861611,
+          21.35387664
+        ],
+        "comparison_origin": [
+          -89.17861954,
+          21.35387227
+        ],
+        "seaward_unit_east_north": [
+          -0.11383397,
+          0.99349979
+        ],
+        "lateral_shift_m": -0.41
+      },
+      "endpoint": [
+        -89.17861145097697,
+        21.353806134292412
+      ],
+      "source": {
+        "date": "2025-09-15",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG05",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": -7.3706,
+      "combined_position_proxy_m": 11.36,
+      "method": "El cruce de comparación sigue el contacto visible del mar con la arena continua desde la marca hasta el eje fijo de 2011.",
+      "limitations": "El desplazamiento aparente conserva la influencia de marea, oleaje y registro de las imágenes.",
+      "previous_geometry": [
+        [
+          -89.17861940389201,
+          21.353903414278935
+        ],
+        [
+          -89.17861281610796,
+          21.353849865716167
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 17,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/17-SC-28-0-89.png",
+        "screenshot_sha256": "4240159d289d7ed9f0b81f993ff23bb07e8577cd26b666339bbdef8bbd0d5a7f",
+        "screenshot_size_px": [
+          606,
+          540
+        ],
+        "red_center_px": [
+          381.5,
+          373.5
+        ],
+        "red_coordinate": [
+          -89.17861878814693,
+          21.35380524074836
+        ],
+        "checked_coordinate": [
+          -89.17861145097697,
+          21.353806134292412
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "screenshot_origin_native_world_px": [
+          16930247.667,
+          29478223.611
+        ],
+        "registration_correlation": 0.999968,
+        "registration_checks": {
+          "west": 0.99997,
+          "east": 0.99997,
+          "land": 0.99998
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-5.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-09-15"
+          ],
+          "detail": [
+            "2025-09-15"
+          ],
+          "red": [
+            "2025-09-15"
+          ],
+          "north": [
+            "2025-09-15"
+          ],
+          "south": [
+            "2025-09-15"
+          ],
+          "west": [
+            "2025-09-15"
+          ],
+          "east": [
+            "2025-09-15"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17861145097697%2C%22y%22%3A21.353806134292412%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17861145097697%2C%22y%22%3A21.353806134292412%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17861954%2C%22y%22%3A21.35387227%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r6",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-90",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.17771667,
+          21.35407825
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.17765914,
+          21.35394328
+        ],
+        "comparison_origin": [
+          -89.17771667,
+          21.35407825
+        ],
+        "seaward_unit_east_north": [
+          -0.03123335,
+          0.99951212
+        ],
+        "lateral_shift_m": -5.5
+      },
+      "endpoint": [
+        -89.17771068172523,
+        21.353898729258322
+      ],
+      "source": {
+        "date": "2025-09-15",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG05",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": -19.8865,
+      "combined_position_proxy_m": 11.36,
+      "method": "El cruce de comparación sigue el contacto visible del mar con la arena continua desde la marca hasta el eje fijo de 2011.",
+      "limitations": "El desplazamiento aparente conserva la influencia de marea, oleaje y registro de las imágenes.",
+      "previous_geometry": [
+        [
+          -89.17765522367849,
+          21.353826555941684
+        ],
+        [
+          -89.17765853748901,
+          21.35392532245862
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 18,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/18-SC-28-0-90.png",
+        "screenshot_sha256": "31832b9c681922f02476e9745442c464e173172f507c7909555affe7bee702fe",
+        "screenshot_size_px": [
+          740,
+          602
+        ],
+        "red_center_px": [
+          405.5,
+          432.5
+        ],
+        "red_coordinate": [
+          -89.17771667388578,
+          21.35389822405131
+        ],
+        "checked_coordinate": [
+          -89.17771068172523,
+          21.353898729258322
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "screenshot_origin_native_world_px": [
+          16930410.5,
+          29478191.889
+        ],
+        "registration_correlation": 0.999964,
+        "registration_checks": {
+          "west": 0.99996,
+          "east": 0.99996,
+          "land": 0.99997
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-5.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-09-15"
+          ],
+          "detail": [
+            "2025-09-15"
+          ],
+          "red": [
+            "2025-09-15"
+          ],
+          "north": [
+            "2025-09-15"
+          ],
+          "south": [
+            "2025-09-15"
+          ],
+          "west": [
+            "2025-09-15"
+          ],
+          "east": [
+            "2025-09-15"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17771068172523%2C%22y%22%3A21.353898729258322%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17771068172523%2C%22y%22%3A21.353898729258322%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17771667%2C%22y%22%3A21.35407825%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
         }
       }
     }
@@ -2827,6 +4452,792 @@
           "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1975950575715%2C%22y%22%3A21.351700036747285%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
           "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19762402544845%2C%22y%22%3A21.351700036747285%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
         }
+      }
+    },
+    {
+      "profile": "SC-28-0-83",
+      "release": 26334,
+      "reason": "La toma de septiembre de 2025 llega al cruce, donde la huella de 2023 empieza a solaparse a un metro. La guía muestra la marca en la unión del mosaico.",
+      "reference_fixed": [
+        -89.18432699,
+        21.3534567
+      ],
+      "axis": {
+        "original_origin": [
+          -89.1843276,
+          21.35340148
+        ],
+        "comparison_origin": [
+          -89.18432699,
+          21.3534567
+        ],
+        "seaward_unit_east_north": [
+          -0.0050168,
+          0.99998742
+        ],
+        "lateral_shift_m": 0.09
+      },
+      "previous_geometry": [
+        [
+          -89.18432813227282,
+          21.353500293404856
+        ],
+        [
+          -89.18432880971095,
+          21.353626055823764
+        ]
+      ],
+      "visual_guide": {
+        "endpoint": [
+          -89.18432647620395,
+          21.353360759099743
+        ]
+      },
+      "evidence": {
+        "screenshot_order": 11,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/11-SC-28-0-83.png",
+        "screenshot_sha256": "e5174c66eee4ca5ea052afd00d291efb779892c720ffabb48d71b9c90c77bfdd",
+        "screenshot_size_px": [
+          772,
+          632
+        ],
+        "red_center_px": [
+          398.5,
+          335.5
+        ],
+        "red_coordinate": [
+          -89.18433205931755,
+          21.35336070679733
+        ],
+        "checked_coordinate": [
+          -89.18432647620395,
+          21.353360759099743
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "screenshot_origin_native_world_px": [
+          16929178.858,
+          29478321.031
+        ],
+        "registration_correlation": 0.999726,
+        "registration_checks": {
+          "west": 0.99992,
+          "east": 0.9996,
+          "land": 0.99993
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-3.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-09-15"
+          ],
+          "detail": [
+            "2025-09-15"
+          ],
+          "red": [
+            "2025-09-15"
+          ],
+          "north": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "south": [
+            "2025-09-15"
+          ],
+          "west": [
+            "2025-09-15"
+          ],
+          "east": [
+            "2025-09-15"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18432647620395%2C%22y%22%3A21.353360759099743%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18432647620395%2C%22y%22%3A21.353360759099743%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18432699%2C%22y%22%3A21.3534567%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        },
+        "metadata_at_1_and_2_m": {
+          "north_1m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "south_1m": [
+            "2025-09-15"
+          ],
+          "west_1m": [
+            "2025-09-15"
+          ],
+          "east_1m": [
+            "2025-09-15"
+          ],
+          "north_2m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "south_2m": [
+            "2025-09-15"
+          ],
+          "west_2m": [
+            "2025-09-15"
+          ],
+          "east_2m": [
+            "2025-09-15"
+          ]
+        },
+        "mosaic_check_local_path": "work/sinanche-2025-tercera-tanda/edition-check.json",
+        "mosaic_panel_local_path": "work/sinanche-2025-tercera-tanda/edition-patches.png"
+      }
+    },
+    {
+      "profile": "SC-28-0-84",
+      "release": 26334,
+      "reason": "En la marca se superponen las huellas del 27 de septiembre de 2023 y del 15 de septiembre de 2025. La guía sigue el cruce marcado en el mosaico.",
+      "reference_fixed": [
+        -89.18338718,
+        21.35354132
+      ],
+      "axis": {
+        "original_origin": [
+          -89.18336665,
+          21.35342445
+        ],
+        "comparison_origin": [
+          -89.18338718,
+          21.35354132
+        ],
+        "seaward_unit_east_north": [
+          -0.09532855,
+          0.99544586
+        ],
+        "lateral_shift_m": -0.89
+      },
+      "previous_geometry": [
+        [
+          -89.18337492523584,
+          21.353504930158657
+        ],
+        [
+          -89.18338871729559,
+          21.35363906365819
+        ]
+      ],
+      "visual_guide": {
+        "endpoint": [
+          -89.18337119656351,
+          21.353384965694513
+        ]
+      },
+      "evidence": {
+        "screenshot_order": 12,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/12-SC-28-0-84.png",
+        "screenshot_sha256": "9bf261bb9238589eb0dec45c50e3c644ae24d7a8585405bb5840fcf2d0f90109",
+        "screenshot_size_px": [
+          592,
+          606
+        ],
+        "red_center_px": [
+          290.5,
+          341.5
+        ],
+        "red_coordinate": [
+          -89.18338328447658,
+          21.353383720064567
+        ],
+        "checked_coordinate": [
+          -89.18337119656351,
+          21.353384965694513
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "screenshot_origin_native_world_px": [
+          16929379.723,
+          29478315.091
+        ],
+        "registration_correlation": 0.999889,
+        "registration_checks": {
+          "west": 0.99993,
+          "east": 0.99983,
+          "land": 0.99988
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-3.png",
+        "metadata_dates": {
+          "axis": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "detail": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "red": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "north": [
+            "2023-09-27"
+          ],
+          "south": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "west": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "east": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18337119656351%2C%22y%22%3A21.353384965694513%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18337119656351%2C%22y%22%3A21.353384965694513%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18338718%2C%22y%22%3A21.35354132%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        },
+        "metadata_at_1_and_2_m": {
+          "north_1m": [
+            "2023-09-27"
+          ],
+          "south_1m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "west_1m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "east_1m": [
+            "2023-09-27"
+          ],
+          "north_2m": [
+            "2023-09-27"
+          ],
+          "south_2m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "west_2m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "east_2m": [
+            "2023-09-27"
+          ]
+        },
+        "mosaic_check_local_path": "work/sinanche-2025-tercera-tanda/edition-check.json",
+        "mosaic_panel_local_path": "work/sinanche-2025-tercera-tanda/edition-patches.png"
+      }
+    },
+    {
+      "profile": "SC-28-0-85",
+      "release": 26334,
+      "reason": "En la marca se superponen las huellas del 27 de septiembre de 2023 y del 15 de septiembre de 2025. La guía sigue el cruce marcado en el mosaico. Sigue pendiente fijar el cruce de 2011.",
+      "reference_fixed": null,
+      "axis": null,
+      "previous_geometry": [
+        [
+          -89.18245019647074,
+          21.353626819110758
+        ],
+        [
+          -89.18246626130761,
+          21.35376976853205
+        ]
+      ],
+      "visual_guide": {
+        "endpoint": [
+          -89.18245598047649,
+          21.353484483362564
+        ],
+        "seaward_unit_east_north": [
+          -0.10409769,
+          0.99456708
+        ]
+      },
+      "evidence": {
+        "screenshot_order": 13,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/13-SC-28-0-85.png",
+        "screenshot_sha256": "7845e9342719469911230d2f0597a41499c5dab99ee216e5c93036be72fbc809",
+        "screenshot_size_px": [
+          565,
+          582
+        ],
+        "red_center_px": [
+          207.5,
+          397.5
+        ],
+        "red_coordinate": [
+          -89.18245598047649,
+          21.353484483362564
+        ],
+        "checked_coordinate": [
+          -89.18245598047649,
+          21.353484483362564
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "screenshot_origin_native_world_px": [
+          16929571.029,
+          29478282.478
+        ],
+        "registration_correlation": 0.999895,
+        "registration_checks": {
+          "west": 0.99993,
+          "east": 0.99986,
+          "land": 0.99991
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-4.png",
+        "metadata_dates": {
+          "axis": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "detail": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "red": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "north": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "south": [
+            "2025-09-15"
+          ],
+          "west": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "east": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18245598047649%2C%22y%22%3A21.353484483362564%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18245598047649%2C%22y%22%3A21.353484483362564%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        },
+        "metadata_at_1_and_2_m": {
+          "north_1m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "south_1m": [
+            "2025-09-15"
+          ],
+          "west_1m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "east_1m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "north_2m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "south_2m": [
+            "2025-09-15"
+          ],
+          "west_2m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "east_2m": [
+            "2023-09-27",
+            "2025-09-15"
+          ]
+        },
+        "mosaic_check_local_path": "work/sinanche-2025-tercera-tanda/edition-check.json",
+        "mosaic_panel_local_path": "work/sinanche-2025-tercera-tanda/edition-patches.png"
+      }
+    },
+    {
+      "profile": "SC-28-0-86",
+      "release": 26334,
+      "reason": "La marca cae en la toma del 27 de septiembre de 2023, junto a la huella de 2025. Sigue pendiente fijar el cruce de 2011.",
+      "reference_fixed": null,
+      "axis": null,
+      "previous_geometry": [
+        [
+          -89.18148888679815,
+          21.35370833516982
+        ],
+        [
+          -89.18149651363576,
+          21.353824899808572
+        ]
+      ],
+      "visual_guide": {
+        "endpoint": [
+          -89.18148983550931,
+          21.353580817098777
+        ],
+        "seaward_unit_east_north": [
+          -0.0608255,
+          0.99814841
+        ]
+      },
+      "evidence": {
+        "screenshot_order": 14,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/14-SC-28-0-86.png",
+        "screenshot_sha256": "e656265eeb6261bf7550bb137c57baefae6ccb8a951e3ed30efdfe9f3870a872",
+        "screenshot_size_px": [
+          565,
+          567
+        ],
+        "red_center_px": [
+          316.5,
+          381.5
+        ],
+        "red_coordinate": [
+          -89.18148983550931,
+          21.353580817098777
+        ],
+        "checked_coordinate": [
+          -89.18148983550931,
+          21.353580817098777
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "screenshot_origin_native_world_px": [
+          16929726.909,
+          29478266.752
+        ],
+        "registration_correlation": 0.999647,
+        "registration_checks": {
+          "west": 0.99932,
+          "east": 0.99995,
+          "land": 0.99987
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-4.png",
+        "metadata_dates": {
+          "axis": [
+            "2023-09-27"
+          ],
+          "detail": [
+            "2023-09-27"
+          ],
+          "red": [
+            "2023-09-27"
+          ],
+          "north": [
+            "2023-09-27"
+          ],
+          "south": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "west": [
+            "2023-09-27"
+          ],
+          "east": [
+            "2023-09-27"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18148983550931%2C%22y%22%3A21.353580817098777%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18148983550931%2C%22y%22%3A21.353580817098777%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        },
+        "metadata_at_1_and_2_m": {
+          "north_1m": [
+            "2023-09-27"
+          ],
+          "south_1m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "west_1m": [
+            "2023-09-27"
+          ],
+          "east_1m": [
+            "2023-09-27"
+          ],
+          "north_2m": [
+            "2023-09-27"
+          ],
+          "south_2m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "west_2m": [
+            "2023-09-27"
+          ],
+          "east_2m": [
+            "2023-09-27"
+          ]
+        },
+        "mosaic_check_local_path": "work/sinanche-2025-tercera-tanda/edition-check.json",
+        "mosaic_panel_local_path": "work/sinanche-2025-tercera-tanda/edition-patches.png"
+      }
+    },
+    {
+      "profile": "SC-28-0-87",
+      "release": 26334,
+      "reason": "La marca cae en la toma del 27 de septiembre de 2023, junto a la huella de 2025. Sigue pendiente fijar el cruce de 2011.",
+      "reference_fixed": null,
+      "axis": null,
+      "previous_geometry": [
+        [
+          -89.18053003883524,
+          21.353761830084807
+        ],
+        [
+          -89.18054173692923,
+          21.35392315917143
+        ]
+      ],
+      "visual_guide": {
+        "endpoint": [
+          -89.18052582653107,
+          21.353620244494245
+        ],
+        "seaward_unit_east_north": [
+          -0.06737938,
+          0.99772743
+        ]
+      },
+      "evidence": {
+        "screenshot_order": 15,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/15-SC-28-0-87.png",
+        "screenshot_sha256": "b12bd2a3fcacb2be32619b42a0671e9adb3b2261a1e434c6f69c6a05b371c537",
+        "screenshot_size_px": [
+          536,
+          462
+        ],
+        "red_center_px": [
+          290.5,
+          381.5
+        ],
+        "red_coordinate": [
+          -89.18052582653107,
+          21.353620244494245
+        ],
+        "checked_coordinate": [
+          -89.18052582653107,
+          21.353620244494245
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "screenshot_origin_native_world_px": [
+          16929912.391,
+          29478258.861
+        ],
+        "registration_correlation": 0.999907,
+        "registration_checks": {
+          "west": 0.99991,
+          "east": 0.9999,
+          "land": 0.99982
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-4.png",
+        "metadata_dates": {
+          "axis": [
+            "2023-09-27"
+          ],
+          "detail": [
+            "2023-09-27"
+          ],
+          "red": [
+            "2023-09-27"
+          ],
+          "north": [
+            "2023-09-27"
+          ],
+          "south": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "west": [
+            "2023-09-27"
+          ],
+          "east": [
+            "2023-09-27"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18052582653107%2C%22y%22%3A21.353620244494245%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.18052582653107%2C%22y%22%3A21.353620244494245%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        },
+        "metadata_at_1_and_2_m": {
+          "north_1m": [
+            "2023-09-27"
+          ],
+          "south_1m": [
+            "2023-09-27"
+          ],
+          "west_1m": [
+            "2023-09-27"
+          ],
+          "east_1m": [
+            "2023-09-27"
+          ],
+          "north_2m": [
+            "2023-09-27"
+          ],
+          "south_2m": [
+            "2023-09-27"
+          ],
+          "west_2m": [
+            "2023-09-27"
+          ],
+          "east_2m": [
+            "2023-09-27"
+          ]
+        },
+        "mosaic_check_local_path": "work/sinanche-2025-tercera-tanda/edition-check.json",
+        "mosaic_panel_local_path": "work/sinanche-2025-tercera-tanda/edition-patches.png"
+      }
+    },
+    {
+      "profile": "SC-28-0-88",
+      "release": 26334,
+      "reason": "En la marca se superponen las huellas del 27 de septiembre de 2023 y del 15 de septiembre de 2025. La guía sigue el cruce marcado en el mosaico. Sigue pendiente fijar el cruce de 2011.",
+      "reference_fixed": null,
+      "axis": null,
+      "previous_geometry": [
+        [
+          -89.17957499949047,
+          21.353803636872964
+        ],
+        [
+          -89.17959917643326,
+          21.353963758008714
+        ]
+      ],
+      "visual_guide": {
+        "endpoint": [
+          -89.17957112150549,
+          21.353710868600295
+        ],
+        "seaward_unit_east_north": [
+          -0.13925569,
+          0.99025646
+        ]
+      },
+      "evidence": {
+        "screenshot_order": 16,
+        "screenshot_local_path": "work/sinanche-2025-tercera-tanda/16-SC-28-0-88.png",
+        "screenshot_sha256": "9a3a886fd58a0f630c03ca536462a5d13ee1be0d83655b02fbdd78ce8ce97f35",
+        "screenshot_size_px": [
+          660,
+          567
+        ],
+        "red_center_px": [
+          302.5,
+          328.5
+        ],
+        "red_coordinate": [
+          -89.17957112150549,
+          21.353710868600295
+        ],
+        "checked_coordinate": [
+          -89.17957112150549,
+          21.353710868600295
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "screenshot_origin_native_world_px": [
+          16930087.695,
+          29478252.5
+        ],
+        "registration_correlation": 0.999535,
+        "registration_checks": {
+          "west": 0.9988,
+          "east": 0.99996,
+          "land": 0.99997
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-tercera-tanda/axis-panel-4.png",
+        "metadata_dates": {
+          "axis": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "detail": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "red": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "north": [
+            "2023-09-27"
+          ],
+          "south": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "west": [
+            "2023-09-27"
+          ],
+          "east": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "alternate": [
+            "2023-09-27"
+          ]
+        },
+        "point_metadata_urls": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17957112150549%2C%22y%22%3A21.353710868600295%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.17957112150549%2C%22y%22%3A21.353710868600295%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        },
+        "metadata_at_1_and_2_m": {
+          "north_1m": [
+            "2023-09-27"
+          ],
+          "south_1m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "west_1m": [
+            "2023-09-27"
+          ],
+          "east_1m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "north_2m": [
+            "2023-09-27"
+          ],
+          "south_2m": [
+            "2023-09-27",
+            "2025-09-15"
+          ],
+          "west_2m": [
+            "2023-09-27"
+          ],
+          "east_2m": [
+            "2023-09-27",
+            "2025-09-15"
+          ]
+        },
+        "mosaic_check_local_path": "work/sinanche-2025-tercera-tanda/edition-check.json",
+        "mosaic_panel_local_path": "work/sinanche-2025-tercera-tanda/edition-patches.png"
       }
     }
   ],
