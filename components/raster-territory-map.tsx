@@ -171,11 +171,11 @@ function useEvidencePaths(
   }, [kind, data, visible, loaded, map, api, latest, selection]);
 }
 
-// Draw the bar on the vertical through its reference. This is presentation
-// geometry; the source positions used by the calculation stay in the layer.
+// Keep the endpoints for bars placed from marks. Older bars are drawn on the
+// vertical through their reference without changing their source geometry.
 function displayCoastalBar(feature: CoastalAnalysisData['features'][number]){
   if(feature.geometry.type!=='LineString'||feature.geometry.coordinates.length!==2)return feature;
-  if(feature.properties.marked_shoreline_comparison===true)return feature;
+  if(feature.properties.marked_shoreline_comparison===true||feature.properties.visual_guide===true)return feature;
   const [start,end]=feature.geometry.coordinates;
   const shorelineLatitude=feature.properties.display_shoreline_latitude;
   const displayLatitude=typeof shorelineLatitude==='number'&&Number.isFinite(shorelineLatitude)?shorelineLatitude:end[1];

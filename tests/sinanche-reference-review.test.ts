@@ -13,20 +13,20 @@ const comparison = read(directory + 'comparison-2025-20261201.json');
 const alignment = createCoastalImageAlignment(read(directory + 'scenario.json'), read(directory + 'photos.json'),
   read('shorelines/photo-alignment/revised-source-review.json'));
 const { apply, fixedReference } = municipalReferenceReview(reference, '/reference.json', comparison, '/comparison.json');
+const original = alignment.read(2025, 26334, 18);
+const recent = apply(original);
+const history = apply(alignment.read(2011, 11019, 18));
+const otherEdition = apply(alignment.read(2025, 22252, 18));
+const profile = (frame: typeof original, id: string) => {
+  const feature = frame.layer.features.find(candidate => candidate.id === id);
+  assert.ok(feature);
+  assert.equal(feature.geometry.type, 'LineString');
+  return { properties: feature.properties, coordinates: feature.geometry.coordinates };
+};
 
 test('Sinanché marks at an incompatible capture stay pending with no measured bar', () => {
-  const original = alignment.read(2025, 26334, 18);
-  const recent = apply(original);
-  const history = apply(alignment.read(2011, 11019, 18));
-  const otherEdition = apply(alignment.read(2025, 22252, 18));
-  const profile = (frame: typeof original, id: string) => {
-    const feature = frame.layer.features.find(candidate => candidate.id === id);
-    assert.ok(feature);
-    assert.equal(feature.geometry.type, 'LineString');
-    return { properties: feature.properties, coordinates: feature.geometry.coordinates };
-  };
   assert.notEqual(profile(original, 'SC-28-0-42').properties.delta_m, null);
-  assert.equal(comparison.pending_profiles.length, 11);
+  assert.equal(comparison.pending_profiles.length, 17);
 
   for (const pending of comparison.pending_profiles) {
     const { profile: id, reason } = pending;
@@ -35,7 +35,8 @@ test('Sinanché marks at an incompatible capture stay pending with no measured b
     assert.deepEqual(coordinates, [profile(history, id).coordinates[0], pending.visual_guide.endpoint], id);
     assert.notDeepEqual(coordinates[0], coordinates[1], id);
     assert.equal(properties.visual_guide, true, id);
-    assert.equal(properties.visual_guide_direction, 'toward-land', id);
+    const direction = ['SC-28-0-57', 'SC-28-0-63'].includes(id) ? 'toward-water' : 'toward-land';
+    assert.equal(properties.visual_guide_direction, direction, id);
     const alternative = profile(otherEdition, id);
     assert.deepEqual(alternative.coordinates[0], alternative.coordinates[1], id);
     assert.equal(alternative.properties.visual_guide, undefined, id);
@@ -52,5 +53,25 @@ test('Sinanché marks at an incompatible capture stay pending with no measured b
       assert.deepEqual(profile(history, id).coordinates, [fixed, fixed], id);
     }
   }
-  assert.deepEqual(profile(recent, 'SC-28-0-63'), profile(original, 'SC-28-0-63'));
+  assert.deepEqual(profile(recent, 'SC-28-0-85'), profile(original, 'SC-28-0-85'));
+});
+
+test('confirmed Sinanché comparisons use their own July capture and fixed 2011 axis', () => {
+  const profileIds = [59, 60, 61, 62, 65, 66, 67].map(id => 'SC-28-0-' + id);
+  assert.deepEqual(comparison.profiles.map((row: { profile: string }) => row.profile), profileIds);
+
+  for (const row of comparison.profiles) {
+    const id = row.profile;
+    const fixed = fixedReference(id);
+    const { properties, coordinates } = profile(recent, id);
+    assert.deepEqual(coordinates, [fixed, row.endpoint], id);
+    assert.deepEqual(profile(history, id).coordinates, [fixed, fixed], id);
+    assert.equal(properties.date_before, '2011-08-01', id);
+    assert.equal(properties.date_after, '2025-07-21', id);
+    assert.equal(properties.marked_shoreline_comparison, true, id);
+    assert.equal(Number(properties.delta_m).toFixed(4), row.apparent_change_m.toFixed(4), id);
+    assert.equal(coastalApparentDirection(properties), row.apparent_change_m < 0 ? 'toward-land' : 'toward-water', id);
+    assert.equal(properties.direction_unresolved, [60, 61, 62].map(n => 'SC-28-0-' + n).includes(id), id);
+    assert.equal(profile(otherEdition, id).properties.delta_m, null, id);
+  }
 });

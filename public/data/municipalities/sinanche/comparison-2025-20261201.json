@@ -1,5 +1,5 @@
 {
-  "version": "sinanche-2025-20261202-r4",
+  "version": "sinanche-2025-20261202-r5",
   "municipality": "Sinanché",
   "municipality_slug": "sinanche",
   "year": 2025,
@@ -11,7 +11,1007 @@
   ],
   "method": "Las marcas rojas se ubicaron sobre la edición 26334 con las teselas nativas y rasgos del terreno a ambos lados de cada perfil. Se cotejaron las fechas de adquisición de Esri en la marca, sobre el eje cuando hay base fija y a tres metros del cruce. La búsqueda de otras ediciones cubrió las 22 publicaciones de Wayback de 2025 y 2026 presentes en el catálogo del proyecto, en los niveles de metadatos 5 y 6.",
   "show_unreviewed_guides": false,
-  "profiles": [],
+  "segunda_tanda": {
+    "source_release": 26334,
+    "screenshot_count": 15,
+    "coverage_note": "Se volvieron a consultar las 22 ediciones en el nuevo tramo occidental. Ninguna de sus huellas de 2025 cubre los seis cruces marcados del 15 de junio de 2022. Se comprobó la toma del 21 de julio de 2025 en nueve cruces."
+  },
+  "profiles": [
+    {
+      "version": "sinanche-2025-20261202-r5",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-59",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.20705467,
+          21.35009139
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.20704292,
+          21.35002958
+        ],
+        "comparison_origin": [
+          -89.20705467,
+          21.35009139
+        ],
+        "seaward_unit_east_north": [
+          -0.12474073,
+          0.99218937
+        ],
+        "lateral_shift_m": -0.36
+      },
+      "endpoint": [
+        -89.20704064063092,
+        21.349986850649284
+      ],
+      "source": {
+        "date": "2025-07-21",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG01",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": -11.6659,
+      "combined_position_proxy_m": 11.36,
+      "method": "Se siguió el borde visible entre el mar y la arena continua desde la marca hasta el eje de la referencia de 2011.",
+      "limitations": "El indicador combina las exactitudes declaradas. La medición describe el desplazamiento aparente entre fotos y conserva la influencia de marea, oleaje y registro.",
+      "previous_geometry": [
+        [
+          -89.20704051373697,
+          21.3500117540214
+        ],
+        [
+          -89.20704171686847,
+          21.350020667010977
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 7,
+        "screenshot_local_path": "work/sinanche-2025-segunda-tanda/07-SC-28-0-59.png",
+        "screenshot_sha256": "c6e10736063b0f18842c04d78a62d1faa36d46615d98a4f62cc30b33a3a2e8d8",
+        "screenshot_size_px": [
+          867,
+          786
+        ],
+        "red_center_px": [
+          498.5,
+          507.5
+        ],
+        "red_coordinate": [
+          -89.20705066557063,
+          21.349985348001756
+        ],
+        "checked_coordinate": [
+          -89.20704064063092,
+          21.349986850649284
+        ],
+        "mark_to_axis_crossing_m": 1.053,
+        "screenshot_origin_native_world_px": [
+          16924921.581,
+          29478958.391
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999666,
+        "registration_checks": {
+          "west": 0.99893,
+          "east": 0.99995,
+          "land": 0.99997
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-segunda-tanda/axis-panel-2.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "metadata_queries": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20704064063092%2C%22y%22%3A21.349986850649284%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20704064063092%2C%22y%22%3A21.349986850649284%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "red": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20705066557063%2C%22y%22%3A21.349985348001756%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20704064063092%2C%22y%22%3A21.350013830260195%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20704064063092%2C%22y%22%3A21.349959871038372%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "west": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20706960816928%2C%22y%22%3A21.349986850649284%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20701167309257%2C%22y%22%3A21.349986850649284%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20704064063092%2C%22y%22%3A21.349986850649284%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20705467%2C%22y%22%3A21.35009139%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r5",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-60",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.20610785,
+          21.3502249
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.20609408,
+          21.35015966
+        ],
+        "comparison_origin": [
+          -89.20610785,
+          21.3502249
+        ],
+        "seaward_unit_east_north": [
+          -0.1438602,
+          0.98959802
+        ],
+        "lateral_shift_m": -0.37
+      },
+      "endpoint": [
+        -89.20609402603922,
+        21.350135814787606
+      ],
+      "source": {
+        "date": "2025-07-21",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG01",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": -9.9673,
+      "combined_position_proxy_m": 11.36,
+      "method": "Se siguió el borde visible entre el mar y la arena continua desde la marca hasta el eje de la referencia de 2011.",
+      "limitations": "El indicador combina las exactitudes declaradas. La medición describe el desplazamiento aparente entre fotos y conserva la influencia de marea, oleaje y registro.",
+      "previous_geometry": [
+        [
+          -89.20609408,
+          21.350159659999996
+        ],
+        [
+          -89.20608852983543,
+          21.35012410115462
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 8,
+        "screenshot_local_path": "work/sinanche-2025-segunda-tanda/08-SC-28-0-60.png",
+        "screenshot_sha256": "5ea68a71b828995bd96dcdd08142eada109588c4038efa919105f07443d00132",
+        "screenshot_size_px": [
+          935,
+          792
+        ],
+        "red_center_px": [
+          576.7142857142857,
+          491.0
+        ],
+        "red_coordinate": [
+          -89.20609955904607,
+          21.350134829938312
+        ],
+        "checked_coordinate": [
+          -89.20609402603922,
+          21.350135814787606
+        ],
+        "mark_to_axis_crossing_m": 0.584,
+        "screenshot_origin_native_world_px": [
+          16925081.499,
+          29478932.139
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999471,
+        "registration_checks": {
+          "west": 0.99944,
+          "east": 0.99949,
+          "land": 0.99995
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-segunda-tanda/axis-panel-2.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "metadata_queries": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20609402603922%2C%22y%22%3A21.350135814787606%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20609402603922%2C%22y%22%3A21.350135814787606%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "red": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20609955904607%2C%22y%22%3A21.350134829938312%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20609402603922%2C%22y%22%3A21.350162794398518%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20609402603922%2C%22y%22%3A21.350108835176695%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "west": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20612299360702%2C%22y%22%3A21.350135814787606%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20606505847142%2C%22y%22%3A21.350135814787606%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20609402603922%2C%22y%22%3A21.350135814787606%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20610785%2C%22y%22%3A21.3502249%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r5",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-61",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.20514112,
+          21.35027583
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.20514332,
+          21.35029179
+        ],
+        "comparison_origin": [
+          -89.20514112,
+          21.35027583
+        ],
+        "seaward_unit_east_north": [
+          -0.15792606,
+          0.98745094
+        ],
+        "lateral_shift_m": -0.05
+      },
+      "endpoint": [
+        -89.20513768214008,
+        21.35025569253866
+      ],
+      "source": {
+        "date": "2025-07-21",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG01",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": -2.258,
+      "combined_position_proxy_m": 11.36,
+      "method": "Se siguió el borde visible entre el mar y la arena continua desde la marca hasta el eje de la referencia de 2011.",
+      "limitations": "El indicador combina las exactitudes declaradas. La medición describe el desplazamiento aparente entre fotos y conserva la influencia de marea, oleaje y registro.",
+      "previous_geometry": [
+        [
+          -89.20513418074802,
+          21.35023856745404
+        ],
+        [
+          -89.205138750374,
+          21.350265178729433
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 9,
+        "screenshot_local_path": "work/sinanche-2025-segunda-tanda/09-SC-28-0-61.png",
+        "screenshot_sha256": "45424ef7d9b98624a3427635777d12ee614462339fd22d0290eab07e3b89ce9b",
+        "screenshot_size_px": [
+          907,
+          721
+        ],
+        "red_center_px": [
+          616.0,
+          469.2857142857143
+        ],
+        "red_coordinate": [
+          -89.2051382544423,
+          21.35025555850303
+        ],
+        "checked_coordinate": [
+          -89.20513768214008,
+          21.35025569253866
+        ],
+        "mark_to_axis_crossing_m": 0.061,
+        "screenshot_origin_native_world_px": [
+          16925251.969,
+          29478912.8
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999087,
+        "registration_checks": {
+          "west": 0.99924,
+          "east": 0.9989,
+          "land": 0.99993
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-segunda-tanda/axis-panel-3.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "metadata_queries": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20513768214008%2C%22y%22%3A21.35025569253866%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20513768214008%2C%22y%22%3A21.35025569253866%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "red": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2051382544423%2C%22y%22%3A21.35025555850303%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20513768214008%2C%22y%22%3A21.35028267214957%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20513768214008%2C%22y%22%3A21.35022871292775%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "west": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20516664973157%2C%22y%22%3A21.35025569253866%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20510871454859%2C%22y%22%3A21.35025569253866%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20513768214008%2C%22y%22%3A21.35025569253866%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20514112%2C%22y%22%3A21.35027583%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r5",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-62",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.20419619,
+          21.35041601
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.2041935,
+          21.35042982
+        ],
+        "comparison_origin": [
+          -89.20419619,
+          21.35041601
+        ],
+        "seaward_unit_east_north": [
+          -0.14530999,
+          0.98938618
+        ],
+        "lateral_shift_m": -0.5
+      },
+      "endpoint": [
+        -89.20419389495085,
+        21.350401370819885
+      ],
+      "source": {
+        "date": "2025-07-21",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG01",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": -1.6383,
+      "combined_position_proxy_m": 11.36,
+      "method": "Se siguió el borde visible entre el mar y la arena continua desde la marca hasta el eje de la referencia de 2011.",
+      "limitations": "El indicador combina las exactitudes declaradas. La medición describe el desplazamiento aparente entre fotos y conserva la influencia de marea, oleaje y registro.",
+      "previous_geometry": [
+        [
+          -89.20418509083771,
+          21.35037649314665
+        ],
+        [
+          -89.20419069694591,
+          21.350412044384377
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 10,
+        "screenshot_local_path": "work/sinanche-2025-segunda-tanda/10-SC-28-0-62.png",
+        "screenshot_sha256": "05b7f07ca81d4a5aa8e4b1e28c622d775577f5aaf80193a7436a61807b22aabe",
+        "screenshot_size_px": [
+          970,
+          826
+        ],
+        "red_center_px": [
+          514.5,
+          434.5
+        ],
+        "red_coordinate": [
+          -89.20419707423483,
+          21.350400894275122
+        ],
+        "checked_coordinate": [
+          -89.20419389495085,
+          21.350401370819885
+        ],
+        "mark_to_axis_crossing_m": 0.334,
+        "screenshot_origin_native_world_px": [
+          16925449.973,
+          29478891.442
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999552,
+        "registration_checks": {
+          "west": 0.99918,
+          "east": 0.99997,
+          "land": 0.99997
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-segunda-tanda/axis-panel-3.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2019-11-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "metadata_queries": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20419389495085%2C%22y%22%3A21.350401370819885%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20419389495085%2C%22y%22%3A21.350401370819885%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "red": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20419707423483%2C%22y%22%3A21.350400894275122%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20419389495085%2C%22y%22%3A21.350428350430796%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20419389495085%2C%22y%22%3A21.350374391208973%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "west": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20422286257113%2C%22y%22%3A21.350401370819885%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20416492733057%2C%22y%22%3A21.350401370819885%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20419389495085%2C%22y%22%3A21.350401370819885%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20419619%2C%22y%22%3A21.35041601%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r5",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-65",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.20133524,
+          21.35078865
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.20136858,
+          21.35093906
+        ],
+        "comparison_origin": [
+          -89.20133524,
+          21.35078865
+        ],
+        "seaward_unit_east_north": [
+          -0.29362583,
+          0.95592043
+        ],
+        "lateral_shift_m": -1.58
+      },
+      "endpoint": [
+        -89.2013744154046,
+        21.350908129736364
+      ],
+      "source": {
+        "date": "2025-07-21",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG01",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": 13.839,
+      "combined_position_proxy_m": 11.36,
+      "method": "Se siguió el borde visible entre el mar y la arena continua desde la marca hasta el eje de la referencia de 2011.",
+      "limitations": "El indicador combina las exactitudes declaradas. La medición describe el desplazamiento aparente entre fotos y conserva la influencia de marea, oleaje y registro.",
+      "previous_geometry": [
+        [
+          -89.20133742738831,
+          21.35084460099697
+        ],
+        [
+          -89.20137424411122,
+          21.35095623435765
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 12,
+        "screenshot_local_path": "work/sinanche-2025-segunda-tanda/12-SC-28-0-65.png",
+        "screenshot_sha256": "7cf9ad718654410820f85ac9dcaa042f4c86300dd22496d5027b2bde5e9a978a",
+        "screenshot_size_px": [
+          951,
+          805
+        ],
+        "red_center_px": [
+          394.6,
+          359.8
+        ],
+        "red_coordinate": [
+          -89.20138841395435,
+          21.35090340868392
+        ],
+        "checked_coordinate": [
+          -89.2013744154046,
+          21.350908129736364
+        ],
+        "mark_to_axis_crossing_m": 1.543,
+        "screenshot_origin_native_world_px": [
+          16926000.19,
+          29478807.463
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999603,
+        "registration_checks": {
+          "west": 0.99979,
+          "east": 0.99934,
+          "land": 0.99921
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-segunda-tanda/axis-panel-3.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2019-11-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "metadata_queries": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2013744154046%2C%22y%22%3A21.350908129736364%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2013744154046%2C%22y%22%3A21.350908129736364%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "red": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20138841395435%2C%22y%22%3A21.35090340868392%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2013744154046%2C%22y%22%3A21.350935109347276%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2013744154046%2C%22y%22%3A21.350881150125453%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "west": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20140338312504%2C%22y%22%3A21.350908129736364%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20134544768416%2C%22y%22%3A21.350908129736364%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2013744154046%2C%22y%22%3A21.350908129736364%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20133524%2C%22y%22%3A21.35078865%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r5",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-66",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.2004168,
+          21.3509585
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.20045338,
+          21.35120816
+        ],
+        "comparison_origin": [
+          -89.2004168,
+          21.3509585
+        ],
+        "seaward_unit_east_north": [
+          -0.24937472,
+          0.96840707
+        ],
+        "lateral_shift_m": -3.22
+      },
+      "endpoint": [
+        -89.20048866024254,
+        21.351219924914567
+      ],
+      "source": {
+        "date": "2025-07-21",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG01",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": 29.8897,
+      "combined_position_proxy_m": 11.36,
+      "method": "Se siguió el borde visible entre el mar y la arena continua desde la marca hasta el eje de la referencia de 2011.",
+      "limitations": "El indicador combina las exactitudes declaradas. La medición describe el desplazamiento aparente entre fotos y conserva la influencia de marea, oleaje y registro.",
+      "previous_geometry": [
+        [
+          -89.20041730120693,
+          21.351077669711074
+        ],
+        [
+          -89.20046540626433,
+          21.351251656737155
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 13,
+        "screenshot_local_path": "work/sinanche-2025-segunda-tanda/13-SC-28-0-66.png",
+        "screenshot_sha256": "bed5820ec4e6cbbd0f6ac7632b076d35ba4350a0eb7f745721712cae434191f7",
+        "screenshot_size_px": [
+          942,
+          721
+        ],
+        "red_center_px": [
+          472.1666666666667,
+          303.8333333333333
+        ],
+        "red_coordinate": [
+          -89.20047680834456,
+          21.351225032298505
+        ],
+        "checked_coordinate": [
+          -89.20048866024254,
+          21.351219924914567
+        ],
+        "mark_to_axis_crossing_m": 1.353,
+        "screenshot_origin_native_world_px": [
+          16926152.888,
+          29478755.527
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999937,
+        "registration_checks": {
+          "west": 0.99994,
+          "east": 0.99992,
+          "land": 0.99992
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-segunda-tanda/axis-panel-4.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2019-11-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "metadata_queries": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20048866024254%2C%22y%22%3A21.351219924914567%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20048866024254%2C%22y%22%3A21.351219924914567%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "red": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20047680834456%2C%22y%22%3A21.351225032298505%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20048866024254%2C%22y%22%3A21.35124690452548%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20048866024254%2C%22y%22%3A21.351192945303655%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "west": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2005176280246%2C%22y%22%3A21.351219924914567%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20045969246048%2C%22y%22%3A21.351219924914567%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20048866024254%2C%22y%22%3A21.351219924914567%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2004168%2C%22y%22%3A21.3509585%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "version": "sinanche-2025-20261202-r5",
+      "municipality": "Sinanché",
+      "municipality_slug": "sinanche",
+      "profile": "SC-28-0-67",
+      "year": 2025,
+      "coordinate_reference_system": "EPSG:4326",
+      "coordinate_order": [
+        "longitude",
+        "latitude"
+      ],
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "sinanche-2011-20261201-r5",
+        "coordinate": [
+          -89.19947524,
+          21.35119307
+        ],
+        "path": "/data/municipalities/sinanche/reference-2011-20261201.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.19951429,
+          21.35139716
+        ],
+        "comparison_origin": [
+          -89.19947524,
+          21.35119307
+        ],
+        "seaward_unit_east_north": [
+          -0.18301218,
+          0.98311065
+        ],
+        "lateral_shift_m": -0.15
+      },
+      "endpoint": [
+        -89.19950828343812,
+        21.351359357537564
+      ],
+      "source": {
+        "date": "2025-07-21",
+        "release": 26334,
+        "provider": "Vantor",
+        "source": "LG01",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "native_tile_zoom": 18,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+      },
+      "apparent_change_m": 18.7279,
+      "combined_position_proxy_m": 11.36,
+      "method": "Se siguió el borde visible entre el mar y la arena continua desde la marca hasta el eje de la referencia de 2011.",
+      "limitations": "El indicador combina las exactitudes declaradas. La medición describe el desplazamiento aparente entre fotos y conserva la influencia de marea, oleaje y registro.",
+      "previous_geometry": [
+        [
+          -89.19948428194881,
+          21.351247025558216
+        ],
+        [
+          -89.19951605809888,
+          21.351406006039156
+        ]
+      ],
+      "evidence": {
+        "screenshot_order": 14,
+        "screenshot_local_path": "work/sinanche-2025-segunda-tanda/14-SC-28-0-67.png",
+        "screenshot_sha256": "6293ac63a7499cd70d2165d3f08d17abefa7d5c5449f60decb912d157bda2c95",
+        "screenshot_size_px": [
+          932,
+          687
+        ],
+        "red_center_px": [
+          449.4,
+          373.8
+        ],
+        "red_coordinate": [
+          -89.1995131627603,
+          21.351358580466954
+        ],
+        "checked_coordinate": [
+          -89.19950828343812,
+          21.351359357537564
+        ],
+        "mark_to_axis_crossing_m": 0.513,
+        "screenshot_origin_native_world_px": [
+          16926337.584,
+          29478713.249
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999736,
+        "registration_checks": {
+          "west": 0.99974,
+          "east": 0.99973,
+          "land": 0.99941
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-segunda-tanda/axis-panel-4.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2019-11-27"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "metadata_queries": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19950828343812%2C%22y%22%3A21.351359357537564%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19950828343812%2C%22y%22%3A21.351359357537564%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "red": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1995131627603%2C%22y%22%3A21.351358580466954%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19950828343812%2C%22y%22%3A21.351386337148476%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19950828343812%2C%22y%22%3A21.351332377926653%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "west": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19953725124773%2C%22y%22%3A21.351359357537564%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19947931562851%2C%22y%22%3A21.351359357537564%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19950828343812%2C%22y%22%3A21.351359357537564%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19947524%2C%22y%22%3A21.35119307%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    }
+  ],
   "pending_profiles": [
     {
       "profile": "SC-28-0-42",
@@ -375,12 +1375,94 @@
     {
       "profile": "SC-28-0-46",
       "release": 26334,
-      "reason": "La guía punteada va del punto provisional de 2011 a la marca en la foto del 15 de junio de 2022. Queda pendiente revisar la referencia de 2011 y contar con una toma de 2025 que cubra el cruce.",
+      "reason": "La guía punteada une el punto provisional de 2011 con la marca en la toma del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce. Sigue pendiente revisar la referencia de 2011.",
       "reference_fixed": null,
       "axis": null,
       "visual_guide": {
-        "seaward_unit_east_north": [-0.09084068, 0.99586544],
-        "endpoint": [-89.21940237293931, 21.348550026275195]
+        "endpoint": [
+          -89.21940700175308,
+          21.3485436436642
+        ],
+        "capture_date": "2022-06-15",
+        "seaward_unit_east_north": [
+          -0.09084068,
+          0.99586544
+        ],
+        "previous_endpoint": [
+          -89.21940237293931,
+          21.348550026275195
+        ],
+        "evidence": {
+          "screenshot_order": 1,
+          "screenshot_local_path": "work/sinanche-2025-segunda-tanda/01-SC-28-0-46.png",
+          "screenshot_sha256": "d642963482b834d8f1f5fd72bbcda8c9be471925ac36f2cbe79bc84b4ef162ac",
+          "screenshot_size_px": [
+            335,
+            352
+          ],
+          "red_center_px": [
+            168.5,
+            188.5
+          ],
+          "red_coordinate": [
+            -89.21940700175308,
+            21.3485436436642
+          ],
+          "checked_coordinate": [
+            -89.21940700175308,
+            21.3485436436642
+          ],
+          "mark_to_axis_crossing_m": 0.0,
+          "screenshot_origin_native_world_px": [
+            16922691.526,
+            29479317.834
+          ],
+          "screenshot_to_native_scale": 4.5,
+          "registration_correlation": 0.999964,
+          "registration_checks": {
+            "west": 0.99996,
+            "east": 0.99997,
+            "land": 0.99994
+          },
+          "native_tile_zoom": 18,
+          "registration_panel_local_path": "work/sinanche-2025-segunda-tanda/axis-panel-1.png",
+          "metadata_dates": {
+            "axis": [
+              "2022-06-15"
+            ],
+            "detail": [
+              "2022-06-15"
+            ],
+            "red": [
+              "2022-06-15"
+            ],
+            "north": [
+              "2022-06-15"
+            ],
+            "south": [
+              "2022-06-15"
+            ],
+            "west": [
+              "2022-06-15"
+            ],
+            "east": [
+              "2022-06-15"
+            ],
+            "alternate": [
+              "2022-06-15"
+            ]
+          },
+          "metadata_queries": {
+            "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21940700175308%2C%22y%22%3A21.3485436436642%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21940700175308%2C%22y%22%3A21.3485436436642%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "red": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21940700175308%2C%22y%22%3A21.3485436436642%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21940700175308%2C%22y%22%3A21.348570623275112%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21940700175308%2C%22y%22%3A21.34851666405329%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "west": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21943596900624%2C%22y%22%3A21.3485436436642%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21937803449993%2C%22y%22%3A21.3485436436642%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21940700175308%2C%22y%22%3A21.3485436436642%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+          }
+        }
       },
       "previous_geometry": [
         [
@@ -813,7 +1895,7 @@
     {
       "profile": "SC-28-0-51",
       "release": 26334,
-      "reason": "La guía punteada va de la referencia de 2011 a la marca en la foto del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
+      "reason": "La guía punteada une la referencia revisada de 2011 con la marca en la toma del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
       "reference_fixed": [
         -89.21464249,
         21.34922487
@@ -834,7 +1916,90 @@
         "lateral_shift_m": -0.66
       },
       "visual_guide": {
-        "endpoint": [-89.21462970728896, 21.348964431701404]
+        "endpoint": [
+          -89.21462937130842,
+          21.34895602372873
+        ],
+        "capture_date": "2022-06-15",
+        "previous_endpoint": [
+          -89.21462970728896,
+          21.348964431701404
+        ],
+        "evidence": {
+          "screenshot_order": 2,
+          "screenshot_local_path": "work/sinanche-2025-segunda-tanda/02-SC-28-0-51.png",
+          "screenshot_sha256": "90f254e3c5cdd84519b9c8c06bbc9441858c6932a56976c4cb1df0ff696aadf8",
+          "screenshot_size_px": [
+            380,
+            382
+          ],
+          "red_center_px": [
+            211.0,
+            326.5
+          ],
+          "red_coordinate": [
+            -89.2146431388363,
+            21.3489547339538
+          ],
+          "checked_coordinate": [
+            -89.21462937130842,
+            21.34895602372873
+          ],
+          "mark_to_axis_crossing_m": 1.435,
+          "screenshot_origin_native_world_px": [
+            16923570.13,
+            29479204.888
+          ],
+          "screenshot_to_native_scale": 4.5,
+          "registration_correlation": 0.999713,
+          "registration_checks": {
+            "west": 0.99988,
+            "east": 0.99948,
+            "land": 0.99978
+          },
+          "native_tile_zoom": 18,
+          "registration_panel_local_path": "work/sinanche-2025-segunda-tanda/axis-panel-1.png",
+          "metadata_dates": {
+            "axis": [
+              "2022-06-15"
+            ],
+            "detail": [
+              "2022-06-15"
+            ],
+            "red": [
+              "2022-06-15"
+            ],
+            "north": [
+              "2022-06-15"
+            ],
+            "south": [
+              "2022-06-15"
+            ],
+            "west": [
+              "2022-06-15"
+            ],
+            "east": [
+              "2022-06-15"
+            ],
+            "alternate": [
+              "2022-06-15"
+            ],
+            "base": [
+              "2011-08-01"
+            ]
+          },
+          "metadata_queries": {
+            "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21462937130842%2C%22y%22%3A21.34895602372873%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21462937130842%2C%22y%22%3A21.34895602372873%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "red": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2146431388363%2C%22y%22%3A21.3489547339538%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21462937130842%2C%22y%22%3A21.34898300333964%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21462937130842%2C%22y%22%3A21.348929044117817%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "west": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21465833864306%2C%22y%22%3A21.34895602372873%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21460040397378%2C%22y%22%3A21.34895602372873%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21462937130842%2C%22y%22%3A21.34895602372873%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21464249%2C%22y%22%3A21.34922487%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+          }
+        }
       },
       "previous_geometry": [
         [
@@ -1000,6 +2165,668 @@
           ]
         },
         "point_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2136493268449%2C%22y%22%3A21.348978175302875%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+      }
+    },
+    {
+      "profile": "SC-28-0-53",
+      "release": 26334,
+      "reason": "La guía punteada une la referencia revisada de 2011 con la marca en la toma del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
+      "reference_fixed": [
+        -89.212711,
+        21.34925526
+      ],
+      "axis": {
+        "original_origin": [
+          -89.2127096,
+          21.34914434
+        ],
+        "comparison_origin": [
+          -89.212711,
+          21.34925526
+        ],
+        "seaward_unit_east_north": [
+          -0.07656222,
+          0.99706481
+        ],
+        "lateral_shift_m": 0.8
+      },
+      "previous_geometry": [
+        [
+          -89.21270812311487,
+          21.34912642642774
+        ],
+        [
+          -89.21270147713183,
+          21.3490458153255
+        ]
+      ],
+      "visual_guide": {
+        "endpoint": [
+          -89.21269492940607,
+          21.34905919563196
+        ],
+        "capture_date": "2022-06-15"
+      },
+      "evidence": {
+        "screenshot_order": 3,
+        "screenshot_local_path": "work/sinanche-2025-segunda-tanda/03-SC-28-0-53.png",
+        "screenshot_sha256": "a1cf1e37f788ddba7156f4cfda9b86d78aafebadf20dbd8c8d4a06deb6a2676a",
+        "screenshot_size_px": [
+          687,
+          667
+        ],
+        "red_center_px": [
+          396.0,
+          519.5
+        ],
+        "red_coordinate": [
+          -89.2127025152972,
+          21.3490579875027
+        ],
+        "checked_coordinate": [
+          -89.21269492940607,
+          21.34905919563196
+        ],
+        "mark_to_axis_crossing_m": 0.798,
+        "screenshot_origin_native_world_px": [
+          16923890.777,
+          29479141.334
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999846,
+        "registration_checks": {
+          "west": 0.99981,
+          "east": 0.99987,
+          "land": 0.99992
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-segunda-tanda/axis-panel-1.png",
+        "metadata_dates": {
+          "axis": [
+            "2022-06-15"
+          ],
+          "detail": [
+            "2022-06-15"
+          ],
+          "red": [
+            "2022-06-15"
+          ],
+          "north": [
+            "2022-06-15"
+          ],
+          "south": [
+            "2022-06-15"
+          ],
+          "west": [
+            "2022-06-15"
+          ],
+          "east": [
+            "2022-06-15"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "metadata_queries": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21269492940607%2C%22y%22%3A21.34905919563196%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21269492940607%2C%22y%22%3A21.34905919563196%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "red": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2127025152972%2C%22y%22%3A21.3490579875027%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21269492940607%2C%22y%22%3A21.34908617524287%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21269492940607%2C%22y%22%3A21.349032216021048%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "west": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2127238967611%2C%22y%22%3A21.34905919563196%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21266596205103%2C%22y%22%3A21.34905919563196%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21269492940607%2C%22y%22%3A21.34905919563196%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.212711%2C%22y%22%3A21.34925526%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "profile": "SC-28-0-54",
+      "release": 26334,
+      "reason": "La guía punteada une la referencia revisada de 2011 con la marca en la toma del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
+      "reference_fixed": [
+        -89.21175201,
+        21.3492459
+      ],
+      "axis": {
+        "original_origin": [
+          -89.21175045,
+          21.34919931
+        ],
+        "comparison_origin": [
+          -89.21175201,
+          21.3492459
+        ],
+        "seaward_unit_east_north": [
+          -0.09824926,
+          0.99516184
+        ],
+        "lateral_shift_m": 0.35
+      },
+      "previous_geometry": [
+        [
+          -89.2117485547712,
+          21.34918143061709
+        ],
+        [
+          -89.21176371660161,
+          21.34932446561932
+        ]
+      ],
+      "visual_guide": {
+        "endpoint": [
+          -89.21174094819155,
+          21.349140934044517
+        ],
+        "capture_date": "2022-06-15"
+      },
+      "evidence": {
+        "screenshot_order": 4,
+        "screenshot_local_path": "work/sinanche-2025-segunda-tanda/04-SC-28-0-54.png",
+        "screenshot_sha256": "d952823cc114bffa2ff400bd338f682ef56d515ecd64d3010e41ec3b63459233",
+        "screenshot_size_px": [
+          776,
+          632
+        ],
+        "red_center_px": [
+          334.0,
+          377.5
+        ],
+        "red_coordinate": [
+          -89.21174674498087,
+          21.34914001084761
+        ],
+        "checked_coordinate": [
+          -89.21174094819155,
+          21.349140934044517
+        ],
+        "mark_to_axis_crossing_m": 0.61,
+        "screenshot_origin_native_world_px": [
+          16924082.724,
+          29479156.472
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999794,
+        "registration_checks": {
+          "west": 0.99967,
+          "east": 0.9999,
+          "land": 0.99995
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-segunda-tanda/axis-panel-1.png",
+        "metadata_dates": {
+          "axis": [
+            "2022-06-15"
+          ],
+          "detail": [
+            "2022-06-15"
+          ],
+          "red": [
+            "2022-06-15"
+          ],
+          "north": [
+            "2022-06-15"
+          ],
+          "south": [
+            "2022-06-15"
+          ],
+          "west": [
+            "2022-06-15"
+          ],
+          "east": [
+            "2022-06-15"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "metadata_queries": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21174094819155%2C%22y%22%3A21.349140934044517%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21174094819155%2C%22y%22%3A21.349140934044517%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "red": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21174674498087%2C%22y%22%3A21.34914001084761%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21174094819155%2C%22y%22%3A21.349167913655428%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21174094819155%2C%22y%22%3A21.349113954433605%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "west": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21176991556274%2C%22y%22%3A21.349140934044517%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21171198082035%2C%22y%22%3A21.349140934044517%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21174094819155%2C%22y%22%3A21.349140934044517%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21175201%2C%22y%22%3A21.3492459%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "profile": "SC-28-0-55",
+      "release": 26334,
+      "reason": "La guía punteada une la referencia revisada de 2011 con la marca en la toma del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
+      "reference_fixed": [
+        -89.21078235,
+        21.34932185
+      ],
+      "axis": {
+        "original_origin": [
+          -89.21079594,
+          21.34929759
+        ],
+        "comparison_origin": [
+          -89.21078235,
+          21.34932185
+        ],
+        "seaward_unit_east_north": [
+          -0.09635994,
+          0.99534655
+        ],
+        "lateral_shift_m": 1.66
+      },
+      "previous_geometry": [
+        [
+          -89.2107541173363,
+          21.348895228689283
+        ],
+        [
+          -89.21077921093453,
+          21.34913664560825
+        ]
+      ],
+      "visual_guide": {
+        "endpoint": [
+          -89.21077686552559,
+          21.349268777385202
+        ],
+        "capture_date": "2022-06-15"
+      },
+      "evidence": {
+        "screenshot_order": 5,
+        "screenshot_local_path": "work/sinanche-2025-segunda-tanda/05-SC-28-0-55.png",
+        "screenshot_sha256": "4a50198fd910264b3f30d247a988cc699afb83c15b8b6e0faa9fd1d92b227e66",
+        "screenshot_size_px": [
+          977,
+          767
+        ],
+        "red_center_px": [
+          518.8333333333334,
+          398.8333333333333
+        ],
+        "red_coordinate": [
+          -89.21077583069757,
+          21.349268980969907
+        ],
+        "checked_coordinate": [
+          -89.21077686552559,
+          21.349268777385202
+        ],
+        "mark_to_axis_crossing_m": 0.11,
+        "screenshot_origin_native_world_px": [
+          16924222.641,
+          29479125.919
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.99938,
+        "registration_checks": {
+          "west": 0.99931,
+          "east": 0.99938,
+          "land": 0.99997
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-segunda-tanda/axis-panel-2.png",
+        "metadata_dates": {
+          "axis": [
+            "2022-06-15"
+          ],
+          "detail": [
+            "2022-06-15"
+          ],
+          "red": [
+            "2022-06-15"
+          ],
+          "north": [
+            "2022-06-15"
+          ],
+          "south": [
+            "2022-06-15"
+          ],
+          "west": [
+            "2022-06-15"
+          ],
+          "east": [
+            "2022-06-15"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "metadata_queries": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21077686552559%2C%22y%22%3A21.349268777385202%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21077686552559%2C%22y%22%3A21.349268777385202%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "red": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21077583069757%2C%22y%22%3A21.349268980969907%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21077686552559%2C%22y%22%3A21.349295756996113%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21077686552559%2C%22y%22%3A21.34924179777429%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "west": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21080583292205%2C%22y%22%3A21.349268777385202%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21074789812913%2C%22y%22%3A21.349268777385202%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21077686552559%2C%22y%22%3A21.349268777385202%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.21078235%2C%22y%22%3A21.34932185%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "profile": "SC-28-0-57",
+      "release": 26334,
+      "reason": "La guía punteada une la referencia revisada de 2011 con la marca en la toma del 15 de junio de 2022. Falta una toma de 2025 que cubra el cruce.",
+      "reference_fixed": [
+        -89.20890778,
+        21.3496531
+      ],
+      "axis": {
+        "original_origin": [
+          -89.20892647,
+          21.34969004
+        ],
+        "comparison_origin": [
+          -89.20890778,
+          21.3496531
+        ],
+        "seaward_unit_east_north": [
+          -0.25553223,
+          0.96680054
+        ],
+        "lateral_shift_m": 0.83
+      },
+      "previous_geometry": [
+        [
+          -89.20887717765278,
+          21.349516341556722
+        ],
+        [
+          -89.2089018238264,
+          21.34960319080409
+        ]
+      ],
+      "visual_guide": {
+        "endpoint": [
+          -89.2089198262793,
+          21.34969579733904
+        ],
+        "capture_date": "2022-06-15"
+      },
+      "evidence": {
+        "screenshot_order": 6,
+        "screenshot_local_path": "work/sinanche-2025-segunda-tanda/06-SC-28-0-57.png",
+        "screenshot_sha256": "274932cd46bdabd3c26f23b96d30e7ffcec30507851ef0cdf09ef25cc6d94ed4",
+        "screenshot_size_px": [
+          851,
+          737
+        ],
+        "red_center_px": [
+          430.0,
+          433.5
+        ],
+        "red_coordinate": [
+          -89.208930570487,
+          21.349691670524663
+        ],
+        "checked_coordinate": [
+          -89.2089198262793,
+          21.34969579733904
+        ],
+        "mark_to_axis_crossing_m": 1.204,
+        "screenshot_origin_native_world_px": [
+          16924586.363,
+          29479033.614
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999176,
+        "registration_checks": {
+          "west": 0.99852,
+          "east": 0.99951,
+          "land": 0.9993
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-segunda-tanda/axis-panel-2.png",
+        "metadata_dates": {
+          "axis": [
+            "2022-06-15"
+          ],
+          "detail": [
+            "2022-06-15"
+          ],
+          "red": [
+            "2022-06-15"
+          ],
+          "north": [
+            "2022-06-15"
+          ],
+          "south": [
+            "2022-06-15"
+          ],
+          "west": [
+            "2022-06-15"
+          ],
+          "east": [
+            "2022-06-15"
+          ],
+          "alternate": [
+            "2022-06-15"
+          ],
+          "base": [
+            "2011-08-01"
+          ]
+        },
+        "metadata_queries": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2089198262793%2C%22y%22%3A21.34969579733904%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2089198262793%2C%22y%22%3A21.34969579733904%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "red": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.208930570487%2C%22y%22%3A21.349691670524663%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2089198262793%2C%22y%22%3A21.349722776949953%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2089198262793%2C%22y%22%3A21.34966881772813%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "west": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20894879376014%2C%22y%22%3A21.34969579733904%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20889085879845%2C%22y%22%3A21.34969579733904%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.2089198262793%2C%22y%22%3A21.34969579733904%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "base": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20890778%2C%22y%22%3A21.3496531%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "profile": "SC-28-0-63",
+      "release": 26334,
+      "reason": "La punta sigue la marca en la foto del 21 de julio de 2025. Sigue pendiente fijar el cruce de 2011 para medir el cambio.",
+      "reference_fixed": null,
+      "axis": null,
+      "previous_geometry": [
+        [
+          -89.20324039683709,
+          21.350547229947246
+        ],
+        [
+          -89.20324526825621,
+          21.350573803426048
+        ]
+      ],
+      "visual_guide": {
+        "endpoint": [
+          -89.203243555866,
+          21.350570338444847
+        ],
+        "capture_date": "2025-07-21",
+        "seaward_unit_east_north": [
+          -0.16830222,
+          0.98573544
+        ]
+      },
+      "evidence": {
+        "screenshot_order": 11,
+        "screenshot_local_path": "work/sinanche-2025-segunda-tanda/11-SC-28-0-63.png",
+        "screenshot_sha256": "ea2d9dbe98982d204625ade20c37eeb9f7c14fe29de019e94f91f9dba59e75f3",
+        "screenshot_size_px": [
+          575,
+          542
+        ],
+        "red_center_px": [
+          158.5,
+          109.5
+        ],
+        "red_coordinate": [
+          -89.203243555866,
+          21.350570338444847
+        ],
+        "checked_coordinate": [
+          -89.203243555866,
+          21.350570338444847
+        ],
+        "mark_to_axis_crossing_m": 0.0,
+        "screenshot_origin_native_world_px": [
+          16925706.833,
+          29478929.75
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.999983,
+        "registration_checks": {
+          "west": 0.99998,
+          "east": 0.99998,
+          "land": 0.99997
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-segunda-tanda/axis-panel-3.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2019-11-27"
+          ]
+        },
+        "metadata_queries": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.203243555866%2C%22y%22%3A21.350570338444847%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.203243555866%2C%22y%22%3A21.350570338444847%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "red": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.203243555866%2C%22y%22%3A21.350570338444847%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.203243555866%2C%22y%22%3A21.350597318055758%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.203243555866%2C%22y%22%3A21.350543358833935%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "west": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20327252351967%2C%22y%22%3A21.350570338444847%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.20321458821232%2C%22y%22%3A21.350570338444847%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.203243555866%2C%22y%22%3A21.350570338444847%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
+      }
+    },
+    {
+      "profile": "SC-28-0-69",
+      "release": 26334,
+      "reason": "La punta sigue la marca en la foto del 21 de julio de 2025. Sigue pendiente fijar el cruce de 2011 para medir el cambio.",
+      "reference_fixed": null,
+      "axis": null,
+      "previous_geometry": [
+        [
+          -89.19763167982742,
+          21.3517556877948
+        ],
+        [
+          -89.19769093482574,
+          21.352010286233927
+        ]
+      ],
+      "visual_guide": {
+        "endpoint": [
+          -89.19762402544845,
+          21.351700036747285
+        ],
+        "capture_date": "2025-07-21",
+        "seaward_unit_east_north": [
+          -0.21184447,
+          0.97730339
+        ]
+      },
+      "evidence": {
+        "screenshot_order": 15,
+        "screenshot_local_path": "work/sinanche-2025-segunda-tanda/15-SC-28-0-69.png",
+        "screenshot_sha256": "821edb0312cc06143c34ca957068ce3d3e705b93c3308dea8e345932d1820d0f",
+        "screenshot_size_px": [
+          952,
+          850
+        ],
+        "red_center_px": [
+          587.5,
+          472.5
+        ],
+        "red_coordinate": [
+          -89.19762402544845,
+          21.351700036747285
+        ],
+        "checked_coordinate": [
+          -89.19762402544845,
+          21.351700036747285
+        ],
+        "mark_to_axis_crossing_m": 0.0,
+        "screenshot_origin_native_world_px": [
+          16926659.056,
+          29478622.973
+        ],
+        "screenshot_to_native_scale": 4.5,
+        "registration_correlation": 0.99996,
+        "registration_checks": {
+          "west": 0.99996,
+          "east": 0.99996,
+          "land": 0.99996
+        },
+        "native_tile_zoom": 18,
+        "registration_panel_local_path": "work/sinanche-2025-segunda-tanda/axis-panel-4.png",
+        "metadata_dates": {
+          "axis": [
+            "2025-07-21"
+          ],
+          "detail": [
+            "2025-07-21"
+          ],
+          "red": [
+            "2025-07-21"
+          ],
+          "north": [
+            "2025-07-21"
+          ],
+          "south": [
+            "2025-07-21"
+          ],
+          "west": [
+            "2025-07-21"
+          ],
+          "east": [
+            "2025-07-21"
+          ],
+          "alternate": [
+            "2019-11-27"
+          ]
+        },
+        "metadata_queries": {
+          "axis": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19762402544845%2C%22y%22%3A21.351700036747285%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "detail": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19762402544845%2C%22y%22%3A21.351700036747285%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "red": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19762402544845%2C%22y%22%3A21.351700036747285%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "north": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19762402544845%2C%22y%22%3A21.351727016358197%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "south": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19762402544845%2C%22y%22%3A21.351673057136374%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "west": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19765299332539%2C%22y%22%3A21.351700036747285%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "east": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.1975950575715%2C%22y%22%3A21.351700036747285%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+          "alternate": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.19762402544845%2C%22y%22%3A21.351700036747285%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects"
+        }
       }
     }
   ],
