@@ -27,7 +27,7 @@ const profile = (frame: typeof original, id: string) => {
 
 test('Sinanché gives each pending guide a geometric length for its own edition', () => {
   assert.notEqual(profile(original, 'SC-28-0-42').properties.delta_m, null);
-  assert.equal(comparison.pending_profiles.length, 26);
+  assert.equal(comparison.pending_profiles.length, 32);
 
   for (const pending of comparison.pending_profiles) {
     const { profile: id, reason } = pending;
@@ -67,12 +67,21 @@ test('Sinanché gives each pending guide a geometric length for its own edition'
   assert.deepEqual(pendingBase.map((row: { reference_fixed: unknown }) => row.reference_fixed), [null, null, null]);
   assert.deepEqual(pendingBase.map((row: { evidence: { metadata_dates: { axis: string[] } } }) =>
     row.evidence.metadata_dates.axis), [['2023-09-27'], ['2023-09-27'], ['2025-09-15']]);
+  const olderPhotos = comparison.pending_profiles.filter((row: { profile: string }) =>
+    Number(row.profile.split('-').at(-1)) >= 105);
+  assert.deepEqual(olderPhotos.map((row: { reference_fixed: unknown }) => !!row.reference_fixed),
+    [true, true, true, true, false, false]);
+  assert.deepEqual(olderPhotos.map((row: { evidence: { metadata_dates: { axis: string[] } } }) =>
+    row.evidence.metadata_dates.axis),
+  [['2020-04-12'], ['2020-04-12'], ['2020-04-12'], ['2024-11-30'], ['2024-11-30'], ['2020-04-12', '2024-11-30']]);
+  assert.ok(olderPhotos.every((row: { evidence: { archive_2025_dates_at_crossing: string[] } }) =>
+    row.evidence.archive_2025_dates_at_crossing.length === 0));
   assert.deepEqual(profile(recent, 'SC-28-0-102'), profile(original, 'SC-28-0-102'));
 });
 
 test('confirmed Sinanché comparisons use their own 2025 capture and fixed 2011 axis', () => {
   const july = [59, 60, 61, 62, 65, 66, 67, 70, 71, 75, 76, 77, 78, 79, 80];
-  const september = [81, 82, 89, 90, 91, 92, 95, 96, 97, 98, 100, 101];
+  const september = [81, 82, 89, 90, 91, 92, 95, 96, 97, 98, 100, 101, 103, 104];
   const profileIds = [...july, ...september].map(id => 'SC-28-0-' + id);
   const uncertain = new Set([60, 61, 62, 70, 71, 75, 76, 77, 78, 80, 81, 82, 89, 95, 96, 97, 100, 101]);
   assert.deepEqual(comparison.profiles.map((row: { profile: string }) => row.profile), profileIds);
