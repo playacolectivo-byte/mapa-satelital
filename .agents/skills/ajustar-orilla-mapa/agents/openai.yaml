@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ajustar orilla del mapa"
+  short_description: "Corrige barras costeras con un punto rojo"
+  default_prompt: "Usa $ajustar-orilla-mapa para ajustar la barra a partir del punto rojo de esta captura de 2025."

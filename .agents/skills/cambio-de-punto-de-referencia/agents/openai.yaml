@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cambio de punto de referencia"
+  short_description: "Mueve la referencia de 2011 a un punto rojo"
+  default_prompt: "Usa $cambio-de-punto-de-referencia para mover el punto de 2011 a la marca roja de esta captura."
