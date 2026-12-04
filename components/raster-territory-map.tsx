@@ -183,6 +183,34 @@ function displayCoastalBar(feature: CoastalAnalysisData['features'][number]){
   return {...feature,geometry:{type:'LineString' as const,coordinates:[start,[start[0],displayLatitude]]}};
 }
 
+const REFERENCE_MARK_COLOR = '#f1f7f5';
+const REFERENCE_MARK_RADIUS = 4;
+const REFERENCE_MARK_BORDER = '#565d63';
+const REFERENCE_MARK_BORDER_WIDTH = 2;
+const REFERENCE_POINT_STYLE: Leaflet.CircleMarkerOptions = {
+  radius: REFERENCE_MARK_RADIUS + REFERENCE_MARK_BORDER_WIDTH / 2,
+  color: REFERENCE_MARK_BORDER,
+  weight: REFERENCE_MARK_BORDER_WIDTH,
+  opacity: 1,
+  fillColor: REFERENCE_MARK_COLOR,
+  fillOpacity: 1,
+  bubblingMouseEvents: false,
+};
+
+function coastalReferenceAnchor(feature: GeoJSON.Feature): GeoJSON.Position | null {
+  const {geometry,properties}=feature;
+  if(properties?.sampling_gap===true)return null;
+  if(geometry.type==='LineString'){
+    return properties?.baseline_fixed===true||properties?.visual_guide===true?geometry.coordinates[0]:null;
+  }
+  if(geometry.type!=='Point')return null;
+  if(properties?.visual_guide===true)return geometry.coordinates;
+  if(properties?.baseline_fixed!==true)return null;
+  const baseline=properties.baseline_coordinate;
+  const sitsOnBaseline=Array.isArray(baseline)&&baseline[0]===geometry.coordinates[0]&&baseline[1]===geometry.coordinates[1];
+  return properties.reference_only===true||sitsOnBaseline?geometry.coordinates:null;
+}
+
 function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisData,color:string,bars:boolean,continuousBars=false,onStationEdition?:TerritoryMapProps['onStationEdition']){
   const pane=m.getPane('coastal-observed')??m.createPane('coastal-observed');pane.style.zIndex='645';
   const linesPane=m.getPane('coastal-observed-lines')??m.createPane('coastal-observed-lines');linesPane.style.zIndex='644';
@@ -249,11 +277,19 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
         const layer = L.geoJSON(undefined, {
           pane: bars?'coastal-observed':'coastal-observed-lines',
           style: feature => {
+            if(bars&&feature?.geometry.type==='Point'&&coastalReferenceAnchor(feature))return REFERENCE_POINT_STYLE;
             const estimated = feature?.properties?.estimated === true || feature?.properties?.spatial_estimate === true || feature?.properties?.quality === 'spatial_estimate';
             const review = feature?.properties?.context_review === true;
             return { color:paint(feature), weight: bars ? 4 : 2.5, opacity: .96, dashArray: !continuousBars && (estimated || review) ? '4 4' : undefined, bubblingMouseEvents:false };
           },
-          pointToLayer: (feature, latlng) => L.circleMarker(latlng, { pane:bars?'coastal-observed':'coastal-observed-lines', radius:2.5, color:bars ? paint(feature) : '#193d40', weight:1.25, fillColor:paint(feature), fillOpacity:feature.properties?.sampling_gap ? 0 : feature.properties?.spatial_estimate ? .25 : .9, bubblingMouseEvents:false }),
+          pointToLayer: (feature, latlng) => {
+            if(bars&&coastalReferenceAnchor(feature)){
+              return L.circleMarker(latlng,{...REFERENCE_POINT_STYLE,pane:'coastal-observed',className:'coastal-reference-point'});
+            }
+            return L.circleMarker(latlng,{pane:bars?'coastal-observed':'coastal-observed-lines',radius:2.5,
+              color:bars?paint(feature):'#193d40',weight:1.25,fillColor:paint(feature),
+              fillOpacity:feature.properties?.sampling_gap ? 0 : feature.properties?.spatial_estimate ? .25 : .9,bubblingMouseEvents:false});
+          },
           onEachFeature: (feature, shape) => {
             live.set(addingIndex,{shape,kind:feature.geometry.type});
             shape.bindPopup(() => coastalPopup(feature,onStationEdition), { minWidth:280, maxWidth:320, maxHeight:340, autoPan:false });
@@ -282,19 +318,24 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
             const pa=m.latLngToLayerPoint([a[1],a[0]]),pb=m.latLngToLayerPoint([b[1],b[0]]);
             // A locator keeps a sub-pixel/zero-length measurement clickable.
             // It never stretches the distance or changes the source geometry.
-            return pa.distanceTo(pb)>=.75 ? feature : {...feature,properties:{...feature.properties,display_symbol:'profile_locator'},geometry:{type:'Point' as const,coordinates:b}};
+            return pa.distanceTo(pb)>=.75 ? feature : {...feature,properties:{...feature.properties,display_symbol:'profile_locator'},geometry:{type:'Point' as const,coordinates:coastalReferenceAnchor(feature)??b}};
           });
           const next=(overviewMode?'overview:':'detail:')+entries.map((entry,index)=>entry.index+':'+features[index].geometry.type).join('|');
           if(next===signature)return;
           signature=next;
           overview.clearLayers();
           referenceMarks.clearLayers();
-          const references=entries.flatMap(({feature})=>
-            feature.geometry.type==='LineString' &&
-            (feature.properties?.baseline_fixed===true || feature.properties?.visual_guide===true)
-              ? [feature.geometry.coordinates[0]] : []);
+          // Reference locators already carry the marker in the interactive layer.
+          const references=bars?entries.flatMap(({feature},index)=>{
+            if(!overviewMode&&features[index].geometry.type==='Point'&&coastalReferenceAnchor(features[index]))return [];
+            const anchor=coastalReferenceAnchor(feature);
+            return anchor?[anchor]:[];
+          }):[];
           if(references.length){
-            const markers=L.polyline(references.map(p=>[[p[1],p[0]],[p[1],p[0]]] as Leaflet.LatLngTuple[]),{pane:'coastal-fixed-reference',color:'#f1f7f5',weight:6,lineCap:'round',opacity:.85,interactive:false,className:'coastal-fixed-reference-marks'}).addTo(referenceMarks);
+            const points=references.map(p=>[[p[1],p[0]],[p[1],p[0]]] as Leaflet.LatLngTuple[]);
+            const markerOptions: Leaflet.PolylineOptions = {pane:'coastal-fixed-reference',lineCap:'round',opacity:1,interactive:false};
+            L.polyline(points,{...markerOptions,color:REFERENCE_MARK_BORDER,weight:2*(REFERENCE_MARK_RADIUS+REFERENCE_MARK_BORDER_WIDTH),className:'coastal-fixed-reference-borders'}).addTo(referenceMarks);
+            const markers=L.polyline(points,{...markerOptions,color:REFERENCE_MARK_COLOR,weight:2*REFERENCE_MARK_RADIUS,className:'coastal-fixed-reference-marks'}).addTo(referenceMarks);
             markers.getElement()?.setAttribute('data-reference-count',String(references.length));
           }
           if(overviewMode){

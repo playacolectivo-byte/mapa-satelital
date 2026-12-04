@@ -10,8 +10,7 @@ El código de este repositorio corresponde a la vista previa con las correccione
 
 - Vista general y páginas independientes en `/municipio/<municipio>/`.
 - Carga de datos por municipio, navegación limitada a su ventana costera y regreso al menú.
-- Fechas de imagen disponibles por municipio y resultados con cálculo y fuentes consultables.
-- Tres periodos: 2010–2026, investigación publicada de Alec et al. (1986–2021) y archivo histórico (1910–1985).
+- Las páginas municipales muestran la referencia de 2011 y la comparación de 2025, con cálculo y fuentes consultables.
 - Búsqueda de postes kilométricos y medios kilómetros donde existen apoyos en la red vial recibida. Los medios kilómetros se identifican como aproximados.
 
 ## Ejecutar

@@ -1,0 +1,2662 @@
+{
+  "version": "yobain-2025-20261204-km63-r3",
+  "municipality": "Yobaín",
+  "municipality_slug": "yobain",
+  "year": 2025,
+  "reference_version": "yobain-reference-2011-20261204",
+  "coordinate_reference_system": "EPSG:4326",
+  "coordinate_order": [
+    "longitude",
+    "latitude"
+  ],
+  "method": "Cuatro marcas del km 63 registradas en Wayback 26334 con las estaciones visibles y verificación independiente de las texturas de la imagen. Se conservó la referencia de 2011 marcada por el usuario y se leyó el contacto aparente mar-arena húmeda en los otros tres ejes. Cinco capturas de detalle reemplazaron tres lecturas y añadieron dos. Se registraron mediante el punto histórico visible, dos zonas independientes de textura y metadatos en los cruces. Las dos marcas de acercamiento de los perfiles 0007 y 0008 se registraron contra el mosaico 26334 y se comprobaron sus fechas y huellas.",
+  "limitations": "El desplazamiento es aparente entre dos fotografías y conserva la influencia de marea, oleaje y registro. El indicador posicional combina por cuadratura la exactitud informada por los proveedores, 2.3 m de lectura del cruce histórico y la incertidumbre del registro en pantalla.",
+  "show_unreviewed_guides": false,
+  "profiles": [
+    {
+      "profile": "GRID100-yobain-012-0007",
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "yobain-reference-2011-20261204",
+        "coordinate": [
+          -89.075407739,
+          21.366652347
+        ],
+        "path": "/data/municipalities/yobain/reference-2011-20261204.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.07541089286713,
+          21.366667043352102
+        ],
+        "comparison_origin": [
+          -89.075407739,
+          21.366652347
+        ],
+        "seaward_unit_east_north": [
+          -0.1959721662603776,
+          0.9806094584752969
+        ],
+        "lateral_shift_m": 0.002
+      },
+      "source": {
+        "date": "2025-09-14",
+        "source": "LG05",
+        "provider": "Vantor",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "release": 26334,
+        "native_tile_zoom": 17,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6"
+      },
+      "endpoint": [
+        -89.075430756,
+        21.366754063
+      ],
+      "apparent_change_m": 11.5124,
+      "combined_position_proxy_m": 11.59,
+      "previous_geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.07541089286713,
+          21.366667043352102
+        ]
+      },
+      "evidence": {
+        "screenshot_sha256": "5af02c2b2604358bb8824ff9cc29422cb07112611a7efa6f813d5c33752d7254",
+        "white_center_px": [
+          199.90540540540542,
+          165.33783783783784
+        ],
+        "red_center_px": [
+          192.5,
+          130.5
+        ],
+        "red_coordinate": [
+          -89.075430756,
+          21.366754063
+        ],
+        "independent_raster_coordinate": [
+          -89.075430756,
+          21.36675219
+        ],
+        "screenshot_zoom": 19,
+        "raster_registration": {
+          "tile_zoom": 17,
+          "offset_native_px": [
+            0,
+            0.1875
+          ],
+          "fit": 0.98138,
+          "context_check": 0.98844,
+          "runner_up": 0.57693
+        },
+        "registration_proxy_m": 0.28,
+        "cross_track_m": -0.134,
+        "metadata_checks": {
+          "historical": {
+            "coordinate": [
+              -89.075407739,
+              21.366652347
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.075407739%2C%22y%22%3A21.366652347%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "mark": {
+            "coordinate": [
+              -89.075430756,
+              21.366754063
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.075430756%2C%22y%22%3A21.366754063%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-detail": {
+            "coordinate": [
+              -89.075430756,
+              21.366754063
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.075430756%2C%22y%22%3A21.366754063%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-west": {
+            "coordinate": [
+              -89.075459756,
+              21.366754063
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.075459756%2C%22y%22%3A21.366754063%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-east": {
+            "coordinate": [
+              -89.075401756,
+              21.366754063
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.075401756%2C%22y%22%3A21.366754063%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-north": {
+            "coordinate": [
+              -89.075430756,
+              21.366781063
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.075430756%2C%22y%22%3A21.366781063%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-south": {
+            "coordinate": [
+              -89.075430756,
+              21.366727063
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.075430756%2C%22y%22%3A21.366727063%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "historical-nominal": {
+            "coordinate": [
+              -89.07541089286713,
+              21.366667043352102
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.07541089286713%2C%22y%22%3A21.366667043352102%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "historical-north": {
+            "coordinate": [
+              -89.075407739,
+              21.366679347
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.075407739%2C%22y%22%3A21.366679347%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "historical-south": {
+            "coordinate": [
+              -89.075407739,
+              21.366625347
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.075407739%2C%22y%22%3A21.366625347%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "profile": "GRID100-yobain-012-0008",
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "yobain-reference-2011-20261204",
+        "coordinate": [
+          -89.07446941017952,
+          21.36685918559732
+        ],
+        "path": "/data/municipalities/yobain/reference-2011-20261204.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.07446941017952,
+          21.36685918559732
+        ],
+        "comparison_origin": [
+          -89.07446941017952,
+          21.36685918559732
+        ],
+        "seaward_unit_east_north": [
+          -0.1299124801150855,
+          0.9915254648824444
+        ],
+        "lateral_shift_m": 0.0
+      },
+      "source": {
+        "date": "2025-09-14",
+        "source": "LG05",
+        "provider": "Vantor",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "release": 26334,
+        "native_tile_zoom": 17,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6"
+      },
+      "endpoint": [
+        -89.074471077,
+        21.366891354
+      ],
+      "apparent_change_m": 3.5659,
+      "combined_position_proxy_m": 11.59,
+      "previous_geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.07446941017952,
+          21.36685918559732
+        ]
+      },
+      "evidence": {
+        "screenshot_sha256": "cd326daec1f3097d41aea8570ee9fd5b510ce1753e2084a283e9b3de6b33646d",
+        "white_center_px": [
+          385.7432432432432,
+          241.25675675675674
+        ],
+        "red_center_px": [
+          384.5,
+          215.5
+        ],
+        "red_coordinate": [
+          -89.074471077,
+          21.366891354
+        ],
+        "independent_raster_coordinate": [
+          -89.074470406,
+          21.366891354
+        ],
+        "screenshot_zoom": 20,
+        "raster_registration": {
+          "tile_zoom": 17,
+          "offset_native_px": [
+            0.0625,
+            0
+          ],
+          "fit": 0.98694,
+          "context_check": 0.99401,
+          "runner_up": 0.51911
+        },
+        "registration_proxy_m": 0.14,
+        "cross_track_m": 0.291,
+        "metadata_checks": {
+          "historical": {
+            "coordinate": [
+              -89.07446941017952,
+              21.36685918559732
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.07446941017952%2C%22y%22%3A21.36685918559732%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "mark": {
+            "coordinate": [
+              -89.074471077,
+              21.366891354
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.074471077%2C%22y%22%3A21.366891354%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-detail": {
+            "coordinate": [
+              -89.074471077,
+              21.366891354
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.074471077%2C%22y%22%3A21.366891354%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-west": {
+            "coordinate": [
+              -89.074500077,
+              21.366891354
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.074500077%2C%22y%22%3A21.366891354%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-east": {
+            "coordinate": [
+              -89.074442077,
+              21.366891354
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.074442077%2C%22y%22%3A21.366891354%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-north": {
+            "coordinate": [
+              -89.074471077,
+              21.366918354
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.074471077%2C%22y%22%3A21.366918354%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-south": {
+            "coordinate": [
+              -89.074471077,
+              21.366864354
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.074471077%2C%22y%22%3A21.366864354%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "profile": "GRID100-yobain-012-0009",
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "yobain-reference-2011-20261204",
+        "coordinate": [
+          -89.073525623,
+          21.367031736
+        ],
+        "path": "/data/municipalities/yobain/reference-2011-20261204.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.07352617369273,
+          21.367039212472072
+        ],
+        "comparison_origin": [
+          -89.073525623,
+          21.367031736
+        ],
+        "seaward_unit_east_north": [
+          -0.06843451008140489,
+          0.9976556108346799
+        ],
+        "lateral_shift_m": 0.0
+      },
+      "source": {
+        "date": "2025-09-14",
+        "source": "LG05",
+        "provider": "Vantor",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "release": 26334,
+        "native_tile_zoom": 17,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6"
+      },
+      "endpoint": [
+        -89.073522776,
+        21.36698623
+      ],
+      "apparent_change_m": -5.0472,
+      "combined_position_proxy_m": 11.59,
+      "previous_geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.07352617369273,
+          21.367039212472072
+        ]
+      },
+      "evidence": {
+        "screenshot_sha256": "373088894a205acbabf5c398cb7bd8905f87632b9255ba44d99db5c7a7db12a0",
+        "white_center_px": [
+          273.96666666666664,
+          185.07777777777778
+        ],
+        "red_center_px": [
+          276.5,
+          227.5
+        ],
+        "red_coordinate": [
+          -89.073522776,
+          21.36698623
+        ],
+        "independent_raster_coordinate": [
+          -89.073522776,
+          21.36698623
+        ],
+        "screenshot_zoom": 20,
+        "raster_registration": {
+          "tile_zoom": 17,
+          "offset_native_px": [
+            0,
+            0
+          ],
+          "fit": 0.96698,
+          "context_check": 0.94103,
+          "runner_up": 0.43266
+        },
+        "registration_proxy_m": 0.28,
+        "cross_track_m": -0.05,
+        "metadata_checks": {
+          "historical": {
+            "coordinate": [
+              -89.073525623,
+              21.367031736
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.073525623%2C%22y%22%3A21.367031736%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "mark": {
+            "coordinate": [
+              -89.073522776,
+              21.36698623
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.073522776%2C%22y%22%3A21.36698623%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-detail": {
+            "coordinate": [
+              -89.073522776,
+              21.36698623
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.073522776%2C%22y%22%3A21.36698623%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-west": {
+            "coordinate": [
+              -89.073551776,
+              21.36698623
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.073551776%2C%22y%22%3A21.36698623%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-east": {
+            "coordinate": [
+              -89.073493776,
+              21.36698623
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.073493776%2C%22y%22%3A21.36698623%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-north": {
+            "coordinate": [
+              -89.073522776,
+              21.36701323
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.073522776%2C%22y%22%3A21.36701323%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-south": {
+            "coordinate": [
+              -89.073522776,
+              21.36695923
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.073522776%2C%22y%22%3A21.36695923%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "historical-nominal": {
+            "coordinate": [
+              -89.07352617369273,
+              21.367039212472072
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.07352617369273%2C%22y%22%3A21.367039212472072%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "historical-north": {
+            "coordinate": [
+              -89.073525623,
+              21.367058736
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.073525623%2C%22y%22%3A21.367058736%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "historical-south": {
+            "coordinate": [
+              -89.073525623,
+              21.367004736
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.073525623%2C%22y%22%3A21.367004736%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "profile": "GRID100-yobain-012-0010",
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "yobain-reference-2011-20261204",
+        "coordinate": [
+          -89.072571025,
+          21.367158711
+        ],
+        "path": "/data/municipalities/yobain/reference-2011-20261204.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.07257319951121,
+          21.367173560831542
+        ],
+        "comparison_origin": [
+          -89.072571025,
+          21.367158711
+        ],
+        "seaward_unit_east_north": [
+          -0.13514793154816251,
+          0.9908254319496715
+        ],
+        "lateral_shift_m": 0.001
+      },
+      "source": {
+        "date": "2025-09-14",
+        "source": "LG05",
+        "provider": "Vantor",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "release": 26334,
+        "native_tile_zoom": 17,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6"
+      },
+      "endpoint": [
+        -89.0725618,
+        21.367078018
+      ],
+      "apparent_change_m": -8.9856,
+      "combined_position_proxy_m": 11.59,
+      "previous_geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.07257319951121,
+          21.367173560831542
+        ]
+      },
+      "evidence": {
+        "screenshot_sha256": "32f28065cda5f74d120845bd1e8bdc6023c061ac4b486a2a65f6cb898f2d8db6",
+        "white_center_px": [
+          212.0,
+          121.0
+        ],
+        "red_center_px": [
+          220.5,
+          197.5
+        ],
+        "red_coordinate": [
+          -89.0725618,
+          21.367078018
+        ],
+        "independent_raster_coordinate": [
+          -89.072561129,
+          21.367077394
+        ],
+        "screenshot_zoom": 20,
+        "raster_registration": {
+          "tile_zoom": 17,
+          "offset_native_px": [
+            0.0625,
+            0.0625
+          ],
+          "fit": 0.96308,
+          "context_check": 0.91084,
+          "runner_up": 0.50138
+        },
+        "registration_proxy_m": 0.28,
+        "cross_track_m": -0.259,
+        "metadata_checks": {
+          "historical": {
+            "coordinate": [
+              -89.072571025,
+              21.367158711
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.072571025%2C%22y%22%3A21.367158711%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "mark": {
+            "coordinate": [
+              -89.0725618,
+              21.367078018
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.0725618%2C%22y%22%3A21.367078018%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-detail": {
+            "coordinate": [
+              -89.0725618,
+              21.367078018
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.0725618%2C%22y%22%3A21.367078018%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-west": {
+            "coordinate": [
+              -89.0725908,
+              21.367078018
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.0725908%2C%22y%22%3A21.367078018%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-east": {
+            "coordinate": [
+              -89.0725328,
+              21.367078018
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.0725328%2C%22y%22%3A21.367078018%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-north": {
+            "coordinate": [
+              -89.0725618,
+              21.367105018
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.0725618%2C%22y%22%3A21.367105018%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-south": {
+            "coordinate": [
+              -89.0725618,
+              21.367051018
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.0725618%2C%22y%22%3A21.367051018%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "historical-nominal": {
+            "coordinate": [
+              -89.07257319951121,
+              21.367173560831542
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.07257319951121%2C%22y%22%3A21.367173560831542%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "historical-north": {
+            "coordinate": [
+              -89.072571025,
+              21.367185711
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.072571025%2C%22y%22%3A21.367185711%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "historical-south": {
+            "coordinate": [
+              -89.072571025,
+              21.367131711
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.072571025%2C%22y%22%3A21.367131711%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "profile": "GRID100-yobain-012-0011",
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "yobain-reference-2011-20261204",
+        "coordinate": [
+          -89.071609156,
+          21.3672352
+        ],
+        "path": "/data/municipalities/yobain/reference-2011-20261204.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.07161116810913,
+          21.367220837173015
+        ],
+        "seaward_unit_east_north": [
+          -0.035359494257327435,
+          0.9993746575563471
+        ],
+        "comparison_origin": [
+          -89.071609156,
+          21.3672352
+        ],
+        "lateral_shift_m": 0.265
+      },
+      "source": {
+        "date": "2025-09-14",
+        "source": "LG05",
+        "provider": "Vantor",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "release": 26334,
+        "native_tile_zoom": 17,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6"
+      },
+      "endpoint": [
+        -89.071602003,
+        21.367137784
+      ],
+      "apparent_change_m": -10.8116,
+      "combined_position_proxy_m": 11.6,
+      "previous_geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.071609156,
+          21.3672352
+        ]
+      },
+      "evidence": {
+        "screenshot_sha256": "07c5f5843739389b3facd8090e5f304785ccaba144a2c60238f39c59664dca3b",
+        "white_center_px": [
+          38.166666666666664,
+          204.0
+        ],
+        "red_center_px": [
+          39.5,
+          223.5
+        ],
+        "red_coordinate": [
+          -89.071602003,
+          21.367137784
+        ],
+        "independent_raster_coordinate": [
+          -89.07159862708957,
+          21.367135203460712
+        ],
+        "screenshot_zoom": 18,
+        "grid_fit_max_px": 0.762,
+        "raster_registration": {
+          "tile_zoom": 17,
+          "offset_native_px": [
+            0.0625,
+            0.0
+          ],
+          "fit": 0.9997991885337135,
+          "checks": {
+            "land_east": 0.9872830276291196,
+            "context_west": 0.9983193494852715,
+            "context_east": 0.9347147705525778
+          }
+        },
+        "registration_proxy_m": 0.56,
+        "cross_track_m": 0.36,
+        "metadata_checks": {
+          "mark": {
+            "coordinate": [
+              -89.071602003,
+              21.367137784
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.071602003%2C%22y%22%3A21.367137784%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "north": {
+            "coordinate": [
+              -89.071602003,
+              21.367164784
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.071602003%2C%22y%22%3A21.367164784%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "base": {
+            "coordinate": [
+              -89.071609156,
+              21.3672352
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.071609156%2C%22y%22%3A21.3672352%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "base-north": {
+            "coordinate": [
+              -89.071609156,
+              21.3672622
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.071609156%2C%22y%22%3A21.3672622%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "mark-detail": {
+            "coordinate": [
+              -89.071602003,
+              21.367137784
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.071602003%2C%22y%22%3A21.367137784%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "base-south": {
+            "coordinate": [
+              -89.071609156,
+              21.3672082
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.071609156%2C%22y%22%3A21.3672082%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "south": {
+            "coordinate": [
+              -89.071602003,
+              21.367110784
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.071602003%2C%22y%22%3A21.367110784%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "west": {
+            "coordinate": [
+              -89.071631003,
+              21.367137784
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.071631003%2C%22y%22%3A21.367137784%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "east": {
+            "coordinate": [
+              -89.071573003,
+              21.367137784
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.071573003%2C%22y%22%3A21.367137784%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "profile": "GRID100-yobain-012-0012",
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "yobain-reference-2011-20261204",
+        "coordinate": [
+          -89.07065102,
+          21.36730099
+        ],
+        "path": "/data/municipalities/yobain/reference-2011-20261204.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.0706496832378,
+          21.36728605522315
+        ],
+        "comparison_origin": [
+          -89.07065102,
+          21.36730099
+        ],
+        "seaward_unit_east_north": [
+          -0.08306772488715997,
+          0.9965439042420916
+        ],
+        "lateral_shift_m": -0.001
+      },
+      "source": {
+        "date": "2025-09-14",
+        "source": "LG05",
+        "provider": "Vantor",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "release": 26334,
+        "native_tile_zoom": 17,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6"
+      },
+      "endpoint": [
+        -89.070643644,
+        21.367240417
+      ],
+      "apparent_change_m": -6.7502,
+      "combined_position_proxy_m": 11.59,
+      "previous_geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.07065102,
+            21.36730099
+          ],
+          [
+            -89.070635653,
+            21.367233024
+          ]
+        ]
+      },
+      "evidence": {
+        "screenshot_sha256": "65bf9941b8e59c25571f05815ea91741033fa4c7bb2ab2aeb45c0b2012808a06",
+        "white_center_px": [
+          224.0,
+          155.0
+        ],
+        "red_center_px": [
+          229.5,
+          203.5
+        ],
+        "red_coordinate": [
+          -89.070643644,
+          21.367240417
+        ],
+        "independent_raster_coordinate": [
+          -89.070643644,
+          21.367241041
+        ],
+        "screenshot_zoom": 20,
+        "raster_registration": {
+          "tile_zoom": 17,
+          "offset_native_px": [
+            0,
+            -0.0625
+          ],
+          "fit": 0.98083,
+          "context_check": 0.97815,
+          "runner_up": 0.53558
+        },
+        "registration_proxy_m": 0.28,
+        "cross_track_m": 0.205,
+        "metadata_checks": {
+          "historical": {
+            "coordinate": [
+              -89.07065102,
+              21.36730099
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.07065102%2C%22y%22%3A21.36730099%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "mark": {
+            "coordinate": [
+              -89.070643644,
+              21.367240417
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.070643644%2C%22y%22%3A21.367240417%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-detail": {
+            "coordinate": [
+              -89.070643644,
+              21.367240417
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.070643644%2C%22y%22%3A21.367240417%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-west": {
+            "coordinate": [
+              -89.070672644,
+              21.367240417
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.070672644%2C%22y%22%3A21.367240417%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-east": {
+            "coordinate": [
+              -89.070614644,
+              21.367240417
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.070614644%2C%22y%22%3A21.367240417%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-north": {
+            "coordinate": [
+              -89.070643644,
+              21.367267417
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.070643644%2C%22y%22%3A21.367267417%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-south": {
+            "coordinate": [
+              -89.070643644,
+              21.367213417
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.070643644%2C%22y%22%3A21.367213417%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          }
+        }
+      },
+      "previous_observations": [
+        {
+          "version": "yobain-2025-20261204-km63",
+          "endpoint": [
+            -89.070635653,
+            21.367233024
+          ],
+          "source": {
+            "date": "2025-09-14",
+            "source": "LG05",
+            "provider": "Vantor",
+            "resolution_m": 0.6,
+            "accuracy_m": 5,
+            "release": 26334,
+            "native_tile_zoom": 17,
+            "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+            "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6"
+          },
+          "apparent_change_m": -7.6922,
+          "combined_position_proxy_m": 11.6,
+          "evidence": {
+            "screenshot_sha256": "07c5f5843739389b3facd8090e5f304785ccaba144a2c60238f39c59664dca3b",
+            "white_center_px": [
+              215.8846153846154,
+              192.8846153846154
+            ],
+            "red_center_px": [
+              218.5,
+              203.5
+            ],
+            "red_coordinate": [
+              -89.070635653,
+              21.367233024
+            ],
+            "independent_raster_coordinate": [
+              -89.07063839626224,
+              21.367235117316998
+            ],
+            "screenshot_zoom": 18,
+            "grid_fit_max_px": 0.762,
+            "raster_registration": {
+              "tile_zoom": 17,
+              "offset_native_px": [
+                0.0625,
+                0.0
+              ],
+              "fit": 0.9997991885337135,
+              "checks": {
+                "land_east": 0.9872830276291196,
+                "context_west": 0.9983193494852715,
+                "context_east": 0.9347147705525778
+              }
+            },
+            "registration_proxy_m": 0.56,
+            "cross_track_m": 0.963,
+            "metadata_checks": {
+              "base": {
+                "coordinate": [
+                  -89.0706496832378,
+                  21.36728605522315
+                ],
+                "release": 11019,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.0706496832378%2C%22y%22%3A21.36728605522315%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2011-08-01",
+                    "source": "WV02",
+                    "provider": "DigitalGlobe",
+                    "resolution_m": 0.5,
+                    "accuracy_m": 10.199999809265137
+                  }
+                ]
+              },
+              "base-north": {
+                "coordinate": [
+                  -89.0706496832378,
+                  21.36731305522315
+                ],
+                "release": 11019,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.0706496832378%2C%22y%22%3A21.36731305522315%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2011-08-01",
+                    "source": "WV02",
+                    "provider": "DigitalGlobe",
+                    "resolution_m": 0.5,
+                    "accuracy_m": 10.199999809265137
+                  }
+                ]
+              },
+              "base-south": {
+                "coordinate": [
+                  -89.0706496832378,
+                  21.36725905522315
+                ],
+                "release": 11019,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.0706496832378%2C%22y%22%3A21.36725905522315%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2011-08-01",
+                    "source": "WV02",
+                    "provider": "DigitalGlobe",
+                    "resolution_m": 0.5,
+                    "accuracy_m": 10.199999809265137
+                  }
+                ]
+              },
+              "mark": {
+                "coordinate": [
+                  -89.070635653,
+                  21.367233024
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.070635653%2C%22y%22%3A21.367233024%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "mark-detail": {
+                "coordinate": [
+                  -89.070635653,
+                  21.367233024
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.070635653%2C%22y%22%3A21.367233024%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "north": {
+                "coordinate": [
+                  -89.070635653,
+                  21.367260024
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.070635653%2C%22y%22%3A21.367260024%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "south": {
+                "coordinate": [
+                  -89.070635653,
+                  21.367206024
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.070635653%2C%22y%22%3A21.367206024%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "west": {
+                "coordinate": [
+                  -89.070664653,
+                  21.367233024
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.070664653%2C%22y%22%3A21.367233024%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "east": {
+                "coordinate": [
+                  -89.070606653,
+                  21.367233024
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.070606653%2C%22y%22%3A21.367233024%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "base-crossing": {
+                "coordinate": [
+                  -89.07065102,
+                  21.36730099
+                ],
+                "release": 11019,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.07065102%2C%22y%22%3A21.36730099%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2011-08-01",
+                    "source": "WV02",
+                    "provider": "DigitalGlobe",
+                    "resolution_m": 0.5,
+                    "accuracy_m": 10.199999809265137
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "GRID100-yobain-012-0013",
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "yobain-reference-2011-20261204",
+        "coordinate": [
+          -89.069696579,
+          21.367428545
+        ],
+        "path": "/data/municipalities/yobain/reference-2011-20261204.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.06969477277141,
+          21.367408633457064
+        ],
+        "comparison_origin": [
+          -89.069696579,
+          21.367428545
+        ],
+        "seaward_unit_east_north": [
+          -0.08416717995384955,
+          0.9964516475065994
+        ],
+        "lateral_shift_m": -0.001
+      },
+      "source": {
+        "date": "2025-09-14",
+        "source": "LG05",
+        "provider": "Vantor",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "release": 26334,
+        "native_tile_zoom": 17,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6"
+      },
+      "endpoint": [
+        -89.069690544,
+        21.367284295
+      ],
+      "apparent_change_m": -15.9839,
+      "combined_position_proxy_m": 11.59,
+      "previous_geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.069696579,
+            21.367428545
+          ],
+          [
+            -89.069676891,
+            21.367286239
+          ]
+        ]
+      },
+      "evidence": {
+        "screenshot_sha256": "6ec00d6fdf687e9ae1321d9316d2c1717de8b73700f6e38092fdc4a260355000",
+        "white_center_px": [
+          126.0,
+          72.0
+        ],
+        "red_center_px": [
+          130.5,
+          187.5
+        ],
+        "red_coordinate": [
+          -89.069690544,
+          21.367284295
+        ],
+        "independent_raster_coordinate": [
+          -89.069689873,
+          21.367284919
+        ],
+        "screenshot_zoom": 20,
+        "raster_registration": {
+          "tile_zoom": 17,
+          "offset_native_px": [
+            0.0625,
+            -0.0625
+          ],
+          "fit": 0.97367,
+          "context_check": 0.93477,
+          "runner_up": 0.47399
+        },
+        "registration_proxy_m": 0.28,
+        "cross_track_m": -0.721,
+        "metadata_checks": {
+          "historical": {
+            "coordinate": [
+              -89.069696579,
+              21.367428545
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.069696579%2C%22y%22%3A21.367428545%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "mark": {
+            "coordinate": [
+              -89.069690544,
+              21.367284295
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.069690544%2C%22y%22%3A21.367284295%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-detail": {
+            "coordinate": [
+              -89.069690544,
+              21.367284295
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.069690544%2C%22y%22%3A21.367284295%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-west": {
+            "coordinate": [
+              -89.069719544,
+              21.367284295
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.069719544%2C%22y%22%3A21.367284295%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-east": {
+            "coordinate": [
+              -89.069661544,
+              21.367284295
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.069661544%2C%22y%22%3A21.367284295%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-north": {
+            "coordinate": [
+              -89.069690544,
+              21.367311295
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.069690544%2C%22y%22%3A21.367311295%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-south": {
+            "coordinate": [
+              -89.069690544,
+              21.367257295
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.069690544%2C%22y%22%3A21.367257295%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          }
+        }
+      },
+      "previous_observations": [
+        {
+          "version": "yobain-2025-20261204-km63",
+          "endpoint": [
+            -89.069676891,
+            21.367286239
+          ],
+          "source": {
+            "date": "2025-09-14",
+            "source": "LG05",
+            "provider": "Vantor",
+            "resolution_m": 0.6,
+            "accuracy_m": 5,
+            "release": 26334,
+            "native_tile_zoom": 17,
+            "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+            "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6"
+          },
+          "apparent_change_m": -15.8881,
+          "combined_position_proxy_m": 11.6,
+          "evidence": {
+            "screenshot_sha256": "07c5f5843739389b3facd8090e5f304785ccaba144a2c60238f39c59664dca3b",
+            "white_center_px": [
+              394.1666666666667,
+              169.0
+            ],
+            "red_center_px": [
+              397.5,
+              193.5
+            ],
+            "red_coordinate": [
+              -89.069676891,
+              21.367286239
+            ],
+            "independent_raster_coordinate": [
+              -89.06967816543491,
+              21.36728507421958
+            ],
+            "screenshot_zoom": 18,
+            "grid_fit_max_px": 0.762,
+            "raster_registration": {
+              "tile_zoom": 17,
+              "offset_native_px": [
+                0.0625,
+                0.0
+              ],
+              "fit": 0.9997991885337135,
+              "checks": {
+                "land_east": 0.9872830276291196,
+                "context_west": 0.9983193494852715,
+                "context_east": 0.9347147705525778
+              }
+            },
+            "registration_proxy_m": 0.56,
+            "cross_track_m": 0.709,
+            "metadata_checks": {
+              "base-north": {
+                "coordinate": [
+                  -89.06969477277141,
+                  21.367435633457063
+                ],
+                "release": 11019,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.06969477277141%2C%22y%22%3A21.367435633457063%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2011-08-01",
+                    "source": "WV02",
+                    "provider": "DigitalGlobe",
+                    "resolution_m": 0.5,
+                    "accuracy_m": 10.199999809265137
+                  }
+                ]
+              },
+              "base": {
+                "coordinate": [
+                  -89.06969477277141,
+                  21.367408633457064
+                ],
+                "release": 11019,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.06969477277141%2C%22y%22%3A21.367408633457064%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2011-08-01",
+                    "source": "WV02",
+                    "provider": "DigitalGlobe",
+                    "resolution_m": 0.5,
+                    "accuracy_m": 10.199999809265137
+                  }
+                ]
+              },
+              "base-south": {
+                "coordinate": [
+                  -89.06969477277141,
+                  21.367381633457065
+                ],
+                "release": 11019,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.06969477277141%2C%22y%22%3A21.367381633457065%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2011-08-01",
+                    "source": "WV02",
+                    "provider": "DigitalGlobe",
+                    "resolution_m": 0.5,
+                    "accuracy_m": 10.199999809265137
+                  }
+                ]
+              },
+              "mark": {
+                "coordinate": [
+                  -89.069676891,
+                  21.367286239
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.069676891%2C%22y%22%3A21.367286239%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "mark-detail": {
+                "coordinate": [
+                  -89.069676891,
+                  21.367286239
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.069676891%2C%22y%22%3A21.367286239%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "north": {
+                "coordinate": [
+                  -89.069676891,
+                  21.367313238999998
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.069676891%2C%22y%22%3A21.367313238999998%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "west": {
+                "coordinate": [
+                  -89.069705891,
+                  21.367286239
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.069705891%2C%22y%22%3A21.367286239%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "south": {
+                "coordinate": [
+                  -89.069676891,
+                  21.367259239
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.069676891%2C%22y%22%3A21.367259239%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "east": {
+                "coordinate": [
+                  -89.069647891,
+                  21.367286239
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.069647891%2C%22y%22%3A21.367286239%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "base-crossing": {
+                "coordinate": [
+                  -89.069696579,
+                  21.367428545
+                ],
+                "release": 11019,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.069696579%2C%22y%22%3A21.367428545%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2011-08-01",
+                    "source": "WV02",
+                    "provider": "DigitalGlobe",
+                    "resolution_m": 0.5,
+                    "accuracy_m": 10.199999809265137
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "GRID100-yobain-012-0014",
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "version": "yobain-reference-2011-20261204",
+        "coordinate": [
+          -89.068734678,
+          21.367475721
+        ],
+        "path": "/data/municipalities/yobain/reference-2011-20261204.json"
+      },
+      "axis": {
+        "original_origin": [
+          -89.06873377453665,
+          21.367465764611417
+        ],
+        "comparison_origin": [
+          -89.068734678,
+          21.367475721
+        ],
+        "seaward_unit_east_north": [
+          -0.08416717957495327,
+          0.9964516475386037
+        ],
+        "lateral_shift_m": -0.001
+      },
+      "source": {
+        "date": "2025-09-14",
+        "source": "LG05",
+        "provider": "Vantor",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "release": 26334,
+        "native_tile_zoom": 17,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6"
+      },
+      "endpoint": [
+        -89.068731325,
+        21.367357698
+      ],
+      "apparent_change_m": -13.0723,
+      "combined_position_proxy_m": 11.59,
+      "previous_geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.068734678,
+            21.367475721
+          ],
+          [
+            -89.068731986,
+            21.367373344
+          ]
+        ]
+      },
+      "evidence": {
+        "screenshot_sha256": "914df26cbd860071a3e7d1ab30305d3b9850ddb917df39bb16392fd51e84ce8a",
+        "white_center_px": [
+          329.0,
+          178.0
+        ],
+        "red_center_px": [
+          331.5,
+          272.5
+        ],
+        "red_coordinate": [
+          -89.068731325,
+          21.367357698
+        ],
+        "independent_raster_coordinate": [
+          -89.068730654,
+          21.367357074
+        ],
+        "screenshot_zoom": 20,
+        "raster_registration": {
+          "tile_zoom": 17,
+          "offset_native_px": [
+            0.0625,
+            0.0625
+          ],
+          "fit": 0.98164,
+          "context_check": 0.94307,
+          "runner_up": 0.4362
+        },
+        "registration_proxy_m": 0.28,
+        "cross_track_m": -0.753,
+        "metadata_checks": {
+          "historical": {
+            "coordinate": [
+              -89.068734678,
+              21.367475721
+            ],
+            "release": 11019,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.068734678%2C%22y%22%3A21.367475721%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2011-08-01",
+                "source": "WV02",
+                "provider": "DigitalGlobe",
+                "resolution_m": 0.5,
+                "accuracy_m": 10.199999809265137
+              }
+            ]
+          },
+          "mark": {
+            "coordinate": [
+              -89.068731325,
+              21.367357698
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.068731325%2C%22y%22%3A21.367357698%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-detail": {
+            "coordinate": [
+              -89.068731325,
+              21.367357698
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.068731325%2C%22y%22%3A21.367357698%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-west": {
+            "coordinate": [
+              -89.068760325,
+              21.367357698
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.068760325%2C%22y%22%3A21.367357698%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-east": {
+            "coordinate": [
+              -89.068702325,
+              21.367357698
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.068702325%2C%22y%22%3A21.367357698%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-north": {
+            "coordinate": [
+              -89.068731325,
+              21.367384698
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.068731325%2C%22y%22%3A21.367384698%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          },
+          "mark-south": {
+            "coordinate": [
+              -89.068731325,
+              21.367330698
+            ],
+            "release": 26334,
+            "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+            "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.068731325%2C%22y%22%3A21.367330698%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+            "sources": [
+              {
+                "date": "2025-09-14",
+                "source": "LG05",
+                "provider": "Vantor",
+                "resolution_m": 0.6,
+                "accuracy_m": 5
+              }
+            ]
+          }
+        }
+      },
+      "previous_observations": [
+        {
+          "version": "yobain-2025-20261204-km63",
+          "endpoint": [
+            -89.068731986,
+            21.367373344
+          ],
+          "source": {
+            "date": "2025-09-14",
+            "source": "LG05",
+            "provider": "Vantor",
+            "resolution_m": 0.6,
+            "accuracy_m": 5,
+            "release": 26334,
+            "native_tile_zoom": 17,
+            "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+            "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6"
+          },
+          "apparent_change_m": -11.3388,
+          "combined_position_proxy_m": 11.6,
+          "evidence": {
+            "screenshot_sha256": "07c5f5843739389b3facd8090e5f304785ccaba144a2c60238f39c59664dca3b",
+            "white_center_px": [
+              574.1666666666666,
+              157.0
+            ],
+            "red_center_px": [
+              574.5,
+              175.5
+            ],
+            "red_coordinate": [
+              -89.068731986,
+              21.367373344
+            ],
+            "independent_raster_coordinate": [
+              -89.06872866344364,
+              21.367374996601278
+            ],
+            "screenshot_zoom": 18,
+            "grid_fit_max_px": 0.762,
+            "raster_registration": {
+              "tile_zoom": 17,
+              "offset_native_px": [
+                0.0625,
+                0.0
+              ],
+              "fit": 0.9997991885337135,
+              "checks": {
+                "land_east": 0.9872830276291196,
+                "context_west": 0.9983193494852715,
+                "context_east": 0.9347147705525778
+              }
+            },
+            "registration_proxy_m": 0.56,
+            "cross_track_m": -0.676,
+            "metadata_checks": {
+              "base": {
+                "coordinate": [
+                  -89.06873377453665,
+                  21.367465764611417
+                ],
+                "release": 11019,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.06873377453665%2C%22y%22%3A21.367465764611417%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2011-08-01",
+                    "source": "WV02",
+                    "provider": "DigitalGlobe",
+                    "resolution_m": 0.5,
+                    "accuracy_m": 10.199999809265137
+                  }
+                ]
+              },
+              "base-north": {
+                "coordinate": [
+                  -89.06873377453665,
+                  21.367492764611416
+                ],
+                "release": 11019,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.06873377453665%2C%22y%22%3A21.367492764611416%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2011-08-01",
+                    "source": "WV02",
+                    "provider": "DigitalGlobe",
+                    "resolution_m": 0.5,
+                    "accuracy_m": 10.199999809265137
+                  }
+                ]
+              },
+              "base-south": {
+                "coordinate": [
+                  -89.06873377453665,
+                  21.367438764611418
+                ],
+                "release": 11019,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.06873377453665%2C%22y%22%3A21.367438764611418%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2011-08-01",
+                    "source": "WV02",
+                    "provider": "DigitalGlobe",
+                    "resolution_m": 0.5,
+                    "accuracy_m": 10.199999809265137
+                  }
+                ]
+              },
+              "mark": {
+                "coordinate": [
+                  -89.068731986,
+                  21.367373344
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.068731986%2C%22y%22%3A21.367373344%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "mark-detail": {
+                "coordinate": [
+                  -89.068731986,
+                  21.367373344
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.068731986%2C%22y%22%3A21.367373344%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "north": {
+                "coordinate": [
+                  -89.068731986,
+                  21.367400344
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.068731986%2C%22y%22%3A21.367400344%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "south": {
+                "coordinate": [
+                  -89.068731986,
+                  21.367346344
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.068731986%2C%22y%22%3A21.367346344%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "west": {
+                "coordinate": [
+                  -89.068760986,
+                  21.367373344
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.068760986%2C%22y%22%3A21.367373344%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "east": {
+                "coordinate": [
+                  -89.068702986,
+                  21.367373344
+                ],
+                "release": 26334,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.068702986%2C%22y%22%3A21.367373344%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2025-09-14",
+                    "source": "LG05",
+                    "provider": "Vantor",
+                    "resolution_m": 0.6,
+                    "accuracy_m": 5
+                  }
+                ]
+              },
+              "base-crossing": {
+                "coordinate": [
+                  -89.068734678,
+                  21.367475721
+                ],
+                "release": 11019,
+                "layer": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6",
+                "query_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%2C%22x%22%3A-89.068734678%2C%22y%22%3A21.367475721%7D&returnGeometry=false&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects",
+                "sources": [
+                  {
+                    "date": "2011-08-01",
+                    "source": "WV02",
+                    "provider": "DigitalGlobe",
+                    "resolution_m": 0.5,
+                    "accuracy_m": 10.199999809265137
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "pending_profiles": []
+}

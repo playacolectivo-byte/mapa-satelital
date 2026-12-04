@@ -19,6 +19,39 @@ const photos=applyPhotoVisualReview(applyPhotoVisualReview(originals,read('publi
 const catalogue=read('public/data/history/esri-local-captures.json');
 const world=(p:number[],z:number)=>[(p[0]+180)/360*256*2**z,(1-Math.asinh(Math.tan(p[1]*Math.PI/180))/Math.PI)/2*256*2**z];
 
+void test('a required 2011 reference keeps the same origin in 2025 and leaves other baselines pending',()=>{
+ const targets=['has-2011','has-2012-only'].map(id=>({...model.targets[0],id,m:'Yobaín',type:'Playa'}));
+ const captures=['2010-05-01','2011-08-01','2012-02-07','2025-09-15'].map(date=>({
+  date,source:'WV02',provider:'fixture',resolution_m:.5,accuracy_m:5,
+ }));
+ const readings=captures.map((_,capture)=>({
+  capture,offset_m:capture*10,releases:[100+capture],spread_m:1,accepted:true,reasons:[],
+ }));
+ const historic={...readings[2],manual_review:{id:'older-review',source:'baseline',uncertainty_m:2}};
+ const fixed_reference={capture:2,method:'older-review',source:'baseline',verified_release:102};
+ const input=validatePhotoCoast({
+  version:1,method:'fixture',field_validated:false,model_sha256:photos.model_sha256,captures,
+  targets:[
+   {id:targets[0].id,fixed_reference,readings:[readings[0],readings[1],historic,readings[3]]},
+   {id:targets[1].id,fixed_reference,readings:[readings[0],historic,readings[3]]},
+  ],
+ });
+ const alignment=createCoastalImageAlignment({...model,targets},input,undefined,2011);
+ const historical=alignment.read(2011,101).layer.features[0];
+ const [comparison,pending]=alignment.read(2025,103).layer.features;
+ const reference=photoCoastCoordinate(targets[0],10);
+ assert.deepEqual(historical.geometry,{type:'LineString',coordinates:[reference,reference]});
+ assert.equal(historical.properties.reference_only,true);
+ assert.deepEqual(comparison.geometry,{type:'LineString',coordinates:[reference,photoCoastCoordinate(targets[0],30)]});
+ assert.equal(comparison.properties.date_before,'2011-08-01');
+ assert.equal(comparison.properties.reference_only,false);
+ assert.equal(comparison.properties.user_reference_method,null);
+ assert.equal(pending.properties.baseline_year,2011);
+ assert.equal(pending.properties.baseline_fixed,false);
+ assert.equal(pending.properties.photo_review_pending,true);
+ assert.equal(pending.properties.delta_m,null);
+});
+
 void test('a withdrawn audited endpoint retains the real reference date and point, or a locator without an invented base',()=>{
  const target={...model.targets[0],id:'audit-pending',m:'Progreso',type:'Playa'};
  const localModel={...model,targets:[target]};

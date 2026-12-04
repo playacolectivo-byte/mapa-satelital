@@ -183,6 +183,7 @@ export function municipalReferenceReview(
             : [baseProbe, { release: endSource.release, date: endSource.date, coordinate: end }],
           photo_location_matched: true,
           photo_interpretation: true,
+          photo_review_pending: false,
           photo_mismatch: false,
           photo_baseline_fallback: false,
           reference_only: referenceFrame,

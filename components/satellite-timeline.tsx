@@ -37,7 +37,6 @@ type Props = {
   onFallbackRetry?:()=>void;
   fallbackLabel?:string;
   referenceYear?:number;
-  sectorAction?: {label:string;onSelect:()=>void};
   year: number;
   onYearChange: (year: number) => void;
   onSource: (value: ImageSource) => void;
@@ -67,7 +66,7 @@ type Props = {
   flights: StudyFlight[];
 };
 
-export function SatelliteTimeline({ firstYear=ESRI_PROJECT_FIRST_YEAR,lastYear=new Date().getUTCFullYear(),scopeKey,sourceAvailability,comparisonPeriod,displayedInfo,referenceYear,sectorAction, year, onYearChange, onSource, active, center, viewZoom, renderedTileZoom, verifiedNativeZoom, detail, selected, onChange,photoLocation,compatibleComparison=false,comparisonPhotos,scenarioReference=false,selectedPhotoYear,photoCatalogue=municipalCatalogueJson as unknown as MunicipalPhotoCatalogue,reviewedOnly=false, imageStatus, onInfo, onMetadata, onFrameChange, onWarmFrames, flightSelected }: Props) {
+export function SatelliteTimeline({ firstYear=ESRI_PROJECT_FIRST_YEAR,lastYear=new Date().getUTCFullYear(),scopeKey,sourceAvailability,comparisonPeriod,displayedInfo,referenceYear, year, onYearChange, onSource, active, center, viewZoom, renderedTileZoom, verifiedNativeZoom, detail, selected, onChange,photoLocation,compatibleComparison=false,comparisonPhotos,scenarioReference=false,selectedPhotoYear,photoCatalogue=municipalCatalogueJson as unknown as MunicipalPhotoCatalogue,reviewedOnly=false, imageStatus, onInfo, onMetadata, onFrameChange, onWarmFrames, flightSelected }: Props) {
   const [point, setPoint] = useState(initialPoint);
   const [attempt, setAttempt] = useState(0);
   const [items, setItems] = useState<WaybackItem[]>(receivedCatalogue.items);
@@ -275,11 +274,7 @@ export function SatelliteTimeline({ firstYear=ESRI_PROJECT_FIRST_YEAR,lastYear=n
     label={photoLocation?'Años de '+projectCoastLabel(photoLocation.municipality):'Elige un municipio'} availability={sourceAvailability} status={imageStatus}
     emptyLabel={photoLocation?'Sin comparación compatible en este periodo':'Selecciona un municipio'}
     caption={(photoLocation?projectCoastLabel(photoLocation.municipality)+' · ':'')+(comparisonPeriod?'Estudio '+comparisonPeriod+' · '+referenceNote:referenceNote)}
-    notice={sectorAction ? <>
-      {notice && <>{notice} </>}
-      {year === 2019 && 'En 2019 se revisaron mosaicos por sector. '}
-      <button type="button" onClick={sectorAction.onSelect}>{sectorAction.label}</button>
-    </> : notice}
+    notice={notice}
     onDate={value=>{
       const nextYear=Number(value);
       const next=coastalPhotoForYear(datedOptions,nextYear,[longitude,latitude]);

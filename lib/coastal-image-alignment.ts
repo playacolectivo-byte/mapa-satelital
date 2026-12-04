@@ -43,7 +43,7 @@ function interpolatedAnchor(model:CoastalScenario,t:ScenarioTarget,reading:Photo
  *
  * The release must be the image actually displayed, not the requested image.
  * Per-point capture years can differ within that same Esri release. */
-export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCoastData,sourceReview?:PhotoSourceReview){
+export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCoastData,sourceReview?:PhotoSourceReview,requiredReferenceYear?:number){
  if(photos.model_sha256.length!==64||photos.targets.length!==model.targets.length||photos.targets.some((r,i)=>r.id!==model.targets[i].id))throw new Error('Inventario de alineación incompatible');
  if(sourceReview&&(sourceReview.version!==1||sourceReview.algorithm!=='source-aware-photo-anchors-v1'||sourceReview.model_sha256!==photos.model_sha256))throw new Error('Revisión de fuentes incompatible');
  const isBeach=(i:number)=>model.targets[i].type.startsWith('Playa')||photos.targets[i].reviewed_beach_control===true;
@@ -66,15 +66,34 @@ export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCo
  const targetReview=new Map(model.targets.flatMap(t=>{const match=scopedAudits.find(a=>a.ids?a.ids.has(t.id):a.review.municipality===t.m);return match?[[t.id,match.review] as const]:[];}));
  const reviewedDated=new Set(targetReview.keys());
  const references=model.targets.map((t,i)=>{
+  const target=photos.targets[i];
+  const missing=target.reference_unavailable;
+  const fixed=photoCoastFixedReference(photos,target);
+  const policy=target.review_policy;
+  if(requiredReferenceYear!==undefined){
+   if(!missing){
+    if(fixed?.year===requiredReferenceYear)return {...fixed,kind:'photo' as const};
+    const inReferenceYear=usable[i].filter(r=>Number(photos.captures[r.capture].date.slice(0,4))===requiredReferenceYear);
+    const preferred=inReferenceYear.find(r=>r.capture===policy?.reference_capture);
+    const allowed=inReferenceYear.filter(r=>{
+     if(!policy)return true;
+     if(policy.reviewed_captures){
+      return policy.reviewed_captures.some(c=>c.capture===r.capture&&c.releases.some(release=>r.releases.includes(release)));
+     }
+     return r.manual_review?.id===policy.method&&r.releases.some(release=>policy.reviewed_releases.includes(release));
+    });
+    const dated=photoCoastPosition(photos,preferred?[preferred]:allowed,requiredReferenceYear,null);
+    if(dated?.kind==='photo')return {...dated,year:requiredReferenceYear,kind:'photo' as const};
+   }
+   return {year:requiredReferenceYear,offset:0,kind:'unavailable' as const,captures:[],error:null,date:null};
+  }
   if(reviewedDated.has(t.id)){
    const rows=[...usable[i]].sort((a,b)=>photos.captures[a.capture].date.localeCompare(photos.captures[b.capture].date));
    const first=rows[0];
    if(first){const capture=photos.captures[first.capture];return {year:Number(capture.date.slice(0,4)),offset:first.offset_m!,kind:'photo' as const,captures:[capture],error:photoCoastUncertainty(capture,first),date:capture.date};}
   }
-  const missing=photos.targets[i].reference_unavailable;
   if(missing)return {year:missing.year,offset:0,kind:'unavailable' as const,captures:[],error:null,date:null};
-  const fixed=photoCoastFixedReference(photos,photos.targets[i]);if(fixed)return {...fixed,kind:'photo' as const};
-  const policy=photos.targets[i].review_policy;
+  if(fixed)return {...fixed,kind:'photo' as const};
   const reviewed=policy?usable[i].find(r=>r.capture===policy.reference_capture):null;
   if(policy&&reviewed){const c=photos.captures[reviewed.capture];return {year:Number(c.date.slice(0,4)),offset:reviewed.offset_m!,kind:'photo' as const,captures:[c],error:photoCoastUncertainty(c,reviewed),date:c.date};}
   const rows=usable[i],year=photoCoastBaselineYear(photos,rows,2010)??2011;
@@ -129,7 +148,9 @@ export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCo
    if(!isBeach(i)){if(isStructure(t))summary.structures++;else summary.otherCoasts++;return;}
    summary.beachProfiles++;
    const anchor=anchors[i],reading=readings[i],capture=reading?photos.captures[reading.capture]:null;
-   const fixed=photos.targets[i].fixed_reference;
+   const savedFixed=photos.targets[i].fixed_reference;
+   const fixed=savedFixed&&(requiredReferenceYear===undefined
+    ||Number(photos.captures[savedFixed.capture].date.slice(0,4))===requiredReferenceYear)?savedFixed:undefined;
    const sourceIssue=verifiedEndpoint(i,reading,release)?undefined:sourceBlocked.get(release+':'+t.id);
    const reference=references[i],baselineYear=reference.year,base=reference.kind==='photo'?reference:null;
    const baselineCoordinate=at(model,t,reference.offset);
@@ -139,14 +160,15 @@ export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCo
    Object.assign(common,auditProperties,reviewedGeneralPosition(reading,release)&&level>17&&!(level===18&&reading?.detail_offsets?.some(([edition])=>edition===release))?{photo_detail_review_pending:true,photo_review_tile_zoom:17}:{});
    const sameYear=!!capture&&Number(capture.date.slice(0,4))===year;
    const unavailableDated=reviewedDated.has(t.id)&&(!base||baselineYear>year||anchor.kind!=='photo'||!sameYear);
-   if(unavailableDated&&!auditProperties.photo_audit_preserve_control)return;
+   const requiredReferenceMissing=requiredReferenceYear!==undefined&&reference.kind==='unavailable';
+   if(unavailableDated&&!requiredReferenceMissing&&!auditProperties.photo_audit_preserve_control)return;
    const policy=row.review_policy;
    const reviewedEndpoint=!policy||year>=policy.first_year&&year<=policy.last_year&&(policy.reviewed_captures?policy.reviewed_captures.some(r=>r.capture===reading?.capture&&r.releases.includes(release!)):policy.reviewed_releases.includes(release!)&&(reading?.manual_review?.id===policy.method||reading?.capture===row.fixed_reference?.capture));
-   if(policy&&!reviewedEndpoint||row.reference_unavailable)summary.pendingPositions++;else if(anchor.kind==='photo')summary.photoPositions++;else if(anchor.kind==='spatial_estimate')summary.spatialPositions++;else summary.pendingPositions++;
+   if(policy&&!reviewedEndpoint||row.reference_unavailable||requiredReferenceMissing)summary.pendingPositions++;else if(anchor.kind==='photo')summary.photoPositions++;else if(anchor.kind==='spatial_estimate')summary.spatialPositions++;else summary.pendingPositions++;
    if(endpointAudit&&!reading?.accepted){
     features.push({type:'Feature',id:t.id,geometry:{type:'Point',coordinates:base?baselineCoordinate:t.p},properties:{...common,baseline_year:baselineYear,comparison_start_year:baselineYear,comparison_end_year:year,baseline_date:reference.date,baseline_fixed:!!base,delta_m:null,scenario_delta_m:null,estimated:false,scenario_unvalidated:false,photo_interpretation:false,photo_review_pending:true,photo_review_method:endpointAudit.review_id,photo_review_reason:endpointAudit.reason,direction_unresolved:true,context_review:true,reference_only:false}});
-   }else if(row.reference_unavailable){
-    features.push({type:'Feature',id:t.id,geometry:{type:'Point',coordinates:anchor.coordinate},properties:{...common,baseline_year:2011,comparison_start_year:2011,comparison_end_year:year,baseline_date:null,delta_m:null,scenario_delta_m:null,estimated:false,scenario_unvalidated:false,photo_interpretation:false,photo_review_pending:true,photo_review_method:row.reference_unavailable.method,photo_review_reason:row.reference_unavailable.reason,direction_unresolved:true,context_review:true,reference_only:false,method_url:row.reference_unavailable.method_url}});
+   }else if(row.reference_unavailable||requiredReferenceMissing){
+    features.push({type:'Feature',id:t.id,geometry:{type:'Point',coordinates:anchor.coordinate},properties:{...common,baseline_year:baselineYear,comparison_start_year:baselineYear,comparison_end_year:year,baseline_date:null,delta_m:null,scenario_delta_m:null,estimated:false,scenario_unvalidated:false,photo_interpretation:false,photo_review_pending:true,photo_review_method:row.reference_unavailable?.method,photo_review_reason:row.reference_unavailable?.reason,direction_unresolved:true,context_review:true,reference_only:false,method_url:row.reference_unavailable?.method_url}});
    }else if(unavailableDated){
     // Keeping an audited control visible must not turn a missing date/source
     // into a modelled trajectory within an explicitly dated review scope.
@@ -157,7 +179,7 @@ export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCo
    }else if(anchor.kind==='photo'&&reading&&sameYear&&base&&baselineYear<=year){
     // Offsets reproduce the source pixels; metres use the WGS84 coordinates.
     // Translating a picture or copying the model's delta cannot enter here.
-    const isReference=reviewedDated.has(t.id)?base.date===capture.date:row.fixed_reference?reading.capture===row.fixed_reference.capture:policy?reading.capture===policy.reference_capture:baselineYear===year;
+    const isReference=requiredReferenceYear!==undefined?year===requiredReferenceYear:reviewedDated.has(t.id)?base.date===capture.date:fixed?reading.capture===fixed.capture:policy?reading.capture===policy.reference_capture:baselineYear===year;
     const endOffset=isReference?base.offset:reading.offset_m!;
     const delta=Math.sign(endOffset-base.offset)*photoCoastDistance(baselineCoordinate,at(model,t,endOffset));
     const endError=photoCoastUncertainty(capture,reading);
