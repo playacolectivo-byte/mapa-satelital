@@ -1,5 +1,6 @@
 {
-  "version": "yobain-reference-2011-20261204",
+  "version": "yobain-reference-2011-20261207-r2",
+  "previous_version": "yobain-reference-2011-20261207",
   "municipality": "Yobaín",
   "municipality_slug": "yobain",
   "year": 2011,
@@ -19,7 +20,7 @@
     "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/11019/{level}/{row}/{col}",
     "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer"
   },
-  "method": "La marca roja se registró por su centro sobre el punto visible de la malla de 100 m en Web Mercator a zoom 19. El registro se verificó con la imagen Wayback 11019 a nivel 17, usando textura de tierra y de agua por separado. Se consultaron los metadatos en la ubicación anterior y en la corregida. La segunda tanda se registró con el mosaico 11019 y un control independiente de la imagen. En tramos recuperados se midió distancia acumulada sobre el contacto visible de 2011 con geodésicas WGS84. La tercera tanda localizó cada perfil por correlación de zonas independientes del mosaico 11019 y trasladó el origen por el desplazamiento del marcador blanco al centro rojo en Web Mercator al zoom identificado para cada captura. La cuarta tanda aplicó el mismo registro con controles independientes y la verificación de metadatos en ambas coordenadas. En el km 63 se revisaron tres referencias nominales sobre sus ejes en la toma 11019 para comparar con las marcas de 2025. Los perfiles 0009 y 0010 del tramo 012 se revisaron en la imagen original de 2011 para las nuevas marcas próximas al km 63. En el perfil 0008 la estación nominal coincide con el borde histórico visible. En el perfil 0007 el cruce se leyó sobre el eje a 1.5 píxeles nativos hacia tierra.",
+  "method": "La marca roja se registró por su centro sobre el punto visible de la malla de 100 m en Web Mercator a zoom 19. El registro se verificó con la imagen Wayback 11019 a nivel 17, usando textura de tierra y de agua por separado. Se consultaron los metadatos en la ubicación anterior y en la corregida. La segunda tanda se registró con el mosaico 11019 y un control independiente de la imagen. En tramos recuperados se midió distancia acumulada sobre el contacto visible de 2011 con geodésicas WGS84. La tercera tanda localizó cada perfil por correlación de zonas independientes del mosaico 11019 y trasladó el origen por el desplazamiento del marcador blanco al centro rojo en Web Mercator al zoom identificado para cada captura. La cuarta tanda aplicó el mismo registro con controles independientes y la verificación de metadatos en ambas coordenadas. En el km 63 se revisaron tres referencias nominales sobre sus ejes en la toma 11019 para comparar con las marcas de 2025. Los perfiles 0009 y 0010 del tramo 012 se revisaron en la imagen original de 2011 para las nuevas marcas próximas al km 63. En el perfil 0008 la estación nominal coincide con el borde histórico visible. En el perfil 0007 el cruce se leyó sobre el eje a 1.5 píxeles nativos hacia tierra. En esta revisión se fijaron cuatro cruces por lectura de la toma histórica sobre sus ejes ya existentes.",
   "limitations": [
     "La incertidumbre del registro en pantalla es independiente de la precisión declarada por el proveedor de imagen.",
     "Las capturas 3 y 4 muestran la misma estación. Se aplicó la marca de la captura 4 y se conserva la evidencia de ambas.",
@@ -4678,6 +4679,675 @@
           ]
         }
       }
+    },
+    {
+      "profile": "GRID100-yobain-012-0006",
+      "status": "referencia_corregida",
+      "previous": [
+        -89.07632469540623,
+        21.366394190437536
+      ],
+      "fixed": [
+        -89.0763164,
+        21.366373675
+      ],
+      "axis": {
+        "original_origin": [
+          -89.07632469540623,
+          21.366394190437536
+        ],
+        "comparison_origin": [
+          -89.0763164,
+          21.366373675
+        ],
+        "seaward_unit_east_north": [
+          -0.35418832785199245,
+          0.9351741166293095
+        ],
+        "lateral_shift_m": 0
+      },
+      "adjustment_distance_m": 2.429,
+      "along_axis_adjustment_m": -2.429,
+      "evidence": {
+        "batch": 5,
+        "capture_number": 1,
+        "capture_sha256": "02d7d2a437e294468ff03b9e0afe8eae91e31859fedc7e8112df68479972010b",
+        "screen_zoom": 19,
+        "raster_pixels_to_capture_pixels": 4.48,
+        "white_center_px": [
+          292.07,
+          204.526
+        ],
+        "red_center_px": [
+          293.5,
+          214.5
+        ],
+        "marked_coordinate": [
+          -89.076321271,
+          21.366371947
+        ],
+        "marked_cross_track_m": -0.54,
+        "independent_raster_check": {
+          "tile_zoom": 17,
+          "independently_located_mark": [
+            -89.076322317,
+            21.36637184
+          ],
+          "residual_tile_px": [
+            -0.097,
+            0.011
+          ],
+          "windows": [
+            {
+              "bounds_px": [
+                20,
+                287,
+                248,
+                412
+              ],
+              "correlation": 0.99585,
+              "independent_residual_tile_px": [
+                0.223,
+                0
+              ]
+            },
+            {
+              "bounds_px": [
+                306,
+                240,
+                511,
+                401
+              ],
+              "correlation": 0.99875,
+              "independent_residual_tile_px": [
+                0,
+                0
+              ]
+            },
+            {
+              "bounds_px": [
+                20,
+                137,
+                235,
+                257
+              ],
+              "correlation": 0.84069,
+              "independent_residual_tile_px": [
+                0.223,
+                0
+              ]
+            }
+          ]
+        },
+        "registration_proxy_m": 0.56,
+        "interpretation_proxy_m": 2.3,
+        "acquisition_evidence": {
+          "release": 11019,
+          "date": "2011-08-01",
+          "provider": "DigitalGlobe",
+          "source": "WV02",
+          "resolution_m": 0.5,
+          "accuracy_m": 10.2,
+          "archive_path": "/data/shorelines/photo-alignment/refinement-yobain.json",
+          "capture_catalogue_path": "/data/municipalities/yobain/photos.json",
+          "capture_index": 40,
+          "archive_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=-89.163%2C21.351%2C-89.063%2C21.383&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&returnGeometry=true&spatialRel=esriSpatialRelIntersects",
+          "archive_metadata_sha256": "fa1114f3f6f28fafca052a7889a5c628e8c44874be1e867de052aac496c209af",
+          "verified_control_points": [
+            {
+              "profile": "SC-84-0-5",
+              "coordinate": [
+                -89.07720546862167,
+                21.366163902230973
+              ]
+            },
+            {
+              "profile": "SC-84-0-6",
+              "coordinate": [
+                -89.07627992259104,
+                21.366427838678845
+              ]
+            }
+          ],
+          "nearest_control_distance_m": 7.09,
+          "verification": "Cobertura archivada del tramo y controles contiguos, cotejados con el mosaico 11019. La consulta puntual en vivo agotó el tiempo de respuesta."
+        },
+        "comparison_2025_status": "pendiente_verificar_cruce_sobre_eje_corregido",
+        "method": "Marca roja sobre el borde aparente de agua conectada al mar y arena húmeda continua. Registro por el punto blanco y cotejo con tres ventanas del mosaico. El cruce se proyectó sobre el eje original."
+      }
+    },
+    {
+      "profile": "GRID100-yobain-012-0002",
+      "status": "referencia_corregida",
+      "previous": [
+        -89.07996818688142,
+        21.36525922765167
+      ],
+      "fixed": [
+        -89.079958042,
+        21.365241076
+      ],
+      "axis": {
+        "original_origin": [
+          -89.07996818688142,
+          21.36525922765167
+        ],
+        "comparison_origin": [
+          -89.079958042,
+          21.365241076
+        ],
+        "seaward_unit_east_north": [
+          -0.4638108549158422,
+          0.8859342474824166
+        ],
+        "lateral_shift_m": 0
+      },
+      "adjustment_distance_m": 2.269,
+      "along_axis_adjustment_m": -2.269,
+      "evidence": {
+        "batch": 5,
+        "capture_number": 2,
+        "capture_sha256": "9b6e8e8daba971ca931364e483ebc27f1bb24d5dee63bd69ebb5f853ada4c75e",
+        "screen_zoom": 20,
+        "raster_pixels_to_capture_pixels": 8.96,
+        "white_center_px": [
+          245.5,
+          83.5
+        ],
+        "red_center_px": [
+          254.5,
+          99.5
+        ],
+        "marked_coordinate": [
+          -89.07995741,
+          21.365241386
+        ],
+        "marked_cross_track_m": 0.074,
+        "independent_raster_check": {
+          "tile_zoom": 17,
+          "independently_located_mark": [
+            -89.079958147,
+            21.365242847
+          ],
+          "residual_tile_px": [
+            -0.069,
+            -0.146
+          ],
+          "windows": [
+            {
+              "bounds_px": [
+                10,
+                267,
+                265,
+                388
+              ],
+              "correlation": 0.99974,
+              "independent_residual_tile_px": [
+                0,
+                0
+              ]
+            },
+            {
+              "bounds_px": [
+                315,
+                116,
+                573,
+                268
+              ],
+              "correlation": 0.99775,
+              "independent_residual_tile_px": [
+                -0.112,
+                0
+              ]
+            },
+            {
+              "bounds_px": [
+                12,
+                132,
+                194,
+                242
+              ],
+              "correlation": 0.98106,
+              "independent_residual_tile_px": [
+                0,
+                0.112
+              ]
+            }
+          ]
+        },
+        "registration_proxy_m": 0.56,
+        "interpretation_proxy_m": 2.3,
+        "acquisition_evidence": {
+          "release": 11019,
+          "date": "2011-08-01",
+          "provider": "DigitalGlobe",
+          "source": "WV02",
+          "resolution_m": 0.5,
+          "accuracy_m": 10.2,
+          "archive_path": "/data/shorelines/photo-alignment/refinement-yobain.json",
+          "capture_catalogue_path": "/data/municipalities/yobain/photos.json",
+          "capture_index": 40,
+          "archive_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=-89.163%2C21.351%2C-89.063%2C21.383&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&returnGeometry=true&spatialRel=esriSpatialRelIntersects",
+          "archive_metadata_sha256": "fa1114f3f6f28fafca052a7889a5c628e8c44874be1e867de052aac496c209af",
+          "verified_control_points": [
+            {
+              "profile": "SC-84-0-1",
+              "coordinate": [
+                -89.08073340255386,
+                21.364746927889044
+              ]
+            },
+            {
+              "profile": "SC-84-0-2",
+              "coordinate": [
+                -89.07994196426516,
+                21.36527552630953
+              ]
+            }
+          ],
+          "nearest_control_distance_m": 4.16,
+          "verification": "Cobertura archivada del tramo y controles contiguos, cotejados con el mosaico 11019. La consulta puntual en vivo agotó el tiempo de respuesta."
+        },
+        "comparison_2025_status": "pendiente_verificar_cruce_sobre_eje_corregido",
+        "method": "Marca roja sobre el borde aparente de agua conectada al mar y arena húmeda continua. Registro por el punto blanco y cotejo con tres ventanas del mosaico. El cruce se proyectó sobre el eje original."
+      }
+    },
+    {
+      "profile": "GRID100-yobain-012-0000",
+      "status": "referencia_corregida",
+      "previous": [
+        -89.08154532810958,
+        21.36424541305349
+      ],
+      "fixed": [
+        -89.081542319,
+        21.364235613
+      ],
+      "axis": {
+        "original_origin": [
+          -89.08154532810958,
+          21.36424541305349
+        ],
+        "comparison_origin": [
+          -89.081542319,
+          21.364235613
+        ],
+        "seaward_unit_east_north": [
+          -0.2763684611781803,
+          0.9610517538957019
+        ],
+        "lateral_shift_m": 0
+      },
+      "adjustment_distance_m": 1.129,
+      "along_axis_adjustment_m": -1.129,
+      "evidence": {
+        "batch": 5,
+        "capture_number": 3,
+        "capture_sha256": "e20afe76ee307cf81600f70dc1a6a92fbd4b3b303dadeb89874941c279a57168",
+        "screen_zoom": 20,
+        "raster_pixels_to_capture_pixels": 8.96,
+        "white_center_px": [
+          253.642,
+          185.679
+        ],
+        "red_center_px": [
+          259.5,
+          193.5
+        ],
+        "marked_coordinate": [
+          -89.081538313,
+          21.364236692
+        ],
+        "marked_cross_track_m": 0.432,
+        "independent_raster_check": {
+          "tile_zoom": 17,
+          "independently_located_mark": [
+            -89.081538878,
+            21.364237091
+          ],
+          "residual_tile_px": [
+            -0.053,
+            -0.04
+          ],
+          "windows": [
+            {
+              "bounds_px": [
+                28,
+                212,
+                224,
+                378
+              ],
+              "correlation": 0.99906,
+              "independent_residual_tile_px": [
+                0.112,
+                0
+              ]
+            },
+            {
+              "bounds_px": [
+                291,
+                246,
+                533,
+                440
+              ],
+              "correlation": 0.99887,
+              "independent_residual_tile_px": [
+                -0.112,
+                0
+              ]
+            },
+            {
+              "bounds_px": [
+                296,
+                68,
+                532,
+                215
+              ],
+              "correlation": 0.99826,
+              "independent_residual_tile_px": [
+                -0.112,
+                0.112
+              ]
+            }
+          ]
+        },
+        "registration_proxy_m": 0.56,
+        "interpretation_proxy_m": 2.3,
+        "acquisition_evidence": {
+          "release": 11019,
+          "date": "2011-08-01",
+          "provider": "DigitalGlobe",
+          "source": "WV02",
+          "resolution_m": 0.5,
+          "accuracy_m": 10.2,
+          "archive_path": "/data/shorelines/photo-alignment/refinement-yobain.json",
+          "capture_catalogue_path": "/data/municipalities/yobain/photos.json",
+          "capture_index": 40,
+          "archive_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=-89.163%2C21.351%2C-89.063%2C21.383&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&returnGeometry=true&spatialRel=esriSpatialRelIntersects",
+          "archive_metadata_sha256": "fa1114f3f6f28fafca052a7889a5c628e8c44874be1e867de052aac496c209af",
+          "verified_control_points": [
+            {
+              "profile": "SC-84-0-0",
+              "coordinate": [
+                -89.0815453281096,
+                21.36424541305349
+              ]
+            }
+          ],
+          "nearest_control_distance_m": 1.13,
+          "verification": "Cobertura archivada del tramo y controles contiguos, cotejados con el mosaico 11019. La consulta puntual en vivo agotó el tiempo de respuesta."
+        },
+        "comparison_2025_status": "pendiente_verificar_cruce_sobre_eje_corregido",
+        "method": "Marca roja sobre el borde aparente de agua conectada al mar y arena húmeda continua. Registro por el punto blanco y cotejo con tres ventanas del mosaico. El cruce se proyectó sobre el eje original."
+      }
+    },
+    {
+      "profile": "GRID100-yobain-011-0000",
+      "status": "referencia_corregida",
+      "previous": [
+        -89.09619649125807,
+        21.36039552815226
+      ],
+      "fixed": [
+        -89.096194779,
+        21.36038664
+      ],
+      "axis": {
+        "original_origin": [
+          -89.09619649125807,
+          21.36039552815226
+        ],
+        "comparison_origin": [
+          -89.096194779,
+          21.36038664
+        ],
+        "seaward_unit_east_north": [
+          -0.17761013320951546,
+          0.9841009300784641
+        ],
+        "lateral_shift_m": 0
+      },
+      "adjustment_distance_m": 1,
+      "along_axis_adjustment_m": -1,
+      "evidence": {
+        "batch": 6,
+        "date": "2026-12-07",
+        "method": "Lectura del cruce de 2011 en el eje original, con el borde visible a ambos lados. Los puntos nuevos proceden de la foto histórica.",
+        "raster": {
+          "zoom": 17,
+          "row": 57572,
+          "column": 33097,
+          "tile_sha256": "9d75100dae9dcb62d4603af3a2b3428cc3d31c343fbddce0844eb97a3ead7b23"
+        },
+        "interpretation_proxy_m": 2.3,
+        "acquisition_evidence": {
+          "date": "2011-08-01",
+          "provider": "DigitalGlobe",
+          "source": "WV02",
+          "resolution_m": 0.5,
+          "accuracy_m": 10.199999809265137,
+          "release": 11019,
+          "archived_controls": [
+            {
+              "profile": "SC-280-0-12",
+              "coordinate": [
+                -89.09619649125807,
+                21.36039552815226
+              ],
+              "metadata_sha256": "fa1114f3f6f28fafca052a7889a5c628e8c44874be1e867de052aac496c209af"
+            }
+          ],
+          "archived_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=-89.163%2C21.351%2C-89.063%2C21.383&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&returnGeometry=true&spatialRel=esriSpatialRelIntersects",
+          "archive_path": "/data/shorelines/photo-alignment/refinement-yobain.json"
+        }
+      }
+    },
+    {
+      "profile": "GRID100-yobain-010-0005",
+      "status": "referencia_corregida",
+      "previous": [
+        -89.10510291038625,
+        21.35861912801522
+      ],
+      "fixed": [
+        -89.105103407,
+        21.35862362
+      ],
+      "axis": {
+        "original_origin": [
+          -89.10510291038625,
+          21.35861912801522
+        ],
+        "comparison_origin": [
+          -89.105103407,
+          21.35862362
+        ],
+        "seaward_unit_east_north": [
+          -0.10293827517929857,
+          0.9946877457288347
+        ],
+        "lateral_shift_m": 0
+      },
+      "adjustment_distance_m": 0.5,
+      "along_axis_adjustment_m": 0.5,
+      "evidence": {
+        "batch": 6,
+        "date": "2026-12-07",
+        "method": "Lectura del cruce de 2011 en el eje original, con el borde visible a ambos lados. Los puntos nuevos proceden de la foto histórica.",
+        "raster": {
+          "zoom": 17,
+          "row": 57572,
+          "column": 33093,
+          "tile_sha256": "79dee957957a6fb983c7120d1eb80151b141631e8c1c8e8a2e5634235716989b"
+        },
+        "interpretation_proxy_m": 2.3,
+        "acquisition_evidence": {
+          "date": "2011-08-01",
+          "provider": "DigitalGlobe",
+          "source": "WV02",
+          "resolution_m": 0.5,
+          "accuracy_m": 10.199999809265137,
+          "release": 11019,
+          "archived_controls": [
+            {
+              "profile": "SC-280-0-2",
+              "coordinate": [
+                -89.10511778118484,
+                21.35861699083302
+              ],
+              "metadata_sha256": "fa1114f3f6f28fafca052a7889a5c628e8c44874be1e867de052aac496c209af"
+            },
+            {
+              "profile": "SC-280-0-3",
+              "coordinate": [
+                -89.10418875113659,
+                21.358761884389178
+              ],
+              "metadata_sha256": "fa1114f3f6f28fafca052a7889a5c628e8c44874be1e867de052aac496c209af"
+            }
+          ],
+          "archived_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=-89.163%2C21.351%2C-89.063%2C21.383&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&returnGeometry=true&spatialRel=esriSpatialRelIntersects",
+          "archive_path": "/data/shorelines/photo-alignment/refinement-yobain.json"
+        }
+      }
+    },
+    {
+      "profile": "GRID100-yobain-010-0004",
+      "status": "referencia_confirmada_revision_de_orilla",
+      "previous": [
+        -89.10605493742203,
+        21.3584837699753
+      ],
+      "fixed": [
+        -89.106054937,
+        21.35848377
+      ],
+      "axis": {
+        "original_origin": [
+          -89.10605493742203,
+          21.3584837699753
+        ],
+        "comparison_origin": [
+          -89.106054937,
+          21.35848377
+        ],
+        "seaward_unit_east_north": [
+          -0.04878956837340728,
+          0.9988090798635827
+        ],
+        "lateral_shift_m": 0
+      },
+      "adjustment_distance_m": 0,
+      "along_axis_adjustment_m": 0,
+      "evidence": {
+        "batch": 6,
+        "date": "2026-12-07",
+        "method": "Lectura del cruce de 2011 en el eje original, con el borde visible a ambos lados. Los puntos nuevos proceden de la foto histórica.",
+        "raster": {
+          "zoom": 17,
+          "row": 57572,
+          "column": 33093,
+          "tile_sha256": "79dee957957a6fb983c7120d1eb80151b141631e8c1c8e8a2e5634235716989b"
+        },
+        "interpretation_proxy_m": 2.3,
+        "acquisition_evidence": {
+          "date": "2011-08-01",
+          "provider": "DigitalGlobe",
+          "source": "WV02",
+          "resolution_m": 0.5,
+          "accuracy_m": 10.199999809265137,
+          "release": 11019,
+          "archived_controls": [
+            {
+              "profile": "SC-280-0-0",
+              "coordinate": [
+                -89.1069980480313,
+                21.358544180147838
+              ],
+              "metadata_sha256": "fa1114f3f6f28fafca052a7889a5c628e8c44874be1e867de052aac496c209af"
+            },
+            {
+              "profile": "SC-280-0-1",
+              "coordinate": [
+                -89.10605303332319,
+                21.358483758798684
+              ],
+              "metadata_sha256": "fa1114f3f6f28fafca052a7889a5c628e8c44874be1e867de052aac496c209af"
+            }
+          ],
+          "archived_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=-89.163%2C21.351%2C-89.063%2C21.383&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&returnGeometry=true&spatialRel=esriSpatialRelIntersects",
+          "archive_path": "/data/shorelines/photo-alignment/refinement-yobain.json"
+        }
+      }
+    },
+    {
+      "profile": "GRID100-yobain-010-0001",
+      "status": "referencia_corregida",
+      "previous": [
+        -89.10891791021272,
+        21.35833442176706
+      ],
+      "fixed": [
+        -89.108918187,
+        21.358325394
+      ],
+      "axis": {
+        "original_origin": [
+          -89.10891791021272,
+          21.35833442176706
+        ],
+        "comparison_origin": [
+          -89.108918187,
+          21.358325394
+        ],
+        "seaward_unit_east_north": [
+          0.028711301105875484,
+          0.9995877456175659
+        ],
+        "lateral_shift_m": 0
+      },
+      "adjustment_distance_m": 1,
+      "along_axis_adjustment_m": -1,
+      "evidence": {
+        "batch": 6,
+        "date": "2026-12-07",
+        "method": "Lectura del cruce de 2011 en el eje original, con el borde visible a ambos lados. Los puntos nuevos proceden de la foto histórica.",
+        "raster": {
+          "zoom": 17,
+          "row": 57573,
+          "column": 33092,
+          "tile_sha256": "dfa41134376c7513ab58679852613c2c379129eede9132fcb541d124b6555537"
+        },
+        "interpretation_proxy_m": 2.3,
+        "acquisition_evidence": {
+          "date": "2011-08-01",
+          "provider": "DigitalGlobe",
+          "source": "WV02",
+          "resolution_m": 0.5,
+          "accuracy_m": 10.199999809265137,
+          "release": 11019,
+          "archived_controls": [
+            {
+              "profile": "SC-C319-0-2",
+              "coordinate": [
+                -89.10891812622975,
+                21.358334395254765
+              ],
+              "metadata_sha256": "fa1114f3f6f28fafca052a7889a5c628e8c44874be1e867de052aac496c209af"
+            },
+            {
+              "profile": "SC-269-0-0",
+              "coordinate": [
+                -89.10828043065288,
+                21.358427180191043
+              ],
+              "metadata_sha256": "fa1114f3f6f28fafca052a7889a5c628e8c44874be1e867de052aac496c209af"
+            }
+          ],
+          "archived_metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=-89.163%2C21.351%2C-89.063%2C21.383&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&returnGeometry=true&spatialRel=esriSpatialRelIntersects",
+          "archive_path": "/data/shorelines/photo-alignment/refinement-yobain.json"
+        }
+      }
     }
   ],
   "additional_stations": [
@@ -7646,6 +8316,116 @@
         ],
         "adjustment_distance_m": 2.394,
         "along_axis_adjustment_m": 2.33
+      }
+    ]
+  },
+  "review_batch": {
+    "batch": 5,
+    "date": "2026-12-07",
+    "grid_segment": "grid100-yobain-012",
+    "span_chainage_m": [
+      0,
+      600
+    ],
+    "reviewed_profiles": [
+      "GRID100-yobain-012-0006",
+      "GRID100-yobain-012-0002",
+      "GRID100-yobain-012-0000"
+    ],
+    "pending_profiles": [
+      {
+        "profile": "GRID100-yobain-012-0001",
+        "status": "referencia_pendiente",
+        "previous": [
+          -89.08075518582112,
+          21.364738866700243
+        ],
+        "fixed": null,
+        "axis": {
+          "original_origin": [
+            -89.08075518582112,
+            21.364738866700243
+          ],
+          "seaward_unit_east_north": [
+            -0.4595858673154809,
+            0.8881333405316328
+          ]
+        },
+        "reason": "Estación intermedia sin marca explícita en las tres capturas del 7 de diciembre."
+      },
+      {
+        "profile": "GRID100-yobain-012-0004",
+        "status": "referencia_pendiente",
+        "previous": [
+          -89.07817314664437,
+          21.365904324010675
+        ],
+        "fixed": null,
+        "axis": {
+          "original_origin": [
+            -89.07817314664437,
+            21.365904324010675
+          ],
+          "seaward_unit_east_north": [
+            -0.3505573800623295,
+            0.9365412555161868
+          ]
+        },
+        "reason": "Estación intermedia sin marca explícita en las tres capturas del 7 de diciembre."
+      },
+      {
+        "profile": "GRID100-yobain-012-0005",
+        "status": "referencia_pendiente",
+        "previous": [
+          -89.07724848724946,
+          21.366150645796505
+        ],
+        "fixed": null,
+        "axis": {
+          "original_origin": [
+            -89.07724848724946,
+            21.366150645796505
+          ],
+          "seaward_unit_east_north": [
+            -0.33636112890057385,
+            0.9417330784063664
+          ]
+        },
+        "reason": "Estación intermedia sin marca explícita en las tres capturas del 7 de diciembre."
+      }
+    ]
+  },
+  "followup_review": {
+    "batch": 6,
+    "date": "2026-12-07",
+    "reviewed_profiles": [
+      "GRID100-yobain-011-0000",
+      "GRID100-yobain-010-0005",
+      "GRID100-yobain-010-0004",
+      "GRID100-yobain-010-0001"
+    ],
+    "pending_profiles": [
+      {
+        "profile": "GRID100-yobain-010-0003",
+        "status": "referencia_pendiente",
+        "previous": [
+          -89.10701543526928,
+          21.358544263403115
+        ],
+        "fixed": null,
+        "axis": {
+          "original_origin": [
+            -89.10701543526928,
+            21.358544263403115
+          ],
+          "comparison_origin": null,
+          "seaward_unit_east_north": [
+            0.00020412509954738335,
+            0.9999999791664717
+          ],
+          "lateral_shift_m": 0
+        },
+        "reason": "La mancha oscura y la sombra se superponen al cruce de 2011. Hace falta confirmar la referencia sobre el eje."
       }
     ]
   }

@@ -176,12 +176,38 @@ test('2025 uses the marked endpoints only in their verified edition and keeps ot
   const rows = new Map(visibleReferences.map(row => [row.profile, row]));
   const previous = new Map(original.layer.features.map(feature => [feature.id, feature]));
   const comparisons = new Map(comparison.profiles.map(row => [row.profile, row]));
+  const pending = new Map(comparison.pending_profiles.map(row => [row.profile, row]));
   const alternate = new Map(applyYobainReferenceReview(griddedFrame(2025, 22252)).layer.features.map(feature => [feature.id, feature]));
   assert.equal(reviewed.layer.features.length, 95);
   let affected = 0;
   let measured = 0;
+  let awaitingReference = 0;
   reviewed.layer.features.forEach(feature => {
     const row = rows.get(String(feature.id));
+    const awaiting = pending.get(String(feature.id));
+    if (awaiting) {
+      awaitingReference++;
+      if (row) affected++;
+      assert.deepEqual(awaiting.reference.coordinate, row?.fixed ?? null);
+      assert.equal(feature.properties.baseline_fixed, Boolean(row));
+      assert.equal(feature.properties.photo_review_pending, true);
+      assert.equal(feature.properties.marked_pending_reason, awaiting.reason);
+      assert.equal(feature.properties.delta_m, null);
+      assert.equal(feature.properties.visual_guide, true);
+      assert.equal(feature.geometry.type, 'LineString');
+      const [origin, endpoint] = feature.geometry.coordinates as [Coordinate, Coordinate];
+      assert.deepEqual(origin, awaiting.reference.coordinate ?? awaiting.reference.nominal_coordinate, awaiting.profile);
+      assert.deepEqual(endpoint, awaiting.evidence.red_coordinate, awaiting.profile);
+      const distance = coastalLocalDistance(origin, endpoint);
+      const [east, north] = coastalLocalVector(origin, endpoint);
+      const [axisEast, axisNorth] = awaiting.axis.seaward_unit_east_north;
+      const along = east * axisEast + north * axisNorth;
+      assert.ok(distance > 0 && along !== 0, awaiting.profile);
+      assert.equal(feature.properties.visual_guide_distance_m, distance);
+      assert.equal(feature.properties.visual_guide_direction, along < 0 ? 'toward-land' : 'toward-water');
+      assert.equal(alternate.get(awaiting.profile)?.properties.visual_guide, undefined);
+      return;
+    }
     if (!row) {
       assert.equal(feature, previous.get(feature.id));
       return;
@@ -192,13 +218,18 @@ test('2025 uses the marked endpoints only in their verified edition and keeps ot
     const observation = comparisons.get(row.profile);
     if (observation) {
       measured++;
-      assert.deepEqual(feature.geometry, { type: 'LineString', coordinates: [row.fixed, observation.evidence.red_coordinate] });
-      assert.equal(feature.properties.date_after, '2025-09-14');
+      assert.deepEqual(feature.geometry, { type: 'LineString', coordinates: [row.fixed, observation.endpoint] });
+      assert.equal(feature.properties.date_after, observation.source.date);
       assert.equal(feature.properties.photo_review_pending, false);
       assert.equal(feature.properties.photo_interpretation, true);
       assert.equal(feature.properties.marked_shoreline_comparison, true);
       const delta = feature.properties.delta_m as number;
       assert.ok(Math.abs(delta - observation.apparent_change_m) < 0.001);
+      if (observation.evidence.endpoint_method) {
+        const [east, north] = coastalLocalVector(row.fixed as Coordinate, observation.endpoint as Coordinate);
+        const [axisEast, axisNorth] = row.axis.seaward_unit_east_north;
+        assert.ok(Math.abs(east * axisNorth - north * axisEast) < 0.001);
+      }
       assert.equal(feature.properties.grid_spacing_m, 100);
       const other = alternate.get(row.profile)!;
       assert.deepEqual(other.geometry, { type: 'LineString', coordinates: [row.fixed, row.fixed] });
@@ -212,15 +243,46 @@ test('2025 uses the marked endpoints only in their verified edition and keeps ot
     assert.equal(feature.properties.delta_m, null);
   });
   assert.equal(affected, visibleReferences.length);
-  assert.equal(measured, 8);
+  assert.equal(measured, 35);
+  assert.equal(awaitingReference, 47);
+  const outside2025 = comparison.pending_profiles.filter(row => row.status === 'pendiente_foto_2025');
+  assert.equal(outside2025.length, 37);
+  assert.equal(outside2025.filter(row => row.evidence.marked_photo?.date === '2023-09-27').length, 3);
+  assert.equal(outside2025.filter(row => row.evidence.marked_photo?.date === '2024-11-30').length, 34);
+  const latestGuides = outside2025.filter(row => row.evidence.batch === '2026-12-07-tanda-4');
+  assert.equal(latestGuides.length, 15);
+  assert.equal(new Set(latestGuides.map(row => row.evidence.screenshot_sha256)).size, 8);
+  const correctedWest = outside2025.filter(row => row.evidence.batch === '2026-12-07-correccion-tramo-002');
+  assert.deepEqual(correctedWest.map(row => row.profile).sort(), [
+    'GRID100-yobain-002-0008', 'GRID100-yobain-002-0009', 'GRID100-yobain-002-0010',
+    'GRID100-yobain-002-0011', 'GRID100-yobain-002-0012',
+  ]);
+  assert.equal(correctedWest.filter(row => row.evidence.previous_visual_observation).length, 4);
+  for (const row of correctedWest) {
+    const feature = reviewed.layer.features.find(item => item.id === row.profile);
+    assert.equal(feature?.properties.visual_guide_direction, 'toward-land');
+  }
+  for (const row of outside2025) {
+    assert.equal(row.evidence.marked_photo?.date, row.evidence.alternate_photo?.date);
+    assert.equal(row.visual_guide.photo_date, row.evidence.marked_photo?.date);
+    assert.equal(row.endpoint, null);
+    assert.equal(row.apparent_change_m, null);
+  }
+  const latestComparison = comparison.profiles.filter(row => row.reference.version === reference.version);
+  assert.equal(latestComparison.length, 18);
+  assert.deepEqual(latestComparison.filter(row => row.source.date === '2025-09-15').map(row => row.profile), [
+    'GRID100-yobain-gap-004-01',
+  ]);
   assert.deepEqual(comparison.profiles.filter(row => row.apparent_change_m > 0).map(row => row.profile), [
-    'GRID100-yobain-012-0007', 'GRID100-yobain-012-0008',
+    'GRID100-yobain-012-0007', 'GRID100-yobain-012-0008', 'GRID100-yobain-012-0006',
   ]);
 });
 
 test('the detailed km 63 marks replace three endpoints and add two on their existing stations', () => {
   const ids = ['0009', '0010', '0012', '0013', '0014'].map(suffix => 'GRID100-yobain-012-' + suffix);
-  const detailed = comparison.profiles.filter(row => row.evidence.screenshot_zoom === 20 && row.apparent_change_m < 0);
+  const detailed = comparison.profiles.filter(row =>
+    !row.evidence.endpoint_method && row.evidence.screenshot_zoom === 20 && row.apparent_change_m < 0,
+  );
   assert.deepEqual(detailed.map(row => row.profile), ids);
   for (const row of detailed) {
     assert.deepEqual(row.endpoint, row.evidence.red_coordinate);
