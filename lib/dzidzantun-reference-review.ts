@@ -1,4 +1,4 @@
-import type { CoastalAlignedFrame } from './coastal-image-alignment.ts';
+import type { CoastalAlignedFrame, createCoastalImageAlignment } from './coastal-image-alignment.ts';
 import { coastalLocalVector } from './coastal-100m-grid.ts';
 import { municipalReferenceReview } from './municipal-reference-review.ts';
 import type { Bounds } from './view.ts';
@@ -59,6 +59,21 @@ export function dzidzantunReviewLocation(profile: string): [number, number] | un
   const station = byProfile.get(profile);
   const coordinate = station?.axis.comparison_origin;
   return coordinate ? [coordinate[0], coordinate[1]] : undefined;
+}
+
+export function readDzidzantunReviewFrame(
+  alignment: Pick<ReturnType<typeof createCoastalImageAlignment>, 'read'>,
+  year: number,
+  release: number | null,
+  tileZoom?: number,
+): CoastalAlignedFrame {
+  if (year === grid.year) {
+    return applyDzidzantunReferenceReview(alignment.read(year, grid.review_edition));
+  }
+  // The baseline remains available while replacement photo tiles are loading.
+  // Comparison guides require a confirmed edition and source tile level.
+  const confirmedRelease = tileZoom === undefined ? null : release;
+  return applyDzidzantunReferenceReview(alignment.read(year, confirmedRelease, tileZoom), tileZoom);
 }
 
 export function applyDzidzantunReferenceReview(frame: CoastalAlignedFrame, tileZoom?: number): CoastalAlignedFrame {

@@ -35,7 +35,7 @@ import { applyMarkedShorelineReview } from '@/lib/marked-shoreline-review';
 import { applyTelchacReferenceReview, telchacFixedReference, telchacReviewedPhoto } from '@/lib/telchac-reference-review';
 import { municipalReferenceReview } from '@/lib/municipal-reference-review';
 import { applyYobainReferenceReview, yobainReviewLocation } from '@/lib/yobain-reference-review';
-import { applyDzidzantunReferenceReview, dzidzantunReviewLocation, dzidzantunSpotReference } from '@/lib/dzidzantun-reference-review';
+import { dzidzantunReviewLocation, dzidzantunSpotReference, readDzidzantunReviewFrame } from '@/lib/dzidzantun-reference-review';
 import sinancheReference from '@/public/data/municipalities/sinanche/reference-2011-20261201.json';
 import sinancheComparison from '@/public/data/municipalities/sinanche/comparison-2025-20261201.json';
 import {applyCoastal100mGrid,ixilSamplingSegments,sampleObservedCoast,type Coastal100mGrid} from '@/lib/coastal-100m-grid';
@@ -470,26 +470,29 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const showAlternativeLocators=imageSource==='detail'&&displayedAlignmentRelease===null&&hasRegionalAlternativeYear(alternativeScope,backgroundYear);
   const alignmentScope=municipalityScope?.municipality.slug??photoLocation?.municipality??'panorama';
   const alignmentPending=imageSource==='detail'&&comparisonRelease!==displayedAlignmentRelease;
+  const waitsForPhoto = !dzidzantunPreview && alignmentPending;
+  const dzidzantunReferenceOnly = dzidzantunPreview && (backgroundYear === SHORELINE_REFERENCE_YEAR || alignmentPending);
+  const alignmentRelease = dzidzantunReferenceOnly ? null : displayedAlignmentRelease;
+  const alignmentZoom = dzidzantunReferenceOnly ? undefined : displayedAlignmentZoom;
   const alignedCoastCandidate=useMemo(()=>{
-    if(!scenarioActive||coastalResultView!=='scenario'||alignmentPending)return null;
-    if(imageSource==='detail'&&displayedAlignmentRelease===null&&!showAlternativeLocators)return null;
-    const frame=alignedCoastCache?.read(backgroundYear,displayedAlignmentRelease,displayedAlignmentZoom)??null;
-    if (!frame) return null;
+    if(!scenarioActive||coastalResultView!=='scenario'||!alignedCoastCache||waitsForPhoto)return null;
+    if (dzidzantunPreview) return readDzidzantunReviewFrame(alignedCoastCache, backgroundYear, alignmentRelease, alignmentZoom);
+    if(imageSource==='detail'&&alignmentRelease===null&&!showAlternativeLocators)return null;
+    const frame=alignedCoastCache.read(backgroundYear,alignmentRelease,alignmentZoom);
     if (alignmentScope === 'telchac-puerto') return applyTelchacReferenceReview(frame);
     if (alignmentScope === 'sinanche') return sinancheReview.apply(frame);
-    if (dzidzantunPreview) return applyDzidzantunReferenceReview(frame, displayedAlignmentZoom);
     return frame;
-  },[scenarioActive,coastalResultView,alignmentPending,alignedCoastCache,backgroundYear,displayedAlignmentRelease,displayedAlignmentZoom,imageSource,showAlternativeLocators,alignmentScope,dzidzantunPreview]);
+  },[scenarioActive,coastalResultView,waitsForPhoto,alignedCoastCache,backgroundYear,alignmentRelease,alignmentZoom,imageSource,showAlternativeLocators,alignmentScope,dzidzantunPreview]);
   const [retainedAlignedCoast,setRetainedAlignedCoast]=useState<{scope:string;tileZoom:number|undefined;frame:CoastalAlignedFrame}|null>(null);
   const retainedOnDisplayedImage=retainedAlignedCoast?.scope===alignmentScope&&
     retainedAlignedCoast.frame.release===displayedAlignmentRelease&&retainedAlignedCoast.tileZoom===displayedAlignmentZoom;
-  const alignedCoast=alignmentPending&&scenarioActive&&coastalResultView==='scenario'&&retainedOnDisplayedImage
+  const alignedCoast=waitsForPhoto&&scenarioActive&&coastalResultView==='scenario'&&retainedOnDisplayedImage
     ?retainedAlignedCoast.frame:alignedCoastCandidate;
   useEffect(()=>{
-    if(!alignedCoastCandidate)return;
+    if(!alignedCoastCandidate||dzidzantunPreview)return;
     setRetainedAlignedCoast(previous=>previous?.scope===alignmentScope&&previous.frame===alignedCoastCandidate&&previous.tileZoom===displayedAlignmentZoom
       ?previous:{scope:alignmentScope,tileZoom:displayedAlignmentZoom,frame:alignedCoastCandidate});
-  },[alignedCoastCandidate,alignmentScope,displayedAlignmentZoom]);
+  },[alignedCoastCandidate,alignmentScope,displayedAlignmentZoom,dzidzantunPreview]);
   const sourceScenarioLayer=coastalResultView==='scenario'?alignedCoast?.layer??null:photoComparisonPresentation?.layer??null;
   const samplingMunicipality=coastalChapter==='current'?(municipalityScope?.municipality.name??photoLocation?.municipality):null;
   const observedSampling=useMemo(()=>{
@@ -501,6 +504,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const progresoRecentEdition=exactProgresoPhotos?availableComparisonPhotos.find(photo=>photo.year===2025)?.item.releaseNum:undefined;
   const scenarioLayer=useMemo(()=>{
     if(!sourceScenarioLayer)return null;
+    if(dzidzantunPreview&&coastalResultView==='scenario')return sourceScenarioLayer;
     if(observedSampling&&sampledYear!==undefined){
       const sampled=sampleObservedCoast(sourceScenarioLayer,observedSampling,sampledYear,SHORELINE_REFERENCE_YEAR);
       if(samplingMunicipality!=='Progreso')return sampled;
@@ -538,7 +542,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
       : gridLayer;
     return showAlternativeLocators&&coastalResultView==='scenario'
       ?{...frame,features:frame.features.filter(f=>f.properties.municipality===alternativeScope&&f.properties.grid_spacing_m===100&&f.properties.photo_review_pending===true)}:frame;
-  },[sourceScenarioLayer,coastalResultView,showAlternativeLocators,alternativeScope,observedSampling,sampledYear,samplingMunicipality,displayedAlignmentRelease,displayedAlignmentZoom,progresoRecentEdition,alignedCoast]);
+  },[sourceScenarioLayer,coastalResultView,showAlternativeLocators,alternativeScope,observedSampling,sampledYear,samplingMunicipality,displayedAlignmentRelease,displayedAlignmentZoom,progresoRecentEdition,alignedCoast,dzidzantunPreview]);
   const activeRegional=scenarioActive?scenarioLayer:receivedRegional;
   const reviewProfileLocation = useCallback((id: string): [number, number] | undefined => {
     const fixed = fixedReviewLocation?.(id);

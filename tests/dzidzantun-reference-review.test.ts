@@ -4,7 +4,7 @@ import test from 'node:test';
 import { coastalLocalDistance, coastalLocalVector } from '../lib/coastal-100m-grid.ts';
 import { createCoastalImageAlignment } from '../lib/coastal-image-alignment.ts';
 import { coastalGridSpacingLinks } from '../lib/coastal-spacing.ts';
-import { applyDzidzantunReferenceReview, dzidzantunReferenceGrid as grid, dzidzantunReviewLocation } from '../lib/dzidzantun-reference-review.ts';
+import { applyDzidzantunReferenceReview, dzidzantunReferenceGrid as grid, dzidzantunReviewLocation, readDzidzantunReviewFrame } from '../lib/dzidzantun-reference-review.ts';
 import comparison from '../public/data/municipalities/dzidzantun/comparison-2025-20261210.json' with { type: 'json' };
 
 type Coordinate = [number, number];
@@ -194,6 +194,30 @@ test('the 20 marked shorelines are guides on their verified edition and are neve
       assert.equal(hidden.properties.visual_guide, undefined);
     }
   }
+});
+
+test('all Dzidzantún anchors stay fixed while zoom tiles or a different edition load', () => {
+  const historical = readDzidzantunReviewFrame(alignment, 2011, null);
+  const loading = readDzidzantunReviewFrame(alignment, 2025, 26334);
+  const distant = readDzidzantunReviewFrame(alignment, 2025, 26334, 14);
+  const detail = readDzidzantunReviewFrame(alignment, 2025, 26334, 19);
+  const otherEdition = readDzidzantunReviewFrame(alignment, 2025, 22252, 17);
+
+  assert.deepEqual(readDzidzantunReviewFrame(alignment, 2011, 11019, 19), historical);
+  for (const frame of [historical, loading, distant, detail, otherEdition]) {
+    assert.equal(frame.layer.features.length, 102);
+    assert.equal(coastalGridSpacingLinks(frame.layer).length, 100);
+    for (const feature of frame.layer.features) {
+      const { geometry } = feature;
+      assert.ok(geometry.type === 'Point' || geometry.type === 'LineString');
+      const anchor = geometry.type === 'Point' ? geometry.coordinates : geometry.coordinates[0];
+      assert.deepEqual(anchor, dzidzantunReviewLocation(String(feature.id)));
+    }
+  }
+  for (const frame of [loading, detail, otherEdition]) {
+    assert.equal(frame.layer.features.some(feature => feature.properties.visual_guide === true), false);
+  }
+  assert.ok(distant.layer.features.some(feature => feature.properties.visual_guide_direction === 'toward-land'));
 });
 
 test('the 28 original SPOT anchors retain their 100 m stationing and source trace', () => {
