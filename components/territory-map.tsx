@@ -42,6 +42,8 @@ export type TerritoryMapProps = {
   pilot: LittoralMapState | null;
   onPlaceSelect: (id: string) => void;
   studyFlight: StudyFlight | null;
+  historicalInset?: { image: string; bounds: Bounds; attribution: string } | null;
+  onHistoricalInsetLoaded?: (image: string) => void;
   evidence: EvidenceLayers; evidenceSelected: EvidenceSelection | null; onEvidenceSelect: (selection: EvidenceSelection) => void;
   structures: StructureData | null; structuresVisible: boolean; structureSelected: StructureFeature | null; onStructureSelect: (feature: StructureFeature) => void;
   sentinel: SentinelScene | null; sentinelMode: boolean;

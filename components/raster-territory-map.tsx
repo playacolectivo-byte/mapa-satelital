@@ -204,7 +204,7 @@ function coastalReferenceAnchor(feature: GeoJSON.Feature): GeoJSON.Position | nu
     return properties?.baseline_fixed===true||properties?.visual_guide===true?geometry.coordinates[0]:null;
   }
   if(geometry.type!=='Point')return null;
-  if(properties?.visual_guide===true)return geometry.coordinates;
+  if(properties?.visual_guide===true||properties?.provisional_reference===true)return geometry.coordinates;
   if(properties?.baseline_fixed!==true)return null;
   const baseline=properties.baseline_coordinate;
   const sitsOnBaseline=Array.isArray(baseline)&&baseline[0]===geometry.coordinates[0]&&baseline[1]===geometry.coordinates[1];
@@ -235,7 +235,10 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
         if(spacing){
           const pane=m.getPane('coastal-spacing')??m.createPane('coastal-spacing');pane.style.zIndex='646';pane.style.pointerEvents='none';
           spacing.className='coastal-spacing-canvas leaflet-zoom-hide';spacing.setAttribute('role','img');
-          spacing.setAttribute('aria-label','Estaciones separadas 100 metros sobre la línea de muestreo. Los intervalos sin una comparación disponible aparecen discontinuos.');
+          const spacingLabel=spacingLinks.some(link=>link.display_distance_m!==undefined)
+            ? 'Malla de muestreo de 100 metros con distancias revisadas entre estaciones.'
+            : 'Estaciones separadas 100 metros sobre la línea de muestreo.';
+          spacing.setAttribute('aria-label',spacingLabel+' Los intervalos sin una comparación disponible aparecen discontinuos.');
           spacing.dataset.pointCount=String(new Set(spacingLinks.flatMap(link=>[link.from.id,link.to.id])).size);
           spacing.dataset.linkCount=String(spacingLinks.length);pane.appendChild(spacing);
         }
@@ -263,7 +266,7 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
             context.strokeStyle='rgba(255,255,255,0.10)';context.lineWidth=.6;if(link.pending)context.setLineDash([2,3]);context.stroke();pills++;
             // At overview scale there is physically no room for type. Keep
             // every pill; show its nominal label as soon as the gap can fit it.
-            if(width>=30&&!link.pending){context.fillStyle='rgba(255,255,255,0.36)';context.font='500 '+Math.min(10,width/3.4)+'px system-ui, sans-serif';context.textAlign='center';context.textBaseline='middle';context.fillText(Math.round(link.chainage_m??link.distance_m)+' m',0,.5);labels++;}
+            if(width>=30&&!link.pending){context.fillStyle='rgba(255,255,255,0.36)';context.font='500 '+Math.min(10,width/3.4)+'px system-ui, sans-serif';context.textAlign='center';context.textBaseline='middle';context.fillText(Math.round(link.display_distance_m??link.chainage_m??link.distance_m)+' m',0,.5);labels++;}
             context.restore();
           }
           spacing.dataset.pillCount=String(pills);spacing.dataset.labelCount=String(labels);
@@ -292,7 +295,11 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
           },
           onEachFeature: (feature, shape) => {
             live.set(addingIndex,{shape,kind:feature.geometry.type});
-            shape.bindPopup(() => coastalPopup(feature,onStationEdition), { minWidth:280, maxWidth:320, maxHeight:340, autoPan:false });
+            const sourceFeature=indexed[addingIndex].feature;
+            const popupFeature=feature.properties.display_symbol
+              ? {...sourceFeature,properties:{...sourceFeature.properties,display_symbol:feature.properties.display_symbol}}
+              : sourceFeature;
+            shape.bindPopup(() => coastalPopup(popupFeature,onStationEdition), { minWidth:280, maxWidth:320, maxHeight:340, autoPan:false });
             shape.on('add', () => {
               const path = (shape as Leaflet.Path).getElement?.();
               if (!path) return;
@@ -308,21 +315,34 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
         }).addTo(m);
         const draw = () => {
           const bounds=m.getBounds().pad(.2),window:Bounds=[bounds.getWest(),bounds.getSouth(),bounds.getEast(),bounds.getNorth()];
-          const entries=indexed.filter(entry=>entry.bounds && boundsIntersect(entry.bounds,window) && (bars || entry.feature.geometry.type!=='Point' || m.getZoom()>=14) && (entry.feature.properties.sampling_gap!==true || m.getZoom()>=13));
+          const zoom=m.getZoom();
+          const entries=indexed.filter(entry=>entry.bounds && boundsIntersect(entry.bounds,window) && (bars || entry.feature.geometry.type!=='Point' || zoom>=14) && (entry.feature.properties.sampling_gap!==true || zoom>=13));
           drawSpacing();
-          const overviewMode=bars && m.getZoom()<13;
+          const overviewMode=bars && zoom<13;
+          const compactBars=zoom<=16||zoom<=m.getMinZoom();
           const features=entries.map(({feature}) => {
-            if(overviewMode)return feature;
             if (!bars || feature.geometry.type !== 'LineString' || feature.geometry.coordinates.length !== 2) return feature;
             const [a,b]=feature.geometry.coordinates;
+            const direction=coastalApparentDirection(feature.properties)??feature.properties.visual_guide_direction;
+            if(compactBars&&(direction==='toward-land'||direction==='toward-water')){
+              const anchor=m.project([a[1],a[0]],zoom);
+              const delta=m.project([b[1],b[0]],zoom).subtract(anchor);
+              const pixels=Math.hypot(delta.x,delta.y);
+              // Keep the direction legible past the white reference marker at small scales.
+              if(pixels>0&&pixels<14){
+                const tip=m.unproject(anchor.add(delta.multiplyBy(14/pixels)),zoom);
+                return {...feature,geometry:{type:'LineString' as const,coordinates:[a,[tip.lng,tip.lat]]}};
+              }
+            }
+            if(overviewMode)return feature;
             const pa=m.latLngToLayerPoint([a[1],a[0]]),pb=m.latLngToLayerPoint([b[1],b[0]]);
-            // A locator keeps a sub-pixel/zero-length measurement clickable.
-            // It never stretches the distance or changes the source geometry.
+            // A locator keeps a sub-pixel or zero-length measurement clickable at detail scale.
             return pa.distanceTo(pb)>=.75 ? feature : {...feature,properties:{...feature.properties,display_symbol:'profile_locator'},geometry:{type:'Point' as const,coordinates:coastalReferenceAnchor(feature)??b}};
           });
-          const next=(overviewMode?'overview:':'detail:')+entries.map((entry,index)=>entry.index+':'+features[index].geometry.type).join('|');
+          const next=zoom+':'+compactBars+':'+entries.map((entry,index)=>entry.index+':'+features[index].geometry.type).join('|');
           if(next===signature)return;
           signature=next;
+          const requested=new Map(entries.map((entry,index)=>[entry.index,features[index]]));
           overview.clearLayers();
           referenceMarks.clearLayers();
           // Reference locators already carry the marker in the interactive layer.
@@ -343,12 +363,15 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
             const groups=new Map<string,typeof entries>();
             for(const entry of entries){const key=paint(entry.feature)+(entry.feature.properties?.estimated||entry.feature.properties?.spatial_estimate?':estimate':'');const group=groups.get(key)??[];group.push(entry);groups.set(key,group);}
             for(const group of groups.values()){
-              const pairs=group.flatMap(({feature})=>feature.geometry.type==='LineString'?[feature.geometry.coordinates.map(p=>[p[1],p[0]] as Leaflet.LatLngTuple)]:feature.geometry.type==='Point'?[[[feature.geometry.coordinates[1],feature.geometry.coordinates[0]],[feature.geometry.coordinates[1],feature.geometry.coordinates[0]]] as Leaflet.LatLngTuple[]]:[]);
-              // Use the same vertical drawing at overview and detail scales.
+              const pairs=group.flatMap(entry=>{
+                const {geometry}=requested.get(entry.index)??entry.feature;
+                return geometry.type==='LineString'?[geometry.coordinates.map(p=>[p[1],p[0]] as Leaflet.LatLngTuple)]
+                  : geometry.type==='Point'?[[[geometry.coordinates[1],geometry.coordinates[0]],[geometry.coordinates[1],geometry.coordinates[0]]] as Leaflet.LatLngTuple[]]:[];
+              });
               const batch=L.polyline(pairs,{pane:'coastal-observed',color:paint(group[0].feature),weight:5,lineCap:'round',dashArray:!continuousBars && group[0].feature.properties?.estimated===true?'4 4':undefined,opacity:group[0].feature.properties?.spatial_estimate===true ? .65 : .95,bubblingMouseEvents:false}).addTo(overview);
               const nearest=(point:Leaflet.Point,candidates=group)=>{
                 let chosen:typeof group[number]|null=null,best=Infinity;
-                for(const entry of candidates){const p=locator(entry.feature);if(!p)continue;const distance=m.latLngToLayerPoint([p[1],p[0]]).distanceTo(point);if(distance<best){chosen=entry;best=distance;}}
+                for(const entry of candidates){const p=locator(requested.get(entry.index)??entry.feature);if(!p)continue;const distance=m.latLngToLayerPoint([p[1],p[0]]).distanceTo(point);if(distance<best){chosen=entry;best=distance;}}
                 return {chosen,distance:best};
               };
               batch.on('click',event=>{
@@ -361,11 +384,16 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
             }
             return;
           }
-          const requested=new Map(entries.map((entry,index)=>[entry.index,features[index]]));
           // Retain common SVG paths and their open popup while panning.
           // Rebuilding a whole layer closed a popup when its auto-pan ended.
           for(const [index,item] of live) if(!item.shape.isPopupOpen()&&(!requested.has(index) || requested.get(index)!.geometry.type!==item.kind)){layer.removeLayer(item.shape);live.delete(index);}
-          for(const [index,feature] of requested) if(!live.has(index)){addingIndex=index;layer.addData(feature);addingIndex=-1;}
+          for(const [index,feature] of requested){
+            const item=live.get(index);
+            if(!item){addingIndex=index;layer.addData(feature);addingIndex=-1;continue;}
+            if(item.shape instanceof L.Polyline && feature.geometry.type==='LineString'){
+              item.shape.setLatLngs(feature.geometry.coordinates.map(p=>[p[1],p[0]] as Leaflet.LatLngTuple));
+            }
+          }
         };
         draw(); const disposeMovement=onMapSettled(m,draw);m.on('resize',draw);
         return () => {disposeMovement();m.off('resize',draw);referenceMarks.remove();overview.remove();overviewPopup?.remove();spacing?.remove();layer.remove();};
@@ -954,6 +982,22 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
         layer.off();
       };
     }, [props.studyFlight, loaded]);
+    useEffect(() => {
+      const m = map.current;
+      const L = api.current;
+      const inset = props.historicalInset;
+      if (!loaded || !m || !L || !inset) return;
+      const layer = L.imageOverlay(inset.image, latLngBounds(inset.bounds), {
+        alt: inset.attribution,
+        interactive: false,
+      });
+      layer.once('load', () => latest.current.onHistoricalInsetLoaded?.(inset.image));
+      layer.addTo(m);
+      return () => {
+        layer.remove();
+        layer.off();
+      };
+    }, [props.historicalInset, loaded]);
     useEffect(() => {
       const m = map.current;
       if (!loaded || !m) return;

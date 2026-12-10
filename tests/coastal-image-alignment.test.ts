@@ -19,6 +19,25 @@ const photos=applyPhotoVisualReview(applyPhotoVisualReview(originals,read('publi
 const catalogue=read('public/data/history/esri-local-captures.json');
 const world=(p:number[],z:number)=>[(p[0]+180)/360*256*2**z,(1-Math.asinh(Math.tan(p[1]*Math.PI/180))/Math.PI)/2*256*2**z];
 
+void test('the Dzidzantún review keeps positions without a dated pair as pending points', () => {
+ const path = 'public/data/municipalities/dzidzantun/';
+ const localModel = validateCoastalScenario(read(path + 'scenario.json'));
+ const localPhotos = validatePhotoCoast(read(path + 'photos.json'));
+ const localReview = read('public/data/shorelines/photo-alignment/revised-source-review.json') as PhotoSourceReview;
+ const review = createCoastalImageAlignment(localModel, localPhotos, localReview, 2011, {showTrajectoryEstimates:false});
+ const historical = review.read(2011, 11019);
+ const recent = review.read(2025, 26334);
+ assert.equal(historical.summary.photoComparisons, 2);
+ assert.equal(recent.layer.features.length, localModel.targets.length);
+ assert.equal(recent.summary.modelLocators, 0);
+ assert.equal(recent.summary.pendingPositions, recent.layer.features.length);
+ assert(recent.layer.features.every(feature => feature.geometry.type === 'Point' &&
+  feature.properties.photo_review_pending === true && feature.properties.delta_m === null));
+ const byId = (frame: typeof recent) => frame.layer.features.find(feature => feature.id === 'SC-84-0-41')!;
+ assert.equal(byId(recent).properties.baseline_fixed, true);
+ assert.deepEqual(byId(recent).geometry, {type:'Point', coordinates:byId(historical).properties.baseline_coordinate});
+});
+
 void test('a required 2011 reference keeps the same origin in 2025 and leaves other baselines pending',()=>{
  const targets=['has-2011','has-2012-only'].map(id=>({...model.targets[0],id,m:'Yobaín',type:'Playa'}));
  const captures=['2010-05-01','2011-08-01','2012-02-07','2025-09-15'].map(date=>({

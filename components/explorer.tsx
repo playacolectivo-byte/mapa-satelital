@@ -35,6 +35,7 @@ import { applyMarkedShorelineReview } from '@/lib/marked-shoreline-review';
 import { applyTelchacReferenceReview, telchacFixedReference, telchacReviewedPhoto } from '@/lib/telchac-reference-review';
 import { municipalReferenceReview } from '@/lib/municipal-reference-review';
 import { applyYobainReferenceReview, yobainReviewLocation } from '@/lib/yobain-reference-review';
+import { applyDzidzantunReferenceReview, dzidzantunReviewLocation, dzidzantunSpotReference } from '@/lib/dzidzantun-reference-review';
 import sinancheReference from '@/public/data/municipalities/sinanche/reference-2011-20261201.json';
 import sinancheComparison from '@/public/data/municipalities/sinanche/comparison-2025-20261201.json';
 import {applyCoastal100mGrid,ixilSamplingSegments,sampleObservedCoast,type Coastal100mGrid} from '@/lib/coastal-100m-grid';
@@ -72,7 +73,7 @@ import { CoastalAnalysisControls } from './coastal-analysis-controls';
 import {CoastalCoverageSummary} from './coastal-coverage-summary';
 import {assessmentCoverage,municipalCoverage,type SeriesManifest,type CoverageYears} from '@/lib/coastal-coverage';
 import {CoastalPeriodSections,type CoastalChapter} from './coastal-period-sections';
-import {municipalPhotoYears,municipalDatedOptions,municipalComparisonOptions,progresoReviewedPhotoOptions,progresoStationPhoto,viewCentersOnChuburnaInlet,compatibleAnalysisYear,municipalPhotoLocation,type PhotoLocation,type MunicipalPhotoCatalogue} from '@/lib/coastal-photo-scopes';
+import {municipalPhotoYears,municipalDatedOptions,municipalComparisonOptions,dzidzantunReviewPhotoOptions,progresoReviewedPhotoOptions,progresoStationPhoto,viewCentersOnChuburnaInlet,compatibleAnalysisYear,municipalPhotoLocation,type PhotoLocation,type MunicipalPhotoCatalogue} from '@/lib/coastal-photo-scopes';
 import reviewedMunicipalPhotoCatalogueJson from '@/lib/generated/municipal-photo-reviewed-catalogue.json';
 import {CoastalPlacePicker} from './coastal-place-picker';
 import receivedPhotoCatalogueJson from '@/public/data/history/esri-local-captures.json';
@@ -94,6 +95,9 @@ const sinancheReview = municipalReferenceReview(
 const currentPhotoOptions=(location:PhotoLocation,resultView:CoastalResultView,chuburnaInlet=false,sectorLongitude?:number)=>{
   const items=receivedPhotoCatalogueJson.items as WaybackItem[];
   const {municipality}=location;
+  if(import.meta.env.DEV && municipality==='Dzidzantún' && resultView==='scenario') {
+    return dzidzantunReviewPhotoOptions(items,municipalPhotoCatalogueJson,location.coordinates);
+  }
   const coordinates=municipality==='Sinanché'
     ? municipalPhotoLocation(municipalPhotoCatalogueJson,municipality)?.coordinates??location.coordinates
     : location.coordinates;
@@ -207,7 +211,8 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const reviewSlug = isMunicipalReview ? municipalityScope.municipality.slug : null;
   const fixedReviewLocation = reviewSlug === 'telchac-puerto' ? telchacFixedReference
     : reviewSlug === 'sinanche' ? sinancheReview.fixedReference
-    : reviewSlug === 'yobain' ? yobainReviewLocation : undefined;
+    : reviewSlug === 'yobain' ? yobainReviewLocation
+    : reviewSlug === 'dzidzantun' ? dzidzantunReviewLocation : undefined;
   const [linkedReview] = useState(() => {
     if (!isMunicipalReview) return null;
     const params = new URLSearchParams(window.location.search);
@@ -453,7 +458,8 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   useEffect(()=>{
     if(imageSource==='detail'&&photoComparisonCandidate&&photoComparisonPresentation===photoComparisonCandidate)setRetainedPhotoComparison(previous=>previous===photoComparisonCandidate?previous:photoComparisonCandidate);
   },[imageSource,photoComparisonCandidate,photoComparisonPresentation]);
-  const alignedCoastCache=useMemo(()=>scenarioModel&&photoCoastData?createCoastalImageAlignment(scenarioModel,photoCoastData,photoSourceReviewJson as unknown as PhotoSourceReview,SHORELINE_REFERENCE_YEAR):null,[scenarioModel,photoCoastData]);
+  const dzidzantunPreview = import.meta.env.DEV && municipalityScope?.municipality.slug === 'dzidzantun';
+  const alignedCoastCache=useMemo(()=>scenarioModel&&photoCoastData?createCoastalImageAlignment(scenarioModel,photoCoastData,photoSourceReviewJson as unknown as PhotoSourceReview,SHORELINE_REFERENCE_YEAR,{showTrajectoryEstimates:!dzidzantunPreview}):null,[scenarioModel,photoCoastData,dzidzantunPreview]);
   // Only the committed raster may place photographic results. A pending
   // requested edition must never move points onto the still-visible image.
   const displayedAlignmentRelease=imageSource==='detail'&&displayedRasterKey?.startsWith('esri:')&&displayedRaster?.tileZoom!==undefined?Number(displayedRasterKey.slice(5)):null;
@@ -471,8 +477,9 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
     if (!frame) return null;
     if (alignmentScope === 'telchac-puerto') return applyTelchacReferenceReview(frame);
     if (alignmentScope === 'sinanche') return sinancheReview.apply(frame);
+    if (dzidzantunPreview) return applyDzidzantunReferenceReview(frame, displayedAlignmentZoom);
     return frame;
-  },[scenarioActive,coastalResultView,alignmentPending,alignedCoastCache,backgroundYear,displayedAlignmentRelease,displayedAlignmentZoom,imageSource,showAlternativeLocators,alignmentScope]);
+  },[scenarioActive,coastalResultView,alignmentPending,alignedCoastCache,backgroundYear,displayedAlignmentRelease,displayedAlignmentZoom,imageSource,showAlternativeLocators,alignmentScope,dzidzantunPreview]);
   const [retainedAlignedCoast,setRetainedAlignedCoast]=useState<{scope:string;tileZoom:number|undefined;frame:CoastalAlignedFrame}|null>(null);
   const retainedOnDisplayedImage=retainedAlignedCoast?.scope===alignmentScope&&
     retainedAlignedCoast.frame.release===displayedAlignmentRelease&&retainedAlignedCoast.tileZoom===displayedAlignmentZoom;
@@ -762,9 +769,25 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const displayedAnnual=displayedDatedRaster?.annual;
   const displayedNativeSentinel=displayedRasterKey===captureFrames.sentinel?.key&&sentinelImageInfo?.captureDate===captureFrames.sentinel?.date?sentinelImageInfo:null;
   const displayedDatedInView=!displayedDatedRaster?.bounds||!center||(center[0]>=displayedDatedRaster.bounds[0]&&center[0]<=displayedDatedRaster.bounds[2]&&center[1]>=displayedDatedRaster.bounds[1]&&center[1]<=displayedDatedRaster.bounds[3]);
-  const imageInfo=referenceEsriFallback||!displayedDatedInView?null:multiArchive?(multiArchiveReady?archiveImageInfo:null):displayedDatedRaster?.info??displayedEsriInfo??displayedNativeSentinel;
-  const visibleBackgroundLabel=referenceEsriFallback||!displayedDatedInView?'Esri · referencia visible':multiArchive?(multiArchiveReady?archiveImageInfo?.provider??'Archivo parcial':'Archivo parcial · en preparación'):displayedDatedRaster?.label??(displayedRasterKey?.startsWith('sentinel:')?'Sentinel · referencia visible':'Esri · referencia visible');
-  const visibleBackgroundAttribution=referenceEsriFallback||!displayedDatedInView?'© Esri · Vantor · Earthstar · referencia temporal':multiArchive?(multiArchiveReady?archiveImageInfo?.provider:'Archivo parcial · comprobando imágenes'):displayedDatedRaster?.attribution??(displayedRasterKey?.startsWith('sentinel:')?'Copernicus Sentinel-2 / Microsoft Planetary Computer':'© Esri · Vantor · Earthstar · referencia temporal');
+  const [loadedHistoricalInset, setLoadedHistoricalInset] = useState<string | null>(null);
+  const spotInset = dzidzantunPreview && coastalChapter === 'current' && imageSource === 'detail' && backgroundYear === 2011
+    ? dzidzantunSpotReference : null;
+  const spotVisible = !!spotInset && loadedHistoricalInset === spotInset.image && !!center
+    && center[0] >= spotInset.bounds[0] && center[0] <= spotInset.bounds[2]
+    && center[1] >= spotInset.bounds[1] && center[1] <= spotInset.bounds[3];
+  const spotInfo: ImageInfo | null = spotVisible && spotInset ? {
+    title: 'SPOT 5 · Dzidzantún',
+    capture: '25 feb 2011',
+    captureDate: spotInset.date,
+    provider: spotInset.provider,
+    resolution: '5 m/píxel en la toma pancromática original',
+    resolutionMeters: spotInset.resolution_m,
+    note: spotInset.display_note,
+    url: spotInset.catalogue_url,
+  } : null;
+  const imageInfo=spotInfo??(referenceEsriFallback||!displayedDatedInView?null:multiArchive?(multiArchiveReady?archiveImageInfo:null):displayedDatedRaster?.info??displayedEsriInfo??displayedNativeSentinel);
+  const visibleBackgroundLabel=spotInfo?'SPOT 5 · color de visualización':referenceEsriFallback||!displayedDatedInView?'Esri · referencia visible':multiArchive?(multiArchiveReady?archiveImageInfo?.provider??'Archivo parcial':'Archivo parcial · en preparación'):displayedDatedRaster?.label??(displayedRasterKey?.startsWith('sentinel:')?'Sentinel · referencia visible':'Esri · referencia visible');
+  const visibleBackgroundAttribution=spotInset&&loadedHistoricalInset===spotInset.image?spotInset.provider+' / © Esri · Vantor · Earthstar':referenceEsriFallback||!displayedDatedInView?'© Esri · Vantor · Earthstar · referencia temporal':multiArchive?(multiArchiveReady?archiveImageInfo?.provider:'Archivo parcial · comprobando imágenes'):displayedDatedRaster?.attribution??(displayedRasterKey?.startsWith('sentinel:')?'Copernicus Sentinel-2 / Microsoft Planetary Computer':'© Esri · Vantor · Earthstar · referencia temporal');
   const requestedPhotoCaption='Análisis '+backgroundYear+' · '+(imageInfo?imageInfo.capture:!displayedDatedInView?'fuera de cobertura':multiArchive?'preparando archivo':'fecha visible en consulta');
   useEffect(() => {
     if (imageSource === 'detail' && backgroundUnavailable) {setSatelliteStatus(esriImageInfo?.queryFailed?'error':esriImageInfo?.requestedYear !== backgroundYear || esriImageInfo.queryPending ? 'loading' : 'ready');return;}
@@ -1379,6 +1402,8 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
           issueVisibility={coastalChapter!=='current'||pilotMode||backgroundYear<2011 ? { ...issueVisibility, geotubes: false, groynes: false, barriers: false, vegetation: false } : issueVisibility}
           onCaseSelect={noop}
           studyFlight={null}
+          historicalInset={spotInset}
+          onHistoricalInsetLoaded={setLoadedHistoricalInset}
           satellite={imageSource === 'detail' && !annualFallback && !backgroundUnavailable ? historicalSatellite : null}
           satelliteWarm={imageSource === 'detail' && !annualFallback && !backgroundUnavailable ? satelliteWarm : []}
           sentinelWarm={imageSource === 'sentinel' && !annualFallback && !backgroundUnavailable ? sentinelWarm : []}
@@ -1451,7 +1476,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
       {!evolutionMode && pilotMode && pilotCut && pilotSeries && <LittoralLegend cut={pilotCut} count={pilotSeries.pilot.transects.features.length} />}
       <CoastalPeriodSections onlyYears={SHORELINE_COMPARISON_YEARS}
         historicalEvidence={<Suspense fallback={<p>Cargando cálculo histórico…</p>}><HistoricalErosionSummary year={backgroundYear} onYear={setImageYear}/></Suspense>} onPartialYear={year=>{setImageYear(year);setPhotoYear(year,'archive');setImageSourceState('archive');setArchiveKind('inegi');setPanel(null);setSatelliteStatus('loading');const epoch=historicalEpochForYear(archiveManifests.inegi,year);const bounds=historicalEpochBounds(archiveManifests.inegi,epoch?.id??null);if(bounds)map.current?.coverage(bounds);}} chapter={coastalChapter} onChapter={chapter=>{setCoastalChapter(chapter);setPanel(null);setEvidenceSelected(null);setResearchSelectedId(null);setPilotMode(false);setEvolutionMode(chapter!=='alec');if(chapter==='alec'){setResearchFollowsTime(false);}}} series={researchSeriesId} onSeries={series=>{setManualResearchSeries(series);setImageYear(series==='L5'?2011:2021);setResearchFollowsTime(false);setResearchSelectedId(null);}} count={researchData?.features.length??0} status={researchStatus} onRetry={()=>setResearchAttempt(n=>n+1)}>
-        <CoastalAnalysisControls reviewedMunicipality={['Progreso','Hunucmá','Dzemul','Yobaín'].includes(municipalityScope?.municipality.name??photoLocation?.municipality??'')} scopeLabel={municipalityScope?.municipality.name} resultView={coastalResultView} alignmentSummary={alignedCoast?.summary} visibleCount={viewResults.profiles} pendingStations={observedSampling?viewResults.pendingStations:undefined} displayedYear={coastalResultView==='scenario'?alignedCoast?.year??null:photoComparisonPresentation?.year??null} year={backgroundYear} years={availableAnalysisYears} referenceYear={SHORELINE_REFERENCE_YEAR} municipality={photoLocation?.municipality??null} onYearChange={setImageYear} comparableCount={activeRegional?.features.filter(f=>f.properties.reference_only!==true).length??0} referenceCount={activeRegional?.features.filter(f=>f.properties.reference_only===true).length??0} status={alignmentPending?'loading':scenarioStatus!=='ready'?scenarioStatus:photoComparisonStatus==='ready'&&coastalResultView==='photos'&&imageSource==='detail'&&photoComparisonCandidate!==photoComparisonPresentation?'loading':photoComparisonStatus} onRetry={()=>setAttempt(n=>n+1)}/>
+        <CoastalAnalysisControls reviewedMunicipality={dzidzantunPreview||['Progreso','Hunucmá','Dzemul','Yobaín'].includes(municipalityScope?.municipality.name??photoLocation?.municipality??'')} scopeLabel={municipalityScope?.municipality.name} resultView={coastalResultView} alignmentSummary={alignedCoast?.summary} visibleCount={viewResults.profiles} pendingStations={observedSampling?viewResults.pendingStations:undefined} displayedYear={coastalResultView==='scenario'?alignedCoast?.year??null:photoComparisonPresentation?.year??null} year={backgroundYear} years={availableAnalysisYears} referenceYear={SHORELINE_REFERENCE_YEAR} municipality={photoLocation?.municipality??null} onYearChange={setImageYear} comparableCount={activeRegional?.features.filter(f=>f.properties.reference_only!==true).length??0} referenceCount={activeRegional?.features.filter(f=>f.properties.reference_only===true).length??0} status={alignmentPending?'loading':scenarioStatus!=='ready'?scenarioStatus:photoComparisonStatus==='ready'&&coastalResultView==='photos'&&imageSource==='detail'&&photoComparisonCandidate!==photoComparisonPresentation?'loading':photoComparisonStatus} onRetry={()=>setAttempt(n=>n+1)}/>
         {chicxulubGeotube && (
           <button type="button" className="coastal-popup-retry" onClick={() => {
             const bounds = boundsOfEvidence([chicxulubGeotube]);
@@ -1468,10 +1493,10 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
         {!scenarioActive&&coverageRows.length>0&&['regional','2015','2020'].includes(coastalAnalysisMode)&&<CoastalCoverageSummary rows={coverageRows} year={backgroundYear} visible={coverageVisible} onVisible={setCoverageVisible}/>}
         {seriesError&&<button className="coastal-popup-retry" onClick={()=>setAttempt(n=>n+1)}>Reintentar inventario regional</button>}
       </CoastalPeriodSections>
-      {coastalChapter!=='historical'&&<LittoralBackgroundDate compact source={imageSource} info={imageInfo} year={backgroundYear} status={imageSource==='detail'&&backgroundUnavailable?'ready':satelliteStatus}
+      {coastalChapter!=='historical'&&<LittoralBackgroundDate compact source={imageSource} info={imageInfo} year={backgroundYear} status={spotInfo||imageSource==='detail'&&backgroundUnavailable?'ready':satelliteStatus}
         backgroundLabel={visibleBackgroundLabel}
         unavailable={false}
-        note={'Análisis '+backgroundYear+' · '+(imageInfo?'imagen visible: '+imageInfo.capture+'. ':'fecha visible en consulta. ')+(!displayedDatedInView?'El centro está fuera de la cobertura de esta imagen; el fondo es una referencia Esri sin fecha local confirmada. ':requestedDatedRaster&&requestedDatedRaster.key!==displayedRasterKey?'La selección solicitada todavía no sustituye el fondo visible. ':multiArchive&&!multiArchiveReady?'El archivo se está preparando; todavía no se confirma su fecha visible. ':'')+(verifyingEsri?'Se está comprobando la fecha local. ':'')+'La fotografía conserva su fecha de captura.'} />}
+        note={spotInfo?.note??('Análisis '+backgroundYear+' · '+(imageInfo?'imagen visible: '+imageInfo.capture+'. ':'fecha visible en consulta. ')+(!displayedDatedInView?'El centro está fuera de la cobertura de esta imagen; el fondo es una referencia Esri sin fecha local confirmada. ':requestedDatedRaster&&requestedDatedRaster.key!==displayedRasterKey?'La selección solicitada todavía no sustituye el fondo visible. ':multiArchive&&!multiArchiveReady?'El archivo se está preparando; todavía no se confirma su fecha visible. ':'')+(verifyingEsri?'Se está comprobando la fecha local. ':'')+'La fotografía conserva su fecha de captura.')} />}
       {coastalChapter!=='historical'&&imageSource === 'archive' && <ArchiveControls partial={archiveKind==='inegi'||archiveKind==='landsat'} kind={archiveKind} manifest={archiveManifest} epoch={archiveEpoch} year={photoYear} covered={archiveCovered} status={coverageStatus !== 'ready' ? coverageStatus : archiveManifestStatus[archiveKind]}
         availableKinds={availableArchiveKinds} excludedCount={archiveManifests[archiveKind]?.epochs.filter(entry => entry.year === photoYear).length ?? 0}
         onKind={setArchiveKind}
@@ -1568,10 +1593,11 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
           flightSelected={null}
           onFlightChange={noop}
           localCaptureDates={localCaptureDates}
+          historicalInsetVisible={spotVisible}
           flights={[]}
           onChange={(item) => setHistoricalSatellite(item)}
           photoLocation={photoLocation}
-          imageStatus={satelliteStatus}
+          imageStatus={spotVisible?'ready':satelliteStatus}
           onInfo={()=>setPanel('image')}
           onMetadata={setEsriImageInfo}
           onFrameChange={onFrameChange}

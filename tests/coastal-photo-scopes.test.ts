@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {municipalPhotoOptions,municipalPhotoYears,municipalPhotoLocation,localMetadataBelongsToLocation,municipalComparisonOptions,municipalComparisonYears,compatibleAnalysisYear,type MunicipalPhotoCatalogue} from '../lib/coastal-photo-scopes.ts';
+import {municipalPhotoOptions,municipalPhotoYears,municipalPhotoLocation,localMetadataBelongsToLocation,municipalComparisonOptions,municipalComparisonYears,compatibleAnalysisYear,dzidzantunReviewPhotoOptions,type MunicipalPhotoCatalogue} from '../lib/coastal-photo-scopes.ts';
 import type {ReceivedCatalogue} from '../lib/esri-catalogue.ts';
 import {datedReviewForMunicipality} from '../lib/dated-image-reviews.ts';
 import {distinctLocalCaptures} from '../lib/esri-captures.ts';
@@ -68,6 +68,19 @@ test('Ixil Faro cannot offer 2023 over its reviewed 2022 footprint',()=>{
  assert.equal(compatibleAnalysisYear(years,2023),2022);
  const options=municipalComparisonOptions(received.items,catalogue,'Ixil',coordinates,17,coordinates);
  assert(options.every(o=>o.year!==2023));
+});
+
+test('Dzidzantún can review the 2011 and 2025 imagery before 2025 shoreline pairs are approved', () => {
+ const refined = read('lib/generated/municipal-photo-refined-catalogue.json') as MunicipalPhotoCatalogue;
+ const coordinates = municipalPhotoLocation(refined, 'Dzidzantún')!.coordinates;
+ const options = dzidzantunReviewPhotoOptions(received.items, refined, coordinates);
+ assert.deepEqual(options.map(option => [option.year, option.date, option.item.releaseNum]), [
+  [2011, '2011-08-01', 11019], [2025, '2025-06-07', 26334],
+ ]);
+ assert(!municipalComparisonOptions(received.items, refined, 'Dzidzantún', coordinates, 17, coordinates)
+  .some(option => option.year === 2025));
+ assert(!dzidzantunReviewPhotoOptions(received.items.filter(item => item.releaseNum !== 26334), refined, coordinates)
+  .some(option => option.year === 2025));
 });
 
 test('municipality changes and rapid year requests always resolve inside the available list',()=>{

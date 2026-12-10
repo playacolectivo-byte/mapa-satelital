@@ -117,6 +117,7 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
   }
   if(p.photo_review_pending===true){
     const markedReason=typeof p.marked_pending_reason==='string'?p.marked_pending_reason:null;
+    const referenceNote=typeof p.reference_review_note==='string'?p.reference_review_note:null;
     const guideDirection=p.visual_guide_direction==='toward-land'?'hacia tierra':p.visual_guide_direction==='toward-water'?'hacia el mar':null;
     const guideDistance=p.visual_guide_distance_m;
     const hasGuideDistance=typeof guideDistance==='number'&&Number.isFinite(guideDistance)&&guideDistance>0;
@@ -125,7 +126,7 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
       const metres=guideDistance<1?'menos de 1 m':'≈ '+guideDistance.toLocaleString('es-MX',{maximumFractionDigits:1})+' m';
       addText(el,'Longitud aproximada de la barra: '+metres+'.');
     }
-    if(markedReason||!hasGuideDistance)addText(el,markedReason??`${p.year}: sin cambio cuantificable con las fotos revisadas.`);
+    if(markedReason||!hasGuideDistance)addText(el,markedReason??referenceNote??`${p.year}: sin cambio cuantificable con las fotos revisadas.`);
     addText(el,coastalValue(feature,'municipality')+(p.photo_date?' · foto '+coastalValue(feature,'photo_date'):'')+'.');
     const pendingDetails=document.createElement('details'),pendingSummary=document.createElement('summary');pendingSummary.textContent='Datos y método';pendingDetails.appendChild(pendingSummary);addUserReference(pendingDetails);
     if(hasGuideDistance){

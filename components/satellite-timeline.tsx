@@ -33,6 +33,7 @@ type Props = {
   firstYear?:number;lastYear?:number;scopeKey?:string;sourceAvailability?:SourceAvailability;
   comparisonPeriod?:string;
   displayedInfo?:ImageInfo|null;
+  historicalInsetVisible?:boolean;
   fallbackInfo?:ImageInfo|null;
   onFallbackRetry?:()=>void;
   fallbackLabel?:string;
@@ -66,7 +67,7 @@ type Props = {
   flights: StudyFlight[];
 };
 
-export function SatelliteTimeline({ firstYear=ESRI_PROJECT_FIRST_YEAR,lastYear=new Date().getUTCFullYear(),scopeKey,sourceAvailability,comparisonPeriod,displayedInfo,referenceYear, year, onYearChange, onSource, active, center, viewZoom, renderedTileZoom, verifiedNativeZoom, detail, selected, onChange,photoLocation,compatibleComparison=false,comparisonPhotos,scenarioReference=false,selectedPhotoYear,photoCatalogue=municipalCatalogueJson as unknown as MunicipalPhotoCatalogue,reviewedOnly=false, imageStatus, onInfo, onMetadata, onFrameChange, onWarmFrames, flightSelected }: Props) {
+export function SatelliteTimeline({ firstYear=ESRI_PROJECT_FIRST_YEAR,lastYear=new Date().getUTCFullYear(),scopeKey,sourceAvailability,comparisonPeriod,displayedInfo,historicalInsetVisible=false,referenceYear, year, onYearChange, onSource, active, center, viewZoom, renderedTileZoom, verifiedNativeZoom, detail, selected, onChange,photoLocation,compatibleComparison=false,comparisonPhotos,scenarioReference=false,selectedPhotoYear,photoCatalogue=municipalCatalogueJson as unknown as MunicipalPhotoCatalogue,reviewedOnly=false, imageStatus, onInfo, onMetadata, onFrameChange, onWarmFrames, flightSelected }: Props) {
   const [point, setPoint] = useState(initialPoint);
   const [attempt, setAttempt] = useState(0);
   const [items, setItems] = useState<WaybackItem[]>(receivedCatalogue.items);
@@ -268,7 +269,7 @@ export function SatelliteTimeline({ firstYear=ESRI_PROJECT_FIRST_YEAR,lastYear=n
   const pointYear=Number(shown?.slice(0,4));
   const pointMismatch=!!photoLocation&&!!shown&&pointYear!==year&&imageStatus==='ready'&&displayedInfo?.frameKey===info.frameKey;
   const metadataFailure=failed?<>No se pudo consultar la fecha al centro. <button onClick={()=>{probes.retry();setAttempt(n=>n+1);}}>Reintentar</button></>:null;
-  const notice = !photoLocation?scenarioReference?'Resultados en toda la costa. Elige un municipio para consultar sus fotos.':'Elige un municipio para comparar.':scenarioReference&&referenceState.notice?<>{referenceState.notice}{metadataFailure&&<> {metadataFailure}</>}</>:pointMismatch?reviewedOnly?'Foto al centro: '+pointYear+'. Sin foto revisada de '+year+', el punto queda pendiente, sin metros.':'Foto al centro: '+pointYear+'. Las barras sólo aparecen donde la captura coincide con '+year+'.':metadataFailure;
+  const notice = historicalInsetVisible ? displayedInfo?.note : !photoLocation?scenarioReference?'Resultados en toda la costa. Elige un municipio para consultar sus fotos.':'Elige un municipio para comparar.':scenarioReference&&referenceState.notice?<>{referenceState.notice}{metadataFailure&&<> {metadataFailure}</>}</>:pointMismatch?reviewedOnly?'Foto al centro: '+pointYear+'. Sin foto revisada de '+year+', el punto queda pendiente, sin metros.':'Foto al centro: '+pointYear+'. Las barras sólo aparecen donde la captura coincide con '+year+'.':metadataFailure;
   return <DateSourcePicker source="detail" value={compatibleComparison?String(scenarioReference&&!hasAlternative?selectedPhotoYear??year:year):selectedDate?.slice(0,4)??''}
     options={timelineYears.map(value=>({value:String(value),label:photoYears.includes(value)?String(value)+(value===referenceYear?' · referencia':''):value+' · rango alternativo'}))}
     label={photoLocation?'Años de '+projectCoastLabel(photoLocation.municipality):'Elige un municipio'} availability={sourceAvailability} status={imageStatus}

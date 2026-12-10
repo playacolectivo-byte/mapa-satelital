@@ -191,6 +191,17 @@ export function municipalDatedOptions(items:WaybackItem[],catalogue:MunicipalPho
  return dated.map(option=>strict.find(c=>c.year===option.year)??option);
 }
 
+export function dzidzantunReviewPhotoOptions(items: WaybackItem[], catalogue: MunicipalPhotoCatalogue, coordinates: [number, number]): CoastalPhotoOption[] {
+ const municipality = 'Dzidzantún';
+ const reference = municipalDatedOptions(items, catalogue, municipality, coordinates, 17, coordinates)
+  .filter(option => option.year === 2011);
+ // The catalogue documents 2025 image coverage in the western sectors even
+ // though the nearest anchor (Santa Clara) has no accepted shoreline pair.
+ const recentCaptures = catalogue.captures.filter(capture => capture.municipality === municipality && capture.year === 2025)
+  .map(capture => ({ ...capture, positions: 1 }));
+ return [...reference, ...comparisonOptionsForCaptures(items, catalogue, municipality, coordinates, recentCaptures)];
+}
+
 /** The complete audited municipal year set is available immediately. Live
  * point replies can refine the chosen photo, but never remove its years. */
 export function municipalPhotoOptions(items:WaybackItem[],catalogue:MunicipalPhotoCatalogue,municipality:string|null,center:[number,number],zoom:number,local:LocalEsriCapture[]=[]):CoastalPhotoOption[]{

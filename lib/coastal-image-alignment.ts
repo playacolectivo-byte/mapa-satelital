@@ -43,7 +43,7 @@ function interpolatedAnchor(model:CoastalScenario,t:ScenarioTarget,reading:Photo
  *
  * The release must be the image actually displayed, not the requested image.
  * Per-point capture years can differ within that same Esri release. */
-export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCoastData,sourceReview?:PhotoSourceReview,requiredReferenceYear?:number){
+export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCoastData,sourceReview?:PhotoSourceReview,requiredReferenceYear?:number,{showTrajectoryEstimates=true}:{showTrajectoryEstimates?:boolean}={}){
  if(photos.model_sha256.length!==64||photos.targets.length!==model.targets.length||photos.targets.some((r,i)=>r.id!==model.targets[i].id))throw new Error('Inventario de alineación incompatible');
  if(sourceReview&&(sourceReview.version!==1||sourceReview.algorithm!=='source-aware-photo-anchors-v1'||sourceReview.model_sha256!==photos.model_sha256))throw new Error('Revisión de fuentes incompatible');
  const isBeach=(i:number)=>model.targets[i].type.startsWith('Playa')||photos.targets[i].reviewed_beach_control===true;
@@ -164,7 +164,8 @@ export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCo
    if(unavailableDated&&!requiredReferenceMissing&&!auditProperties.photo_audit_preserve_control)return;
    const policy=row.review_policy;
    const reviewedEndpoint=!policy||year>=policy.first_year&&year<=policy.last_year&&(policy.reviewed_captures?policy.reviewed_captures.some(r=>r.capture===reading?.capture&&r.releases.includes(release!)):policy.reviewed_releases.includes(release!)&&(reading?.manual_review?.id===policy.method||reading?.capture===row.fixed_reference?.capture));
-   if(policy&&!reviewedEndpoint||row.reference_unavailable||requiredReferenceMissing)summary.pendingPositions++;else if(anchor.kind==='photo')summary.photoPositions++;else if(anchor.kind==='spatial_estimate')summary.spatialPositions++;else summary.pendingPositions++;
+   const photographed=anchor.kind==='photo'&&reading&&sameYear&&base&&baselineYear<=year;
+   if(policy&&!reviewedEndpoint||row.reference_unavailable||requiredReferenceMissing||!showTrajectoryEstimates&&!photographed)summary.pendingPositions++;else if(anchor.kind==='photo')summary.photoPositions++;else if(anchor.kind==='spatial_estimate')summary.spatialPositions++;else summary.pendingPositions++;
    if(endpointAudit&&!reading?.accepted){
     features.push({type:'Feature',id:t.id,geometry:{type:'Point',coordinates:base?baselineCoordinate:t.p},properties:{...common,baseline_year:baselineYear,comparison_start_year:baselineYear,comparison_end_year:year,baseline_date:reference.date,baseline_fixed:!!base,delta_m:null,scenario_delta_m:null,estimated:false,scenario_unvalidated:false,photo_interpretation:false,photo_review_pending:true,photo_review_method:endpointAudit.review_id,photo_review_reason:endpointAudit.reason,direction_unresolved:true,context_review:true,reference_only:false}});
    }else if(row.reference_unavailable||requiredReferenceMissing){
@@ -174,9 +175,11 @@ export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCo
     // into a modelled trajectory within an explicitly dated review scope.
     features.push({type:'Feature',id:t.id,geometry:{type:'Point',coordinates:base?baselineCoordinate:t.p},properties:{...common,baseline_year:baselineYear,comparison_start_year:baselineYear,comparison_end_year:year,baseline_date:reference.date,baseline_fixed:!!base,delta_m:null,scenario_delta_m:null,estimated:false,scenario_unvalidated:false,photo_interpretation:false,photo_review_pending:true,photo_review_method:endpointAudit?.review_id??coastalAuditForReading(baselineReading)?.review_id??targetReview.get(t.id)?.method,photo_review_reason:baselineYear>year?'before_reviewed_reference':!sameYear?'no_dated_photo_for_year':'edition_or_position_not_reviewed',direction_unresolved:true,context_review:true,reference_only:false}});
    }else
-   if(policy&&(!reviewedEndpoint||anchor.kind!=='photo'||!reading||!sameYear||!base||baselineYear>year)){
-    features.push({type:'Feature',id:t.id,geometry:{type:'Point',coordinates:baselineCoordinate},properties:{...common,baseline_year:baselineYear,comparison_start_year:baselineYear,comparison_end_year:year,baseline_date:reference.date,delta_m:null,scenario_delta_m:null,estimated:false,scenario_unvalidated:false,photo_interpretation:false,photo_review_pending:true,photo_review_method:policy.method,photo_review_reason:year<policy.first_year||year>policy.last_year?'outside_review_period':!sameYear?'no_dated_photo_for_year':'edition_or_position_not_reviewed',direction_unresolved:true,context_review:true,reference_only:false,method_url:policy.method_url??'/data/shorelines/photo-alignment/progreso-oeste-20261105-method.md'}});
-   }else if(anchor.kind==='photo'&&reading&&sameYear&&base&&baselineYear<=year){
+   if((policy||!showTrajectoryEstimates)&&(!reviewedEndpoint||!photographed)){
+    const outsideReview=policy&&(year<policy.first_year||year>policy.last_year);
+    const methodUrl=policy?.method_url??(policy?'/data/shorelines/photo-alignment/progreso-oeste-20261105-method.md':common.alignment_method_url);
+    features.push({type:'Feature',id:t.id,geometry:{type:'Point',coordinates:baselineCoordinate},properties:{...common,baseline_year:baselineYear,comparison_start_year:baselineYear,comparison_end_year:year,baseline_date:reference.date,delta_m:null,scenario_delta_m:null,estimated:false,scenario_unvalidated:false,photo_interpretation:false,photo_review_pending:true,photo_review_method:policy?.method,photo_review_reason:outsideReview?'outside_review_period':!sameYear?'no_dated_photo_for_year':'edition_or_position_not_reviewed',direction_unresolved:true,context_review:true,reference_only:false,method_url:methodUrl}});
+   }else if(photographed){
     // Offsets reproduce the source pixels; metres use the WGS84 coordinates.
     // Translating a picture or copying the model's delta cannot enter here.
     const isReference=requiredReferenceYear!==undefined?year===requiredReferenceYear:reviewedDated.has(t.id)?base.date===capture.date:fixed?reading.capture===fixed.capture:policy?reading.capture===policy.reference_capture:baselineYear===year;

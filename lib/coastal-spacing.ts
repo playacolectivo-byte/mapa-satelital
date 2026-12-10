@@ -4,21 +4,34 @@
 export type SpacingPosition={id:string;coordinate:[number,number]};
 import {coastalLocalDistance} from './coastal-100m-grid.ts';
 import type {CoastalAnalysisData} from './coastal-analysis.ts';
-export type SpacingLink={from:SpacingPosition;to:SpacingPosition;distance_m:number;chainage_m?:number;pending?:boolean};
+export type SpacingLink={from:SpacingPosition;to:SpacingPosition;distance_m:number;chainage_m?:number;display_distance_m?:number;pending?:boolean};
 
 export function coastalGridSpacingLinks(layer:CoastalAnalysisData):SpacingLink[]{
- const segments=new Map<string,{position:SpacingPosition;chainage:number;pending:boolean}[]>();
+ const segments=new Map<string,{position:SpacingPosition;chainage:number;pending:boolean;reviewedDistance?:number}[]>();
  for(const f of layer.features){
   const p=f.properties,coordinate=p.sampling_coordinate??p.baseline_coordinate;
   if(p.grid_spacing_m!==100||typeof p.grid_segment!=='string'||typeof p.grid_chainage_m!=='number'||!Array.isArray(coordinate))continue;
   const rows=segments.get(p.grid_segment)??[];
-  rows.push({position:{id:String(p.sampling_station_id??p.profile_id),coordinate:coordinate as [number,number]},chainage:p.grid_chainage_m,pending:p.sampling_gap===true});
+  rows.push({
+   position:{id:String(p.sampling_station_id??p.profile_id),coordinate:coordinate as [number,number]},
+   chainage:p.grid_chainage_m,
+   pending:p.sampling_gap===true,
+   reviewedDistance:typeof p.grid_reference_spacing_m==='number' ? p.grid_reference_spacing_m : undefined,
+  });
   segments.set(p.grid_segment,rows);
  }
  const links:SpacingLink[]=[];
  for(const rows of segments.values()){
   rows.sort((a,b)=>a.chainage-b.chainage);
-  for(let i=1;i<rows.length;i++){const a=rows[i-1],b=rows[i],interval=b.chainage-a.chainage;if(Math.abs(interval-100)>.001)continue;links.push({from:a.position,to:b.position,distance_m:coastalLocalDistance(a.position.coordinate,b.position.coordinate),chainage_m:interval,pending:a.pending||b.pending});}
+  for(let i=1;i<rows.length;i++){
+   const a=rows[i-1],b=rows[i],interval=b.chainage-a.chainage;
+   if(Math.abs(interval-100)>.001)continue;
+   links.push({
+    from:a.position,to:b.position,
+    distance_m:coastalLocalDistance(a.position.coordinate,b.position.coordinate),
+    chainage_m:interval,display_distance_m:b.reviewedDistance,pending:a.pending||b.pending,
+   });
+  }
  }
  return links;
 }
