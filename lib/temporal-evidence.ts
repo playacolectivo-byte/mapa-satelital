@@ -120,7 +120,8 @@ export function temporalEvidence(
     for (const feature of layers[kind]?.features ?? []) {
       const observation = feature.properties;
       const datedGroyne = kind === 'groynes' && observation.type === 'groyne_visible_axis';
-      const datedAxis = datedGroyne || (kind === 'geotubes' && observation.type === 'geotube_probable_axis');
+      const datedJetty = kind === 'barriers' && observation.type === 'jetty_visible_axis';
+      const datedAxis = datedJetty || datedGroyne || (kind === 'geotubes' && observation.type === 'geotube_probable_axis');
       const observedDate = typeof observation.capture_date === 'string' ? observation.capture_date : null;
       const equivalent = datedGroyne && Array.isArray(observation.capture_equivalent_releases)
         ? observation.capture_equivalent_releases : [];
@@ -138,7 +139,9 @@ export function temporalEvidence(
                 ? 'Eje observado en otra toma del mismo año.'
                 : datedGroyne
                   ? 'Eje del espolón visible en la toma fechada.'
-                  : 'Eje visible identificado como geotubo probable en la toma fechada.',
+                  : datedJetty
+                    ? 'Eje de la escollera de la bocana visible en la toma fechada.'
+                    : 'Eje visible identificado como geotubo probable en la toma fechada.',
               source: String(observation.source_url),
             }
           : resolveTemporalRecord(

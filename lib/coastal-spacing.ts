@@ -12,7 +12,7 @@ export function coastalGridSpacingLinks(layer:CoastalAnalysisData):SpacingLink[]
   const p=f.properties,coordinate=p.sampling_coordinate??p.baseline_coordinate;
   if(p.grid_spacing_m!==100||typeof p.grid_segment!=='string'||typeof p.grid_chainage_m!=='number'||!Array.isArray(coordinate))continue;
   const rows=segments.get(p.grid_segment)??[];
-  rows.push({position:{id:String(p.sampling_station_id??p.profile_id),coordinate:coordinate as [number,number]},chainage:p.grid_chainage_m,pending:p.sampling_gap===true});
+  rows.push({position:{id:String(p.sampling_station_id??p.profile_id),coordinate:coordinate as [number,number]},chainage:p.grid_chainage_m,pending:p.sampling_gap===true||typeof p.marked_pending_reason==='string'});
   segments.set(p.grid_segment,rows);
  }
  const links:SpacingLink[]=[];

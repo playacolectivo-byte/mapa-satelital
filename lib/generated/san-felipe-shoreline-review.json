@@ -1,0 +1,2684 @@
+{
+  "segments": [
+    {
+      "id": "GRID100-san-felipe-01",
+      "municipality": "San Felipe",
+      "stations": [
+        {
+          "id": "GRID100-san-felipe-01-0000",
+          "chainage_m": 0,
+          "coordinate": [
+            -88.44428879,
+            21.55430808
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-01-0100",
+          "chainage_m": 100,
+          "coordinate": [
+            -88.443333767,
+            21.5544399
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-01-0200",
+          "chainage_m": 200,
+          "coordinate": [
+            -88.442373906,
+            21.554535421
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-01-0300",
+          "chainage_m": 300,
+          "coordinate": [
+            -88.441413592,
+            21.554623252
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-01-0400",
+          "chainage_m": 400,
+          "coordinate": [
+            -88.440461604,
+            21.554771857
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-01-0500",
+          "chainage_m": 500,
+          "coordinate": [
+            -88.439503921,
+            21.554833618
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-01-0600",
+          "chainage_m": 600,
+          "coordinate": [
+            -88.438545178,
+            21.554913961
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-01-0700",
+          "chainage_m": 700,
+          "coordinate": [
+            -88.437612552,
+            21.555137567
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-01-0800",
+          "chainage_m": 800,
+          "coordinate": [
+            -88.436666627,
+            21.555307407
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-01-0900",
+          "chainage_m": 900,
+          "coordinate": [
+            -88.435741414,
+            21.555556941
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-01-1000",
+          "chainage_m": 1000,
+          "coordinate": [
+            -88.434807532,
+            21.555784147
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-01-1100",
+          "chainage_m": 1100,
+          "coordinate": [
+            -88.433899867,
+            21.556089173
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-01-1200",
+          "chainage_m": 1200,
+          "coordinate": [
+            -88.433003439,
+            21.556424445
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-01-1300",
+          "chainage_m": 1300,
+          "coordinate": [
+            -88.432072603,
+            21.556661912
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-01-1400",
+          "chainage_m": 1400,
+          "coordinate": [
+            -88.431161157,
+            21.55695923
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GRID100-san-felipe-02",
+      "municipality": "San Felipe",
+      "stations": [
+        {
+          "id": "GRID100-san-felipe-02-0000",
+          "chainage_m": 0,
+          "coordinate": [
+            -88.42686298,
+            21.55714897
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-02-0100",
+          "chainage_m": 100,
+          "coordinate": [
+            -88.425912698,
+            21.557307144
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-02-0200",
+          "chainage_m": 200,
+          "coordinate": [
+            -88.424991701,
+            21.557575149
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-02-0300",
+          "chainage_m": 300,
+          "coordinate": [
+            -88.424103498,
+            21.557917113
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-02-0400",
+          "chainage_m": 400,
+          "coordinate": [
+            -88.423154106,
+            21.558079628
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-02-0500",
+          "chainage_m": 500,
+          "coordinate": [
+            -88.422209429,
+            21.558197492
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-02-0600",
+          "chainage_m": 600,
+          "coordinate": [
+            -88.421254193,
+            21.558067006
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-02-0700",
+          "chainage_m": 700,
+          "coordinate": [
+            -88.420299895,
+            21.558021375
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-02-0800",
+          "chainage_m": 800,
+          "coordinate": [
+            -88.419366889,
+            21.558230332
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-02-0900",
+          "chainage_m": 900,
+          "coordinate": [
+            -88.418479005,
+            21.558583479
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-02-1000",
+          "chainage_m": 1000,
+          "coordinate": [
+            -88.417647983,
+            21.559039307
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GRID100-san-felipe-03",
+      "municipality": "San Felipe",
+      "stations": [
+        {
+          "id": "GRID100-san-felipe-03-0000",
+          "chainage_m": 0,
+          "coordinate": [
+            -88.40174871,
+            21.56460768
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-03-0100",
+          "chainage_m": 100,
+          "coordinate": [
+            -88.400812695,
+            21.564828684
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-03-0200",
+          "chainage_m": 200,
+          "coordinate": [
+            -88.399855761,
+            21.564945705
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-03-0300",
+          "chainage_m": 300,
+          "coordinate": [
+            -88.398891441,
+            21.564915329
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-03-0400",
+          "chainage_m": 400,
+          "coordinate": [
+            -88.39793711,
+            21.565052052
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-03-0500",
+          "chainage_m": 500,
+          "coordinate": [
+            -88.396988292,
+            21.565215145
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-03-0600",
+          "chainage_m": 600,
+          "coordinate": [
+            -88.396023178,
+            21.565223625
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-03-0700",
+          "chainage_m": 700,
+          "coordinate": [
+            -88.395063769,
+            21.565322482
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-03-0800",
+          "chainage_m": 800,
+          "coordinate": [
+            -88.394098958,
+            21.565327935
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-03-0900",
+          "chainage_m": 900,
+          "coordinate": [
+            -88.393141272,
+            21.565243928
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-03-1000",
+          "chainage_m": 1000,
+          "coordinate": [
+            -88.392186554,
+            21.565378405
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-03-1100",
+          "chainage_m": 1100,
+          "coordinate": [
+            -88.391236277,
+            21.565408685
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-03-1200",
+          "chainage_m": 1200,
+          "coordinate": [
+            -88.390290643,
+            21.565253587
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-03-1300",
+          "chainage_m": 1300,
+          "coordinate": [
+            -88.389328214,
+            21.565191699
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GRID100-san-felipe-04",
+      "municipality": "San Felipe",
+      "stations": [
+        {
+          "id": "GRID100-san-felipe-04-0000",
+          "chainage_m": 0,
+          "coordinate": [
+            -88.38609269,
+            21.56493597
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-04-0100",
+          "chainage_m": 100,
+          "coordinate": [
+            -88.385141415,
+            21.565062568
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-04-0200",
+          "chainage_m": 200,
+          "coordinate": [
+            -88.384181486,
+            21.564985128
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-04-0300",
+          "chainage_m": 300,
+          "coordinate": [
+            -88.383241075,
+            21.565122793
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-04-0400",
+          "chainage_m": 400,
+          "coordinate": [
+            -88.382322693,
+            21.565236591
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GRID100-san-felipe-05",
+      "municipality": "San Felipe",
+      "stations": [
+        {
+          "id": "GRID100-san-felipe-05-0000",
+          "chainage_m": 0,
+          "coordinate": [
+            -88.27671386,
+            21.55978153
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-05-0100",
+          "chainage_m": 100,
+          "coordinate": [
+            -88.276088954,
+            21.559093209
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GRID100-san-felipe-06",
+      "municipality": "San Felipe",
+      "stations": [
+        {
+          "id": "GRID100-san-felipe-06-0000",
+          "chainage_m": 0,
+          "coordinate": [
+            -88.24057136,
+            21.57455452
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-06-0100",
+          "chainage_m": 100,
+          "coordinate": [
+            -88.239761089,
+            21.575043712
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-06-0200",
+          "chainage_m": 200,
+          "coordinate": [
+            -88.238890945,
+            21.575435081
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GRID100-san-felipe-07",
+      "municipality": "San Felipe",
+      "stations": [
+        {
+          "id": "GRID100-san-felipe-07-0000",
+          "chainage_m": 0,
+          "coordinate": [
+            -88.23601774,
+            21.57628228
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-07-0100",
+          "chainage_m": 100,
+          "coordinate": [
+            -88.235077399,
+            21.57648736
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-07-0200",
+          "chainage_m": 200,
+          "coordinate": [
+            -88.234142754,
+            21.576712437
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-07-0300",
+          "chainage_m": 300,
+          "coordinate": [
+            -88.233251941,
+            21.577050372
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-07-0400",
+          "chainage_m": 400,
+          "coordinate": [
+            -88.232369673,
+            21.577408235
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GRID100-san-felipe-08",
+      "municipality": "San Felipe",
+      "stations": [
+        {
+          "id": "GRID100-san-felipe-08-0000",
+          "chainage_m": 0,
+          "coordinate": [
+            -88.23155537,
+            21.58168047
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-0100",
+          "chainage_m": 100,
+          "coordinate": [
+            -88.230591877,
+            21.581628127
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-0200",
+          "chainage_m": 200,
+          "coordinate": [
+            -88.229645242,
+            21.581806124
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-0300",
+          "chainage_m": 300,
+          "coordinate": [
+            -88.228709644,
+            21.582029501
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-0400",
+          "chainage_m": 400,
+          "coordinate": [
+            -88.227780269,
+            21.582273815
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-0500",
+          "chainage_m": 500,
+          "coordinate": [
+            -88.226889534,
+            21.582621428
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-0600",
+          "chainage_m": 600,
+          "coordinate": [
+            -88.226058875,
+            21.583081578
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-0700",
+          "chainage_m": 700,
+          "coordinate": [
+            -88.22519535,
+            21.583485534
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-0800",
+          "chainage_m": 800,
+          "coordinate": [
+            -88.224371959,
+            21.58394984
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-0900",
+          "chainage_m": 900,
+          "coordinate": [
+            -88.223714348,
+            21.584601585
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-1000",
+          "chainage_m": 1000,
+          "coordinate": [
+            -88.222847221,
+            21.584998739
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-1100",
+          "chainage_m": 1100,
+          "coordinate": [
+            -88.222035513,
+            21.585468249
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-1200",
+          "chainage_m": 1200,
+          "coordinate": [
+            -88.221391183,
+            21.586114675
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-1300",
+          "chainage_m": 1300,
+          "coordinate": [
+            -88.220599405,
+            21.586609722
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-1400",
+          "chainage_m": 1400,
+          "coordinate": [
+            -88.219906822,
+            21.587226487
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-1500",
+          "chainage_m": 1500,
+          "coordinate": [
+            -88.219079361,
+            21.587691973
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-1600",
+          "chainage_m": 1600,
+          "coordinate": [
+            -88.218266786,
+            21.588177184
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-1700",
+          "chainage_m": 1700,
+          "coordinate": [
+            -88.217481433,
+            21.588701144
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-1800",
+          "chainage_m": 1800,
+          "coordinate": [
+            -88.216677332,
+            21.589199896
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-1900",
+          "chainage_m": 1900,
+          "coordinate": [
+            -88.215896149,
+            21.589730525
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-2000",
+          "chainage_m": 2000,
+          "coordinate": [
+            -88.215087482,
+            21.590223245
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-2100",
+          "chainage_m": 2100,
+          "coordinate": [
+            -88.214254013,
+            21.590679331
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-2200",
+          "chainage_m": 2200,
+          "coordinate": [
+            -88.213425429,
+            21.591142787
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-2300",
+          "chainage_m": 2300,
+          "coordinate": [
+            -88.212623793,
+            21.591645515
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-2400",
+          "chainage_m": 2400,
+          "coordinate": [
+            -88.211849004,
+            21.59218452
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-2500",
+          "chainage_m": 2500,
+          "coordinate": [
+            -88.211094199,
+            21.592747258
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-2600",
+          "chainage_m": 2600,
+          "coordinate": [
+            -88.210402259,
+            21.59337357
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-2700",
+          "chainage_m": 2700,
+          "coordinate": [
+            -88.209683156,
+            21.593951864
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-2800",
+          "chainage_m": 2800,
+          "coordinate": [
+            -88.208844185,
+            21.594397091
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-2900",
+          "chainage_m": 2900,
+          "coordinate": [
+            -88.208038083,
+            21.594894272
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-3000",
+          "chainage_m": 3000,
+          "coordinate": [
+            -88.207235289,
+            21.595396163
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-3100",
+          "chainage_m": 3100,
+          "coordinate": [
+            -88.206427274,
+            21.595890748
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-3200",
+          "chainage_m": 3200,
+          "coordinate": [
+            -88.205598544,
+            21.596352103
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-3300",
+          "chainage_m": 3300,
+          "coordinate": [
+            -88.204746136,
+            21.596776424
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-3400",
+          "chainage_m": 3400,
+          "coordinate": [
+            -88.203909726,
+            21.597227365
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-3500",
+          "chainage_m": 3500,
+          "coordinate": [
+            -88.203075579,
+            21.597681951
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-3600",
+          "chainage_m": 3600,
+          "coordinate": [
+            -88.202237703,
+            21.59813064
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-3700",
+          "chainage_m": 3700,
+          "coordinate": [
+            -88.201418758,
+            21.598609005
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-3800",
+          "chainage_m": 3800,
+          "coordinate": [
+            -88.200602483,
+            21.599091428
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-3900",
+          "chainage_m": 3900,
+          "coordinate": [
+            -88.199768111,
+            21.599545743
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-4000",
+          "chainage_m": 4000,
+          "coordinate": [
+            -88.198917435,
+            21.599973119
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-4100",
+          "chainage_m": 4100,
+          "coordinate": [
+            -88.198058898,
+            21.600386633
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-4200",
+          "chainage_m": 4200,
+          "coordinate": [
+            -88.197196616,
+            21.600793298
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-4300",
+          "chainage_m": 4300,
+          "coordinate": [
+            -88.196322494,
+            21.601176516
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-4400",
+          "chainage_m": 4400,
+          "coordinate": [
+            -88.195426588,
+            21.601512553
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-4500",
+          "chainage_m": 4500,
+          "coordinate": [
+            -88.194527199,
+            21.601840936
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-4600",
+          "chainage_m": 4600,
+          "coordinate": [
+            -88.193640001,
+            21.602197532
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-4700",
+          "chainage_m": 4700,
+          "coordinate": [
+            -88.192751506,
+            21.602551203
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-4800",
+          "chainage_m": 4800,
+          "coordinate": [
+            -88.19184777,
+            21.60286862
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-4900",
+          "chainage_m": 4900,
+          "coordinate": [
+            -88.190920151,
+            21.60311526
+          ]
+        },
+        {
+          "id": "GRID100-san-felipe-08-5000",
+          "chainage_m": 5000,
+          "coordinate": [
+            -88.189974272,
+            21.603296315
+          ]
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "station_id": "GRID100-san-felipe-06-0000",
+      "profile_id": "SC-267-0-0",
+      "recent": {
+        "coordinate": [
+          -88.24063525,
+          21.57453603
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "pending_reason": "La vertical cae fuera del banco de arena distinguible en la toma de referencia."
+    },
+    {
+      "station_id": "GRID100-san-felipe-06-0100",
+      "profile_id": "SC-267-0-1",
+      "recent": {
+        "coordinate": [
+          -88.23988691,
+          21.57503239
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.23988691,
+          21.575020534
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-06-0200",
+      "profile_id": "SC-267-0-2",
+      "recent": {
+        "coordinate": [
+          -88.23927268,
+          21.57529928
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.23927268,
+          21.575424608
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "SC-267-0-3",
+      "profile_id": "SC-267-0-3",
+      "recent": {
+        "coordinate": [
+          -88.23868528,
+          21.5755512
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "supplemental": true,
+      "reference": {
+        "coordinate": [
+          -88.23868528,
+          21.575823692
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-07-0000",
+      "profile_id": "SC-266-0-5",
+      "recent": {
+        "coordinate": [
+          -88.23589087,
+          21.57626161
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "pending_reason": "El borde agua–arena se pierde en el brillo de la toma de referencia."
+    },
+    {
+      "station_id": "GRID100-san-felipe-07-0100",
+      "profile_id": "SC-266-0-4",
+      "recent": {
+        "coordinate": [
+          -88.23522032,
+          21.57637635
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "pending_reason": "El borde agua–arena se pierde en el brillo de la toma de referencia."
+    },
+    {
+      "station_id": "GRID100-san-felipe-07-0200",
+      "profile_id": "SC-266-0-3",
+      "recent": {
+        "coordinate": [
+          -88.23445321,
+          21.57658088
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "pending_reason": "El borde agua–arena se pierde en el brillo de la toma de referencia."
+    },
+    {
+      "station_id": "GRID100-san-felipe-07-0300",
+      "profile_id": "SC-266-0-2",
+      "recent": {
+        "coordinate": [
+          -88.23380948,
+          21.57675547
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "pending_reason": "El borde agua–arena se pierde en el brillo de la toma de referencia."
+    },
+    {
+      "station_id": "SC-266-0-1",
+      "profile_id": "SC-266-0-1",
+      "recent": {
+        "coordinate": [
+          -88.23290289,
+          21.57715455
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "supplemental": true,
+      "pending_reason": "El borde agua–arena se pierde en el brillo de la toma de referencia."
+    },
+    {
+      "station_id": "GRID100-san-felipe-07-0400",
+      "profile_id": "SC-266-0-0",
+      "recent": {
+        "coordinate": [
+          -88.23203922,
+          21.5775237
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "pending_reason": "El borde agua–arena se pierde en el brillo de la toma de referencia."
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-0100",
+      "profile_id": "SC-264-0-1",
+      "recent": {
+        "coordinate": [
+          -88.23057679,
+          21.58169116
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.23057679,
+          21.581485577
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-0200",
+      "profile_id": "SC-264-0-2",
+      "recent": {
+        "coordinate": [
+          -88.22963265,
+          21.58178095
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.22963265,
+          21.581650192
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-0300",
+      "profile_id": "SC-264-0-3",
+      "recent": {
+        "coordinate": [
+          -88.2287207,
+          21.58198049
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.2287207,
+          21.581959469
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-0400",
+      "profile_id": "SC-264-0-4",
+      "recent": {
+        "coordinate": [
+          -88.22780338,
+          21.58223988
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.22780338,
+          21.582268746
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-0500",
+      "profile_id": "SC-264-0-5",
+      "recent": {
+        "coordinate": [
+          -88.22691826,
+          21.58257908
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.22691826,
+          21.582607951
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-0600",
+      "profile_id": "SC-264-0-6",
+      "recent": {
+        "coordinate": [
+          -88.2260975,
+          21.58305796
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.2260975,
+          21.582987062
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-0700",
+      "profile_id": "SC-264-0-7",
+      "recent": {
+        "coordinate": [
+          -88.22526065,
+          21.583467
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.22526065,
+          21.583485891
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-0800",
+      "profile_id": "SC-264-0-8",
+      "recent": {
+        "coordinate": [
+          -88.22445062,
+          21.58393091
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.22445062,
+          21.583984718
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-0900",
+      "profile_id": "SC-264-0-9",
+      "recent": {
+        "coordinate": [
+          -88.22369015,
+          21.58466298
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.22369015,
+          21.584443637
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-1000",
+      "profile_id": "SC-264-0-10",
+      "recent": {
+        "coordinate": [
+          -88.22293644,
+          21.58495604
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.22293644,
+          21.584912531
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-1100",
+      "profile_id": "SC-264-0-11",
+      "recent": {
+        "coordinate": [
+          -88.22211842,
+          21.58533731
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.22211842,
+          21.585451259
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-1200",
+      "profile_id": "SC-264-0-12",
+      "recent": {
+        "coordinate": [
+          -88.22158868,
+          21.58600074
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.22158868,
+          21.585820386
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-1300",
+      "profile_id": "SC-264-0-13",
+      "recent": {
+        "coordinate": [
+          -88.2207142,
+          21.58679912
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.2207142,
+          21.586349134
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-1400",
+      "profile_id": "SC-264-0-14",
+      "recent": {
+        "coordinate": [
+          -88.2200584,
+          21.58725928
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.2200584,
+          21.586758165
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-1500",
+      "profile_id": "SC-264-0-15",
+      "recent": {
+        "coordinate": [
+          -88.21921982,
+          21.587633087
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.21921982,
+          21.587281921
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-1600",
+      "profile_id": "SC-264-0-16",
+      "recent": {
+        "coordinate": [
+          -88.218527811,
+          21.588029644
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.218527811,
+          21.587975272
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-1700",
+      "profile_id": "SC-264-0-17",
+      "recent": {
+        "coordinate": [
+          -88.217755334,
+          21.588552149
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.217755334,
+          21.588454131
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-1800",
+      "profile_id": "SC-264-0-18",
+      "recent": {
+        "coordinate": [
+          -88.216924609,
+          21.589039379
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.216924609,
+          21.588972893
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-1900",
+      "profile_id": "SC-264-0-19",
+      "recent": {
+        "coordinate": [
+          -88.216197731,
+          21.589575598
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.216197731,
+          21.58950163
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-2000",
+      "profile_id": "SC-264-0-20",
+      "recent": {
+        "coordinate": [
+          -88.215364905,
+          21.590044476
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.215364905,
+          21.590070269
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-2100",
+      "profile_id": "SC-264-0-21",
+      "recent": {
+        "coordinate": [
+          -88.214552195,
+          21.590523328
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.214552195,
+          21.590519193
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-2200",
+      "profile_id": "SC-264-0-22",
+      "recent": {
+        "coordinate": [
+          -88.213733596,
+          21.590988082
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.213733596,
+          21.59100802
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-2300",
+      "profile_id": "SC-264-0-23",
+      "recent": {
+        "coordinate": [
+          -88.212906134,
+          21.591465684
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.212906134,
+          21.591521785
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-2400",
+      "profile_id": "SC-264-0-24",
+      "recent": {
+        "coordinate": [
+          -88.212195349,
+          21.591994411
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.212195349,
+          21.591970704
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-2500",
+      "profile_id": "SC-264-0-25",
+      "recent": {
+        "coordinate": [
+          -88.211436261,
+          21.592569626
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.211436261,
+          21.592534346
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-2600",
+      "profile_id": "SC-264-0-26",
+      "recent": {
+        "coordinate": [
+          -88.21064326,
+          21.593178068
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.21064326,
+          21.593117937
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-2700",
+      "profile_id": "SC-264-0-27",
+      "recent": {
+        "coordinate": [
+          -88.210112734,
+          21.593846269
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.210112734,
+          21.593506996
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-2800",
+      "profile_id": "SC-264-0-28",
+      "recent": {
+        "coordinate": [
+          -88.209242357,
+          21.594200411
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.209242357,
+          21.594085595
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-2900",
+      "profile_id": "SC-264-0-29",
+      "recent": {
+        "coordinate": [
+          -88.208550347,
+          21.594588221
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.208550347,
+          21.594943514
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-3100",
+      "profile_id": "SC-264-0-31",
+      "recent": {
+        "coordinate": [
+          -88.206780665,
+          21.595684153
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.206780665,
+          21.595686706
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-3200",
+      "profile_id": "SC-264-0-32",
+      "recent": {
+        "coordinate": [
+          -88.205971979,
+          21.59616548
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.205971979,
+          21.596045832
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-3300",
+      "profile_id": "SC-264-0-33",
+      "recent": {
+        "coordinate": [
+          -88.205131107,
+          21.59656326
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.205131107,
+          21.596469798
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-3400",
+      "profile_id": "SC-264-0-34",
+      "recent": {
+        "coordinate": [
+          -88.204262071,
+          21.596985978
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.204262071,
+          21.596938653
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-3600",
+      "profile_id": "SC-264-0-36",
+      "recent": {
+        "coordinate": [
+          -88.202613506,
+          21.597930352
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.202613506,
+          21.597826482
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-3700",
+      "profile_id": "SC-264-0-37",
+      "recent": {
+        "coordinate": [
+          -88.20182896,
+          21.598415413
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.20182896,
+          21.598365162
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-3800",
+      "profile_id": "SC-264-0-38",
+      "recent": {
+        "coordinate": [
+          -88.200984064,
+          21.598886756
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.200984064,
+          21.599038508
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-3900",
+      "profile_id": "SC-264-0-39",
+      "recent": {
+        "coordinate": [
+          -88.20016388,
+          21.599305803
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.20016388,
+          21.599477429
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-4000",
+      "profile_id": "SC-264-0-40",
+      "recent": {
+        "coordinate": [
+          -88.199223765,
+          21.599799588
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.199223765,
+          21.599881434
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-4100",
+      "profile_id": "SC-264-0-41",
+      "recent": {
+        "coordinate": [
+          -88.198545167,
+          21.600177407
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.198545167,
+          21.600185685
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-4200",
+      "profile_id": "SC-264-0-42",
+      "recent": {
+        "coordinate": [
+          -88.19763858,
+          21.600577669
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.19763858,
+          21.60084406
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-4300",
+      "profile_id": "SC-264-0-43",
+      "recent": {
+        "coordinate": [
+          -88.196781614,
+          21.600961721
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.196781614,
+          21.601263025
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-4400",
+      "profile_id": "SC-264-0-44",
+      "recent": {
+        "coordinate": [
+          -88.195987002,
+          21.601298686
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.195987002,
+          21.601612161
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "SC-264-0-45",
+      "profile_id": "SC-264-0-45",
+      "recent": {
+        "coordinate": [
+          -88.195052253,
+          21.601548069
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "supplemental": true,
+      "reference": {
+        "coordinate": [
+          -88.195052253,
+          21.601876506
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-4500",
+      "profile_id": "SC-264-0-46",
+      "recent": {
+        "coordinate": [
+          -88.194112138,
+          21.601831118
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.194112138,
+          21.602125888
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-4600",
+      "profile_id": "SC-264-0-47",
+      "recent": {
+        "coordinate": [
+          -88.193168001,
+          21.602308685
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.193168001,
+          21.602450084
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-4700",
+      "profile_id": "SC-264-0-48",
+      "recent": {
+        "coordinate": [
+          -88.192343579,
+          21.602658166
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.192343579,
+          21.602854081
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-4800",
+      "profile_id": "SC-264-0-49",
+      "recent": {
+        "coordinate": [
+          -88.191404806,
+          21.602964904
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.191404806,
+          21.60325309
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-4900",
+      "profile_id": "SC-264-0-50",
+      "recent": {
+        "coordinate": [
+          -88.190427141,
+          21.603206803
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.190427141,
+          21.603547358
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    },
+    {
+      "station_id": "GRID100-san-felipe-08-5000",
+      "profile_id": "SC-264-0-51",
+      "recent": {
+        "coordinate": [
+          -88.189519213,
+          21.603331493
+        ],
+        "date": "2025-07-05",
+        "release": 26334,
+        "sensor": "LG02",
+        "uncertainty_m": 5.385164807134505
+      },
+      "reference": {
+        "coordinate": [
+          -88.189519213,
+          21.60368701
+        ],
+        "date": "2010-11-16",
+        "release": 6984,
+        "sensor": "WV02",
+        "uncertainty_m": 10.39
+      }
+    }
+  ],
+  "profile_stations": [
+    [
+      "SC-32-0-0",
+      "GRID100-san-felipe-01-0000"
+    ],
+    [
+      "SC-32-0-1",
+      "GRID100-san-felipe-01-0100"
+    ],
+    [
+      "SC-32-0-2",
+      "GRID100-san-felipe-01-0200"
+    ],
+    [
+      "SC-32-0-3",
+      "GRID100-san-felipe-01-0300"
+    ],
+    [
+      "SC-32-0-5",
+      "GRID100-san-felipe-01-0400"
+    ],
+    [
+      "SC-32-0-6",
+      "GRID100-san-felipe-01-0500"
+    ],
+    [
+      "SC-14-0-0",
+      "GRID100-san-felipe-01-0600"
+    ],
+    [
+      "SC-14-0-1",
+      "GRID100-san-felipe-01-0700"
+    ],
+    [
+      "SC-14-0-2",
+      "GRID100-san-felipe-01-0800"
+    ],
+    [
+      "SC-14-0-3",
+      "GRID100-san-felipe-01-0900"
+    ],
+    [
+      "SC-14-0-4",
+      "GRID100-san-felipe-01-1000"
+    ],
+    [
+      "SC-14-0-5",
+      "GRID100-san-felipe-01-1100"
+    ],
+    [
+      "SC-14-0-6",
+      "GRID100-san-felipe-01-1200"
+    ],
+    [
+      "SC-14-0-7",
+      "GRID100-san-felipe-01-1300"
+    ],
+    [
+      "SC-14-0-8",
+      "GRID100-san-felipe-01-1400"
+    ],
+    [
+      "SC-33-0-0",
+      "GRID100-san-felipe-02-0000"
+    ],
+    [
+      "SC-33-0-1",
+      "GRID100-san-felipe-02-0100"
+    ],
+    [
+      "SC-33-0-2",
+      "GRID100-san-felipe-02-0200"
+    ],
+    [
+      "SC-33-0-3",
+      "GRID100-san-felipe-02-0300"
+    ],
+    [
+      "SC-33-0-4",
+      "GRID100-san-felipe-02-0400"
+    ],
+    [
+      "SC-33-0-5",
+      "GRID100-san-felipe-02-0500"
+    ],
+    [
+      "SC-33-0-6",
+      "GRID100-san-felipe-02-0600"
+    ],
+    [
+      "SC-33-0-7",
+      "GRID100-san-felipe-02-0700"
+    ],
+    [
+      "SC-33-0-9",
+      "GRID100-san-felipe-02-0800"
+    ],
+    [
+      "SC-33-0-10",
+      "GRID100-san-felipe-02-0900"
+    ],
+    [
+      "SC-33-0-11",
+      "GRID100-san-felipe-02-1000"
+    ],
+    [
+      "SC-13-0-0",
+      "GRID100-san-felipe-03-0000"
+    ],
+    [
+      "SC-13-0-1",
+      "GRID100-san-felipe-03-0100"
+    ],
+    [
+      "SC-13-0-2",
+      "GRID100-san-felipe-03-0200"
+    ],
+    [
+      "SC-13-0-3",
+      "GRID100-san-felipe-03-0300"
+    ],
+    [
+      "SC-13-0-4",
+      "GRID100-san-felipe-03-0400"
+    ],
+    [
+      "SC-13-0-5",
+      "GRID100-san-felipe-03-0500"
+    ],
+    [
+      "SC-13-0-6",
+      "GRID100-san-felipe-03-0600"
+    ],
+    [
+      "SC-13-0-7",
+      "GRID100-san-felipe-03-0700"
+    ],
+    [
+      "SC-13-0-8",
+      "GRID100-san-felipe-03-0800"
+    ],
+    [
+      "SC-13-0-9",
+      "GRID100-san-felipe-03-0900"
+    ],
+    [
+      "SC-13-0-10",
+      "GRID100-san-felipe-03-1000"
+    ],
+    [
+      "SC-13-0-11",
+      "GRID100-san-felipe-03-1100"
+    ],
+    [
+      "SC-13-0-12",
+      "GRID100-san-felipe-03-1200"
+    ],
+    [
+      "SC-13-0-13",
+      "GRID100-san-felipe-03-1300"
+    ],
+    [
+      "SC-12-0-0",
+      "GRID100-san-felipe-04-0000"
+    ],
+    [
+      "SC-12-0-1",
+      "GRID100-san-felipe-04-0100"
+    ],
+    [
+      "SC-12-0-2",
+      "GRID100-san-felipe-04-0200"
+    ],
+    [
+      "SC-12-0-3",
+      "GRID100-san-felipe-04-0300"
+    ],
+    [
+      "SC-12-0-4",
+      "GRID100-san-felipe-04-0400"
+    ],
+    [
+      "SC-38-0-0",
+      "GRID100-san-felipe-05-0000"
+    ],
+    [
+      "SC-38-0-1",
+      "GRID100-san-felipe-05-0100"
+    ],
+    [
+      "SC-267-0-0",
+      "GRID100-san-felipe-06-0000"
+    ],
+    [
+      "SC-267-0-1",
+      "GRID100-san-felipe-06-0100"
+    ],
+    [
+      "SC-267-0-2",
+      "GRID100-san-felipe-06-0200"
+    ],
+    [
+      "SC-266-0-5",
+      "GRID100-san-felipe-07-0000"
+    ],
+    [
+      "SC-266-0-4",
+      "GRID100-san-felipe-07-0100"
+    ],
+    [
+      "SC-266-0-3",
+      "GRID100-san-felipe-07-0200"
+    ],
+    [
+      "SC-266-0-2",
+      "GRID100-san-felipe-07-0300"
+    ],
+    [
+      "SC-266-0-0",
+      "GRID100-san-felipe-07-0400"
+    ],
+    [
+      "SC-264-0-0",
+      "GRID100-san-felipe-08-0000"
+    ],
+    [
+      "SC-264-0-1",
+      "GRID100-san-felipe-08-0100"
+    ],
+    [
+      "SC-264-0-2",
+      "GRID100-san-felipe-08-0200"
+    ],
+    [
+      "SC-264-0-3",
+      "GRID100-san-felipe-08-0300"
+    ],
+    [
+      "SC-264-0-4",
+      "GRID100-san-felipe-08-0400"
+    ],
+    [
+      "SC-264-0-5",
+      "GRID100-san-felipe-08-0500"
+    ],
+    [
+      "SC-264-0-6",
+      "GRID100-san-felipe-08-0600"
+    ],
+    [
+      "SC-264-0-7",
+      "GRID100-san-felipe-08-0700"
+    ],
+    [
+      "SC-264-0-8",
+      "GRID100-san-felipe-08-0800"
+    ],
+    [
+      "SC-264-0-9",
+      "GRID100-san-felipe-08-0900"
+    ],
+    [
+      "SC-264-0-10",
+      "GRID100-san-felipe-08-1000"
+    ],
+    [
+      "SC-264-0-11",
+      "GRID100-san-felipe-08-1100"
+    ],
+    [
+      "SC-264-0-12",
+      "GRID100-san-felipe-08-1200"
+    ],
+    [
+      "SC-264-0-13",
+      "GRID100-san-felipe-08-1300"
+    ],
+    [
+      "SC-264-0-14",
+      "GRID100-san-felipe-08-1400"
+    ],
+    [
+      "SC-264-0-15",
+      "GRID100-san-felipe-08-1500"
+    ],
+    [
+      "SC-264-0-16",
+      "GRID100-san-felipe-08-1600"
+    ],
+    [
+      "SC-264-0-17",
+      "GRID100-san-felipe-08-1700"
+    ],
+    [
+      "SC-264-0-18",
+      "GRID100-san-felipe-08-1800"
+    ],
+    [
+      "SC-264-0-19",
+      "GRID100-san-felipe-08-1900"
+    ],
+    [
+      "SC-264-0-20",
+      "GRID100-san-felipe-08-2000"
+    ],
+    [
+      "SC-264-0-21",
+      "GRID100-san-felipe-08-2100"
+    ],
+    [
+      "SC-264-0-22",
+      "GRID100-san-felipe-08-2200"
+    ],
+    [
+      "SC-264-0-23",
+      "GRID100-san-felipe-08-2300"
+    ],
+    [
+      "SC-264-0-24",
+      "GRID100-san-felipe-08-2400"
+    ],
+    [
+      "SC-264-0-25",
+      "GRID100-san-felipe-08-2500"
+    ],
+    [
+      "SC-264-0-26",
+      "GRID100-san-felipe-08-2600"
+    ],
+    [
+      "SC-264-0-27",
+      "GRID100-san-felipe-08-2700"
+    ],
+    [
+      "SC-264-0-28",
+      "GRID100-san-felipe-08-2800"
+    ],
+    [
+      "SC-264-0-29",
+      "GRID100-san-felipe-08-2900"
+    ],
+    [
+      "SC-264-0-30",
+      "GRID100-san-felipe-08-3000"
+    ],
+    [
+      "SC-264-0-31",
+      "GRID100-san-felipe-08-3100"
+    ],
+    [
+      "SC-264-0-32",
+      "GRID100-san-felipe-08-3200"
+    ],
+    [
+      "SC-264-0-33",
+      "GRID100-san-felipe-08-3300"
+    ],
+    [
+      "SC-264-0-34",
+      "GRID100-san-felipe-08-3400"
+    ],
+    [
+      "SC-264-0-35",
+      "GRID100-san-felipe-08-3500"
+    ],
+    [
+      "SC-264-0-36",
+      "GRID100-san-felipe-08-3600"
+    ],
+    [
+      "SC-264-0-37",
+      "GRID100-san-felipe-08-3700"
+    ],
+    [
+      "SC-264-0-38",
+      "GRID100-san-felipe-08-3800"
+    ],
+    [
+      "SC-264-0-39",
+      "GRID100-san-felipe-08-3900"
+    ],
+    [
+      "SC-264-0-40",
+      "GRID100-san-felipe-08-4000"
+    ],
+    [
+      "SC-264-0-41",
+      "GRID100-san-felipe-08-4100"
+    ],
+    [
+      "SC-264-0-42",
+      "GRID100-san-felipe-08-4200"
+    ],
+    [
+      "SC-264-0-43",
+      "GRID100-san-felipe-08-4300"
+    ],
+    [
+      "SC-264-0-44",
+      "GRID100-san-felipe-08-4400"
+    ],
+    [
+      "SC-264-0-46",
+      "GRID100-san-felipe-08-4500"
+    ],
+    [
+      "SC-264-0-47",
+      "GRID100-san-felipe-08-4600"
+    ],
+    [
+      "SC-264-0-48",
+      "GRID100-san-felipe-08-4700"
+    ],
+    [
+      "SC-264-0-49",
+      "GRID100-san-felipe-08-4800"
+    ],
+    [
+      "SC-264-0-50",
+      "GRID100-san-felipe-08-4900"
+    ],
+    [
+      "SC-264-0-51",
+      "GRID100-san-felipe-08-5000"
+    ]
+  ]
+}

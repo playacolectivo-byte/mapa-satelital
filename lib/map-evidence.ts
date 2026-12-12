@@ -115,6 +115,8 @@ export const evidenceNotes: Record<EvidenceKind, string> = {
     'Polígonos oficiales de manglar perturbado de CONABIO, escala 1:50,000, imágenes de enero–mayo de 2020. La categoría puede incluir causas naturales y humanas; no equivale a retiro de vegetación ni demuestra responsabilidad.',
 };
 export function evidenceNote(selection: EvidenceSelection) {
+  if (selection.feature.properties.type === 'jetty_visible_axis')
+    return 'Eje visible de una escollera que encauza la bocana. La fecha corresponde a la foto; el eje no determina anchura ni fecha de construcción.';
   return isMangroveChange(selection.feature)
     ? 'Cambio entre clases anuales estimadas de Global Mangrove Watch 4.1.12, resolución nominal de 30 m. El contorno sigue los píxeles clasificados; no es un borde de vegetación levantado en campo. La fuente rellena algunas carencias de imágenes y filtra temporalmente; no identifica por píxel qué valores fueron rellenados. Una pérdida de clase no demuestra tala, árboles muertos ni una causa humana. Áreas sin ajuste local de exactitud ni intervalos de confianza.'
     : evidenceNotes[selection.kind];

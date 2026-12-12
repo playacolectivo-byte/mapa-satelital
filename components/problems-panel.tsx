@@ -36,6 +36,7 @@ export function ProblemsPanel({
   evolution,
   structures,
   areaBounds,
+  barriersScope,
   series,
   onSeries,
   followsTime,
@@ -75,6 +76,7 @@ export function ProblemsPanel({
     onReference2020: (visible: boolean) => void;
   };
   areaBounds: Bounds;
+  barriersScope?: { bounds: Bounds | null; source: string };
   captureFrame: CaptureFrame | null;
   historicalReferences: boolean;
   onHistoricalReferences: (visible: boolean) => void;
@@ -167,7 +169,7 @@ export function ProblemsPanel({
           ) : (
             <button className="problem-locate" title="Localizar Muelles y escolleras" aria-label="Localizar Muelles y escolleras" disabled={evidenceStatus.barriers !== 'ready'} onClick={() => {
               onIssueVisibility('barriers', true);
-              onNavigate(areaBounds);
+              onNavigate(barriersScope?.bounds ?? areaBounds);
             }}><LocateFixed /></button>
           )}
           <Switch id="issue-barriers" aria-label="Muelles y escolleras" checked={issueVisibility.barriers} onCheckedChange={(value) => onIssueVisibility('barriers', value)} disabled={evidenceStatus.barriers !== 'ready'} />
@@ -271,7 +273,7 @@ export function ProblemsPanel({
             { label: 'Con fecha.', text: 'Las marcas cambian cuando existe una observación para esa captura. No suponemos lo ocurrido en años sin datos.' },
             { label: 'Referencias.', text: 'Los otros trazos sirven para ubicar información antigua. No confirman que la obra siga ahí ni cuándo se construyó.' },
           ]} />
-          <a className="compact-link" href="/data/problems/structure-outlines.geojson" target="_blank" rel="noreferrer">
+          <a className="compact-link" href={barriersScope?.source ?? '/data/problems/structure-outlines.geojson'} target="_blank" rel="noreferrer">
             Estructuras · {evidence.barriers?.features.length ?? '…'} · datos y créditos <ArrowUpRight />
           </a>
         </details>

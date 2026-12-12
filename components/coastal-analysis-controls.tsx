@@ -13,6 +13,7 @@ export function CoastalAnalysisControls({year,displayedYear=year,years,reference
 }) {
  const present=years.includes(year),scenario=resultView==='scenario',review=datedReviewForMunicipality(municipality),interpreted=scenario&&!!review;
  const exactProgreso=municipality==='Progreso';
+ const sanFelipe=municipality==='San Felipe';
  const projectNames=municipality!==null&&hasProjectCoastLabel(municipality);
  const municipalMethod=municipality==='Hunucmá'||municipality==='Yobaín'?'/data/shorelines/photo-alignment/hunucma-yobain-method.md':'/data/shorelines/photo-alignment/municipal-review-20261105-method.md';
  return <section className="coastal-analysis-controls" aria-label="Comparación de posiciones de costa">
@@ -35,7 +36,7 @@ export function CoastalAnalysisControls({year,displayedYear=year,years,reference
     </select>
    </span>
   </label>
-  {scenario&&<output className="coastal-estimate-label">{year} · {interpreted?'orilla interpretada en fotos':exactProgreso?'comparaciones de fotos revisadas':reviewedMunicipality?'fotos revisadas · pendientes sin metros':'fotos o modelo, según el punto'}</output>}
+  {scenario&&<output className="coastal-estimate-label">{year} · {interpreted?'orilla interpretada en fotos':exactProgreso?'comparaciones de fotos revisadas':sanFelipe?'fotos fechadas · orillas revisadas':reviewedMunicipality?'fotos revisadas · pendientes sin metros':'fotos o modelo, según el punto'}</output>}
   <div className="coastal-change-key is-compact" aria-label="Colores de las barras de cambio"><span><i style={{borderColor:'#f46c55'}}/>Hacia tierra</span><span><i style={{borderColor:'#52d08b'}}/>Hacia el agua</span><span><i style={{borderColor:'#becdd4'}}/>{scenario&&!exactProgreso?'Por revisar / incierta':'Incierta'}</span></div>
   {status==='loading'&&<output className="coastal-inline-status">{displayedYear!==null&&displayedYear!==year?'Cargando '+year+' · visible '+displayedYear:'Cargando '+year+'…'}</output>}
   {status==='error'&&<p className="coastal-inline-status" role="alert">No se pudieron cargar las comparaciones. <button onClick={onRetry}>Reintentar</button></p>}
@@ -48,6 +49,9 @@ export function CoastalAnalysisControls({year,displayedYear=year,years,reference
      <p>Las barras comparan posiciones leídas en las fotos. Se omiten las lecturas ocultas o incompatibles; gris indica que la dirección no se distingue del error de posición.</p>
      <p>Revisión asistida por ChatGPT. Sin corrección de marea ni validación de campo.</p>
      <a className="compact-link" href={review!.method_url} target="_blank" rel="noreferrer">Método, fechas y resultados</a>
+    </>:sanFelipe?<>
+     <p>El selector de San Felipe ofrece 2025 y 2010. Las comparaciones revisadas de julio de 2025 usan como referencia la orilla de la foto del 16 de noviembre de 2010.</p>
+     <p>Cada barra indica las fechas de ambas lecturas y las estaciones sin dos orillas verificadas quedan pendientes, sin metros.</p>
     </>:reviewedMunicipality?<>
      <p>{exactProgreso?'Referencia fija de 2011. Las barras muestran perfiles con dos posiciones leídas en fotos compatibles. Las lecturas pendientes quedan registradas en el estudio.':'Referencia fija de 2011. Cada extremo corresponde a su foto fechada; los puntos sin una comparación compatible quedan pendientes, sin metros.'}</p>
      <p>Revisión asistida por ChatGPT, sin validación de campo ni corrección de marea.</p>

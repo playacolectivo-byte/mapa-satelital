@@ -116,6 +116,13 @@ export function evidenceExplanation(
   }
   if (selection.kind === 'barriers') {
     const observed = simpleDate(p.temporal_date);
+    if (p.type === 'jetty_visible_axis') {
+      return [
+        { label: 'Qué ves.', text: 'El trazo morado sigue el eje visible de una de las dos escolleras que encauzan la bocana de San Felipe.' },
+        { label: 'Foto de la observación.', text: observed ?? 'Fecha pendiente.' },
+        { label: 'Alcance.', text: 'El eje ayuda a ubicar la obra. La captura fecha su presencia y el trazo no determina su anchura.' },
+      ];
+    }
     const date = simpleDate(p.osm_timestamp);
     return [
       { label: 'Qué ves.', text: 'El trazo morado señala una obra costera en OpenStreetMap. Un contorno muestra la forma dibujada; una línea no indica el ancho.' },

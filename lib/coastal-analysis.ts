@@ -99,7 +99,10 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
     const title=document.createElement('strong');title.textContent='Estación sin resultado';el.appendChild(title);
     addText(el,coastalValue(feature,'municipality')+' · '+coastalValue(feature,'year'));
     const localDate=coastalValue(feature,'sampling_observed_date');
-    if(localDate)addText(el,'Imagen visible en esta estación: '+localDate+' ('+coastalValue(feature,'sampling_observed_sensor')+').');
+    if(localDate){
+      const sensor=coastalValue(feature,'sampling_observed_sensor');
+      addText(el,'Fecha registrada para esta estación: '+localDate+(sensor?' ('+sensor+')':'')+'.');
+    }
     const reason=coastalValue(feature,'sampling_study_reason');
     addText(el,reason||'Falta una comparación fotográfica para medir aquí el cambio de la orilla.');
     if(onStationEdition&&typeof p.sampling_alternative_release==='number'&&typeof p.sampling_alternative_date==='string'&&typeof p.year==='number'){
@@ -108,7 +111,11 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
       button.textContent='Ver comparación del '+date;
       button.onclick=()=>onStationEdition(year,release,date);el.appendChild(button);
     }
-    if(reason&&p.municipality==='Progreso'){
+    if(typeof p.sampling_method_url==='string'){
+      const link=document.createElement('a');
+      link.href=p.sampling_method_url;link.target='_blank';link.rel='noreferrer';
+      link.textContent='Revisión de las estaciones de 100 m';el.appendChild(link);
+    }else if(reason&&p.municipality==='Progreso'){
       const link=document.createElement('a');
       link.href=String(p.progreso_reference_method_url??'/data/shorelines/photo-alignment/revision-fotografica-progreso-municipal/estado-por-estacion.json');
       link.target='_blank';link.rel='noreferrer';link.textContent=p.progreso_reference_method_url?'Revisión de la orilla de 2011':'Revisión de las estaciones de 100 m';el.appendChild(link);
@@ -160,8 +167,8 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
     const details=document.createElement('details'),summary=document.createElement('summary');details.className='coastal-method-details';summary.textContent='Cómo se calculó';details.appendChild(summary);
     addUserReference(details);
     if(markedComparison)addText(details,p.reference_only===true
-      ? 'El punto blanco marca el borde visible de la arena en la foto de 2011 y es el inicio de la barra de comparación.'
-      : 'La barra une el punto blanco de 2011 con la marca de 2025 sobre la misma vertical. Los metros y el sentido se calculan entre esas dos marcas.');
+      ? `El punto blanco marca el borde visible de la arena en la foto de ${p.baseline_year} y es el inicio de la barra de comparación.`
+      : `La barra une el punto blanco de ${p.baseline_year} con la marca de ${p.year} sobre la misma vertical. Los metros y el sentido se calculan entre esas dos marcas.`);
     else addDirectionQuality(details);
     if(p.direct_marked_profile===true)addText(details,p.sampling_station===true
       ? 'Los cruces de esta estación se leyeron directamente en las dos fotos a partir de la marca.'
@@ -179,7 +186,7 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
     for (const [label, separation] of [['anterior',separations?.previous],['siguiente',separations?.next]] as const) {
       if (!separation) continue;
       const observed = typeof separation.observed === 'number' ? ' · ≈ '+wholeMetres(separation.observed)+' m en '+p.year : '';
-      addText(details,'Separación con la estación '+label+': ≈ '+wholeMetres(separation.reference)+' m en 2011'+observed+'.');
+      addText(details,'Separación con la estación '+label+': ≈ '+wholeMetres(separation.reference)+' m en '+p.baseline_year+observed+'.');
     }
     if(p.photo_detail_review_pending===true)addText(details,'Se conserva la posición revisada en la imagen general de esta edición. El detalle HD aún no fue verificado; ampliar la foto no aumenta la precisión de la lectura.');
     if(hasProjectCoastLabel(String(p.municipality)))addText(details,'El nombre de esta costa es un rótulo del proyecto.');

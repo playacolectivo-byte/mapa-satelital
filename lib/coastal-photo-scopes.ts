@@ -191,6 +191,26 @@ export function municipalDatedOptions(items:WaybackItem[],catalogue:MunicipalPho
  return dated.map(option=>strict.find(c=>c.year===option.year)??option);
 }
 
+/** San Felipe compares its 2025 photographs with the reviewed 2010 reference. */
+export function sanFelipeDatedPhotoOptions(items:WaybackItem[],catalogue:MunicipalPhotoCatalogue,coordinates:[number,number]):CoastalPhotoOption[]{
+ const municipality='San Felipe';
+ const recent=municipalDatedOptions(items,catalogue,municipality,coordinates,17,coordinates).find(photo=>photo.year===2025)
+  ??municipalPhotoOptions(items,catalogue,municipality,coordinates,17)
+   .filter(photo=>photo.year===2025)
+   .sort((a,b)=>distance(a.reference.coordinates,coordinates)-distance(b.reference.coordinates,coordinates))[0];
+ // The archived comparison was digitized on the 16 November acquisition
+ // in this edition. A later publication may show the same date elsewhere.
+ const baselineRelease=6984;
+ const baselineCaptures=catalogue.captures
+  .filter(capture=>capture.municipality===municipality&&capture.date==='2010-11-16'&&capture.releases.includes(baselineRelease))
+  .map(capture=>({...capture,releases:[baselineRelease]}));
+ const [baseline]=municipalPhotoOptions(items,{...catalogue,captures:baselineCaptures},municipality,coordinates,17);
+ const options:CoastalPhotoOption[]=[];
+ if(baseline)options.push({...baseline,referenceOnly:true});
+ if(recent)options.push(recent);
+ return options;
+}
+
 /** The complete audited municipal year set is available immediately. Live
  * point replies can refine the chosen photo, but never remove its years. */
 export function municipalPhotoOptions(items:WaybackItem[],catalogue:MunicipalPhotoCatalogue,municipality:string|null,center:[number,number],zoom:number,local:LocalEsriCapture[]=[]):CoastalPhotoOption[]{
