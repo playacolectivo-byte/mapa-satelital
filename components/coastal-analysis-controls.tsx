@@ -1,5 +1,5 @@
 'use client';
-import {hasProjectCoastLabel,PROJECT_COAST_LABEL_NOTE} from '@/lib/project-coast-labels';
+import {hasProjectCoastLabel,projectCoastLabel,PROJECT_COAST_LABEL_NOTE} from '@/lib/project-coast-labels';
 import {datedReviewForMunicipality} from '@/lib/dated-image-reviews';
 import type {CoastalResultView} from '@/lib/coastal-result-view';
 import type {CoastalAlignmentSummary} from '@/lib/coastal-image-alignment';
@@ -61,7 +61,7 @@ export function CoastalAnalysisControls({year,displayedYear=year,years,reference
      <a className="compact-link" href="/data/shorelines/photo-alignment/position-method.md" target="_blank" rel="noreferrer">Revisión de posiciones y cifras</a>
      <a className="compact-link" href="/data/shorelines/scenario/values.csv.gz" download>Cifras originales por punto y año</a>
     </>:<>
-    <p>{displayedYear===null?'Preparando la comparación…':<>{municipality??'Elige un municipio'} · {comparableCount.toLocaleString('es-MX')} comparaciones{referenceCount?' · '+referenceCount.toLocaleString('es-MX')+' referencias':''} visibles en {displayedYear}.</>}</p>
+    <p>{displayedYear===null?'Preparando la comparación…':<>{municipality?projectCoastLabel(municipality):'Elige un municipio'} · {comparableCount.toLocaleString('es-MX')} comparaciones{referenceCount?' · '+referenceCount.toLocaleString('es-MX')+' referencias':''} visibles en {displayedYear}.</>}</p>
     <p>Base fotográfica: 2010 o, si falta, 2011. Gris en el inicio significa referencia. Los puntos sin pareja aceptada se omiten.</p>
     <p>Interpretación asistida por ChatGPT, sin validación de campo ni corrección de marea u oleaje.</p>
     <a className="compact-link" href="/data/shorelines/photo-alignment/visual-review.json" target="_blank" rel="noreferrer">Revisión visual y exclusiones</a>

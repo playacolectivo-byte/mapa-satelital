@@ -835,6 +835,9 @@
         "label": "Ixil · geotubo probable",
         "type": "geotube_probable_axis",
         "municipality_slug": "ixil",
+        "study_scope_slugs": [
+          "dzemul"
+        ],
         "capture_date": "2025-10-11",
         "capture_release": 26334,
         "capture_native_zoom": 17,
@@ -2301,6 +2304,1418 @@
         "classification": "identified_by_user_and_aligned_to_native_raster",
         "field_verified": false,
         "display_code": "P11"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DZEMUL-GT-2025-11-01",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.45232468,
+            21.32216485
+          ],
+          [
+            -89.4522308,
+            21.3221811
+          ],
+          [
+            -89.45216777,
+            21.32219609
+          ],
+          [
+            -89.45211278,
+            21.32220858
+          ],
+          [
+            -89.45205645,
+            21.32221982
+          ],
+          [
+            -89.45199208,
+            21.32223232
+          ],
+          [
+            -89.45196258,
+            21.32223731
+          ]
+        ]
+      },
+      "properties": {
+        "label": "Dzemul · geotubo probable D1a",
+        "type": "geotube_probable_axis",
+        "municipality_slug": "dzemul",
+        "locality": "San Benito · San Bruno",
+        "study_site_id": "DZEMUL-GT-D1",
+        "capture_date": "2025-11-25",
+        "capture_release": 26334,
+        "capture_native_zoom": 17,
+        "capture_sensor": "LG02",
+        "source_resolution_m": 0.6,
+        "source_accuracy_m_reported": 5,
+        "length_m": 38.4,
+        "source_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57587/32967",
+        "source_tiles": [
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57587/32967",
+            "sha256": "89623872641f6858a3342de7395d909e7bfc7b0f0de638c317ab9e39374a61d4"
+          }
+        ],
+        "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=MinMapLevel+%3C%3D+17+AND+MaxMapLevel+%3E%3D+17&inSR=4326&outSR=4326&geometry=-89.452%2C21.322%2C-89.448%2C21.3236&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CSRC_DATE2%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC%2CNICE_DESC%2CMinMapLevel%2CMaxMapLevel&returnGeometry=true",
+        "metadata_sha256": "3c7bcbec138a129ef857601d5fb55ee9135cd4a94a4475d7e466ea5c12ec6bbe",
+        "metadata_receipt": [
+          {
+            "coordinate": [
+              -89.45232468,
+              21.32216485
+            ],
+            "records": [
+              1211146
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45227774,
+              21.322172975
+            ],
+            "records": [
+              1211146
+            ]
+          },
+          {
+            "coordinate": [
+              -89.4522308,
+              21.3221811
+            ],
+            "records": [
+              1211146
+            ]
+          },
+          {
+            "coordinate": [
+              -89.452199285,
+              21.322188595
+            ],
+            "records": [
+              1211146
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45216777,
+              21.32219609
+            ],
+            "records": [
+              1211146
+            ]
+          },
+          {
+            "coordinate": [
+              -89.452140275,
+              21.322202335
+            ],
+            "records": [
+              1211146
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45211278,
+              21.32220858
+            ],
+            "records": [
+              1211146
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45208461499999,
+              21.3222142
+            ],
+            "records": [
+              1211146
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45205645,
+              21.32221982
+            ],
+            "records": [
+              1211146
+            ]
+          },
+          {
+            "coordinate": [
+              -89.452024265,
+              21.32222607
+            ],
+            "records": [
+              1211146
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45199208,
+              21.32223232
+            ],
+            "records": [
+              1211146
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45196258,
+              21.32223731
+            ],
+            "records": [
+              1211146
+            ]
+          }
+        ],
+        "reference_capture_sha256": "db909a703ae5925d6172a4b58b6190d29a6c55eb749044f2baf93135a8803722",
+        "classification": "identified_by_user_and_aligned_to_native_raster",
+        "field_verified": false,
+        "display_code": "D1a"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DZEMUL-GT-2025-10-01",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.45192234,
+            21.32224481
+          ],
+          [
+            -89.45187541,
+            21.32225231
+          ],
+          [
+            -89.45182444,
+            21.3222623
+          ],
+          [
+            -89.45177885,
+            21.32227105
+          ],
+          [
+            -89.45173325,
+            21.32228604
+          ],
+          [
+            -89.45168095,
+            21.32230228
+          ],
+          [
+            -89.45160987,
+            21.32231977
+          ],
+          [
+            -89.45154818,
+            21.32233726
+          ],
+          [
+            -89.45148514,
+            21.32234975
+          ],
+          [
+            -89.45141407,
+            21.32236349
+          ],
+          [
+            -89.45134701,
+            21.32237849
+          ],
+          [
+            -89.451288,
+            21.32239223
+          ],
+          [
+            -89.45121692,
+            21.32240722
+          ]
+        ]
+      },
+      "properties": {
+        "label": "Dzemul · geotubo probable D1b",
+        "type": "geotube_probable_axis",
+        "municipality_slug": "dzemul",
+        "locality": "San Benito · San Bruno",
+        "study_site_id": "DZEMUL-GT-D1",
+        "capture_date": "2025-10-11",
+        "capture_release": 26334,
+        "capture_native_zoom": 17,
+        "capture_sensor": "WV03",
+        "source_resolution_m": 0.6,
+        "source_accuracy_m_reported": 5,
+        "length_m": 75.4,
+        "source_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57587/32967",
+        "source_tiles": [
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57587/32967",
+            "sha256": "89623872641f6858a3342de7395d909e7bfc7b0f0de638c317ab9e39374a61d4"
+          }
+        ],
+        "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=MinMapLevel+%3C%3D+17+AND+MaxMapLevel+%3E%3D+17&inSR=4326&outSR=4326&geometry=-89.452%2C21.322%2C-89.448%2C21.3236&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CSRC_DATE2%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC%2CNICE_DESC%2CMinMapLevel%2CMaxMapLevel&returnGeometry=true",
+        "metadata_sha256": "3c7bcbec138a129ef857601d5fb55ee9135cd4a94a4475d7e466ea5c12ec6bbe",
+        "metadata_receipt": [
+          {
+            "coordinate": [
+              -89.45192234,
+              21.32224481
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45187541,
+              21.32225231
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.451849925,
+              21.322257305
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45182444,
+              21.3222623
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45177885,
+              21.32227105
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45175605,
+              21.322278545000003
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45173325,
+              21.32228604
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.4517071,
+              21.32229416
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45168095,
+              21.32230228
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45164541,
+              21.322311024999998
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45160987,
+              21.32231977
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.451579025,
+              21.322328515000002
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45154818,
+              21.32233726
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45151666000001,
+              21.322343505
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45148514,
+              21.32234975
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.451449605,
+              21.32235662
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45141407,
+              21.32236349
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45138054,
+              21.32237099
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45134701,
+              21.32237849
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.451317505,
+              21.32238536
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.451288,
+              21.32239223
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45125246,
+              21.322399724999997
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.45121692,
+              21.32240722
+            ],
+            "records": [
+              1211144
+            ]
+          }
+        ],
+        "reference_capture_sha256": "db909a703ae5925d6172a4b58b6190d29a6c55eb749044f2baf93135a8803722",
+        "classification": "identified_by_user_and_aligned_to_native_raster",
+        "field_verified": false,
+        "display_code": "D1b"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DZEMUL-GT-2025-10-02",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.44094249,
+            21.32399775
+          ],
+          [
+            -89.44086872,
+            21.32401524
+          ],
+          [
+            -89.44075473,
+            21.32401524
+          ],
+          [
+            -89.44066756,
+            21.32401524
+          ],
+          [
+            -89.44054552,
+            21.32402148
+          ],
+          [
+            -89.44044494,
+            21.32403023
+          ],
+          [
+            -89.44034838,
+            21.32403648
+          ],
+          [
+            -89.4402545,
+            21.32404397
+          ],
+          [
+            -89.44017806,
+            21.32405397
+          ],
+          [
+            -89.44009759,
+            21.32405896
+          ],
+          [
+            -89.44001712,
+            21.32405896
+          ],
+          [
+            -89.4399447,
+            21.32406646
+          ]
+        ]
+      },
+      "properties": {
+        "label": "Dzemul · geotubo probable D2",
+        "type": "geotube_probable_axis",
+        "municipality_slug": "dzemul",
+        "locality": "San Benito · San Bruno",
+        "study_site_id": "DZEMUL-GT-D2",
+        "capture_date": "2025-10-11",
+        "capture_release": 26334,
+        "capture_native_zoom": 17,
+        "capture_sensor": "WV03",
+        "source_resolution_m": 0.6,
+        "source_accuracy_m_reported": 5,
+        "length_m": 104,
+        "source_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57586/32971",
+        "source_tiles": [
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57586/32971",
+            "sha256": "e37d53d9e4c8083a0f9a8d855c498dd5fef1717bbb9e412396a3d759a283749a"
+          }
+        ],
+        "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=MinMapLevel+%3C%3D+17+AND+MaxMapLevel+%3E%3D+17&inSR=4326&outSR=4326&geometry=-89.452%2C21.322%2C-89.448%2C21.3236&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CSRC_DATE2%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC%2CNICE_DESC%2CMinMapLevel%2CMaxMapLevel&returnGeometry=true",
+        "metadata_sha256": "3c7bcbec138a129ef857601d5fb55ee9135cd4a94a4475d7e466ea5c12ec6bbe",
+        "metadata_receipt": [
+          {
+            "coordinate": [
+              -89.44094249,
+              21.32399775
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.440905605,
+              21.324006495
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44086872,
+              21.32401524
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44083072333333,
+              21.32401524
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44079272666666,
+              21.32401524
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44075473,
+              21.32401524
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.440711145,
+              21.32401524
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44066756,
+              21.32401524
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44062688,
+              21.32401732
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.4405862,
+              21.3240194
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44054552,
+              21.32402148
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44051199333333,
+              21.324024396666665
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44047846666668,
+              21.324027313333335
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44044494,
+              21.32403023
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44041275333333,
+              21.324032313333333
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44038056666668,
+              21.32403439666667
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44034838,
+              21.32403648
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44030144,
+              21.324040225
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.4402545,
+              21.32404397
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44021627999999,
+              21.32404897
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44017806,
+              21.32405397
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.440137825,
+              21.324056464999998
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44009759,
+              21.32405896
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.440057355,
+              21.32405896
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.44001712,
+              21.32405896
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43998091,
+              21.32406271
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.4399447,
+              21.32406646
+            ],
+            "records": [
+              1211144
+            ]
+          }
+        ],
+        "reference_capture_sha256": "9413ec2591bffb65d4ec1e53f2619e4d3745abf61cf1d17121bd5ec312e054f0",
+        "classification": "identified_by_user_and_aligned_to_native_raster",
+        "field_verified": false,
+        "display_code": "D2"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DZEMUL-GT-2025-10-03",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.43942849,
+            21.32420502
+          ],
+          [
+            -89.43935473,
+            21.32420877
+          ],
+          [
+            -89.43928365,
+            21.32421377
+          ],
+          [
+            -89.43919917,
+            21.32422251
+          ],
+          [
+            -89.43913211,
+            21.32423126
+          ],
+          [
+            -89.4390503,
+            21.3242375
+          ],
+          [
+            -89.43896045,
+            21.32424625
+          ],
+          [
+            -89.43888937,
+            21.32425624
+          ],
+          [
+            -89.43880488,
+            21.32426374
+          ],
+          [
+            -89.4387338,
+            21.32427373
+          ],
+          [
+            -89.43865065,
+            21.32427248
+          ],
+          [
+            -89.43861578,
+            21.32427373
+          ]
+        ]
+      },
+      "properties": {
+        "label": "Dzemul · geotubo probable D3",
+        "type": "geotube_probable_axis",
+        "municipality_slug": "dzemul",
+        "locality": "San Benito · San Bruno",
+        "study_site_id": "DZEMUL-GT-D3",
+        "capture_date": "2025-10-11",
+        "capture_release": 26334,
+        "capture_native_zoom": 17,
+        "capture_sensor": "WV03",
+        "source_resolution_m": 0.6,
+        "source_accuracy_m_reported": 5,
+        "length_m": 84.8,
+        "source_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57586/32972",
+        "source_tiles": [
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57586/32972",
+            "sha256": "ad4eabae1fb7324460cd82bd9b416c62466db0e1e7356f55829951a61aeda2af"
+          }
+        ],
+        "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=MinMapLevel+%3C%3D+17+AND+MaxMapLevel+%3E%3D+17&inSR=4326&outSR=4326&geometry=-89.452%2C21.322%2C-89.448%2C21.3236&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CSRC_DATE2%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC%2CNICE_DESC%2CMinMapLevel%2CMaxMapLevel&returnGeometry=true",
+        "metadata_sha256": "3c7bcbec138a129ef857601d5fb55ee9135cd4a94a4475d7e466ea5c12ec6bbe",
+        "metadata_receipt": [
+          {
+            "coordinate": [
+              -89.43942849,
+              21.32420502
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43939161,
+              21.324206895
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43935473,
+              21.32420877
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43931918999999,
+              21.32421127
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43928365,
+              21.32421377
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43924141,
+              21.32421814
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43919917,
+              21.32422251
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43916564,
+              21.324226885
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43913211,
+              21.32423126
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43909120500001,
+              21.32423438
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.4390503,
+              21.3242375
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.439005375,
+              21.324241875
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43896045,
+              21.32424625
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43892491,
+              21.324251245
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43888937,
+              21.32425624
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.438847125,
+              21.32425999
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43880488,
+              21.32426374
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43876934,
+              21.324268735
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.4387338,
+              21.32427373
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.438692225,
+              21.324273105000003
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43865065,
+              21.32427248
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43861578,
+              21.32427373
+            ],
+            "records": [
+              1211144
+            ]
+          }
+        ],
+        "reference_capture_sha256": "4abe73d6491a3f566e50644b3992ff7c1a6facd7728e2ae00dee324d98731827",
+        "classification": "identified_by_user_and_aligned_to_native_raster",
+        "field_verified": false,
+        "display_code": "D3"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DZEMUL-GT-2025-10-04",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.43727782,
+            21.32446513
+          ],
+          [
+            -89.43717992,
+            21.32446763
+          ],
+          [
+            -89.43710079,
+            21.32447263
+          ],
+          [
+            -89.4370096,
+            21.32448262
+          ],
+          [
+            -89.43693047,
+            21.32449012
+          ],
+          [
+            -89.43685939,
+            21.32449512
+          ],
+          [
+            -89.43678832,
+            21.32449886
+          ],
+          [
+            -89.43671455,
+            21.32450761
+          ],
+          [
+            -89.43664348,
+            21.3245151
+          ],
+          [
+            -89.43656972,
+            21.32452635
+          ],
+          [
+            -89.43649327,
+            21.32453634
+          ],
+          [
+            -89.43642622,
+            21.32454884
+          ],
+          [
+            -89.4363605,
+            21.32455758
+          ]
+        ]
+      },
+      "properties": {
+        "label": "Dzemul · geotubo probable D4",
+        "type": "geotube_probable_axis",
+        "municipality_slug": "dzemul",
+        "locality": "San Benito · San Bruno",
+        "study_site_id": "DZEMUL-GT-D4",
+        "capture_date": "2025-10-11",
+        "capture_release": 26334,
+        "capture_native_zoom": 17,
+        "capture_sensor": "WV03",
+        "source_resolution_m": 0.6,
+        "source_accuracy_m_reported": 5,
+        "length_m": 95.8,
+        "source_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57586/32972",
+        "source_tiles": [
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57586/32972",
+            "sha256": "ad4eabae1fb7324460cd82bd9b416c62466db0e1e7356f55829951a61aeda2af"
+          },
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57586/32973",
+            "sha256": "c7e2bd0dc4096fb207dc21005deb7feb2d624fb52fe629f0863d6a1773756a29"
+          }
+        ],
+        "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=MinMapLevel+%3C%3D+17+AND+MaxMapLevel+%3E%3D+17&inSR=4326&outSR=4326&geometry=-89.452%2C21.322%2C-89.448%2C21.3236&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CSRC_DATE2%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC%2CNICE_DESC%2CMinMapLevel%2CMaxMapLevel&returnGeometry=true",
+        "metadata_sha256": "3c7bcbec138a129ef857601d5fb55ee9135cd4a94a4475d7e466ea5c12ec6bbe",
+        "metadata_receipt": [
+          {
+            "coordinate": [
+              -89.43727782,
+              21.32446513
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43724518666667,
+              21.324465963333335
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43721255333334,
+              21.324466796666666
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43717992,
+              21.32446763
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.437140355,
+              21.32447013
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43710079,
+              21.32447263
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.437055195,
+              21.324477625
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.4370096,
+              21.32448262
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.436970035,
+              21.324486370000002
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43693047,
+              21.32449012
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43689493,
+              21.32449262
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43685939,
+              21.32449512
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.436823855,
+              21.32449699
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43678832,
+              21.32449886
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.436751435,
+              21.324503235
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43671455,
+              21.32450761
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43667901500001,
+              21.324511355
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43664348,
+              21.3245151
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.4366066,
+              21.324520725
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43656972,
+              21.32452635
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.436531495,
+              21.324531345
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43649327,
+              21.32453634
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43645974500001,
+              21.32454259
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43642622,
+              21.32454884
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.43639336000001,
+              21.324553209999998
+            ],
+            "records": [
+              1211144
+            ]
+          },
+          {
+            "coordinate": [
+              -89.4363605,
+              21.32455758
+            ],
+            "records": [
+              1211144
+            ]
+          }
+        ],
+        "reference_capture_sha256": "38d69e61ce3b6994730808655fd753601984ab229060ca3321031712e90552bf",
+        "classification": "identified_by_user_and_aligned_to_native_raster",
+        "field_verified": false,
+        "display_code": "D4"
       }
     }
   ]

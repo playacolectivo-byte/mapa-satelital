@@ -118,7 +118,7 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
   if(p.photo_review_pending===true){
     const markedReason=typeof p.marked_pending_reason==='string'?p.marked_pending_reason:null;
     const title=document.createElement('strong');title.textContent=markedReason?'Marca pendiente de medición':p.baseline_fixed===false?'Referencia de 2011 pendiente':'Sin comparación fotográfica revisada';el.appendChild(title);
-    addText(el,markedReason??`${p.year}: sin cambio cuantificable con las fotos revisadas.`);
+    addText(el,markedReason??(p.municipality==='Dzemul'&&typeof p.photo_review_note==='string'?p.photo_review_note:null)??`${p.year}: sin cambio cuantificable con las fotos revisadas.`);
     addText(el,coastalValue(feature,'municipality')+(p.photo_date?' · foto '+coastalValue(feature,'photo_date'):'')+'.');
     const pendingDetails=document.createElement('details'),pendingSummary=document.createElement('summary');pendingSummary.textContent='Datos y método';pendingDetails.appendChild(pendingSummary);addUserReference(pendingDetails);
     addText(pendingDetails,p.baseline_fixed===false?'No hay una orilla de 2011 interpretable y verificada en este perfil. El localizador indica el lugar de muestreo.':`Referencia fija: ${String(p.baseline_date??p.baseline_year)}. Para ${p.year} no hay una posición revisada compatible con esta imagen.`);
@@ -161,7 +161,9 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
     addUserReference(details);
     if(markedComparison)addText(details,p.reference_only===true
       ? 'El punto blanco marca el borde visible de la arena en la foto de 2011 y es el inicio de la barra de comparación.'
-      : 'La barra une el punto blanco de 2011 con la marca de 2025 sobre la misma vertical. Los metros y el sentido se calculan entre esas dos marcas.');
+      : p.dzemul_reference_mark === true
+        ? 'La barra une la marca de 2011 con el cruce leído en 2025 sobre la misma longitud.'
+        : 'La barra une el punto blanco de 2011 con la marca de 2025 sobre la misma vertical. Los metros y el sentido se calculan entre esas dos marcas.');
     else addDirectionQuality(details);
     if(p.direct_marked_profile===true)addText(details,p.sampling_station===true
       ? 'Los cruces de esta estación se leyeron directamente en las dos fotos a partir de la marca.'

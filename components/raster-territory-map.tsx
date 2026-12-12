@@ -175,7 +175,7 @@ function useEvidencePaths(
 // geometry; the source positions used by the calculation stay in the layer.
 function displayCoastalBar(feature: CoastalAnalysisData['features'][number]){
   if(feature.geometry.type!=='LineString'||feature.geometry.coordinates.length!==2)return feature;
-  if(feature.properties.marked_shoreline_comparison===true)return feature;
+  if(feature.properties.marked_shoreline_comparison===true||feature.properties.preserve_observed_axis===true)return feature;
   const [start,end]=feature.geometry.coordinates;
   const shorelineLatitude=feature.properties.display_shoreline_latitude;
   const displayLatitude=typeof shorelineLatitude==='number'&&Number.isFinite(shorelineLatitude)?shorelineLatitude:end[1];

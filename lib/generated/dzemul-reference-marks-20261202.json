@@ -1,0 +1,1686 @@
+[
+  {
+    "profile": "SC-88-0-228",
+    "reference": {
+      "coordinate": [
+        -89.39224460377235,
+        21.331187043146645
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.39224460377235,
+          21.3311925351408
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      },
+      {
+        "coordinate": [
+          -89.39224460377235,
+          21.331227513574
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-229",
+    "reference": {
+      "coordinate": [
+        -89.39127565037047,
+        21.33125056423236
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.39127565037047,
+          21.33138975868592
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      },
+      {
+        "coordinate": [
+          -89.3912806178524,
+          21.331409401292
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665,
+        "reference": {
+          "coordinate": [
+            -89.3912806178524,
+            21.331249754476822
+          ],
+          "release": 11019,
+          "date": "2011-08-01",
+          "provider": "DigitalGlobe",
+          "sensor": "WV02",
+          "uncertainty_m": 13.305637756568034
+        }
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-230",
+    "reference": {
+      "coordinate": [
+        -89.39035431157386,
+        21.33139841270222
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.39035431157386,
+          21.33150468763767
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      },
+      {
+        "coordinate": [
+          -89.39035391463776,
+          21.33151933332
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665,
+        "reference": {
+          "coordinate": [
+            -89.39035391463776,
+            21.33139841270222
+          ],
+          "release": 11019,
+          "date": "2011-08-01",
+          "provider": "DigitalGlobe",
+          "sensor": "WV02",
+          "uncertainty_m": 13.305637756568034
+        }
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-224",
+    "reference": {
+      "coordinate": [
+        -89.39607520146949,
+        21.33074072321733
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.39607520146949,
+          21.3307008374263
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La comparación de 2025 para este perfil corresponde a la toma del 21 de diciembre. Centra el mapa en el perfil para consultarla."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-225",
+    "reference": {
+      "coordinate": [
+        -89.39512271924598,
+        21.330864813717522
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.39512271924598,
+          21.3307468092337
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      },
+      {
+        "coordinate": [
+          -89.39512271924598,
+          21.3307528055553
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-226",
+    "reference": {
+      "coordinate": [
+        -89.39416071919324,
+        21.33096209207744
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.39416160507464,
+          21.330942688947093
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665,
+        "reference": {
+          "coordinate": [
+            -89.39416160507464,
+            21.330961869991768
+          ],
+          "release": 11019,
+          "date": "2011-08-01",
+          "provider": "DigitalGlobe",
+          "sensor": "WV02",
+          "uncertainty_m": 13.305637756568034
+        }
+      },
+      {
+        "coordinate": [
+          -89.39416071919324,
+          21.330909274640774
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-227",
+    "reference": {
+      "coordinate": [
+        -89.39320987609746,
+        21.331039988603838
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.3932090632465,
+          21.331125076710425
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665,
+        "reference": {
+          "coordinate": [
+            -89.3932090632465,
+            21.331039988603838
+          ],
+          "release": 11019,
+          "date": "2011-08-01",
+          "provider": "DigitalGlobe",
+          "sensor": "WV02",
+          "uncertainty_m": 13.305637756568034
+        }
+      },
+      {
+        "coordinate": [
+          -89.39320987609746,
+          21.33110165629142
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-221",
+    "reference": {
+      "coordinate": [
+        -89.39896789233933,
+        21.330466275848842
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.39896789233933,
+          21.330368041086974
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La comparación de 2025 para este perfil corresponde a la toma del 21 de diciembre. Centra el mapa en el perfil para consultarla."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-222",
+    "reference": {
+      "coordinate": [
+        -89.39801259486073,
+        21.33056153006967
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.39801259486073,
+          21.330473476645537
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La comparación de 2025 para este perfil corresponde a la toma del 21 de diciembre. Centra el mapa en el perfil para consultarla."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-217",
+    "reference": {
+      "coordinate": [
+        -89.40268973728936,
+        21.32960135537591
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.40268973728936,
+          21.329441604058772
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La comparación de 2025 para este perfil corresponde a la toma del 21 de diciembre. Centra el mapa en el perfil para consultarla."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-218",
+    "reference": {
+      "coordinate": [
+        -89.40178667218206,
+        21.32987802247051
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.40178667218206,
+          21.32985291624907
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La comparación de 2025 para este perfil corresponde a la toma del 21 de diciembre. Centra el mapa en el perfil para consultarla."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-219",
+    "reference": {
+      "coordinate": [
+        -89.40086540408994,
+        21.330118228943945
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.40086540408994,
+          21.33015067370104
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La comparación de 2025 para este perfil corresponde a la toma del 21 de diciembre. Centra el mapa en el perfil para consultarla."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-214",
+    "reference": {
+      "coordinate": [
+        -89.4054672897247,
+        21.328792980048274
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.4054672897247,
+          21.32877046868829
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La edición de abril muestra aquí una imagen del 1 de julio de 2023. La comparación de 2025 corresponde a la toma del 21 de diciembre."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-215",
+    "reference": {
+      "coordinate": [
+        -89.40450912103047,
+        21.32899301014303
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.40450912103047,
+          21.328886938313723
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La comparación de 2025 para este perfil corresponde a la toma del 21 de diciembre. Centra el mapa en el perfil para consultarla."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-216",
+    "reference": {
+      "coordinate": [
+        -89.40361058101048,
+        21.329344079058018
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.40361058101048,
+          21.32926870847488
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La comparación de 2025 para este perfil corresponde a la toma del 21 de diciembre. Centra el mapa en el perfil para consultarla."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-210",
+    "reference": {
+      "coordinate": [
+        -89.40922794991641,
+        21.328027628580067
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.40922794991641,
+          21.32817336524454
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La comparación de 2025 para este perfil corresponde a la toma del 21 de diciembre. Centra el mapa en el perfil para consultarla."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-211",
+    "reference": {
+      "coordinate": [
+        -89.40829702023541,
+        21.328211030879746
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.40829702023541,
+          21.32832323631838
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La edición de abril muestra aquí una imagen del 1 de julio de 2023. La comparación de 2025 corresponde a la toma del 21 de diciembre."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-212",
+    "reference": {
+      "coordinate": [
+        -89.40735558089314,
+        21.328431689983606
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.40735558089314,
+          21.328476184491848
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La comparación de 2025 para este perfil corresponde a la toma del 21 de diciembre. Centra el mapa en el perfil para consultarla."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-213",
+    "reference": {
+      "coordinate": [
+        -89.406392082859,
+        21.32860622755804
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.406392082859,
+          21.328617680762953
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La comparación de 2025 para este perfil corresponde a la toma del 21 de diciembre. Centra el mapa en el perfil para consultarla."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-206",
+    "reference": {
+      "coordinate": [
+        -89.41303047274744,
+        21.327240036211677
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.41303047274744,
+          21.327291909879445
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La edición de abril muestra aquí una imagen del 1 de julio de 2023. La comparación de 2025 corresponde a la toma del 21 de diciembre."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-208",
+    "reference": {
+      "coordinate": [
+        -89.41114487980997,
+        21.327590301537164
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.41114487980997,
+          21.32775413650345
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La edición de abril muestra aquí una imagen del 1 de julio de 2023. La comparación de 2025 corresponde a la toma del 21 de diciembre."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-205",
+    "reference": {
+      "coordinate": [
+        -89.4139690323041,
+        21.327041685880637
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.4139690323041,
+          21.327160846239625
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La edición de abril muestra aquí una imagen del 1 de julio de 2023. La comparación de 2025 corresponde a la toma del 21 de diciembre."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-194",
+    "reference": {
+      "coordinate": [
+        -89.42436697905048,
+        21.325887826270325
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.42436697905048,
+          21.325940298900072
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La edición de abril muestra aquí una imagen del 1 de julio de 2023. La comparación de 2025 corresponde a la toma del 21 de diciembre."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-190",
+    "reference": {
+      "coordinate": [
+        -89.42831349855061,
+        21.325381402550864
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.42831349855061,
+          21.325413415532097
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-191",
+    "reference": {
+      "coordinate": [
+        -89.42733181005116,
+        21.325519190756008
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.42733181005116,
+          21.325565827503667
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-196",
+    "reference": {
+      "coordinate": [
+        -89.4225775039252,
+        21.32605361301663
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.4225775039252,
+          21.32607085190508
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": [
+      {
+        "release": 22252,
+        "reason": "La comparación para este perfil se verificó en la otra edición de 2025."
+      }
+    ]
+  },
+  {
+    "profile": "SC-88-0-223",
+    "reference": {
+      "coordinate": [
+        -89.39703543575126,
+        21.33063849766432
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.39703543575126,
+          21.3305583532733
+        ],
+        "release": 26334,
+        "date": "2025-12-21",
+        "provider": "Vantor",
+        "sensor": "LG03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-232",
+    "reference": {
+      "coordinate": [
+        -89.38843149183786,
+        21.331618490037723
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.38843149183786,
+          21.331630922995036
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-233",
+    "reference": {
+      "coordinate": [
+        -89.38746857880152,
+        21.33169330464142
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.38746857880152,
+          21.331724614928035
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-234",
+    "reference": {
+      "coordinate": [
+        -89.38650153256174,
+        21.331723778201013
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.38650153256174,
+          21.331800917451073
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-235",
+    "reference": {
+      "coordinate": [
+        -89.3855413017344,
+        21.331843166663532
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.3855413017344,
+          21.331884615483762
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-237",
+    "reference": {
+      "coordinate": [
+        -89.38361116279765,
+        21.331951180079585
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.38361116279765,
+          21.331969155230944
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-238",
+    "reference": {
+      "coordinate": [
+        -89.3826482497613,
+        21.33203771314573
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.3826482497613,
+          21.332059099280418
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-239",
+    "reference": {
+      "coordinate": [
+        -89.3816919693832,
+        21.332091401485965
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.3816919693832,
+          21.33217303200618
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-240",
+    "reference": {
+      "coordinate": [
+        -89.38072637413784,
+        21.332134550602778
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.38072637413784,
+          21.33226547437223
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-241",
+    "reference": {
+      "coordinate": [
+        -89.379766087807,
+        21.332220261318948
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.379766087807,
+          21.332344017839183
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-242",
+    "reference": {
+      "coordinate": [
+        -89.37880317477065,
+        21.332351656509957
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.37880317477065,
+          21.332392737415013
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-243",
+    "reference": {
+      "coordinate": [
+        -89.37782728361583,
+        21.33250715911629
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.37782728361583,
+          21.3325114117252
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-254",
+    "reference": {
+      "coordinate": [
+        -89.36725718073995,
+        21.33348661671834
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.36725718073995,
+          21.333466987330077
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-255",
+    "reference": {
+      "coordinate": [
+        -89.36629426770361,
+        21.333582690550422
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.36629426770361,
+          21.333534444683643
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-261",
+    "reference": {
+      "coordinate": [
+        -89.36053812089969,
+        21.33409416756939
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.36053812089969,
+          21.334183598770373
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-262",
+    "reference": {
+      "coordinate": [
+        -89.35956582013179,
+        21.334226404376448
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.35956582013179,
+          21.334251055794414
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-271",
+    "reference": {
+      "coordinate": [
+        -89.35096326351004,
+        21.335403466022303
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.35096326351004,
+          21.33542869189543
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-280",
+    "reference": {
+      "coordinate": [
+        -89.34245092872699,
+        21.336251329343455
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.34245092872699,
+          21.336133024493233
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-282",
+    "reference": {
+      "coordinate": [
+        -89.34037221674045,
+        21.33639460596208
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.34037221674045,
+          21.336312907431182
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-283",
+    "reference": {
+      "coordinate": [
+        -89.33942271474918,
+        21.336487701038646
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.33942271474918,
+          21.3364378260083
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-288",
+    "reference": {
+      "coordinate": [
+        -89.33461720712319,
+        21.337089281473833
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.33461720712319,
+          21.33692026290327
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-289",
+    "reference": {
+      "coordinate": [
+        -89.33365697629586,
+        21.33721619807556
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.33365697629586,
+          21.337040184242785
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-291",
+    "reference": {
+      "coordinate": [
+        -89.33174693061086,
+        21.33754248316562
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.33174693061086,
+          21.337314809189344
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-293",
+    "reference": {
+      "coordinate": [
+        -89.32983451558324,
+        21.33773385677814
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.32983451558324,
+          21.33754215936736
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-295",
+    "reference": {
+      "coordinate": [
+        -89.3279139678167,
+        21.33816357207395
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.3279139678167,
+          21.337731284115154
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-296",
+    "reference": {
+      "coordinate": [
+        -89.32695105478035,
+        21.338221533575634
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.32695105478035,
+          21.337836214712386
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  },
+  {
+    "profile": "SC-88-0-297",
+    "reference": {
+      "coordinate": [
+        -89.32599350616204,
+        21.33827499804394
+      ],
+      "release": 11019,
+      "date": "2011-08-01",
+      "provider": "DigitalGlobe",
+      "sensor": "WV02",
+      "uncertainty_m": 13.305637756568034
+    },
+    "comparisons": [
+      {
+        "coordinate": [
+          -89.32599350616204,
+          21.337943643579397
+        ],
+        "release": 22252,
+        "date": "2025-04-10",
+        "provider": "Vantor",
+        "sensor": "WV03",
+        "uncertainty_m": 9.899494936611665
+      }
+    ],
+    "pending": []
+  }
+]
