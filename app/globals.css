@@ -1279,3 +1279,47 @@ output.time-note, output.research-status { display: block; }
 @media(max-width:850px){.map-nav:has(.municipal-home-link){left:12px;right:12px;top:12px;transform:none;max-width:calc(100% - 24px);flex-wrap:wrap;justify-content:center}.municipal-home-link{padding:10px;font-size:12px}.map-nav:has(.municipal-home-link) .coastal-place-picker{min-width:110px}.map-nav:has(.municipal-home-link) .coastal-place-select{max-width:180px}.coast-home-title{left:16px;top:16px;max-width:310px;padding:18px}.coast-home-title h1{font-size:28px}.coast-home-menu{left:16px;bottom:35px;grid-template-columns:repeat(2,minmax(115px,1fr));max-height:45vh;overflow:auto;max-width:calc(100vw - 85px)}.coast-home-menu a{font-size:13px;padding:9px 11px}.road-search-panel{right:-30px}}
 .coast-home .leaflet-container a.coast-home-marker{color:#f4faf8;width:max-content}.coast-home-menu{left:auto;right:32px}.coast-home-actions{left:32px;right:auto}
 @media(max-width:850px){.coast-home-menu{left:16px;right:auto}.coast-home-actions{right:20px;left:auto}}
+
+.minimal-explorer.is-sisal-tour .map-tools { bottom: min(220px, 34dvh); }
+.sisal-year-continuation {
+  position: absolute;
+  top: clamp(142px, 24dvh, 200px);
+  z-index: 710;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid #ccf0e3;
+  border-radius: 999px;
+  background: #15343b;
+  color: #f4faf7;
+  box-shadow: 0 4px 15px #071c2570;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sisal-year-continuation.is-east { right: 16px; }
+.sisal-year-continuation.is-west { left: 16px; }
+.sisal-year-continuation svg { width: 16px; height: 16px; }
+.sisal-year-continuation:hover { background: #28555b; }
+.sisal-year-continuation:focus-visible { outline: 2px solid #c3f4e7; outline-offset: 3px; }
+.map-date-picker .shoreline-section-navigation {
+  display: flex;
+  flex: 0 0 100%;
+  order: 6;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 4px;
+  border-top: 1px solid #ffffff28;
+  color: inherit;
+  font-size: 12px;
+}
+.shoreline-section-navigation button {
+  width: 42px;
+  height: 42px;
+  color: inherit;
+  border-radius: 50%;
+}
+.shoreline-section-navigation button:not(:disabled):hover { background: #ffffff24; }

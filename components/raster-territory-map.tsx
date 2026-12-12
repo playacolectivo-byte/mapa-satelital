@@ -20,6 +20,7 @@ import {esriPhotoMetadataZoom} from '@/lib/esri-photo-options';
 import {cachedEsriNativeZoom,cachedRenderedEsriMetadata} from '@/lib/esri-catalogue';
 import { imageryService } from '@/lib/imagery';
 import type { MapHandle, TerritoryMapProps } from './territory-map';
+import type { SisalEdge } from '@/lib/sisal-shoreline-review';
 import { erosionColor, type ErosionFeature } from '@/lib/problems';
 import { barMapLabels, type BarMapLabel } from '@/lib/littoral-series';
 import { unavailableLabelPositions, UNAVAILABLE_TEXT } from '@/lib/coastal-evolution';
@@ -502,6 +503,7 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
     },[props.roadSearchSelection,loaded]);
 
     function fit(bounds: Bounds) {
+      bounds = latest.current.restrictedBounds ?? bounds;
       if(latest.current.config.municipality_scope){const n=latest.current.config.navigation_bounds;const clipped:Bounds=[Math.max(bounds[0],n[0]),Math.max(bounds[1],n[1]),Math.min(bounds[2],n[2]),Math.min(bounds[3],n[3])];bounds=clipped[0]<clipped[2]&&clipped[1]<clipped[3]?clipped:latest.current.config.focus_bounds;}
       const m = map.current,
         element = host.current;
@@ -513,10 +515,81 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
         paddingTopLeft: [width < 768 ? 24 : 64, Math.min(90, height * 0.2)],
         paddingBottomRight: [
           width < 768 ? 24 : 64,
-          Math.min(110, height * 0.25),
+          latest.current.restrictedBounds ? Math.min(155, height * 0.3) : Math.min(110, height * 0.25),
         ],
       });
     }
+
+    function updateNavigationBounds() {
+      const m = map.current;
+      const L = api.current;
+      if (!m || !L) return;
+      const { config, restrictedBounds, preserveRestrictedCamera } = latest.current;
+      const bounds = L.latLngBounds(latLngBounds(restrictedBounds ?? config.navigation_bounds));
+      m.setMaxBounds(bounds);
+      if (restrictedBounds) {
+        m.setMinZoom(8);
+        if ((preserveRestrictedCamera || latest.current.sectionEntry) && Number.isFinite(m.getZoom())) {
+          const size = m.getSize();
+          const padding: Leaflet.PointTuple = [
+            size.x < 768 ? 48 : 128,
+            Math.min(90, size.y * 0.2) + Math.min(155, size.y * 0.3),
+          ];
+          const overviewZoom = m.getBoundsZoom(bounds, false, L.point(padding));
+          m.setMinZoom(Math.max(8, Math.min(18, overviewZoom)));
+        } else {
+          fit(restrictedBounds);
+          m.setMinZoom(m.getZoom());
+        }
+      } else {
+        const minimum = config.municipality_scope
+          ? Math.max(8, Math.min(m.getMaxZoom(), Math.ceil(m.getBoundsZoom(bounds, true))))
+          : 8;
+        m.setMinZoom(minimum);
+        if (Number.isFinite(m.getZoom())) m.panInsideBounds(bounds, { animate: false });
+      }
+    }
+
+    const hadRestriction = useRef(false);
+    useEffect(() => {
+      const m = map.current;
+      const L = api.current;
+      if (!m || !L) return;
+      const bounds = props.restrictedBounds;
+      const entry = props.sectionEntry;
+      if (bounds || hadRestriction.current || entry) {
+        updateNavigationBounds();
+        if (entry) {
+          const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          m.setView([entry[1], entry[0]], m.getZoom(), { animate, duration: 0.45 });
+          m.getContainer().focus({ preventScroll: true });
+        }
+        const zoom = m.getZoom();
+        latest.current.onZoom(zoom <= m.getMinZoom(), zoom >= m.getMaxZoom());
+      }
+      hadRestriction.current = !!bounds;
+      if (!bounds) return;
+      m.closePopup();
+      if (props.showOutsideRestrictedBounds) return;
+      const pane = m.getPane('coastal-section-mask') ?? m.createPane('coastal-section-mask');
+      pane.style.zIndex = '675';
+      pane.style.pointerEvents = 'none';
+      const [west, south, east, north] = bounds;
+      const mask = L.polygon([
+        [[-85, -179], [-85, 179], [85, 179], [85, -179]],
+        [[south, west], [south, east], [north, east], [north, west]],
+      ], {
+        pane: 'coastal-section-mask',
+        className: 'coastal-section-mask',
+        interactive: false,
+        fillRule: 'evenodd',
+        fillColor: '#142827',
+        fillOpacity: 1,
+        stroke: false,
+      }).addTo(m);
+      return () => { mask.remove(); };
+    }, [loaded, props.restrictedBounds, props.sectionEntry, props.showOutsideRestrictedBounds]);
+
     useImperativeHandle(ref, () => ({
       home: () => fit(latest.current.config.focus_bounds),
       coverage: fit,
@@ -547,12 +620,11 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
             }
           : undefined;
       },
-      restore: (camera) =>
-        map.current?.setView(
-          [camera.center[1], camera.center[0]],
-          camera.zoom,
-          { animate: false },
-        ),
+      restore: (camera) => {
+        const restrictedBounds = latest.current.restrictedBounds;
+        if (restrictedBounds) fit(restrictedBounds);
+        else map.current?.setView([camera.center[1], camera.center[0]], camera.zoom, { animate: false });
+      },
     }));
     useEffect(() => {
       let cancelled = false;
@@ -729,21 +801,59 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
               m.getZoom() >= m.getMaxZoom() - 0.02,
             );
           };
-          disposeMovement=onMapSettled(m,view);
-          m.on('click', () => latest.current.onSelect(null));
-          const updateNavigationZoom=()=>{
-            if(!latest.current.config.municipality_scope)return;
-            const minimum=Math.max(8,Math.min(m.getMaxZoom(),Math.ceil(m.getBoundsZoom(latLngBounds(latest.current.config.navigation_bounds),true))));
-            m.setMinZoom(minimum);
-            if(Number.isFinite(m.getZoom())){
-              if(m.getZoom()<minimum)m.setZoom(minimum,{animate:false});
-              m.panInsideBounds(latLngBounds(latest.current.config.navigation_bounds),{animate:false});
-            }
+          let dragStartX: number | undefined;
+          let panDirection: SisalEdge | null = null;
+          const container = m.getContainer();
+          const recordPointer = (event: PointerEvent) => {
+            if (event.isPrimary) dragStartX = event.clientX;
           };
-          updateNavigationZoom();
-          fit(p.config.focus_bounds);
+          const reportEdge = (direction: SisalEdge | null) => {
+            const { restrictedBounds, onRestrictedEdge } = latest.current;
+            if (!restrictedBounds || !onRestrictedEdge) return;
+            const [west, , east] = restrictedBounds;
+            const lat = m.getCenter().lat;
+            const x = m.latLngToContainerPoint([lat, direction === 'west' ? west : east]).x;
+            const touching = direction === 'west' ? x >= -3 : x <= m.getSize().x + 3;
+            onRestrictedEdge(touching ? direction : null);
+          };
+
+          container.addEventListener('pointerdown', recordPointer);
+          m.on('movestart zoomstart', () => latest.current.onRestrictedEdge?.(null));
+          m.on('drag', (event: Leaflet.LeafletEvent) => {
+            if (!latest.current.onRestrictedEdge || dragStartX === undefined || !('originalEvent' in event)) return;
+            const original = event.originalEvent as MouseEvent | TouchEvent;
+            const x = 'touches' in original ? original.touches[0]?.clientX : original.clientX;
+            if (x === undefined) return;
+            const delta = x - dragStartX;
+            panDirection = delta < -6 ? 'east' : delta > 6 ? 'west' : null;
+          });
+          m.on('keydown', (event: Leaflet.LeafletKeyboardEvent) => {
+            const key = event.originalEvent;
+            if (!latest.current.onRestrictedEdge || key.altKey || key.ctrlKey || key.metaKey) return;
+            if (key.key === 'ArrowLeft' || key.key === 'ArrowRight') {
+              panDirection = key.key === 'ArrowLeft' ? 'west' : 'east';
+            }
+          });
+          m.on('moveend', () => {
+            const direction = panDirection;
+            panDirection = null;
+            // Leaflet can start correcting the camera after the drag settles.
+            if (direction) queueMicrotask(() => reportEdge(direction));
+          });
+          const stopSettled = onMapSettled(m, view);
+          disposeMovement = () => {
+            stopSettled();
+            container.removeEventListener('pointerdown', recordPointer);
+          };
+          m.on('click', () => latest.current.onSelect(null));
+          updateNavigationBounds();
+          if (!p.restrictedBounds) fit(p.config.focus_bounds);
           view();
-          observer = new ResizeObserver(() => {m.invalidateSize({pan:false});updateNavigationZoom();});
+          observer = new ResizeObserver(() => {
+            m.invalidateSize({ pan: false });
+            updateNavigationBounds();
+            view();
+          });
           observer.observe(host.current);
           setLoaded(generation=>generation+1);
           latest.current.onReady();

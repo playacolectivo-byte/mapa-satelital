@@ -3,7 +3,7 @@
 import {regionalAlternativeYears} from '@/lib/regional-shoreline-alternatives';
 import {projectCoastLabel,projectPlaceLabel} from '@/lib/project-coast-labels';
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { type WaybackItem, type WaybackMetadata } from '@esri/wayback-core';
 import { satellitePixelRatio, type SatelliteDetail } from '@/lib/satellite-detail';
 import {analysisPhotoCandidate,esriPhotoMetadataZoom,orderedPhotoHintReleases,photoReferenceState,ESRI_TEMPORAL_MAX_ZOOM,type PhotoIntent} from '@/lib/esri-photo-options';
@@ -37,6 +37,8 @@ type Props = {
   onFallbackRetry?:()=>void;
   fallbackLabel?:string;
   referenceYear?:number;
+  restrictedYears?:readonly number[];
+  sectionNavigation?:ReactNode;
   sectorAction?: {label:string;onSelect:()=>void};
   year: number;
   onYearChange: (year: number) => void;
@@ -67,7 +69,7 @@ type Props = {
   flights: StudyFlight[];
 };
 
-export function SatelliteTimeline({ firstYear=ESRI_PROJECT_FIRST_YEAR,lastYear=new Date().getUTCFullYear(),scopeKey,sourceAvailability,comparisonPeriod,displayedInfo,referenceYear,sectorAction, year, onYearChange, onSource, active, center, viewZoom, renderedTileZoom, verifiedNativeZoom, detail, selected, onChange,photoLocation,compatibleComparison=false,comparisonPhotos,scenarioReference=false,selectedPhotoYear,photoCatalogue=municipalCatalogueJson as unknown as MunicipalPhotoCatalogue,reviewedOnly=false, imageStatus, onInfo, onMetadata, onFrameChange, onWarmFrames, flightSelected }: Props) {
+export function SatelliteTimeline({ firstYear=ESRI_PROJECT_FIRST_YEAR,lastYear=new Date().getUTCFullYear(),scopeKey,sourceAvailability,comparisonPeriod,displayedInfo,referenceYear,restrictedYears,sectionNavigation,sectorAction, year, onYearChange, onSource, active, center, viewZoom, renderedTileZoom, verifiedNativeZoom, detail, selected, onChange,photoLocation,compatibleComparison=false,comparisonPhotos,scenarioReference=false,selectedPhotoYear,photoCatalogue=municipalCatalogueJson as unknown as MunicipalPhotoCatalogue,reviewedOnly=false, imageStatus, onInfo, onMetadata, onFrameChange, onWarmFrames, flightSelected }: Props) {
   const [point, setPoint] = useState(initialPoint);
   const [attempt, setAttempt] = useState(0);
   const [items, setItems] = useState<WaybackItem[]>(receivedCatalogue.items);
@@ -211,7 +213,10 @@ export function SatelliteTimeline({ firstYear=ESRI_PROJECT_FIRST_YEAR,lastYear=n
   const edition = flightSelected ? undefined : selected?.releaseDateLabel;
   const provider = flightSelected?.attribution ?? (metadata ? `${metadata.provider} · ${metadata.source}` : 'Esri World Imagery / Wayback');
   const resolution = flightSelected?.resolution ?? (metadata?.resolution ? `${metadata.resolution} m/píxel declarado` : 'Resolución en consulta');
-  const imageNote = flightSelected?.note ?? `${!captureDate&&datedReference?'La fecha de referencia corresponde a un punto revisado de esta zona; la fecha al centro no está confirmada a esta escala. ':''}${year !== Number(captureDate?.slice(0, 4)) && captureDate ? 'Año de análisis elegido: ' + year + '; fotografía al centro: ' + captureDate.slice(0, 4) + '. ' : ''}${enlarged ? 'La imagen ya está ampliada más allá de su detalle disponible. ' : ''}El menú corresponde a ${photoLocation?photoLocation.municipality:'la zona elegida en Explorar toda la costa'}. Cambiar el año conserva la posición y el zoom. Las fechas se verificaron en puntos de esa zona; pueden variar dentro del municipio y según la escala. No certifican cobertura completa del mismo año ni medición de erosión. Esri y sus proveedores conservan la atribución.`;
+  const navigationNote = restrictedYears?.length
+    ? `En ${restrictedYears.join(' y ')} solo se recorren los tramos revisados.`
+    : 'Cambiar el año conserva la posición y el zoom.';
+  const imageNote = flightSelected?.note ?? `${!captureDate&&datedReference?'La fecha de referencia corresponde a un punto revisado de esta zona; la fecha al centro no está confirmada a esta escala. ':''}${year !== Number(captureDate?.slice(0, 4)) && captureDate ? 'Año de análisis elegido: ' + year + '; fotografía al centro: ' + captureDate.slice(0, 4) + '. ' : ''}${enlarged ? 'La imagen ya está ampliada más allá de su detalle disponible. ' : ''}El menú corresponde a ${photoLocation?photoLocation.municipality:'la zona elegida en Explorar toda la costa'}. ${navigationNote} Las fechas se verificaron en puntos de esa zona; pueden variar dentro del municipio y según la escala. No certifican cobertura completa del mismo año ni medición de erosión. Esri y sus proveedores conservan la atribución.`;
   const imageUrl = flightSelected?.sourceUrl ?? 'https://www.esri.com/arcgis-blog/products/arcgis-living-atlas/imagery/wayback-with-world-imagery-metadata';
   const info: ImageInfo = { frameKey:releaseNum===undefined?undefined:'esri:'+releaseNum,pointScope:viewKey,title, capture, captureDate, edition, provider, resolution, resolutionMeters:metadata?.resolution, note: imageNote, url: imageUrl, queryPending: checking, queryFailed:failed, requestedYear: year };
   useEffect(() => {
@@ -271,7 +276,7 @@ export function SatelliteTimeline({ firstYear=ESRI_PROJECT_FIRST_YEAR,lastYear=n
   const metadataFailure=failed?<>No se pudo consultar la fecha al centro. <button onClick={()=>{probes.retry();setAttempt(n=>n+1);}}>Reintentar</button></>:null;
   const notice = !photoLocation?scenarioReference?'Resultados en toda la costa. Elige un municipio para consultar sus fotos.':'Elige un municipio para comparar.':scenarioReference&&referenceState.notice?<>{referenceState.notice}{metadataFailure&&<> {metadataFailure}</>}</>:pointMismatch?reviewedOnly?'Foto al centro: '+pointYear+'. Sin foto revisada de '+year+', el punto queda pendiente, sin metros.':'Foto al centro: '+pointYear+'. Las barras sólo aparecen donde la captura coincide con '+year+'.':metadataFailure;
   return <DateSourcePicker source="detail" value={compatibleComparison?String(scenarioReference&&!hasAlternative?selectedPhotoYear??year:year):selectedDate?.slice(0,4)??''}
-    options={timelineYears.map(value=>({value:String(value),label:photoYears.includes(value)?String(value)+(value===referenceYear?' · referencia':''):value+' · rango alternativo'}))}
+    options={timelineYears.map(value=>({value:String(value),label:photoYears.includes(value)?String(value)+((value===referenceYear||datedOptions.some(option=>option.year===value&&option.referenceOnly))?' · referencia':''):value+' · rango alternativo'}))}
     label={photoLocation?'Años de '+projectCoastLabel(photoLocation.municipality):'Elige un municipio'} availability={sourceAvailability} status={imageStatus}
     emptyLabel={photoLocation?'Sin comparación compatible en este periodo':'Selecciona un municipio'}
     caption={(photoLocation?projectCoastLabel(photoLocation.municipality)+' · ':'')+(comparisonPeriod?'Estudio '+comparisonPeriod+' · '+referenceNote:referenceNote)}
@@ -288,5 +293,5 @@ export function SatelliteTimeline({ firstYear=ESRI_PROJECT_FIRST_YEAR,lastYear=n
     }}
     onSource={onSource} onInfo={()=>onInfo(displayedInfo??info)}
     onRetry={()=>{probes.retry();setAttempt(value=>value+1);if(selected)onChange({...selected});else bootstrapped.current=false;}}
-  />;
+  >{sectionNavigation}</DateSourcePicker>;
 }

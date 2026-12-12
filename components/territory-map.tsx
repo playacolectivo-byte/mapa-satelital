@@ -2,6 +2,7 @@
 import { forwardRef } from 'react';
 import type { MapConfig, TerritoryData, TerritoryFeature, Visibility } from '@/lib/territory';
 import type { Bounds } from '@/lib/view';
+import type { SisalEdge } from '@/lib/sisal-shoreline-review';
 import type { HistoricalManifest } from '@/lib/history';
 import type { CoastalAnalysisData, ShorelinePair } from '@/lib/coastal-analysis';
 import type { ErosionData, ErosionFeature } from '@/lib/problems';
@@ -47,6 +48,11 @@ export type TerritoryMapProps = {
   sentinel: SentinelScene | null; sentinelMode: boolean;
   satellite: WaybackItem | null; satelliteWarm: WaybackItem[]; sentinelWarm: SentinelScene[]; satelliteDetail: SatelliteDetail; satelliteTileZoomLimits?:Readonly<Record<number,number>>; onSatelliteStatus: (status: 'loading' | 'ready' | 'error') => void;
   issueVisibility: IssueVisibility; onCaseSelect: () => void;
+  restrictedBounds?: Bounds;
+  showOutsideRestrictedBounds?: boolean;
+  preserveRestrictedCamera?: boolean;
+  sectionEntry?: Camera['center'];
+  onRestrictedEdge?: (edge: SisalEdge | null) => void;
   config: MapConfig; data: TerritoryData; visibility: Visibility; imageryVisible: boolean; entered: boolean; selected: TerritoryFeature | null; panelOpen: boolean;
   onSelect: (feature: TerritoryFeature | null) => void; onReady: () => void; onError: (message: string) => void;
   onZoom: (min: boolean, max: boolean) => void; onImageryError: () => void;

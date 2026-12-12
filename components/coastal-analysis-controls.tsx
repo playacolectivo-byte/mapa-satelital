@@ -49,7 +49,7 @@ export function CoastalAnalysisControls({year,displayedYear=year,years,reference
      <p>Revisión asistida por ChatGPT. Sin corrección de marea ni validación de campo.</p>
      <a className="compact-link" href={review!.method_url} target="_blank" rel="noreferrer">Método, fechas y resultados</a>
     </>:reviewedMunicipality?<>
-     <p>{exactProgreso?'Referencia fija de 2011. Las barras muestran perfiles con dos posiciones leídas en fotos compatibles. Las lecturas pendientes quedan registradas en el estudio.':'Referencia fija de 2011. Cada extremo corresponde a su foto fechada; los puntos sin una comparación compatible quedan pendientes, sin metros.'}</p>
+     <p>{exactProgreso?'Referencia fija de 2011. Las barras muestran perfiles con dos posiciones leídas en fotos compatibles. Las lecturas pendientes quedan registradas en el estudio.':municipality === 'Hunucmá' ? `Referencia fija de ${referenceYear ?? 2011}. Cada extremo corresponde a su foto fechada. Los puntos sin una comparación compatible quedan pendientes.` : 'Referencia fija de 2011. Cada extremo corresponde a su foto fechada; los puntos sin una comparación compatible quedan pendientes, sin metros.'}</p>
      <p>Revisión asistida por ChatGPT, sin validación de campo ni corrección de marea.</p>
      <a className="compact-link" href={municipalMethod} target="_blank" rel="noreferrer">Método, fechas y pendientes</a>
      {exactProgreso&&<a className="compact-link" href="/data/shorelines/photo-alignment/progreso-chuburna-2012.md" target="_blank" rel="noreferrer">Cobertura de Chuburná en 2012</a>}

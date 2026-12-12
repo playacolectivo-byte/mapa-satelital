@@ -4,8 +4,8 @@ import {ImageryChoice,type ImageSource,type SourceAvailability} from './imagery-
 
 export type MapDateOption={value:string;label:string};
 /** Dates describe received photographs; analysis years remain separate. */
-export function DateSourcePicker({source,value,options,onDate,onSource,onRetry,status,caption,notice,availability,label='Fecha de la imagen',detailLabel='Esri HD',emptyLabel='Mapa de referencia · consultando fechas'}:{
- source:ImageSource;value:string;options:MapDateOption[];onDate:(value:string)=>void;onSource:(source:ImageSource)=>void;onInfo:()=>void;onRetry?:()=>void;status:'loading'|'ready'|'error';caption:string;notice?:ReactNode;availability?:SourceAvailability;label?:string;detailLabel?:string;emptyLabel?:string;
+export function DateSourcePicker({source,value,options,onDate,onSource,onRetry,status,caption,notice,children,availability,label='Fecha de la imagen',detailLabel='Esri HD',emptyLabel='Mapa de referencia · consultando fechas'}:{
+ source:ImageSource;value:string;options:MapDateOption[];onDate:(value:string)=>void;onSource:(source:ImageSource)=>void;onInfo:()=>void;onRetry?:()=>void;status:'loading'|'ready'|'error';caption:string;notice?:ReactNode;children?:ReactNode;availability?:SourceAvailability;label?:string;detailLabel?:string;emptyLabel?:string;
 }){
  const present=options.some(option=>option.value===value);
  return <section className="timeline-pill map-date-picker" aria-label="Fecha y fuente del mapa" aria-busy={status==='loading'}>
@@ -19,5 +19,6 @@ export function DateSourcePicker({source,value,options,onDate,onSource,onRetry,s
   {status==='loading'&&<output className="map-date-progress"><i aria-hidden="true"/>Cargando…</output>}
   {status==='error'&&onRetry&&<button className="map-date-retry" onClick={onRetry}>Reintentar</button>}
   {notice&&<output className="map-date-notice">{notice}</output>}
+  {children}
  </section>;
 }

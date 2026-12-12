@@ -1,0 +1,1404 @@
+[
+  {
+    "profile_id": "SC-31-0-16",
+    "panel": 1,
+    "source_panels": {
+      "11019": {
+        "file": "1-11019-fuente.png",
+        "sha256": "b94b09106d7020cf75b40cd7dbd19ef40236c13148a1160606a9237285eae6bb"
+      },
+      "22252": {
+        "file": "1-22252-fuente.png",
+        "sha256": "b6c578ca7476d3d3edc4518a2bcaa096ebbcd8cb12c3880642e89a70ed46542a"
+      }
+    },
+    "pixel_x": 8384175.664,
+    "reference": {
+      "pixel_y": 14757985,
+      "coordinate": [
+        -90.04755380630493,
+        21.165513368368607
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.04755380630493%2C+%22y%22%3A+21.165513368368607%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757926,
+      "coordinate": [
+        -90.04755380630493,
+        21.166103667069603
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.04755380630493%2C+%22y%22%3A+21.166103667069603%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-31-0-15",
+    "panel": 1,
+    "source_panels": {
+      "11019": {
+        "file": "1-11019-fuente.png",
+        "sha256": "b94b09106d7020cf75b40cd7dbd19ef40236c13148a1160606a9237285eae6bb"
+      },
+      "22252": {
+        "file": "1-22252-fuente.png",
+        "sha256": "b6c578ca7476d3d3edc4518a2bcaa096ebbcd8cb12c3880642e89a70ed46542a"
+      }
+    },
+    "pixel_x": 8384264.851,
+    "reference": {
+      "pixel_y": 14757987,
+      "coordinate": [
+        -90.04659693360328,
+        21.165493358201886
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.04659693360328%2C+%22y%22%3A+21.165493358201886%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757925,
+      "coordinate": [
+        -90.04659693360328,
+        21.166113672112036
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.04659693360328%2C+%22y%22%3A+21.166113672112036%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-31-0-14",
+    "panel": 1,
+    "source_panels": {
+      "11019": {
+        "file": "1-11019-fuente.png",
+        "sha256": "b94b09106d7020cf75b40cd7dbd19ef40236c13148a1160606a9237285eae6bb"
+      },
+      "22252": {
+        "file": "1-22252-fuente.png",
+        "sha256": "b6c578ca7476d3d3edc4518a2bcaa096ebbcd8cb12c3880642e89a70ed46542a"
+      }
+    },
+    "pixel_x": 8384353.834,
+    "reference": {
+      "pixel_y": 14757988,
+      "coordinate": [
+        -90.0456422495842,
+        21.165483353117512
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.0456422495842%2C+%22y%22%3A+21.165483353117512%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757930,
+      "coordinate": [
+        -90.0456422495842,
+        21.166063646893097
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.0456422495842%2C+%22y%22%3A+21.166063646893097%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-31-0-13",
+    "panel": 1,
+    "source_panels": {
+      "11019": {
+        "file": "1-11019-fuente.png",
+        "sha256": "b94b09106d7020cf75b40cd7dbd19ef40236c13148a1160606a9237285eae6bb"
+      },
+      "22252": {
+        "file": "1-22252-fuente.png",
+        "sha256": "b6c578ca7476d3d3edc4518a2bcaa096ebbcd8cb12c3880642e89a70ed46542a"
+      }
+    },
+    "pixel_x": 8384443.07,
+    "reference": {
+      "pixel_y": 14757985,
+      "coordinate": [
+        -90.04468485116958,
+        21.165513368368607
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.04468485116958%2C+%22y%22%3A+21.165513368368607%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757930,
+      "coordinate": [
+        -90.04468485116958,
+        21.166063646893097
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.04468485116958%2C+%22y%22%3A+21.166063646893097%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-31-0-12",
+    "panel": 1,
+    "source_panels": {
+      "11019": {
+        "file": "1-11019-fuente.png",
+        "sha256": "b94b09106d7020cf75b40cd7dbd19ef40236c13148a1160606a9237285eae6bb"
+      },
+      "22252": {
+        "file": "1-22252-fuente.png",
+        "sha256": "b6c578ca7476d3d3edc4518a2bcaa096ebbcd8cb12c3880642e89a70ed46542a"
+      }
+    },
+    "pixel_x": 8384532.195,
+    "reference": {
+      "pixel_y": 14757981,
+      "coordinate": [
+        -90.04372864365577,
+        21.16555338869393
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.04372864365577%2C+%22y%22%3A+21.16555338869393%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757937,
+      "coordinate": [
+        -90.04372864365577,
+        21.165993611558168
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.04372864365577%2C+%22y%22%3A+21.165993611558168%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-31-0-11",
+    "panel": 1,
+    "source_panels": {
+      "11019": {
+        "file": "1-11019-fuente.png",
+        "sha256": "b94b09106d7020cf75b40cd7dbd19ef40236c13148a1160606a9237285eae6bb"
+      },
+      "22252": {
+        "file": "1-22252-fuente.png",
+        "sha256": "b6c578ca7476d3d3edc4518a2bcaa096ebbcd8cb12c3880642e89a70ed46542a"
+      }
+    },
+    "pixel_x": 8384621.48,
+    "reference": {
+      "pixel_y": 14757978,
+      "coordinate": [
+        -90.04277071952819,
+        21.16558340393082
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.04277071952819%2C+%22y%22%3A+21.16558340393082%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757937,
+      "coordinate": [
+        -90.04277071952819,
+        21.165993611558168
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.04277071952819%2C+%22y%22%3A+21.165993611558168%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-31-0-10",
+    "panel": 1,
+    "source_panels": {
+      "11019": {
+        "file": "1-11019-fuente.png",
+        "sha256": "b94b09106d7020cf75b40cd7dbd19ef40236c13148a1160606a9237285eae6bb"
+      },
+      "22252": {
+        "file": "1-22252-fuente.png",
+        "sha256": "b6c578ca7476d3d3edc4518a2bcaa096ebbcd8cb12c3880642e89a70ed46542a"
+      }
+    },
+    "pixel_x": 8384710.493,
+    "reference": {
+      "pixel_y": 14757974,
+      "coordinate": [
+        -90.04181571364403,
+        21.165623424237204
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.04181571364403%2C+%22y%22%3A+21.165623424237204%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757937,
+      "coordinate": [
+        -90.04181571364403,
+        21.165993611558168
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.04181571364403%2C+%22y%22%3A+21.165993611558168%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-31-0-9",
+    "panel": 1,
+    "source_panels": {
+      "11019": {
+        "file": "1-11019-fuente.png",
+        "sha256": "b94b09106d7020cf75b40cd7dbd19ef40236c13148a1160606a9237285eae6bb"
+      },
+      "22252": {
+        "file": "1-22252-fuente.png",
+        "sha256": "b6c578ca7476d3d3edc4518a2bcaa096ebbcd8cb12c3880642e89a70ed46542a"
+      }
+    },
+    "pixel_x": 8384799.392,
+    "reference": {
+      "pixel_y": 14757966,
+      "coordinate": [
+        -90.04086193084717,
+        21.165703464817504
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.04086193084717%2C+%22y%22%3A+21.165703464817504%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757938,
+      "coordinate": [
+        -90.04086193084717,
+        21.16598360650762
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.04086193084717%2C+%22y%22%3A+21.16598360650762%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-31-0-8",
+    "panel": 1,
+    "source_panels": {
+      "11019": {
+        "file": "1-11019-fuente.png",
+        "sha256": "b94b09106d7020cf75b40cd7dbd19ef40236c13148a1160606a9237285eae6bb"
+      },
+      "22252": {
+        "file": "1-22252-fuente.png",
+        "sha256": "b6c578ca7476d3d3edc4518a2bcaa096ebbcd8cb12c3880642e89a70ed46542a"
+      }
+    },
+    "pixel_x": 8384888.017,
+    "reference": {
+      "pixel_y": 14757959,
+      "coordinate": [
+        -90.03991108775139,
+        21.165773500289752
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03991108775139%2C+%22y%22%3A+21.165773500289752%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "reason": "Hay un banco o una franja brillante en el agua y el cruce requiere otra toma."
+    },
+    "status": "pending"
+  },
+  {
+    "profile_id": "SC-31-0-7",
+    "panel": 1,
+    "source_panels": {
+      "11019": {
+        "file": "1-11019-fuente.png",
+        "sha256": "b94b09106d7020cf75b40cd7dbd19ef40236c13148a1160606a9237285eae6bb"
+      },
+      "22252": {
+        "file": "1-22252-fuente.png",
+        "sha256": "b6c578ca7476d3d3edc4518a2bcaa096ebbcd8cb12c3880642e89a70ed46542a"
+      }
+    },
+    "pixel_x": 8384977.094,
+    "reference": {
+      "pixel_y": 14757948,
+      "coordinate": [
+        -90.03895539522172,
+        21.165883555964886
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03895539522172%2C+%22y%22%3A+21.165883555964886%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "reason": "Hay un banco o una franja brillante en el agua y el cruce requiere otra toma."
+    },
+    "status": "pending"
+  },
+  {
+    "profile_id": "SC-31-0-6",
+    "panel": 2,
+    "source_panels": {
+      "11019": {
+        "file": "2-11019-fuente.png",
+        "sha256": "7b5e0a3ff06039c32536a3187ce19cefb29b96e9fe51881b8a3a1a9742ce1f14"
+      },
+      "22252": {
+        "file": "2-22252-fuente.png",
+        "sha256": "a1205f48e2a21a9ec8cce995f36f3d5976c0da702e0384f62ea415d71c133479"
+      }
+    },
+    "pixel_x": 8385065.845,
+    "reference": {
+      "pixel_y": 14757938,
+      "coordinate": [
+        -90.0380032002926,
+        21.16598360650762
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.0380032002926%2C+%22y%22%3A+21.16598360650762%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757890,
+      "coordinate": [
+        -90.0380032002926,
+        21.166463848171087
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.0380032002926%2C+%22y%22%3A+21.166463848171087%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-31-0-5",
+    "panel": 2,
+    "source_panels": {
+      "11019": {
+        "file": "2-11019-fuente.png",
+        "sha256": "7b5e0a3ff06039c32536a3187ce19cefb29b96e9fe51881b8a3a1a9742ce1f14"
+      },
+      "22252": {
+        "file": "2-22252-fuente.png",
+        "sha256": "a1205f48e2a21a9ec8cce995f36f3d5976c0da702e0384f62ea415d71c133479"
+      }
+    },
+    "pixel_x": 8385154.725,
+    "reference": {
+      "pixel_y": 14757927,
+      "coordinate": [
+        -90.03704962134361,
+        21.166093662026494
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03704962134361%2C+%22y%22%3A+21.166093662026494%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757880,
+      "coordinate": [
+        -90.03704962134361,
+        21.16656389832147
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03704962134361%2C+%22y%22%3A+21.16656389832147%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-31-0-4",
+    "panel": 2,
+    "source_panels": {
+      "11019": {
+        "file": "2-11019-fuente.png",
+        "sha256": "7b5e0a3ff06039c32536a3187ce19cefb29b96e9fe51881b8a3a1a9742ce1f14"
+      },
+      "22252": {
+        "file": "2-22252-fuente.png",
+        "sha256": "a1205f48e2a21a9ec8cce995f36f3d5976c0da702e0384f62ea415d71c133479"
+      }
+    },
+    "pixel_x": 8385242.839,
+    "reference": {
+      "pixel_y": 14757915,
+      "coordinate": [
+        -90.03610426068306,
+        21.16621372249918
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03610426068306%2C+%22y%22%3A+21.16621372249918%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757868,
+      "coordinate": [
+        -90.03610426068306,
+        21.166683958412634
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03610426068306%2C+%22y%22%3A+21.166683958412634%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-31-0-3",
+    "panel": 2,
+    "source_panels": {
+      "11019": {
+        "file": "2-11019-fuente.png",
+        "sha256": "7b5e0a3ff06039c32536a3187ce19cefb29b96e9fe51881b8a3a1a9742ce1f14"
+      },
+      "22252": {
+        "file": "2-22252-fuente.png",
+        "sha256": "a1205f48e2a21a9ec8cce995f36f3d5976c0da702e0384f62ea415d71c133479"
+      }
+    },
+    "pixel_x": 8385330.906,
+    "reference": {
+      "pixel_y": 14757899,
+      "coordinate": [
+        -90.03515940427779,
+        21.16637380297791
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03515940427779%2C+%22y%22%3A+21.16637380297791%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757853,
+      "coordinate": [
+        -90.03515940427779,
+        21.1668340333896
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03515940427779%2C+%22y%22%3A+21.1668340333896%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-31-0-2",
+    "panel": 2,
+    "source_panels": {
+      "11019": {
+        "file": "2-11019-fuente.png",
+        "sha256": "7b5e0a3ff06039c32536a3187ce19cefb29b96e9fe51881b8a3a1a9742ce1f14"
+      },
+      "22252": {
+        "file": "2-22252-fuente.png",
+        "sha256": "a1205f48e2a21a9ec8cce995f36f3d5976c0da702e0384f62ea415d71c133479"
+      }
+    },
+    "pixel_x": 8385418.777,
+    "reference": {
+      "pixel_y": 14757877,
+      "coordinate": [
+        -90.03421665072442,
+        21.166593913353395
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03421665072442%2C+%22y%22%3A+21.166593913353395%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757836,
+      "coordinate": [
+        -90.03421665072442,
+        21.16700411817949
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03421665072442%2C+%22y%22%3A+21.16700411817949%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-31-0-1",
+    "panel": 2,
+    "source_panels": {
+      "11019": {
+        "file": "2-11019-fuente.png",
+        "sha256": "7b5e0a3ff06039c32536a3187ce19cefb29b96e9fe51881b8a3a1a9742ce1f14"
+      },
+      "22252": {
+        "file": "2-22252-fuente.png",
+        "sha256": "a1205f48e2a21a9ec8cce995f36f3d5976c0da702e0384f62ea415d71c133479"
+      }
+    },
+    "pixel_x": 8385498.494,
+    "reference": {
+      "pixel_y": 14757854,
+      "coordinate": [
+        -90.03336138010025,
+        21.16682402839587
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03336138010025%2C+%22y%22%3A+21.16682402839587%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757820,
+      "coordinate": [
+        -90.03336138010025,
+        21.16716419780315
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03336138010025%2C+%22y%22%3A+21.16716419780315%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-31-0-0",
+    "panel": 2,
+    "source_panels": {
+      "11019": {
+        "file": "2-11019-fuente.png",
+        "sha256": "7b5e0a3ff06039c32536a3187ce19cefb29b96e9fe51881b8a3a1a9742ce1f14"
+      },
+      "22252": {
+        "file": "2-22252-fuente.png",
+        "sha256": "a1205f48e2a21a9ec8cce995f36f3d5976c0da702e0384f62ea415d71c133479"
+      }
+    },
+    "pixel_x": 8385582.869,
+    "reference": {
+      "pixel_y": 14757827,
+      "coordinate": [
+        -90.03245613455772,
+        21.16709416298911
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03245613455772%2C+%22y%22%3A+21.16709416298911%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757807,
+      "coordinate": [
+        -90.03245613455772,
+        21.167294262369854
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03245613455772%2C+%22y%22%3A+21.167294262369854%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-5-0-0",
+    "panel": 2,
+    "source_panels": {
+      "11019": {
+        "file": "2-11019-fuente.png",
+        "sha256": "7b5e0a3ff06039c32536a3187ce19cefb29b96e9fe51881b8a3a1a9742ce1f14"
+      },
+      "22252": {
+        "file": "2-22252-fuente.png",
+        "sha256": "a1205f48e2a21a9ec8cce995f36f3d5976c0da702e0384f62ea415d71c133479"
+      }
+    },
+    "pixel_x": 8385677.429,
+    "reference": {
+      "pixel_y": 14757794,
+      "coordinate": [
+        -90.03144161581993,
+        21.16742432682223
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03144161581993%2C+%22y%22%3A+21.16742432682223%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757767,
+      "coordinate": [
+        -90.03144161581993,
+        21.16769446031955
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03144161581993%2C+%22y%22%3A+21.16769446031955%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-5-0-1",
+    "panel": 2,
+    "source_panels": {
+      "11019": {
+        "file": "2-11019-fuente.png",
+        "sha256": "7b5e0a3ff06039c32536a3187ce19cefb29b96e9fe51881b8a3a1a9742ce1f14"
+      },
+      "22252": {
+        "file": "2-22252-fuente.png",
+        "sha256": "a1205f48e2a21a9ec8cce995f36f3d5976c0da702e0384f62ea415d71c133479"
+      }
+    },
+    "pixel_x": 8385766.174,
+    "reference": {
+      "pixel_y": 14757782,
+      "coordinate": [
+        -90.03048948526383,
+        21.16754438621526
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03048948526383%2C+%22y%22%3A+21.16754438621526%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757756,
+      "coordinate": [
+        -90.03048948526383,
+        21.167804514565958
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.03048948526383%2C+%22y%22%3A+21.167804514565958%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-5-0-2",
+    "panel": 2,
+    "source_panels": {
+      "11019": {
+        "file": "2-11019-fuente.png",
+        "sha256": "7b5e0a3ff06039c32536a3187ce19cefb29b96e9fe51881b8a3a1a9742ce1f14"
+      },
+      "22252": {
+        "file": "2-22252-fuente.png",
+        "sha256": "a1205f48e2a21a9ec8cce995f36f3d5976c0da702e0384f62ea415d71c133479"
+      }
+    },
+    "pixel_x": 8385855.591,
+    "reference": {
+      "pixel_y": 14757768,
+      "coordinate": [
+        -90.02953014492988,
+        21.167684455384002
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.02953014492988%2C+%22y%22%3A+21.167684455384002%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757739,
+      "coordinate": [
+        -90.02953014492988,
+        21.167974598240306
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.02953014492988%2C+%22y%22%3A+21.167974598240306%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-5-0-3",
+    "panel": 3,
+    "source_panels": {
+      "11019": {
+        "file": "3-11019-fuente.png",
+        "sha256": "5712b50fc3e4a264d67dcceac183631ced2186bf36ffe9460cd4702ad87c53ec"
+      },
+      "22252": {
+        "file": "3-22252-fuente.png",
+        "sha256": "81d960dcc6575948c46e664393a4d51d730e4884c93b5e32758bbffa03d5be18"
+      }
+    },
+    "pixel_x": 8385943.977,
+    "reference": {
+      "pixel_y": 14757750,
+      "coordinate": [
+        -90.02858186602593,
+        21.16786454412041
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.02858186602593%2C+%22y%22%3A+21.16786454412041%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757728,
+      "coordinate": [
+        -90.02858186602593,
+        21.168084652278353
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.02858186602593%2C+%22y%22%3A+21.168084652278353%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-5-0-4",
+    "panel": 3,
+    "source_panels": {
+      "11019": {
+        "file": "3-11019-fuente.png",
+        "sha256": "5712b50fc3e4a264d67dcceac183631ced2186bf36ffe9460cd4702ad87c53ec"
+      },
+      "22252": {
+        "file": "3-22252-fuente.png",
+        "sha256": "81d960dcc6575948c46e664393a4d51d730e4884c93b5e32758bbffa03d5be18"
+      }
+    },
+    "pixel_x": 8386033.438,
+    "reference": {
+      "pixel_y": 14757738,
+      "coordinate": [
+        -90.0276220536232,
+        21.16798460315624
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.0276220536232%2C+%22y%22%3A+21.16798460315624%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757714,
+      "coordinate": [
+        -90.0276220536232,
+        21.16822472093565
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.0276220536232%2C+%22y%22%3A+21.16822472093565%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-5-0-5",
+    "panel": 3,
+    "source_panels": {
+      "11019": {
+        "file": "3-11019-fuente.png",
+        "sha256": "5712b50fc3e4a264d67dcceac183631ced2186bf36ffe9460cd4702ad87c53ec"
+      },
+      "22252": {
+        "file": "3-22252-fuente.png",
+        "sha256": "81d960dcc6575948c46e664393a4d51d730e4884c93b5e32758bbffa03d5be18"
+      }
+    },
+    "pixel_x": 8386122.2,
+    "reference": {
+      "pixel_y": 14757718,
+      "coordinate": [
+        -90.02666974067688,
+        21.168184701332812
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.02666974067688%2C+%22y%22%3A+21.168184701332812%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757698,
+      "coordinate": [
+        -90.02666974067688,
+        21.168384799238773
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.02666974067688%2C+%22y%22%3A+21.168384799238773%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-5-0-6",
+    "panel": 3,
+    "source_panels": {
+      "11019": {
+        "file": "3-11019-fuente.png",
+        "sha256": "5712b50fc3e4a264d67dcceac183631ced2186bf36ffe9460cd4702ad87c53ec"
+      },
+      "22252": {
+        "file": "3-22252-fuente.png",
+        "sha256": "81d960dcc6575948c46e664393a4d51d730e4884c93b5e32758bbffa03d5be18"
+      }
+    },
+    "pixel_x": 8386211.091,
+    "reference": {
+      "pixel_y": 14757695,
+      "coordinate": [
+        -90.0257160437107,
+        21.16841481390133
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.0257160437107%2C+%22y%22%3A+21.16841481390133%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757685,
+      "coordinate": [
+        -90.0257160437107,
+        21.16851486273254
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.0257160437107%2C+%22y%22%3A+21.16851486273254%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-5-0-7",
+    "panel": 3,
+    "source_panels": {
+      "11019": {
+        "file": "3-11019-fuente.png",
+        "sha256": "5712b50fc3e4a264d67dcceac183631ced2186bf36ffe9460cd4702ad87c53ec"
+      },
+      "22252": {
+        "file": "3-22252-fuente.png",
+        "sha256": "81d960dcc6575948c46e664393a4d51d730e4884c93b5e32758bbffa03d5be18"
+      }
+    },
+    "pixel_x": 8386299.907,
+    "reference": {
+      "pixel_y": 14757675,
+      "coordinate": [
+        -90.02476315140724,
+        21.168614911496093
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.02476315140724%2C+%22y%22%3A+21.168614911496093%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757669,
+      "coordinate": [
+        -90.02476315140724,
+        21.168674940721754
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.02476315140724%2C+%22y%22%3A+21.168674940721754%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-5-0-8",
+    "panel": 3,
+    "source_panels": {
+      "11019": {
+        "file": "3-11019-fuente.png",
+        "sha256": "5712b50fc3e4a264d67dcceac183631ced2186bf36ffe9460cd4702ad87c53ec"
+      },
+      "22252": {
+        "file": "3-22252-fuente.png",
+        "sha256": "81d960dcc6575948c46e664393a4d51d730e4884c93b5e32758bbffa03d5be18"
+      }
+    },
+    "pixel_x": 8386387.403,
+    "reference": {
+      "pixel_y": 14757651,
+      "coordinate": [
+        -90.02382442116738,
+        21.168855028252604
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.02382442116738%2C+%22y%22%3A+21.168855028252604%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757653,
+      "coordinate": [
+        -90.02382442116738,
+        21.16883501853778
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.02382442116738%2C+%22y%22%3A+21.16883501853778%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-5-0-9",
+    "panel": 3,
+    "source_panels": {
+      "11019": {
+        "file": "3-11019-fuente.png",
+        "sha256": "5712b50fc3e4a264d67dcceac183631ced2186bf36ffe9460cd4702ad87c53ec"
+      },
+      "22252": {
+        "file": "3-22252-fuente.png",
+        "sha256": "81d960dcc6575948c46e664393a4d51d730e4884c93b5e32758bbffa03d5be18"
+      }
+    },
+    "pixel_x": 8386476.047,
+    "reference": {
+      "pixel_y": 14757628,
+      "coordinate": [
+        -90.0228733742237,
+        21.16908513977859
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.0228733742237%2C+%22y%22%3A+21.16908513977859%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757635,
+      "coordinate": [
+        -90.0228733742237,
+        21.169015105873786
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.0228733742237%2C+%22y%22%3A+21.169015105873786%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-5-0-10",
+    "panel": 3,
+    "source_panels": {
+      "11019": {
+        "file": "3-11019-fuente.png",
+        "sha256": "5712b50fc3e4a264d67dcceac183631ced2186bf36ffe9460cd4702ad87c53ec"
+      },
+      "22252": {
+        "file": "3-22252-fuente.png",
+        "sha256": "81d960dcc6575948c46e664393a4d51d730e4884c93b5e32758bbffa03d5be18"
+      }
+    },
+    "pixel_x": 8386564.265,
+    "reference": {
+      "pixel_y": 14757605,
+      "coordinate": [
+        -90.0219268977642,
+        21.169315250946696
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.0219268977642%2C+%22y%22%3A+21.169315250946696%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757615,
+      "coordinate": [
+        -90.0219268977642,
+        21.16921520265671
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.0219268977642%2C+%22y%22%3A+21.16921520265671%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-5-0-11",
+    "panel": 3,
+    "source_panels": {
+      "11019": {
+        "file": "3-11019-fuente.png",
+        "sha256": "5712b50fc3e4a264d67dcceac183631ced2186bf36ffe9460cd4702ad87c53ec"
+      },
+      "22252": {
+        "file": "3-22252-fuente.png",
+        "sha256": "81d960dcc6575948c46e664393a4d51d730e4884c93b5e32758bbffa03d5be18"
+      }
+    },
+    "pixel_x": 8386652.595,
+    "reference": {
+      "pixel_y": 14757582,
+      "coordinate": [
+        -90.02097921967507,
+        21.1695453617569
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.02097921967507%2C+%22y%22%3A+21.1695453617569%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757595,
+      "coordinate": [
+        -90.02097921967507,
+        21.169415299169017
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.02097921967507%2C+%22y%22%3A+21.169415299169017%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-5-0-12",
+    "panel": 3,
+    "source_panels": {
+      "11019": {
+        "file": "3-11019-fuente.png",
+        "sha256": "5712b50fc3e4a264d67dcceac183631ced2186bf36ffe9460cd4702ad87c53ec"
+      },
+      "22252": {
+        "file": "3-22252-fuente.png",
+        "sha256": "81d960dcc6575948c46e664393a4d51d730e4884c93b5e32758bbffa03d5be18"
+      }
+    },
+    "pixel_x": 8386738.197,
+    "reference": {
+      "pixel_y": 14757561,
+      "coordinate": [
+        -90.02006080985069,
+        21.169755462618866
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.02006080985069%2C+%22y%22%3A+21.169755462618866%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757576,
+      "coordinate": [
+        -90.02006080985069,
+        21.16960539060505
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.02006080985069%2C+%22y%22%3A+21.16960539060505%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  },
+  {
+    "profile_id": "SC-5-0-13",
+    "panel": 4,
+    "source_panels": {
+      "11019": {
+        "file": "4-11019-fuente.png",
+        "sha256": "720e60b3b70550c1b09f2960aa23fe36172934a06cd54bfd0eda547e4df2a116"
+      },
+      "22252": {
+        "file": "4-22252-fuente.png",
+        "sha256": "b16b13b9454c321388183e176836a2012c8e5ee9b347e70732963baecca6871b"
+      }
+    },
+    "pixel_x": 8386825.786,
+    "reference": {
+      "pixel_y": 14757546,
+      "coordinate": [
+        -90.01912108182907,
+        21.169905534480463
+      ],
+      "release": 11019,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2014_r17/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.01912108182907%2C+%22y%22%3A+21.169905534480463%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "77d629d2c8c95f0f522c8e2a3f4f652e09ee446db08a1d89fd9ef9ad114b59bb",
+      "date": "2012-09-30",
+      "sensor": "WV02",
+      "resolution_m": 0.5,
+      "provider": "DigitalGlobe",
+      "uncertainty_m": 10.63
+    },
+    "recent": {
+      "pixel_y": 14757541,
+      "coordinate": [
+        -90.01912108182907,
+        21.169955558400503
+      ],
+      "release": 22252,
+      "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r01/MapServer/6/query?f=json&where=1%3D1&outFields=SRC_DATE2%2CNICE_DESC%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC&geometry=%7B%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%2C+%22x%22%3A+-90.01912108182907%2C+%22y%22%3A+21.169955558400503%7D&geometryType=esriGeometryPoint&returnGeometry=false&spatialRel=esriSpatialRelIntersects",
+      "metadata_sha256": "f821c253d3b5d6d29f3419a7b261d9649ebaf97085984a8b639aaa9a7718c180",
+      "date": "2025-02-13",
+      "sensor": "WV03",
+      "resolution_m": 0.6,
+      "provider": "Vantor",
+      "uncertainty_m": 5.83
+    },
+    "status": "verified"
+  }
+]
