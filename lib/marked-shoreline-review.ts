@@ -54,6 +54,8 @@ const septemberDate = '2023-09-21';
 const februaryComparisons = [...februaryMarks, ...stationMarks.february.comparisons] as MarkedComparison[];
 const septemberMarks = stationMarks.september.comparisons as MarkedComparison[];
 const aprilMarks = stationMarks.april.comparisons as MarkedComparison[];
+const march13Marks = stationMarks.march13.comparisons as MarkedComparison[];
+const november25Marks = stationMarks.november25.comparisons as MarkedComparison[];
 
 export function inProgresoMarkedSeptemberSector(longitude: number | undefined): boolean {
   return longitude !== undefined && septemberMarks.some(mark =>
@@ -65,6 +67,8 @@ const markedPhotoSources = [
     pending: stationMarks.february.pending as PendingMark[] },
   { release: mixedMosaicEdition, date: '2025-03-23', sensor: 'WV03', marks: marchMarks.comparisons as MarkedComparison[],
     pending: marchMarks.pending as PendingMark[] },
+  { release: mixedMosaicEdition, date: stationMarks.march13.date, sensor: 'LG02', marks: march13Marks, pending: [] },
+  { release: mixedMosaicEdition, date: stationMarks.november25.date, sensor: 'LG02', marks: november25Marks, pending: [] },
   { release: mixedMosaicEdition, date: stationMarks.april.date, sensor: 'LG02', marks: aprilMarks, pending: [] },
   { release: mixedMosaicEdition, date: septemberDate, sensor: 'WV02', marks: septemberMarks, pending: [] },
 ];
@@ -76,10 +80,10 @@ const recentMarkedPhotos = new Map([comparisonEdition, mixedMosaicEdition].map(r
   })),
 ]));
 const februaryReferenceMarks = asProfileMap([
-  ...septemberMarks, ...aprilMarks, ...marchMarks.comparisons, ...februaryComparisons,
+  ...septemberMarks, ...aprilMarks, ...march13Marks, ...november25Marks, ...marchMarks.comparisons, ...februaryComparisons,
 ] as MarkedComparison[]);
 const marchReferenceMarks = asProfileMap([
-  ...septemberMarks, ...aprilMarks, ...februaryComparisons, ...marchMarks.comparisons,
+  ...septemberMarks, ...aprilMarks, ...march13Marks, ...november25Marks, ...februaryComparisons, ...marchMarks.comparisons,
 ] as MarkedComparison[]);
 
 // Keep photographic endpoints and vertical display tips separate.

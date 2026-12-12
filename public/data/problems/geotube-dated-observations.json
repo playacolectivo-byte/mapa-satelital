@@ -2302,6 +2302,1243 @@
         "field_verified": false,
         "display_code": "P11"
       }
+    },
+    {
+      "type": "Feature",
+      "id": "PROGRESO-GT-2025-04-02",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.60530757904053,
+            21.296264409559594
+          ],
+          [
+            -89.60520297288895,
+            21.29627440577577
+          ],
+          [
+            -89.60511714220047,
+            21.296281902937448
+          ],
+          [
+            -89.605031311512,
+            21.296301895366735
+          ],
+          [
+            -89.6049052476883,
+            21.296321887793304
+          ],
+          [
+            -89.60481137037277,
+            21.29634188021715
+          ],
+          [
+            -89.6047094464302,
+            21.296346878322687
+          ],
+          [
+            -89.60463166236877,
+            21.29634188021715
+          ]
+        ]
+      },
+      "properties": {
+        "label": "Chicxulub Puerto · geotubo señalado",
+        "type": "geotube_probable_axis",
+        "municipality_slug": "progreso",
+        "locality": "Chicxulub Puerto",
+        "capture_date": "2025-04-14",
+        "capture_release": 26334,
+        "capture_native_zoom": 17,
+        "capture_sensor": "LG02",
+        "source_resolution_m": 0.6,
+        "source_accuracy_m_reported": 5,
+        "length_m": 70.9,
+        "source_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57597/32911",
+        "source_tiles": [
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57597/32911",
+            "sha256": "f5698b0d1e5cd0d68a7ae553126f660cca1527edfa04c63570ef4bfc7234d5e4"
+          }
+        ],
+        "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=MinMapLevel+%3C%3D+17+AND+MaxMapLevel+%3E%3D+17&inSR=4326&outSR=4326&geometry=-89.607410431%2C21.294612525%2C-89.598827362%2C21.298611003&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CSRC_DATE2%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC%2CMinMapLevel%2CMaxMapLevel&returnGeometry=true",
+        "metadata_sha256": "0a18bbd1034e2b9ab92018e7e32d68f36fb00869fa35e8618c567af1cc27412f",
+        "metadata_receipt": [
+          {
+            "coordinate": [
+              -89.60530757904053,
+              21.296264409559594
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60520297288895,
+              21.29627440577577
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60511714220047,
+              21.296281902937448
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.605031311512,
+              21.296301895366735
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.6049052476883,
+              21.296321887793304
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60481137037277,
+              21.29634188021715
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.6047094464302,
+              21.296346878322687
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60463166236877,
+              21.29634188021715
+            ],
+            "records": [
+              1211132
+            ]
+          }
+        ],
+        "reference_capture_sha256": "16e48440c160cb745723ced0e07c826b16d19435b83295ea1e31af33094c937b",
+        "classification": "identified_by_user_and_aligned_to_native_raster",
+        "field_verified": false,
+        "display_code": "P12"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PROGRESO-GT-2025-04-03",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.6023839712143,
+            21.2969316554973
+          ],
+          [
+            -89.60230618715286,
+            21.29691416219677
+          ],
+          [
+            -89.60221230983734,
+            21.296924158368753
+          ],
+          [
+            -89.60212916135788,
+            21.296956645923004
+          ],
+          [
+            -89.60204064846039,
+            21.29697164017639
+          ]
+        ]
+      },
+      "properties": {
+        "label": "Chicxulub Puerto · geotubo señalado",
+        "type": "geotube_probable_axis",
+        "municipality_slug": "progreso",
+        "locality": "Chicxulub Puerto",
+        "capture_date": "2025-04-14",
+        "capture_release": 26334,
+        "capture_native_zoom": 17,
+        "capture_sensor": "LG02",
+        "source_resolution_m": 0.6,
+        "source_accuracy_m_reported": 5,
+        "length_m": 36.7,
+        "source_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57597/32912",
+        "source_tiles": [
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57597/32912",
+            "sha256": "d8935a143b81a2224050aed22428aee46fc4c8b4db869f7e1f3b72bd5aad95ad"
+          }
+        ],
+        "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=MinMapLevel+%3C%3D+17+AND+MaxMapLevel+%3E%3D+17&inSR=4326&outSR=4326&geometry=-89.607410431%2C21.294612525%2C-89.598827362%2C21.298611003&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CSRC_DATE2%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC%2CMinMapLevel%2CMaxMapLevel&returnGeometry=true",
+        "metadata_sha256": "0a18bbd1034e2b9ab92018e7e32d68f36fb00869fa35e8618c567af1cc27412f",
+        "metadata_receipt": [
+          {
+            "coordinate": [
+              -89.6023839712143,
+              21.2969316554973
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60230618715286,
+              21.29691416219677
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60221230983734,
+              21.296924158368753
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60212916135788,
+              21.296956645923004
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60204064846039,
+              21.29697164017639
+            ],
+            "records": [
+              1211132
+            ]
+          }
+        ],
+        "reference_capture_sha256": "9cffcb9ba774fd5940185a3732964292dd5d70ef904af8a25666b1a3f7aa26e8",
+        "classification": "identified_by_user_and_aligned_to_native_raster",
+        "field_verified": false,
+        "display_code": "P13"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PROGRESO-GT-2025-04-04",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.60180193185806,
+            21.297029118133537
+          ],
+          [
+            -89.60175096988678,
+            21.29705160950195
+          ],
+          [
+            -89.60167318582535,
+            21.29705160950195
+          ],
+          [
+            -89.60160881280899,
+            21.297069102786114
+          ],
+          [
+            -89.60150420665741,
+            21.297074100866926
+          ],
+          [
+            -89.60142374038696,
+            21.297084097028026
+          ],
+          [
+            -89.60135400295258,
+            21.297119083586548
+          ],
+          [
+            -89.60124671459198,
+            21.29713407782336
+          ],
+          [
+            -89.60118502378464,
+            21.29717906052463
+          ],
+          [
+            -89.6011072397232,
+            21.297196553793626
+          ]
+        ]
+      },
+      "properties": {
+        "label": "Chicxulub Puerto · geotubo señalado",
+        "type": "geotube_probable_axis",
+        "municipality_slug": "progreso",
+        "locality": "Chicxulub Puerto",
+        "capture_date": "2025-04-14",
+        "capture_release": 26334,
+        "capture_native_zoom": 17,
+        "capture_sensor": "LG02",
+        "source_resolution_m": 0.6,
+        "source_accuracy_m_reported": 5,
+        "length_m": 76.0,
+        "source_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57597/32912",
+        "source_tiles": [
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57597/32912",
+            "sha256": "d8935a143b81a2224050aed22428aee46fc4c8b4db869f7e1f3b72bd5aad95ad"
+          },
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57597/32913",
+            "sha256": "ce3ea590888763d118c48aab7474055159e0d77a839df9da26408f317af8e246"
+          },
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57596/32913",
+            "sha256": "ad81255e53ee2ebaabcd85d040287fd351cab44f9c90d839aacae8421bd4e443"
+          }
+        ],
+        "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=MinMapLevel+%3C%3D+17+AND+MaxMapLevel+%3E%3D+17&inSR=4326&outSR=4326&geometry=-89.607410431%2C21.294612525%2C-89.598827362%2C21.298611003&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CSRC_DATE2%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC%2CMinMapLevel%2CMaxMapLevel&returnGeometry=true",
+        "metadata_sha256": "0a18bbd1034e2b9ab92018e7e32d68f36fb00869fa35e8618c567af1cc27412f",
+        "metadata_receipt": [
+          {
+            "coordinate": [
+              -89.60180193185806,
+              21.297029118133537
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60175096988678,
+              21.29705160950195
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60167318582535,
+              21.29705160950195
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60160881280899,
+              21.297069102786114
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60150420665741,
+              21.297074100866926
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60142374038696,
+              21.297084097028026
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60135400295258,
+              21.297119083586548
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60124671459198,
+              21.29713407782336
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.60118502378464,
+              21.29717906052463
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.6011072397232,
+              21.297196553793626
+            ],
+            "records": [
+              1211132
+            ]
+          }
+        ],
+        "reference_capture_sha256": "9cffcb9ba774fd5940185a3732964292dd5d70ef904af8a25666b1a3f7aa26e8",
+        "classification": "identified_by_user_and_aligned_to_native_raster",
+        "field_verified": false,
+        "display_code": "P14"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PROGRESO-GT-2025-04-05",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.59988951683044,
+            21.29732900276276
+          ],
+          [
+            -89.59971517324448,
+            21.297351494085277
+          ],
+          [
+            -89.59941744804382,
+            21.297398975754863
+          ],
+          [
+            -89.599269926548,
+            21.297403973824455
+          ],
+          [
+            -89.59912240505219,
+            21.29744645740911
+          ],
+          [
+            -89.59891587495804,
+            21.297461451612527
+          ],
+          [
+            -89.5986932516098,
+            21.297498937114376
+          ],
+          [
+            -89.59852695465088,
+            21.2975214284109
+          ],
+          [
+            -89.59838479757309,
+            21.29752892550897
+          ]
+        ]
+      },
+      "properties": {
+        "label": "Chicxulub Puerto · geotubo señalado",
+        "type": "geotube_probable_axis",
+        "municipality_slug": "progreso",
+        "locality": "Chicxulub Puerto",
+        "capture_date": "2025-04-14",
+        "capture_release": 26334,
+        "capture_native_zoom": 17,
+        "capture_sensor": "LG02",
+        "source_resolution_m": 0.6,
+        "source_accuracy_m_reported": 5,
+        "length_m": 157.9,
+        "source_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57596/32913",
+        "source_tiles": [
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57596/32913",
+            "sha256": "ad81255e53ee2ebaabcd85d040287fd351cab44f9c90d839aacae8421bd4e443"
+          },
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57596/32914",
+            "sha256": "973af797b83f98ef4d28283d482ce5ea8692ffc76cfd2329590d2f941075b567"
+          }
+        ],
+        "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&inSR=4326&outSR=4326&geometry=-89.59943678%2C21.29699678%2C-89.55072568%2C21.30810300&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CSRC_DATE2%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC%2CMinMapLevel%2CMaxMapLevel&returnGeometry=true",
+        "metadata_sha256": "e5d5fabd5a1147ee72f6644c0cade1dbc7865d84647ed8da175519496712c561",
+        "metadata_receipt": [
+          {
+            "coordinate": [
+              -89.59988951683044,
+              21.29732900276276
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59971517324448,
+              21.297351494085277
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59941744804382,
+              21.297398975754863
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.599269926548,
+              21.297403973824455
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59912240505219,
+              21.29744645740911
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59891587495804,
+              21.297461451612527
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.5986932516098,
+              21.297498937114376
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59852695465088,
+              21.2975214284109
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59838479757309,
+              21.29752892550897
+            ],
+            "records": [
+              1211132
+            ]
+          }
+        ],
+        "reference_capture_sha256": "11836d595f9ba4efe5da2e77bc408e2891fdd155adffd54fa07cf7f6e429a9a0",
+        "classification": "identified_by_user_and_aligned_to_native_raster",
+        "field_verified": false,
+        "display_code": "P15"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PROGRESO-GT-2025-04-06",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.59831237792969,
+            21.297508933246586
+          ],
+          [
+            -89.59823191165924,
+            21.297508933246586
+          ],
+          [
+            -89.59813266992569,
+            21.297533923574143
+          ],
+          [
+            -89.59807097911835,
+            21.29757390808939
+          ],
+          [
+            -89.59785640239716,
+            21.297606395500026
+          ],
+          [
+            -89.5977383852005,
+            21.297633884841876
+          ],
+          [
+            -89.59766328334808,
+            21.29763138581101
+          ],
+          [
+            -89.59754258394241,
+            21.297648879026166
+          ],
+          [
+            -89.59738165140152,
+            21.297671370299742
+          ],
+          [
+            -89.59717243909836,
+            21.297693861569876
+          ]
+        ]
+      },
+      "properties": {
+        "label": "Chicxulub Puerto · geotubo señalado",
+        "type": "geotube_probable_axis",
+        "municipality_slug": "progreso",
+        "locality": "Chicxulub Puerto",
+        "capture_date": "2025-04-14",
+        "capture_release": 26334,
+        "capture_native_zoom": 17,
+        "capture_sensor": "LG02",
+        "source_resolution_m": 0.6,
+        "source_accuracy_m_reported": 5,
+        "length_m": 121.0,
+        "source_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57596/32914",
+        "source_tiles": [
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57596/32914",
+            "sha256": "973af797b83f98ef4d28283d482ce5ea8692ffc76cfd2329590d2f941075b567"
+          }
+        ],
+        "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&inSR=4326&outSR=4326&geometry=-89.59943678%2C21.29699678%2C-89.55072568%2C21.30810300&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CSRC_DATE2%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC%2CMinMapLevel%2CMaxMapLevel&returnGeometry=true",
+        "metadata_sha256": "e5d5fabd5a1147ee72f6644c0cade1dbc7865d84647ed8da175519496712c561",
+        "metadata_receipt": [
+          {
+            "coordinate": [
+              -89.59831237792969,
+              21.297508933246586
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59823191165924,
+              21.297508933246586
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59813266992569,
+              21.297533923574143
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59807097911835,
+              21.29757390808939
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59785640239716,
+              21.297606395500026
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.5977383852005,
+              21.297633884841876
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59766328334808,
+              21.29763138581101
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59754258394241,
+              21.297648879026166
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59738165140152,
+              21.297671370299742
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59717243909836,
+              21.297693861569876
+            ],
+            "records": [
+              1211132
+            ]
+          }
+        ],
+        "reference_capture_sha256": "11836d595f9ba4efe5da2e77bc408e2891fdd155adffd54fa07cf7f6e429a9a0",
+        "classification": "identified_by_user_and_aligned_to_native_raster",
+        "field_verified": false,
+        "display_code": "P16"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PROGRESO-GT-2025-04-07",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.59197968244553,
+            21.298461061723316
+          ],
+          [
+            -89.59187775850296,
+            21.298491049921594
+          ],
+          [
+            -89.59167927503586,
+            21.298516040082156
+          ],
+          [
+            -89.59156930446625,
+            21.298538531223027
+          ],
+          [
+            -89.59144592285156,
+            21.298551026299805
+          ],
+          [
+            -89.59130644798279,
+            21.298568519405507
+          ],
+          [
+            -89.59121525287628,
+            21.298591010538345
+          ],
+          [
+            -89.5911106467247,
+            21.298611002653537
+          ]
+        ]
+      },
+      "properties": {
+        "label": "Chicxulub Puerto · geotubo señalado",
+        "type": "geotube_probable_axis",
+        "municipality_slug": "progreso",
+        "locality": "Chicxulub Puerto",
+        "capture_date": "2025-04-14",
+        "capture_release": 26334,
+        "capture_native_zoom": 17,
+        "capture_sensor": "LG02",
+        "source_resolution_m": 0.6,
+        "source_accuracy_m_reported": 5,
+        "length_m": 91.8,
+        "source_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57596/32916",
+        "source_tiles": [
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57596/32916",
+            "sha256": "30a747a561ce81e6cc7635cfa94031f148e95d0f72bf977b69789effa66941fc"
+          }
+        ],
+        "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&inSR=4326&outSR=4326&geometry=-89.59943678%2C21.29699678%2C-89.55072568%2C21.30810300&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CSRC_DATE2%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC%2CMinMapLevel%2CMaxMapLevel&returnGeometry=true",
+        "metadata_sha256": "e5d5fabd5a1147ee72f6644c0cade1dbc7865d84647ed8da175519496712c561",
+        "metadata_receipt": [
+          {
+            "coordinate": [
+              -89.59197968244553,
+              21.298461061723316
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59187775850296,
+              21.298491049921594
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59167927503586,
+              21.298516040082156
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59156930446625,
+              21.298538531223027
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59144592285156,
+              21.298551026299805
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59130644798279,
+              21.298568519405507
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.59121525287628,
+              21.298591010538345
+            ],
+            "records": [
+              1211132
+            ]
+          },
+          {
+            "coordinate": [
+              -89.5911106467247,
+              21.298611002653537
+            ],
+            "records": [
+              1211132
+            ]
+          }
+        ],
+        "reference_capture_sha256": "38257f6e58a8c7557ec2d370c35d74972a945f7a1e7c1032499b949ad2feee4c",
+        "classification": "identified_by_user_and_aligned_to_native_raster",
+        "field_verified": false,
+        "display_code": "P17"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PROGRESO-GT-2025-03-02",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.55935060977936,
+            21.305213249929405
+          ],
+          [
+            -89.55927014350891,
+            21.305235740045216
+          ],
+          [
+            -89.55913603305817,
+            21.305263227959866
+          ],
+          [
+            -89.55900192260742,
+            21.30532570047403
+          ],
+          [
+            -89.55888122320175,
+            21.305365682869155
+          ],
+          [
+            -89.55877929925919,
+            21.305395669658356
+          ],
+          [
+            -89.55865323543549,
+            21.305440649830686
+          ],
+          [
+            -89.55854594707489,
+            21.30552311344418
+          ],
+          [
+            -89.558385014534,
+            21.305625568172236
+          ],
+          [
+            -89.55825090408325,
+            21.30571302946892
+          ],
+          [
+            -89.55811679363251,
+            21.30575551065138
+          ],
+          [
+            -89.55798268318176,
+            21.305785497361015
+          ],
+          [
+            -89.55786198377609,
+            21.305832976305418
+          ],
+          [
+            -89.55778151750565,
+            21.30585796521736
+          ],
+          [
+            -89.55767422914505,
+            21.305887951906083
+          ],
+          [
+            -89.55758035182953,
+            21.305917938588685
+          ],
+          [
+            -89.55744624137878,
+            21.305965417490285
+          ],
+          [
+            -89.55731213092804,
+            21.306002900822815
+          ],
+          [
+            -89.5571780204773,
+            21.306045381921457
+          ],
+          [
+            -89.5570170879364,
+            21.30609286078187
+          ],
+          [
+            -89.55688297748566,
+            21.306122847422646
+          ],
+          [
+            -89.55674350261688,
+            21.3061653284866
+          ],
+          [
+            -89.55658793449402,
+            21.306215306193174
+          ],
+          [
+            -89.5564591884613,
+            21.30623779615558
+          ]
+        ]
+      },
+      "properties": {
+        "label": "Poniente de San Miguel · geotubo señalado",
+        "type": "geotube_probable_axis",
+        "municipality_slug": "progreso",
+        "locality": "Poniente de San Miguel",
+        "capture_date": "2025-03-13",
+        "capture_release": 26334,
+        "capture_native_zoom": 17,
+        "capture_sensor": "LG02",
+        "source_resolution_m": 0.6,
+        "source_accuracy_m_reported": 5,
+        "length_m": 323.4,
+        "source_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57593/32928",
+        "source_tiles": [
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57593/32928",
+            "sha256": "067ea94ab0791ceed8257b163da2658e314403a8611d8bd5897a9cfa51d384c1"
+          },
+          {
+            "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/17/57593/32929",
+            "sha256": "24dc8b4492986120edb6aa26f80f65047017a798f26eb0a862459767363e965f"
+          }
+        ],
+        "metadata_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/6/query?f=json&where=1%3D1&inSR=4326&outSR=4326&geometry=-89.59943678%2C21.29699678%2C-89.55072568%2C21.30810300&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CSRC_DATE2%2CSRC_DESC%2CSAMP_RES%2CSRC_ACC%2CMinMapLevel%2CMaxMapLevel&returnGeometry=true",
+        "metadata_sha256": "e5d5fabd5a1147ee72f6644c0cade1dbc7865d84647ed8da175519496712c561",
+        "metadata_receipt": [
+          {
+            "coordinate": [
+              -89.55935060977936,
+              21.305213249929405
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55927014350891,
+              21.305235740045216
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55913603305817,
+              21.305263227959866
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55900192260742,
+              21.30532570047403
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55888122320175,
+              21.305365682869155
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55877929925919,
+              21.305395669658356
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55865323543549,
+              21.305440649830686
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55854594707489,
+              21.30552311344418
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.558385014534,
+              21.305625568172236
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55825090408325,
+              21.30571302946892
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55811679363251,
+              21.30575551065138
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55798268318176,
+              21.305785497361015
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55786198377609,
+              21.305832976305418
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55778151750565,
+              21.30585796521736
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55767422914505,
+              21.305887951906083
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55758035182953,
+              21.305917938588685
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55744624137878,
+              21.305965417490285
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55731213092804,
+              21.306002900822815
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.5571780204773,
+              21.306045381921457
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.5570170879364,
+              21.30609286078187
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55688297748566,
+              21.306122847422646
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55674350261688,
+              21.3061653284866
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.55658793449402,
+              21.306215306193174
+            ],
+            "records": [
+              1211129
+            ]
+          },
+          {
+            "coordinate": [
+              -89.5564591884613,
+              21.30623779615558
+            ],
+            "records": [
+              1211129
+            ]
+          }
+        ],
+        "reference_capture_sha256": "45befc9a8a46a32303f4418fef31bf3ecc1b73a6c2df2ad34d9779e969961173",
+        "classification": "identified_by_user_and_aligned_to_native_raster",
+        "field_verified": false,
+        "display_code": "P18"
+      }
     }
   ]
 }

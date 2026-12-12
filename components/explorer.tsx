@@ -832,8 +832,10 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
     }),
     [showGeotubeControl, showGroynesControl, temporal.layers],
   );
-  const chicxulubGeotube = displayedEvidence.geotubes?.features.find(
-    feature => feature.id === 'PROGRESO-GT-2025-04-01',
+  const reviewedGeotubes = displayedEvidence.geotubes?.features.filter(
+    ({ properties }) => properties.municipality_slug === 'progreso' &&
+      typeof properties.locality === 'string' &&
+      properties.classification === 'identified_by_user_and_aligned_to_native_raster',
   );
   const visibleEvidenceSelection = evidenceSelected &&
     (evidenceSelected.kind === 'geotubes' || evidenceSelected.kind === 'groynes') &&
@@ -1378,19 +1380,19 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
       {!evolutionMode && pilotMode && pilotCut && pilotSeries && <LittoralLegend cut={pilotCut} count={pilotSeries.pilot.transects.features.length} />}
       <CoastalPeriodSections historicalEvidence={<Suspense fallback={<p>Cargando cálculo histórico…</p>}><HistoricalErosionSummary year={backgroundYear} onYear={setImageYear}/></Suspense>} onPartialYear={year=>{setImageYear(year);setPhotoYear(year,'archive');setImageSourceState('archive');setArchiveKind('inegi');setPanel(null);setSatelliteStatus('loading');const epoch=historicalEpochForYear(archiveManifests.inegi,year);const bounds=historicalEpochBounds(archiveManifests.inegi,epoch?.id??null);if(bounds)map.current?.coverage(bounds);}} chapter={coastalChapter} onChapter={chapter=>{setCoastalChapter(chapter);setPanel(null);setEvidenceSelected(null);setResearchSelectedId(null);setPilotMode(false);setEvolutionMode(chapter!=='alec');if(chapter==='alec'){setResearchFollowsTime(false);}}} series={researchSeriesId} onSeries={series=>{setManualResearchSeries(series);setImageYear(series==='L5'?2011:2021);setResearchFollowsTime(false);setResearchSelectedId(null);}} count={researchData?.features.length??0} status={researchStatus} onRetry={()=>setResearchAttempt(n=>n+1)}>
         <CoastalAnalysisControls reviewedMunicipality={['Progreso','Hunucmá','Dzemul','Yobaín'].includes(municipalityScope?.municipality.name??photoLocation?.municipality??'')} scopeLabel={municipalityScope?.municipality.name} resultView={coastalResultView} alignmentSummary={alignedCoast?.summary} visibleCount={viewResults.profiles} pendingStations={observedSampling?viewResults.pendingStations:undefined} displayedYear={coastalResultView==='scenario'?alignedCoast?.year??null:photoComparisonPresentation?.year??null} year={backgroundYear} years={availableAnalysisYears} referenceYear={exactProgresoPhotos?availableComparisonPhotos.find(photo=>photo.referenceOnly)?.year:undefined} municipality={photoLocation?.municipality??null} onYearChange={setImageYear} comparableCount={activeRegional?.features.filter(f=>f.properties.reference_only!==true).length??0} referenceCount={activeRegional?.features.filter(f=>f.properties.reference_only===true).length??0} status={alignmentPending?'loading':scenarioStatus!=='ready'?scenarioStatus:photoComparisonStatus==='ready'&&coastalResultView==='photos'&&imageSource==='detail'&&photoComparisonCandidate!==photoComparisonPresentation?'loading':photoComparisonStatus} onRetry={()=>setAttempt(n=>n+1)}/>
-        {chicxulubGeotube && (
-          <button type="button" className="coastal-popup-retry" onClick={() => {
-            const bounds = boundsOfEvidence([chicxulubGeotube]);
+        {reviewedGeotubes?.map(feature => (
+          <button key={feature.id} type="button" className="coastal-popup-retry" onClick={() => {
+            const bounds = boundsOfEvidence([feature]);
             if (!bounds) return;
             setIssueVisibility(visibility => ({ ...visibility, geotubes: true }));
             setHistoricalReferences(true);
-            setEvidenceSelected({ kind: 'geotubes', feature: chicxulubGeotube });
+            setEvidenceSelected({ kind: 'geotubes', feature });
             setStructureSelected(null);
             setResearchSelected(null);
             setPanel('problems');
             map.current?.coverage(bounds);
-          }}>Ver geotubo de Chicxulub Puerto</button>
-        )}
+          }}>Ver geotubo {String(feature.properties.display_code)} · {String(feature.properties.locality)}</button>
+        ))}
         {!scenarioActive&&coverageRows.length>0&&['regional','2015','2020'].includes(coastalAnalysisMode)&&<CoastalCoverageSummary rows={coverageRows} year={backgroundYear} visible={coverageVisible} onVisible={setCoverageVisible}/>}
         {seriesError&&<button className="coastal-popup-retry" onClick={()=>setAttempt(n=>n+1)}>Reintentar inventario regional</button>}
       </CoastalPeriodSections>

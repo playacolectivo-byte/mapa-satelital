@@ -688,6 +688,932 @@
         "releases": [
           26334
         ]
+      },
+      {
+        "profile": "SC-88-0-0",
+        "station": "GRID100-progreso-007-0000",
+        "tip": [
+          -89.6067531777629,
+          21.295933487837868
+        ],
+        "referenceLatitude2011": 21.296031997341927,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-1",
+        "station": "GRID100-progreso-007-0001",
+        "tip": [
+          -89.60584390890685,
+          21.296107172388194
+        ],
+        "referenceLatitude2011": 21.296211929413534,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-2",
+        "station": "GRID100-progreso-007-0002",
+        "tip": [
+          -89.60486758482543,
+          21.296245869975245
+        ],
+        "referenceLatitude2011": 21.296321887793304,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-11",
+        "station": "GRID100-progreso-007-0011",
+        "tip": [
+          -89.59644417482545,
+          21.297718112177257
+        ],
+        "referenceLatitude2011": 21.29766637223925,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-12",
+        "station": "GRID100-progreso-007-0012",
+        "tip": [
+          -89.59551881271531,
+          21.29776309469978
+        ],
+        "referenceLatitude2011": 21.297846302310067,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-13",
+        "station": "GRID100-progreso-007-0013",
+        "tip": [
+          -89.59456451793324,
+          21.29801653340662
+        ],
+        "referenceLatitude2011": 21.29796625556823,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-16",
+        "station": "GRID100-progreso-007-0016",
+        "tip": [
+          -89.59175645948174,
+          21.298390799528697
+        ],
+        "referenceLatitude2011": 21.298406083343902,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-17",
+        "station": "GRID100-progreso-007-0017",
+        "tip": [
+          -89.5907586777282,
+          21.298545738561366
+        ],
+        "referenceLatitude2011": 21.298546028269218,
+        "registrationProxyM": 15.06784643235419,
+        "releases": [
+          26334
+        ]
+      }
+    ]
+  },
+  "march13": {
+    "date": "2025-03-13",
+    "comparisons": [
+      {
+        "profile": "SC-88-0-22",
+        "station": "GRID100-progreso-007-0022",
+        "tip": [
+          -89.58603320507744,
+          21.299316148838308
+        ],
+        "referenceLatitude2011": 21.29944367183574,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-23",
+        "station": "GRID100-progreso-007-0023",
+        "tip": [
+          -89.5848557153199,
+          21.29952106687899
+        ],
+        "referenceLatitude2011": 21.29960060895634,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-24",
+        "station": "GRID100-progreso-007-0024",
+        "tip": [
+          -89.58414224772194,
+          21.299715988652526
+        ],
+        "referenceLatitude2011": 21.299815522575706,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-25",
+        "station": "GRID100-progreso-007-0025",
+        "tip": [
+          -89.5831981101487,
+          21.299855932330498
+        ],
+        "referenceLatitude2011": 21.30003043588078,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-33",
+        "station": "GRID100-progreso-007-0033",
+        "tip": [
+          -89.57564427784052,
+          21.301073685342466
+        ],
+        "referenceLatitude2011": 21.301080007971343,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-34",
+        "station": "GRID100-progreso-007-0034",
+        "tip": [
+          -89.57469075253573,
+          21.301233619485917
+        ],
+        "referenceLatitude2011": 21.301214952410547,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "GRID100-progreso-007-0036",
+        "station": "GRID100-progreso-007-0036",
+        "tip": [
+          -89.5733380898446,
+          21.30136693079555
+        ],
+        "referenceLatitude2011": 21.301484840917183,
+        "registrationProxyM": 14.799999868547594,
+        "releases": [
+          26334
+        ],
+        "direct": true
+      },
+      {
+        "profile": "SC-88-0-39",
+        "station": "GRID100-progreso-007-0039",
+        "tip": [
+          -89.57011565566063,
+          21.30212332517929
+        ],
+        "referenceLatitude2011": 21.30204460809144,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-40",
+        "station": "GRID100-progreso-007-0040",
+        "tip": [
+          -89.5691554248333,
+          21.302293253987095
+        ],
+        "referenceLatitude2011": 21.3022445244226,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-41",
+        "station": "GRID100-progreso-007-0041",
+        "tip": [
+          -89.5682367682457,
+          21.302520658407715
+        ],
+        "referenceLatitude2011": 21.30249441945407,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-42",
+        "station": "GRID100-progreso-007-0042",
+        "tip": [
+          -89.56732481718063,
+          21.302705580424373
+        ],
+        "referenceLatitude2011": 21.30277929927153,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-43",
+        "station": "GRID100-progreso-007-0043",
+        "tip": [
+          -89.56643834710121,
+          21.303011700818804
+        ],
+        "referenceLatitude2011": 21.303014199758177,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-44",
+        "station": "GRID100-progreso-007-0044",
+        "tip": [
+          -89.5656068623066,
+          21.303209116898174
+        ],
+        "referenceLatitude2011": 21.30336405085064,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-45",
+        "station": "GRID100-progreso-007-0045",
+        "tip": [
+          -89.56498727202415,
+          21.30355272020118
+        ],
+        "referenceLatitude2011": 21.30353397822355,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-46",
+        "station": "GRID100-progreso-007-0046",
+        "tip": [
+          -89.56408739089966,
+          21.303765129113867
+        ],
+        "referenceLatitude2011": 21.303723896819545,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-47",
+        "station": "GRID100-progreso-007-0047",
+        "tip": [
+          -89.5632304251194,
+          21.303980036642425
+        ],
+        "referenceLatitude2011": 21.30409373759143,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-48",
+        "station": "GRID100-progreso-007-0048",
+        "tip": [
+          -89.56231445074081,
+          21.304111230037314
+        ],
+        "referenceLatitude2011": 21.30441359912988,
+        "registrationProxyM": 14.833745181477564,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-53",
+        "station": "GRID100-progreso-007-0053",
+        "tip": [
+          -89.5578633248806,
+          21.305576839712927
+        ],
+        "referenceLatitude2011": 21.305832976305418,
+        "registrationProxyM": 16.584329953302305,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-54",
+        "station": "GRID100-progreso-007-0054",
+        "tip": [
+          -89.55697014927864,
+          21.30598540860216
+        ],
+        "referenceLatitude2011": 21.3061528340573,
+        "registrationProxyM": 16.584329953302305,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-55",
+        "station": "GRID100-progreso-007-0055",
+        "tip": [
+          -89.55599650740623,
+          21.306245292808956
+        ],
+        "referenceLatitude2011": 21.306277778302483,
+        "registrationProxyM": 16.584329953302305,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-56",
+        "station": "GRID100-progreso-007-0056",
+        "tip": [
+          -89.5552521944046,
+          21.306712583447364
+        ],
+        "referenceLatitude2011": 21.30678255197116,
+        "registrationProxyM": 16.66620832703108,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-57",
+        "station": "GRID100-progreso-007-0057",
+        "tip": [
+          -89.55455213785172,
+          21.30711740087368
+        ],
+        "referenceLatitude2011": 21.30718736920467,
+        "registrationProxyM": 16.584329953302305,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-50",
+        "station": "GRID100-progreso-007-0050",
+        "tip": [
+          -89.56054985179635,
+          21.304540725020683
+        ],
+        "referenceLatitude2011": 21.30491338138962,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-51",
+        "station": "GRID100-progreso-007-0051",
+        "tip": [
+          -89.55965131177636,
+          21.30489931865407
+        ],
+        "referenceLatitude2011": 21.305218247733215,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-52",
+        "station": "GRID100-progreso-007-0052",
+        "tip": [
+          -89.55877862338829,
+          21.305276055743075
+        ],
+        "referenceLatitude2011": 21.30550812006335,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-65",
+        "station": "GRID100-progreso-007-0065",
+        "tip": [
+          -89.54710112439557,
+          21.30845109657211
+        ],
+        "referenceLatitude2011": 21.30844679346369,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-66",
+        "station": "GRID100-progreso-007-0066",
+        "tip": [
+          -89.5461516224043,
+          21.30854605272254
+        ],
+        "referenceLatitude2011": 21.30849177270181,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-68",
+        "station": "GRID100-progreso-007-0067",
+        "tip": [
+          -89.54480086695845,
+          21.308799238408774
+        ],
+        "referenceLatitude2011": 21.308671689516558,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ],
+        "direct": true
+      },
+      {
+        "profile": "SC-88-0-69",
+        "station": "GRID100-progreso-007-0068",
+        "tip": [
+          -89.54345171582396,
+          21.309039126943997
+        ],
+        "referenceLatitude2011": 21.309011531787597,
+        "registrationProxyM": 15.067846432354186,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-71",
+        "station": "GRID100-progreso-007-0070",
+        "tip": [
+          -89.54155946253711,
+          21.309289743864806
+        ],
+        "referenceLatitude2011": 21.3093413779458,
+        "registrationProxyM": 16.584329835993035,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-73",
+        "station": "GRID100-progreso-007-0072",
+        "tip": [
+          -89.53967923401767,
+          21.30957710933324
+        ],
+        "referenceLatitude2011": 21.30960125621543,
+        "registrationProxyM": 15.363593203056663,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-80",
+        "station": "GRID100-progreso-007-0079",
+        "tip": [
+          -89.53303545713425,
+          21.310519572379352
+        ],
+        "referenceLatitude2011": 21.31062077421761,
+        "registrationProxyM": 18.842505038051836,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-81",
+        "station": "GRID100-progreso-007-0080",
+        "tip": [
+          -89.53246682882309,
+          21.310720726582012
+        ],
+        "referenceLatitude2011": 21.310780697968006,
+        "registrationProxyM": 18.842505038051836,
+        "releases": [
+          26334
+        ],
+        "direct": true
+      },
+      {
+        "profile": "SC-88-0-82",
+        "station": "GRID100-progreso-007-0081",
+        "tip": [
+          -89.53116327524185,
+          21.311109290752434
+        ],
+        "referenceLatitude2011": 21.31107055932177,
+        "registrationProxyM": 18.842505038051836,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-88",
+        "station": "GRID100-progreso-007-0087",
+        "tip": [
+          -89.52542871236801,
+          21.311961379642995
+        ],
+        "referenceLatitude2011": 21.311995113265674,
+        "registrationProxyM": 18.842505038051836,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-91",
+        "station": "GRID100-progreso-007-0090",
+        "tip": [
+          -89.5225627720356,
+          21.312341194798936
+        ],
+        "referenceLatitude2011": 21.312259984404072,
+        "registrationProxyM": 18.842505038051836,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-92",
+        "station": "GRID100-progreso-007-0091",
+        "tip": [
+          -89.52161595225334,
+          21.312454889276307
+        ],
+        "referenceLatitude2011": 21.312299964911777,
+        "registrationProxyM": 18.842505038051836,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-93",
+        "station": "GRID100-progreso-007-0092",
+        "tip": [
+          -89.52065706253052,
+          21.312518608120733
+        ],
+        "referenceLatitude2011": 21.31251985750956,
+        "registrationProxyM": 18.842505038051836,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-94",
+        "station": "GRID100-progreso-007-0093",
+        "tip": [
+          -89.51973840594292,
+          21.31281096481723
+        ],
+        "referenceLatitude2011": 21.312759739968023,
+        "registrationProxyM": 18.842505038051836,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-95",
+        "station": "GRID100-progreso-007-0094",
+        "tip": [
+          -89.51879024505615,
+          21.312895923064346
+        ],
+        "referenceLatitude2011": 21.31281971052141,
+        "registrationProxyM": 18.842505038051836,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-96",
+        "station": "GRID100-progreso-007-0095",
+        "tip": [
+          -89.51784074306488,
+          21.31302710849643
+        ],
+        "referenceLatitude2011": 21.31296963679775,
+        "registrationProxyM": 18.842505038051836,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-97",
+        "station": "GRID100-progreso-007-0096",
+        "tip": [
+          -89.51689124107361,
+          21.313184530860248
+        ],
+        "referenceLatitude2011": 21.313124560455833,
+        "registrationProxyM": 18.842505038051836,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-98",
+        "station": "GRID100-progreso-007-0097",
+        "tip": [
+          -89.5159175992012,
+          21.31324200247483
+        ],
+        "referenceLatitude2011": 21.313089577708617,
+        "registrationProxyM": 18.842505038051836,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-99",
+        "station": "GRID100-progreso-007-0098",
+        "tip": [
+          -89.51495334506035,
+          21.31330072344911
+        ],
+        "referenceLatitude2011": 21.31315954319472,
+        "registrationProxyM": 18.842505038051836,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "GRID100-progreso-007-0099",
+        "station": "GRID100-progreso-007-0099",
+        "tip": [
+          -89.51442629098892,
+          21.31336694068981
+        ],
+        "referenceLatitude2011": 21.313104570315588,
+        "registrationProxyM": 14.799999868547594,
+        "releases": [
+          26334
+        ]
+      }
+    ]
+  },
+  "november25": {
+    "date": "2025-11-25",
+    "comparisons": [
+      {
+        "profile": "SC-88-0-101",
+        "station": "GRID100-progreso-007-0100",
+        "tip": [
+          -89.51306506991386,
+          21.313609320523746
+        ],
+        "referenceLatitude2011": 21.313554347812982,
+        "registrationProxyM": 18.842505038051836,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-102",
+        "station": "GRID100-progreso-007-0101",
+        "tip": [
+          -89.51209679245949,
+          21.313711769611622
+        ],
+        "referenceLatitude2011": 21.313644303147154,
+        "registrationProxyM": 16.584329953302305,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "GRID100-progreso-007-0102",
+        "station": "GRID100-progreso-007-0102",
+        "tip": [
+          -89.5115938782692,
+          21.31376924101987
+        ],
+        "referenceLatitude2011": 21.313724263397933,
+        "registrationProxyM": 16.584329953302305,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "GRID100-progreso-007-0103",
+        "station": "GRID100-progreso-007-0103",
+        "tip": [
+          -89.51066717505455,
+          21.313950400746503
+        ],
+        "referenceLatitude2011": 21.31396414388906,
+        "registrationProxyM": 16.593447501950884,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "GRID100-progreso-007-0104",
+        "station": "GRID100-progreso-007-0104",
+        "tip": [
+          -89.50974985957146,
+          21.314237757095874
+        ],
+        "referenceLatitude2011": 21.314239006470075,
+        "registrationProxyM": 16.593447501950884,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "GRID100-progreso-007-0105",
+        "station": "GRID100-progreso-007-0105",
+        "tip": [
+          -89.50881645083427,
+          21.314418916244524
+        ],
+        "referenceLatitude2011": 21.314438906205854,
+        "registrationProxyM": 16.584329953302305,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "GRID100-progreso-007-0106",
+        "station": "GRID100-progreso-007-0106",
+        "tip": [
+          -89.50788304209709,
+          21.314631309444543
+        ],
+        "referenceLatitude2011": 21.31473375781943,
+        "registrationProxyM": 16.593447501950884,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "GRID100-progreso-007-0110",
+        "station": "GRID100-progreso-007-0110",
+        "tip": [
+          -89.50416281819344,
+          21.31547713108165
+        ],
+        "referenceLatitude2011": 21.3154533931701,
+        "registrationProxyM": 18.413038858374247,
+        "releases": [
+          26334
+        ],
+        "direct": true
+      },
+      {
+        "profile": "SC-88-0-111",
+        "station": "GRID100-progreso-007-0111",
+        "tip": [
+          -89.50321197509766,
+          21.3156582887013
+        ],
+        "referenceLatitude2011": 21.315563337149214,
+        "registrationProxyM": 22.361574184301066,
+        "releases": [
+          26334
+        ],
+        "direct": true
+      },
+      {
+        "profile": "SC-88-0-112",
+        "station": "GRID100-progreso-007-0112",
+        "tip": [
+          -89.50225040316582,
+          21.315789471665664
+        ],
+        "referenceLatitude2011": 21.315718258070984,
+        "registrationProxyM": 20.470466531078376,
+        "releases": [
+          26334
+        ],
+        "direct": true
+      },
+      {
+        "profile": "SC-88-0-113",
+        "station": "GRID100-progreso-007-0113",
+        "tip": [
+          -89.50175151228905,
+          21.315888171152068
+        ],
+        "referenceLatitude2011": 21.315813209522883,
+        "registrationProxyM": 16.584329953302305,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-114",
+        "station": "GRID100-progreso-007-0114",
+        "tip": [
+          -89.50079530477524,
+          21.316009359038308
+        ],
+        "referenceLatitude2011": 21.31592815067199,
+        "registrationProxyM": 16.584329953302305,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-115",
+        "station": "GRID100-progreso-007-0115",
+        "tip": [
+          -89.49983909726143,
+          21.316215503151106
+        ],
+        "referenceLatitude2011": 21.31607307634044,
+        "registrationProxyM": 16.584329953302305,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-116",
+        "station": "GRID100-progreso-007-0116",
+        "tip": [
+          -89.49888825416565,
+          21.31628171907744
+        ],
+        "referenceLatitude2011": 21.316198012146707,
+        "registrationProxyM": 16.584329953302305,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-117",
+        "station": "GRID100-progreso-007-0117",
+        "tip": [
+          -89.49792668223381,
+          21.31636667531655
+        ],
+        "referenceLatitude2011": 21.316287965861406,
+        "registrationProxyM": 16.593447501950884,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-118",
+        "station": "GRID100-progreso-007-0118",
+        "tip": [
+          -89.4969691336155,
+          21.31646287570444
+        ],
+        "referenceLatitude2011": 21.31642289633011,
+        "registrationProxyM": 16.584329953302305,
+        "releases": [
+          26334
+        ]
+      },
+      {
+        "profile": "SC-88-0-119",
+        "station": "GRID100-progreso-007-0119",
+        "tip": [
+          -89.49601158499718,
+          21.316549081193283
+        ],
+        "referenceLatitude2011": 21.31658781117904,
+        "registrationProxyM": 16.584329953302305,
+        "releases": [
+          26334
+        ]
       }
     ]
   }
