@@ -44,6 +44,9 @@ export type TerritoryMapProps = {
   studyFlight: StudyFlight | null;
   historicalInset?: { image: string; bounds: Bounds; attribution: string } | null;
   onHistoricalInsetLoaded?: (image: string) => void;
+  celestunClouds?: boolean;
+  celestunColor?: boolean;
+  onCelestunCloudVisible?: (visible: boolean) => void;
   evidence: EvidenceLayers; evidenceSelected: EvidenceSelection | null; onEvidenceSelect: (selection: EvidenceSelection) => void;
   structures: StructureData | null; structuresVisible: boolean; structureSelected: StructureFeature | null; onStructureSelect: (feature: StructureFeature) => void;
   sentinel: SentinelScene | null; sentinelMode: boolean;

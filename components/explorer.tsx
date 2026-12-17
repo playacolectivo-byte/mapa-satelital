@@ -36,6 +36,7 @@ import { applyTelchacReferenceReview, telchacFixedReference, telchacReviewedPhot
 import { municipalReferenceReview } from '@/lib/municipal-reference-review';
 import { applyYobainReferenceReview, yobainReviewLocation } from '@/lib/yobain-reference-review';
 import { dzidzantunReviewCapture, dzidzantunReviewLocation, dzidzantunSpotReference, readDzidzantunReviewFrame } from '@/lib/dzidzantun-reference-review';
+import { applyCelestunReferenceReview, celestunReviewLocation, celestunReviewPhotos, nearestCelestunStation } from '@/lib/celestun-reference-review';
 import sinancheReference from '@/public/data/municipalities/sinanche/reference-2011-20261201.json';
 import sinancheComparison from '@/public/data/municipalities/sinanche/comparison-2025-20261201.json';
 import {applyCoastal100mGrid,ixilSamplingSegments,sampleObservedCoast,type Coastal100mGrid} from '@/lib/coastal-100m-grid';
@@ -214,6 +215,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const fixedReviewLocation = reviewSlug === 'telchac-puerto' ? telchacFixedReference
     : reviewSlug === 'sinanche' ? sinancheReview.fixedReference
     : reviewSlug === 'yobain' ? yobainReviewLocation
+    : reviewSlug === 'celestun' ? celestunReviewLocation
     : reviewSlug === 'dzidzantun' ? dzidzantunReviewLocation : undefined;
   const [linkedReview] = useState(() => {
     if (!isMunicipalReview) return null;
@@ -393,14 +395,17 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
 
   const telchacLongitude = coastalChapter === 'current' && coastalResultView === 'scenario'
     && photoLocation?.municipality === 'Telchac Puerto' && !pilotMode && viewZoom >= 14 ? center?.[0] : undefined;
+  const celestunPreview = import.meta.env.DEV && municipalityScope?.municipality.slug === 'celestun' && coastalResultView === 'scenario';
+  const celestunStation = celestunPreview && center ? nearestCelestunStation(center) : null;
   const availableComparisonPhotos=useMemo(()=>{
     if(coastalChapter!=='current'||!photoLocation)return [];
+    if(celestunPreview)return celestunReviewPhotos(receivedPhotoCatalogueJson.items as WaybackItem[],photoLocation.coordinates);
     const options=currentPhotoOptions(photoLocation,coastalResultView,chuburnaInlet,sectorLongitude).filter(photo=>
       photo.year>=activeYearBounds.first&&photo.year<=activeYearBounds.last);
     const sectorPhoto = localStationPhoto ?? (telchacLongitude === undefined ? null
       : telchacReviewedPhoto(receivedPhotoCatalogueJson.items as WaybackItem[], telchacLongitude));
     return sectorPhoto ? options.map(option => option.year === sectorPhoto.year ? sectorPhoto : option) : options;
-  },[coastalChapter,coastalResultView,photoLocation,activeYearBounds.first,activeYearBounds.last,chuburnaInlet,sectorLongitude,localStationPhoto,telchacLongitude]);
+  },[coastalChapter,coastalResultView,photoLocation,activeYearBounds.first,activeYearBounds.last,chuburnaInlet,sectorLongitude,localStationPhoto,telchacLongitude,celestunPreview]);
   const availableAnalysisYears=useMemo(()=>availableComparisonPhotos.map(photo=>photo.year),[availableComparisonPhotos]);
   const imageYear=coastalChapter==='current'?(compatibleAnalysisYear(availableAnalysisYears,chapterYears.current)??chapterYears.current):chapterYears[coastalChapter];
   useEffect(()=>{
@@ -481,10 +486,11 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
     if (dzidzantunPreview) return readDzidzantunReviewFrame(alignedCoastCache, backgroundYear, alignmentRelease, alignmentZoom, shoreProposals);
     if(imageSource==='detail'&&alignmentRelease===null&&!showAlternativeLocators)return null;
     const frame=alignedCoastCache.read(backgroundYear,alignmentRelease,alignmentZoom);
+    if (celestunPreview) return applyCelestunReferenceReview(frame, true);
     if (alignmentScope === 'telchac-puerto') return applyTelchacReferenceReview(frame);
     if (alignmentScope === 'sinanche') return sinancheReview.apply(frame);
     return frame;
-  },[scenarioActive,coastalResultView,waitsForPhoto,alignedCoastCache,backgroundYear,alignmentRelease,alignmentZoom,imageSource,showAlternativeLocators,alignmentScope,dzidzantunPreview,shoreProposals]);
+  },[scenarioActive,coastalResultView,waitsForPhoto,alignedCoastCache,backgroundYear,alignmentRelease,alignmentZoom,imageSource,showAlternativeLocators,alignmentScope,dzidzantunPreview,shoreProposals,celestunPreview]);
   const [retainedAlignedCoast,setRetainedAlignedCoast]=useState<{scope:string;tileZoom:number|undefined;frame:CoastalAlignedFrame}|null>(null);
   const retainedOnDisplayedImage=retainedAlignedCoast?.scope===alignmentScope&&
     retainedAlignedCoast.frame.release===displayedAlignmentRelease&&retainedAlignedCoast.tileZoom===displayedAlignmentZoom;
@@ -506,7 +512,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const progresoRecentEdition=exactProgresoPhotos?availableComparisonPhotos.find(photo=>photo.year===2025)?.item.releaseNum:undefined;
   const scenarioLayer=useMemo(()=>{
     if(!sourceScenarioLayer)return null;
-    if(dzidzantunPreview&&coastalResultView==='scenario')return sourceScenarioLayer;
+    if((dzidzantunPreview||celestunPreview)&&coastalResultView==='scenario')return sourceScenarioLayer;
     if(observedSampling&&sampledYear!==undefined){
       const sampled=sampleObservedCoast(sourceScenarioLayer,observedSampling,sampledYear,SHORELINE_REFERENCE_YEAR);
       if(samplingMunicipality!=='Progreso')return sampled;
@@ -544,7 +550,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
       : gridLayer;
     return showAlternativeLocators&&coastalResultView==='scenario'
       ?{...frame,features:frame.features.filter(f=>f.properties.municipality===alternativeScope&&f.properties.grid_spacing_m===100&&f.properties.photo_review_pending===true)}:frame;
-  },[sourceScenarioLayer,coastalResultView,showAlternativeLocators,alternativeScope,observedSampling,sampledYear,samplingMunicipality,displayedAlignmentRelease,displayedAlignmentZoom,progresoRecentEdition,alignedCoast,dzidzantunPreview]);
+  },[sourceScenarioLayer,coastalResultView,showAlternativeLocators,alternativeScope,observedSampling,sampledYear,samplingMunicipality,displayedAlignmentRelease,displayedAlignmentZoom,progresoRecentEdition,alignedCoast,dzidzantunPreview,celestunPreview]);
   const activeRegional=scenarioActive?scenarioLayer:receivedRegional;
   const reviewProfileLocation = useCallback((id: string): [number, number] | undefined => {
     const fixed = fixedReviewLocation?.(id);
@@ -655,7 +661,11 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const [satelliteStatus, setSatelliteStatus] = useState<Status>('loading');
   const satelliteDetail = useSatelliteDetail(imageSource === 'detail' ? historicalSatellite : null, center);
   const reviewedMunicipality=municipalityScope?.municipality.name??photoLocation?.municipality??null;
-  const satelliteTileZoomLimits=useMemo(()=>coastalChapter==='current'?reviewedEsriTileZoomLimits(scenarioModel,photoCoastData,reviewedMunicipality,datedReviewForMunicipality(reviewedMunicipality)?.tile_zoom_limits):undefined,[coastalChapter,scenarioModel,photoCoastData,reviewedMunicipality]);
+  const satelliteTileZoomLimits=useMemo(()=>{
+    if (coastalChapter !== 'current') return undefined;
+    const limits = reviewedEsriTileZoomLimits(scenarioModel,photoCoastData,reviewedMunicipality,datedReviewForMunicipality(reviewedMunicipality)?.tile_zoom_limits);
+    return celestunPreview ? { ...limits, 11019: 17, 22252: 18, 26334: 18 } : limits;
+  },[coastalChapter,scenarioModel,photoCoastData,reviewedMunicipality,celestunPreview]);
   const selectedEsriNativeZoom=historicalSatellite?satelliteTileZoomLimits?.[historicalSatellite.releaseNum]:undefined;
   const requestedEsriMetadataZoom=reviewedEsriMetadataZoom(esriPhotoMetadataZoom(viewZoom,satellitePixelRatio()),selectedEsriNativeZoom);
   const selectedCaptureMetadata=historicalSatellite&&center?cachedRenderedEsriMetadata(historicalSatellite,center[0],center[1],requestedEsriMetadataZoom):null;
@@ -776,8 +786,16 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const displayedNativeSentinel=displayedRasterKey===captureFrames.sentinel?.key&&sentinelImageInfo?.captureDate===captureFrames.sentinel?.date?sentinelImageInfo:null;
   const displayedDatedInView=!displayedDatedRaster?.bounds||!center||(center[0]>=displayedDatedRaster.bounds[0]&&center[0]<=displayedDatedRaster.bounds[2]&&center[1]>=displayedDatedRaster.bounds[1]&&center[1]<=displayedDatedRaster.bounds[3]);
   const [loadedHistoricalInset, setLoadedHistoricalInset] = useState<string | null>(null);
-  const spotInset = dzidzantunPreview && coastalChapter === 'current' && imageSource === 'detail' && backgroundYear === 2011
-    ? dzidzantunSpotReference : null;
+  const [clearClouds, setClearClouds] = useState(true);
+  const [clearVisible, setClearVisible] = useState(false);
+  const historicalDetail = coastalChapter === 'current' && imageSource === 'detail' && backgroundYear === 2011;
+  const celestunClouds = historicalDetail && celestunPreview && clearClouds && displayedRasterKey === 'esri:11019';
+  const cloudInfo: ImageInfo | null = celestunClouds && clearVisible ? {
+    title: 'Celestún · Fondo auxiliar sin nubes', provider: 'Esri Wayback · DigitalGlobe',
+    capture: 'Mosaico auxiliar 2012–2013', resolution: 'WorldView-2 · 0,5 m/píxel',
+    note: 'Fotos de apoyo de 2012 y 2013. Los puntos conservan su posición de referencia y estas fotos no se usan para medir cambios.',
+  } : null;
+  const spotInset = historicalDetail && dzidzantunPreview ? dzidzantunSpotReference : null;
   const spotVisible = !!spotInset && loadedHistoricalInset === spotInset.image && !!center
     && center[0] >= spotInset.bounds[0] && center[0] <= spotInset.bounds[2]
     && center[1] >= spotInset.bounds[1] && center[1] <= spotInset.bounds[3];
@@ -805,8 +823,8 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
     note: 'Fecha de la toma verificada en la huella de Esri para este tramo.',
     url: reviewedCapture.metadata_layer_url,
   } : null;
-  const imageInfo=spotInfo??reviewedInfo??(referenceEsriFallback||!displayedDatedInView?null:multiArchive?(multiArchiveReady?archiveImageInfo:null):displayedDatedRaster?.info??displayedEsriInfo??displayedNativeSentinel);
-  const visibleBackgroundLabel=spotInfo?'SPOT 5 · color de visualización':referenceEsriFallback||!displayedDatedInView?'Esri · referencia visible':multiArchive?(multiArchiveReady?archiveImageInfo?.provider??'Archivo parcial':'Archivo parcial · en preparación'):displayedDatedRaster?.label??(displayedRasterKey?.startsWith('sentinel:')?'Sentinel · referencia visible':'Esri · referencia visible');
+  const imageInfo=cloudInfo??spotInfo??reviewedInfo??(referenceEsriFallback||!displayedDatedInView?null:multiArchive?(multiArchiveReady?archiveImageInfo:null):displayedDatedRaster?.info??displayedEsriInfo??displayedNativeSentinel);
+  const visibleBackgroundLabel=cloudInfo?'Esri · fondo auxiliar':spotInfo?'SPOT 5 · color de visualización':referenceEsriFallback||!displayedDatedInView?'Esri · referencia visible':multiArchive?(multiArchiveReady?archiveImageInfo?.provider??'Archivo parcial':'Archivo parcial · en preparación'):displayedDatedRaster?.label??(displayedRasterKey?.startsWith('sentinel:')?'Sentinel · referencia visible':'Esri · referencia visible');
   const visibleBackgroundAttribution=spotInset&&loadedHistoricalInset===spotInset.image?spotInset.provider+' / © Esri · Vantor · Earthstar':referenceEsriFallback||!displayedDatedInView?'© Esri · Vantor · Earthstar · referencia temporal':multiArchive?(multiArchiveReady?archiveImageInfo?.provider:'Archivo parcial · comprobando imágenes'):displayedDatedRaster?.attribution??(displayedRasterKey?.startsWith('sentinel:')?'Copernicus Sentinel-2 / Microsoft Planetary Computer':'© Esri · Vantor · Earthstar · referencia temporal');
   const requestedPhotoCaption='Análisis '+backgroundYear+' · '+(imageInfo?imageInfo.capture:!displayedDatedInView?'fuera de cobertura':multiArchive?'preparando archivo':'fecha visible en consulta');
   useEffect(() => {
@@ -1380,6 +1398,22 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
         <label>Perfil de revisión <input aria-label="Perfil de revisión" value={reviewProfile} onChange={e=>setReviewProfile(e.target.value)} style={{color:'#183c41',width:140,background:'#fff',padding:4,margin:4}}/></label>
         <label>Zoom <select aria-label="Zoom de revisión" value={reviewZoom} onChange={e=>setReviewZoom(Number(e.target.value))} style={{background:'#183c41',padding:4}}>{REVIEW_ZOOMS.map(z=><option key={z}>{z}</option>)}</select></label>
         <button type="submit" style={{padding:5,border:'1px solid #abc',borderRadius:6,margin:4}}>Revisar punto</button>
+        {celestunStation && (
+          <div style={{marginBlock:6}}>
+            {celestunStation.profile} · {cloudInfo ? cloudInfo.capture : backgroundYear===2011 ? 'Toma del ' + celestunStation.source_date : 'Foto en la orilla · ' + celestunStation.recent_date}
+            {historicalDetail && celestunStation.source_date === '2011-11-14' &&
+              <div>Color orientativo · original en blanco y negro</div>}
+            {historicalDetail && <label style={{display:'flex',alignItems:'center',gap:5,marginBlock:6}}>
+              <input type="checkbox" checked={clearClouds} onChange={e=>setClearClouds(e.target.checked)}/>
+              Despejar nubes con fotos de 2012 y 2013
+            </label>}
+            <div style={{color:'#ffe0a0'}}>{backgroundYear===2011?celestunStation.reason:celestunStation.comparison_pending}</div>
+            {backgroundYear === 2025 && <>
+              <div>Verde · ganancia aparente. Rojo · pérdida aparente.</div>
+              <div>Línea punteada · guía sin confirmar.</div>
+            </>}
+          </div>
+        )}
         {dzidzantunPreview && backgroundYear === 2025 && (
           <label style={{display:'flex', alignItems:'center', gap:5, margin:'4px 0 7px'}}>
             <input type="checkbox" checked={shoreProposals} onChange={event=>{
@@ -1398,7 +1432,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
             Cambio aparente · <span style={{color:'#67d793'}}>Ganancia</span> · <span style={{color:'#ff695b'}}>Pérdida</span>
           </div>
         )}
-        <output style={{display:'block'}} aria-label="Estado del recorrido">{reviewError||`${photoLocation?.municipality??'Panorámica'} · año ${backgroundYear} · visible ${coastalResultView==='scenario'?backgroundYear:photoComparisonPresentation?.year??'pendiente'} · ${activeRegional?.features.length??0} resultados · ${displayedRasterKey??'sin imagen'} · centro ${center?.map(n=>n.toFixed(6)).join(',')??'pendiente'} · zoom ${viewZoom.toFixed(1)}`}</output>
+        <output style={{display:'block'}} aria-label="Estado del recorrido">{reviewError||`${photoLocation?.municipality??'Panorámica'} · año ${backgroundYear} · visible ${celestunStation && backgroundYear === 2025 ? celestunStation.recent_date.slice(0,4) : cloudInfo ? "apoyo 2012–2013" : coastalResultView==='scenario'?backgroundYear:photoComparisonPresentation?.year??'pendiente'} · ${activeRegional?.features.length??0} resultados · ${displayedRasterKey??'sin imagen'} · centro ${center?.map(n=>n.toFixed(6)).join(',')??'pendiente'} · zoom ${viewZoom.toFixed(1)}`}</output>
       </form>}
       {mapConfig && data && (
         <TerritoryMap
@@ -1441,6 +1475,9 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
           onCaseSelect={noop}
           studyFlight={null}
           historicalInset={spotInset}
+          celestunClouds={celestunClouds}
+          celestunColor={celestunPreview && coastalChapter === 'current'}
+          onCelestunCloudVisible={setClearVisible}
           onHistoricalInsetLoaded={setLoadedHistoricalInset}
           satellite={imageSource === 'detail' && !annualFallback && !backgroundUnavailable ? historicalSatellite : null}
           satelliteWarm={imageSource === 'detail' && !annualFallback && !backgroundUnavailable ? satelliteWarm : []}
@@ -1514,7 +1551,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
       {!evolutionMode && pilotMode && pilotCut && pilotSeries && <LittoralLegend cut={pilotCut} count={pilotSeries.pilot.transects.features.length} />}
       <CoastalPeriodSections onlyYears={SHORELINE_COMPARISON_YEARS}
         historicalEvidence={<Suspense fallback={<p>Cargando cálculo histórico…</p>}><HistoricalErosionSummary year={backgroundYear} onYear={setImageYear}/></Suspense>} onPartialYear={year=>{setImageYear(year);setPhotoYear(year,'archive');setImageSourceState('archive');setArchiveKind('inegi');setPanel(null);setSatelliteStatus('loading');const epoch=historicalEpochForYear(archiveManifests.inegi,year);const bounds=historicalEpochBounds(archiveManifests.inegi,epoch?.id??null);if(bounds)map.current?.coverage(bounds);}} chapter={coastalChapter} onChapter={chapter=>{setCoastalChapter(chapter);setPanel(null);setEvidenceSelected(null);setResearchSelectedId(null);setPilotMode(false);setEvolutionMode(chapter!=='alec');if(chapter==='alec'){setResearchFollowsTime(false);}}} series={researchSeriesId} onSeries={series=>{setManualResearchSeries(series);setImageYear(series==='L5'?2011:2021);setResearchFollowsTime(false);setResearchSelectedId(null);}} count={researchData?.features.length??0} status={researchStatus} onRetry={()=>setResearchAttempt(n=>n+1)}>
-        <CoastalAnalysisControls reviewedMunicipality={dzidzantunPreview||['Progreso','Hunucmá','Dzemul','Yobaín'].includes(municipalityScope?.municipality.name??photoLocation?.municipality??'')} scopeLabel={municipalityScope?.municipality.name} resultView={coastalResultView} alignmentSummary={alignedCoast?.summary} visibleCount={viewResults.profiles} pendingStations={observedSampling?viewResults.pendingStations:undefined} displayedYear={coastalResultView==='scenario'?alignedCoast?.year??null:photoComparisonPresentation?.year??null} year={backgroundYear} years={availableAnalysisYears} referenceYear={SHORELINE_REFERENCE_YEAR} municipality={photoLocation?.municipality??null} onYearChange={setImageYear} comparableCount={activeRegional?.features.filter(f=>f.properties.reference_only!==true).length??0} referenceCount={activeRegional?.features.filter(f=>f.properties.reference_only===true).length??0} status={alignmentPending?'loading':scenarioStatus!=='ready'?scenarioStatus:photoComparisonStatus==='ready'&&coastalResultView==='photos'&&imageSource==='detail'&&photoComparisonCandidate!==photoComparisonPresentation?'loading':photoComparisonStatus} onRetry={()=>setAttempt(n=>n+1)}/>
+        <CoastalAnalysisControls reviewedMunicipality={dzidzantunPreview||celestunPreview||['Progreso','Hunucmá','Dzemul','Yobaín'].includes(municipalityScope?.municipality.name??photoLocation?.municipality??'')} scopeLabel={municipalityScope?.municipality.name} resultView={coastalResultView} alignmentSummary={alignedCoast?.summary} visibleCount={viewResults.profiles} pendingStations={observedSampling?viewResults.pendingStations:undefined} displayedYear={coastalResultView==='scenario'?alignedCoast?.year??null:photoComparisonPresentation?.year??null} year={backgroundYear} years={availableAnalysisYears} referenceYear={SHORELINE_REFERENCE_YEAR} municipality={photoLocation?.municipality??null} onYearChange={setImageYear} comparableCount={activeRegional?.features.filter(f=>f.properties.reference_only!==true).length??0} referenceCount={activeRegional?.features.filter(f=>f.properties.reference_only===true).length??0} status={alignmentPending?'loading':scenarioStatus!=='ready'?scenarioStatus:photoComparisonStatus==='ready'&&coastalResultView==='photos'&&imageSource==='detail'&&photoComparisonCandidate!==photoComparisonPresentation?'loading':photoComparisonStatus} onRetry={()=>setAttempt(n=>n+1)}/>
         {chicxulubGeotube && (
           <button type="button" className="coastal-popup-retry" onClick={() => {
             const bounds = boundsOfEvidence([chicxulubGeotube]);
@@ -1534,7 +1571,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
       {coastalChapter!=='historical'&&<LittoralBackgroundDate compact source={imageSource} info={imageInfo} year={backgroundYear} status={spotInfo||imageSource==='detail'&&backgroundUnavailable?'ready':satelliteStatus}
         backgroundLabel={visibleBackgroundLabel}
         unavailable={false}
-        note={spotInfo?.note??('Análisis '+backgroundYear+' · '+(imageInfo?'imagen visible: '+imageInfo.capture+'. ':'fecha visible en consulta. ')+(!displayedDatedInView?'El centro está fuera de la cobertura de esta imagen; el fondo es una referencia Esri sin fecha local confirmada. ':requestedDatedRaster&&requestedDatedRaster.key!==displayedRasterKey?'La selección solicitada todavía no sustituye el fondo visible. ':multiArchive&&!multiArchiveReady?'El archivo se está preparando; todavía no se confirma su fecha visible. ':'')+(verifyingEsri?'Se está comprobando la fecha local. ':'')+'La fotografía conserva su fecha de captura.')} />}
+        note={cloudInfo?.note??spotInfo?.note??('Análisis '+backgroundYear+' · '+(imageInfo?'imagen visible: '+imageInfo.capture+'. ':'fecha visible en consulta. ')+(!displayedDatedInView?'El centro está fuera de la cobertura de esta imagen; el fondo es una referencia Esri sin fecha local confirmada. ':requestedDatedRaster&&requestedDatedRaster.key!==displayedRasterKey?'La selección solicitada todavía no sustituye el fondo visible. ':multiArchive&&!multiArchiveReady?'El archivo se está preparando; todavía no se confirma su fecha visible. ':'')+(verifyingEsri?'Se está comprobando la fecha local. ':'')+'La fotografía conserva su fecha de captura.')} />}
       {coastalChapter!=='historical'&&imageSource === 'archive' && <ArchiveControls partial={archiveKind==='inegi'||archiveKind==='landsat'} kind={archiveKind} manifest={archiveManifest} epoch={archiveEpoch} year={photoYear} covered={archiveCovered} status={coverageStatus !== 'ready' ? coverageStatus : archiveManifestStatus[archiveKind]}
         availableKinds={availableArchiveKinds} excludedCount={archiveManifests[archiveKind]?.epochs.filter(entry => entry.year === photoYear).length ?? 0}
         onKind={setArchiveKind}
@@ -1631,7 +1668,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
           flightSelected={null}
           onFlightChange={noop}
           localCaptureDates={localCaptureDates}
-          historicalInsetVisible={spotVisible}
+          historicalInsetVisible={spotVisible || !!cloudInfo}
           flights={[]}
           onChange={(item) => setHistoricalSatellite(item)}
           photoLocation={photoLocation}

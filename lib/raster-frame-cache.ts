@@ -6,9 +6,10 @@ export type RasterFrame = {
   options: Leaflet.TileLayerOptions;
   wms?: Pick<Leaflet.WMSOptions, 'layers' | 'version' | 'format'>;
 };
+type RasterLayer = Leaflet.GridLayer & { options: Leaflet.TileLayerOptions };
 type Entry = {
   frame: RasterFrame;
-  layer: Leaflet.TileLayer;
+  layer: RasterLayer;
   ready: boolean;
   failed: boolean;
   timedOut:boolean;
@@ -33,7 +34,7 @@ export class RasterFrameCache {
   private signature = '';
   private requestIdentity = '';
   private map: Leaflet.Map;
-  private create: (frame: RasterFrame) => Leaflet.TileLayer;
+  private create: (frame: RasterFrame) => RasterLayer;
   private status: (status: 'loading' | 'ready' | 'error') => void;
   private delay: number;
   private warmDelay: number;
@@ -64,7 +65,7 @@ export class RasterFrameCache {
   };
   constructor(
     map: Leaflet.Map,
-    create: (frame: RasterFrame) => Leaflet.TileLayer,
+    create: (frame: RasterFrame) => RasterLayer,
     status: (status: 'loading' | 'ready' | 'error') => void,
     delay = 60,
     warmDelay = 600,

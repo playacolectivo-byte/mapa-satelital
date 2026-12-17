@@ -1,0 +1,167 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { applyCelestunReferenceReview, celestunReviewLocation, nearestCelestunStation, celestunReviewPhotos, celestunSpotReference, inCelestunSpot } from '../lib/celestun-reference-review.ts';
+import { coastalGridSpacingLinks } from '../lib/coastal-spacing.ts';
+import { celestunCloudOpacity } from '../lib/celestun-clouds.ts';
+import { photoCoastDistance } from '../lib/photo-coast.ts';
+import grid from '../public/data/municipalities/celestun/reference-2011-20261217.json' with { type: 'json' };
+import shoreline from '../public/data/municipalities/celestun/visible-shore-review.json' with { type: 'json' };
+import survey from '../public/data/municipalities/celestun/shoreline-2025.json' with { type: 'json' };
+import { coastalLocalVector } from '../lib/coastal-100m-grid.ts';
+import { coastalApparentDirection } from '../lib/coastal-direction.ts';
+import { celestunTileParts } from '../lib/celestun-color.ts';
+import type { WaybackItem } from '@esri/wayback-core';
+
+function frame(year: number, release: number, mosaic = false) {
+  return applyCelestunReferenceReview({
+    year, release, layer: { type: 'FeatureCollection', features: [] },
+    summary: { audited: 0, beachProfiles: 0, structures: 0, otherCoasts: 0, photoPositions: 0,
+      spatialPositions: 0, pendingPositions: 0, photoComparisons: 0, modelLocators: 0 },
+  }, mosaic);
+}
+
+test('Celestún keeps separate banks, unique ids and WGS84 spacing including provisional stations', () => {
+  const { layer } = frame(2011, 27946);
+  assert.equal(new Set(layer.features.map(f => f.id)).size, 374);
+  for (const p of grid.excluded) assert.equal(celestunReviewLocation(p.profile), undefined);
+  const links = coastalGridSpacingLinks(layer);
+  assert.equal(links.length, 372);
+  for (const link of links) {
+    const distance = photoCoastDistance(link.from.coordinate, link.to.coordinate);
+    assert.ok(Math.abs(distance - 100) < 0.36, link.to.id);
+    assert.ok(Math.abs(distance - link.display_distance_m!) < 0.001);
+  }
+});
+
+test('visible shoreline guides preserve the original SPOT estimates without inferring a historical change', () => {
+  const proposed = new Map(celestunSpotReference.profiles.map(p => [p.profile, p]));
+  const guides = new Map(shoreline.profiles.map(p => [p.profile, p]));
+  assert.equal(proposed.size, 100);
+  assert.equal(guides.size, 100);
+  assert.equal(Object.keys(shoreline.spacing_m).length, 104);
+  assert.equal(Object.values(shoreline.spacing_m).filter(d => Math.abs(d - 100) < 0.001).length, 81);
+  const base = frame(2011, 11019);
+  const recent = frame(2025, 26334, true);
+  for (const [i, p] of grid.profiles.entries()) {
+    const coordinate = celestunReviewLocation(p.profile)!;
+    assert.equal(inCelestunSpot(coordinate), !p.fixed);
+    if (p.fixed) {
+      assert.deepEqual(coordinate, p.fixed);
+      continue;
+    }
+    const estimate = proposed.get(p.profile)!;
+    assert.deepEqual(estimate.previous, p.locator);
+    const entry = guides.get(p.profile)!;
+    assert.deepEqual(estimate.locator, entry.previous);
+    assert.deepEqual(entry.locator, coordinate);
+    const shift = photoCoastDistance(entry.previous as [number, number], coordinate);
+    const residual = photoCoastDistance(entry.detected as [number, number], coordinate);
+    assert.ok(Math.abs(shift - entry.shift_m) < 0.01);
+    assert.ok(Math.abs(residual - entry.offset_from_edge_m) < 0.01 && residual < 6);
+    for (const view of [base, recent]) {
+      const f = view.layer.features[i];
+      if (view === base) assert.deepEqual(f.geometry, { type: 'Point', coordinates: coordinate });
+      else assert.deepEqual(f.geometry, { type: 'LineString', coordinates: [coordinate, survey.profiles[i].endpoint] });
+      assert.equal(f.properties.baseline_date, undefined);
+      assert.equal(f.properties.baseline_fixed, false);
+      assert.equal(f.properties.photo_review_pending, true);
+      assert.equal(f.properties.method_url, '/data/municipalities/celestun/' + (view === base ? 'visible-shore-review.json' : 'shoreline-2025.json'));
+      if (view === base) assert.deepEqual(f.properties.photo_sources, entry.support_date ? [{ date: entry.support_date,
+        provider: 'Esri Wayback', source: 'Edición ' + entry.release }] : undefined);
+      assert.equal(f.properties.provisional_reference, true);
+      assert.equal(f.properties.delta_m, null);
+    }
+  }
+});
+
+test('auxiliary imagery only masks cloud and shadow gaps and preserves all verified stations', () => {
+  const obscured = [[195,221],[230,247],[294,302],[308,311],[318,320],[350,352]];
+  for (const p of grid.profiles) {
+    const alpha = celestunCloudOpacity(celestunReviewLocation(p.profile)!);
+    const n = Number(p.profile.split('-').at(-1));
+    const masked = p.profile.startsWith('SC-4-0-') && obscured.some(([a,b]) => n >= a && n <= b);
+    assert.equal(alpha, masked ? 1 : 0, p.profile);
+    if (p.fixed) assert.equal(alpha, 0);
+  }
+});
+
+test('Celestún resolves both editions at the actual station, with no false measurement in cloud or older imagery', () => {
+  const items = [11019, 27946, 22252, 26334].map(releaseNum => ({ releaseNum })) as WaybackItem[];
+  const frames = new Map(items.map(i => [i.releaseNum, frame(i.releaseNum === 11019 || i.releaseNum === 27946 ? 2011 : 2025, i.releaseNum)]));
+  for (const [i, p] of grid.profiles.entries()) {
+    const coordinate = celestunReviewLocation(p.profile)!;
+    assert.equal(nearestCelestunStation(coordinate).profile, p.profile);
+    const options = celestunReviewPhotos(items, coordinate);
+    const row = survey.profiles[i];
+    assert.deepEqual(options.map(o => [o.year, o.date, o.item.releaseNum]), [[2011, p.source_date, p.release], [2025, row.date, p.recent_release]]);
+    const base = frames.get(p.release)!.layer.features[i];
+    const recent = frames.get(p.recent_release)!.layer.features[i];
+    assert.deepEqual(base.properties.baseline_coordinate, coordinate);
+    assert.deepEqual(recent.properties.baseline_coordinate, coordinate);
+    assert.deepEqual(p.axis.comparison_origin, p.fixed);
+    assert.equal(base.properties.baseline_fixed, !!p.fixed);
+    assert.equal(recent.properties.baseline_fixed, !!p.fixed);
+    if (p.fixed) {
+      assert.match(p.source_date, /^2011-/);
+      assert.deepEqual(p.fixed, coordinate);
+      const other = frames.get(p.release === 11019 ? 27946 : 11019)!.layer.features[i];
+      assert.equal(other.properties.photo_interpretation, false);
+    } else {
+      assert.ok(p.reason && p.comparison_pending);
+      assert.equal(base.properties.delta_m, null);
+    }
+    if (row.pending) {
+      assert.equal(recent.properties.delta_m, null);
+      assert.equal(recent.properties.photo_review_pending, true);
+    } else {
+      assert.match(row.date, /^2025-/);
+      assert.deepEqual(recent.geometry, { type: 'LineString', coordinates: [p.fixed, row.endpoint] });
+      assert.equal(typeof recent.properties.delta_m, 'number');
+    }
+  }
+});
+
+test('2025 mosaic uses the correct edition, geometry and apparent direction for every station', () => {
+  const north = frame(2025,26334,true);
+  const south = frame(2025,22252,true);
+  const single = [frame(2025,26334),frame(2025,22252)];
+  assert.deepEqual(north.layer, south.layer);
+  assert.equal(north.summary.photoComparisons,273);
+  assert.equal(north.summary.pendingPositions,101);
+  assert.equal(survey.profiles.filter(p => p.date.startsWith('2024-')).length,24);
+  for (const [i, row] of survey.profiles.entries()) {
+    const f = north.layer.features[i], p = f.properties;
+    assert.equal(f.id,row.profile);
+    const start = celestunReviewLocation(row.profile)!;
+    assert.deepEqual(start,row.reference);
+    assert.deepEqual(row.previous,grid.profiles[i].recent_endpoint);
+    assert.deepEqual(f.geometry,{type:'LineString',coordinates:[start,row.endpoint]});
+    assert.equal(p.photo_date,row.date);
+    assert.equal(p.photo_review_pending,!!row.pending);
+    assert.equal(p.photo_interpretation,!row.pending);
+    const [e,n]=coastalLocalVector(start,row.endpoint as [number,number]);
+    const [a,b]=row.axis;
+    assert.ok(Math.abs(e*b-n*a)<.001,row.profile);
+    const d=e*a+n*b;
+    const direction=d>0?'toward-water':d<0?'toward-land':'unchanged';
+    if (row.pending) {
+      assert.equal(p.delta_m,null);
+      assert.equal(p.visual_guide,true);
+      assert.equal(p.visual_guide_direction,direction);
+    } else {
+      assert.equal(coastalApparentDirection(p),direction);
+      assert.ok(Math.abs(Number(p.delta_m)-d)<.001);
+      assert.equal(p.baseline_date,row.reference_date);
+    }
+    const wrong = single[row.release===22252?0:1].layer.features[i];
+    assert.equal(wrong.properties.delta_m,null);
+    assert.ok(!wrong.properties.visual_guide);
+    for (const z of [11,15,17,18]) {
+      const x=(row.endpoint[0]+180)/360*2**z;
+      const parts=celestunTileParts({x:Math.floor(x),y:0,z},26334);
+      assert.equal(parts.reduce((s,t)=>s+t.width,0),256);
+      const px=(x-Math.floor(x))*256;
+      assert.equal(parts.find(t=>px>=t.left&&px<t.left+t.width)?.release,row.release,row.profile);
+    }
+  }
+});

@@ -260,7 +260,8 @@ export function SatelliteTimeline({ firstYear=ESRI_PROJECT_FIRST_YEAR,lastYear=n
     if (selected?.releaseNum !== candidateRelease && candidate) onChange(candidate.item, false);
   }, [active,compatibleComparison, flightSelected, candidateRelease, candidate, selected?.releaseNum, onChange,scopeKey,year]);
   const shown=displayedInfo?.captureDate;
-  const referenceNote=displayedInfo?'Análisis '+year+' · '+(shown?'Foto '+formatDate(shown):displayedInfo.capture):'Análisis '+year+' · fecha de la imagen en consulta';
+  const photoLabel = photoLocation?.municipality === 'Celestún' && year === 2025 ? 'Foto al centro del mapa ' : 'Foto ';
+  const referenceNote=displayedInfo?'Análisis '+year+' · '+(shown?photoLabel+formatDate(shown):displayedInfo.capture):'Análisis '+year+' · fecha de la imagen en consulta';
   const selectedDate=requestedPhoto?.chapter===(scopeKey??'current')&&requestedPhoto.year===year&&requestedPhoto.release===releaseNum?requestedPhoto.date:captureDate;
   const photoYears=[...new Set(datedOptions.map(value=>value.year))];
   const alternativeYears=comparisonPhotos===undefined&&scenarioReference?regionalAlternativeYears(photoLocation?.municipality).filter(value=>value>=firstYear&&value<=lastYear):[];
@@ -275,7 +276,7 @@ export function SatelliteTimeline({ firstYear=ESRI_PROJECT_FIRST_YEAR,lastYear=n
     label={photoLocation?'Años de '+projectCoastLabel(photoLocation.municipality):'Elige un municipio'} availability={sourceAvailability} status={imageStatus}
     emptyLabel={photoLocation?'Sin comparación compatible en este periodo':'Selecciona un municipio'}
     caption={(photoLocation?projectCoastLabel(photoLocation.municipality)+' · ':'')+(comparisonPeriod?'Estudio '+comparisonPeriod+' · '+referenceNote:referenceNote)}
-    notice={pointMismatch && photoLocation?.municipality === 'Dzidzantún' && year === 2025
+    notice={pointMismatch && ['Dzidzantún','Celestún'].includes(photoLocation?.municipality ?? '') && year === 2025
       ? `La foto al centro es de ${pointYear}. Las líneas de esta toma son guías visuales. La medición de 2025 sigue pendiente.`
       : notice}
     onDate={value=>{

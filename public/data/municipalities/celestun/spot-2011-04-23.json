@@ -1,0 +1,1541 @@
+{
+  "date": "2011-04-23",
+  "provider": "CNES · SPOT 5 · Spot World Heritage",
+  "source": "HRG-2 A, nivel 1A + vista previa J",
+  "resolution_m": 5,
+  "image": "/data/municipalities/celestun/spot-5-2011-04-23.webp",
+  "bounds": [
+    -90.34351587295532,
+    21.000027114361764,
+    -90.19689559936523,
+    21.095190966298755
+  ],
+  "catalogue_url": "https://geodes-portal.cnes.fr/api/stac/collections/SWH_SPOT5_L1/items/URN:FEATURE:DATA:gdh:996bea38-e1ed-3a06-8327-0965d573b278:V1",
+  "quicklook_url": "https://geodes-portal.cnes.fr/api/stac/collections/SWH_SPOT5_L1/items/URN:FEATURE:DATA:gdh:0b8aa8e5-59ec-3b6b-8b0b-8f49408307da:V1",
+  "original": "003-004_S5_605-308-0_2011-04-23-16-53-19_HRG-2_A_DT_ME.zip",
+  "md5": "e6c6fdeae7cf5d315f94efcdfd6288f5",
+  "display_note": "SPOT 5 del 23 de abril de 2011. Color orientativo. La saturación de la imagen impide confirmar la orilla.",
+  "reason": "Orilla estimada con SPOT 5. Pendiente de verificar antes de medir cambios.",
+  "registration": {
+    "method": "Modelo DIMAP y corrección cuadrática local con controles terrestres Esri 26334.",
+    "fit_count": 183,
+    "validation_count": 42,
+    "rmse_m": 2.307
+  },
+  "method": "Se estimó la orilla a partir del límite terrestre visible en la toma de 5 m y el máximo del canal rojo de la vista previa multiespectral de aproximadamente 60 m. Se calibraron ambos indicadores con 82 referencias vecinas de 2011 y se validaron por bloques. En los cuatro huecos cortos se conservó un peso del 70 % para la interpolación entre referencias verificadas. El ajuste longitudinal conserva los puntos revisados y reparte la distancia entre ellos.",
+  "calibration": {
+    "validation_median_m": 10.0,
+    "validation_p90_m": 19.51,
+    "validation_n": 82,
+    "width": 36.9816147822267,
+    "shift": 0.26929582812184094
+  },
+  "spacing_m": {
+    "SC-4-0-178": 100.0,
+    "SC-4-0-179": 100.0,
+    "SC-4-0-180": 100.0,
+    "SC-4-0-181": 100.00001,
+    "SC-4-0-182": 100.0,
+    "SC-4-0-183": 100.0,
+    "SC-4-0-184": 100.0,
+    "SC-4-0-185": 100.0,
+    "SC-4-0-186": 100.0,
+    "SC-4-0-187": 100.00001,
+    "SC-4-0-188": 100.0,
+    "SC-4-0-189": 100.0,
+    "SC-4-0-190": 100.0,
+    "SC-4-0-191": 100.0,
+    "SC-4-0-192": 100.0,
+    "SC-4-0-193": 100.00001,
+    "SC-4-0-194": 100.0,
+    "SC-4-0-195": 100.0,
+    "SC-4-0-196": 99.99999,
+    "SC-4-0-197": 100.0,
+    "SC-4-0-198": 100.0,
+    "SC-4-0-199": 100.00001,
+    "SC-4-0-200": 100.0,
+    "SC-4-0-201": 100.0,
+    "SC-4-0-202": 100.0,
+    "SC-4-0-203": 100.0,
+    "SC-4-0-204": 99.99999,
+    "SC-4-0-205": 100.0,
+    "SC-4-0-206": 99.99999,
+    "SC-4-0-207": 100.00001,
+    "SC-4-0-208": 99.99999,
+    "SC-4-0-209": 100.0,
+    "SC-4-0-210": 100.0,
+    "SC-4-0-211": 99.99999,
+    "SC-4-0-212": 100.0,
+    "SC-4-0-213": 100.0,
+    "SC-4-0-214": 100.0,
+    "SC-4-0-215": 100.0,
+    "SC-4-0-216": 100.0,
+    "SC-4-0-217": 100.0,
+    "SC-4-0-218": 100.0,
+    "SC-4-0-219": 99.99999,
+    "SC-4-0-220": 100.00001,
+    "SC-4-0-221": 100.0,
+    "SC-4-0-222": 99.99999,
+    "SC-4-0-223": 100.0,
+    "SC-4-0-224": 100.0,
+    "SC-4-0-225": 100.0,
+    "SC-4-0-226": 100.00001,
+    "SC-4-0-227": 100.0,
+    "SC-4-0-228": 100.0,
+    "SC-4-0-229": 99.99999,
+    "SC-4-0-230": 100.00001,
+    "SC-4-0-231": 99.99999,
+    "SC-4-0-232": 100.0,
+    "SC-4-0-233": 100.0,
+    "SC-4-0-234": 100.0,
+    "SC-4-0-235": 99.99999,
+    "SC-4-0-236": 100.00001,
+    "SC-4-0-237": 100.0,
+    "SC-4-0-238": 100.0,
+    "SC-4-0-239": 99.99999,
+    "SC-4-0-240": 100.00001,
+    "SC-4-0-241": 100.0,
+    "SC-4-0-242": 99.99999,
+    "SC-4-0-243": 100.0,
+    "SC-4-0-244": 100.0,
+    "SC-4-0-245": 100.0,
+    "SC-4-0-246": 100.0,
+    "SC-4-0-247": 100.0,
+    "SC-4-0-248": 100.0,
+    "SC-4-0-249": 100.0,
+    "SC-4-0-250": 100.0,
+    "SC-4-0-251": 100.0,
+    "SC-4-0-252": 100.0,
+    "SC-4-0-253": 99.99999,
+    "SC-4-0-254": 100.00001,
+    "SC-4-0-255": 100.0,
+    "SC-4-0-256": 100.0,
+    "SC-4-0-257": 100.0,
+    "SC-4-0-258": 100.0,
+    "SC-4-0-294": 100.25654,
+    "SC-4-0-295": 100.25654,
+    "SC-4-0-296": 100.25654,
+    "SC-4-0-297": 100.25654,
+    "SC-4-0-298": 100.25654,
+    "SC-4-0-299": 100.25653,
+    "SC-4-0-300": 100.25654,
+    "SC-4-0-301": 100.25654,
+    "SC-4-0-302": 100.25653,
+    "SC-4-0-303": 100.25654,
+    "SC-4-0-308": 100.33794,
+    "SC-4-0-309": 100.33794,
+    "SC-4-0-310": 100.33794,
+    "SC-4-0-311": 100.33794,
+    "SC-4-0-312": 100.33794,
+    "SC-4-0-318": 100.33338,
+    "SC-4-0-319": 100.33338,
+    "SC-4-0-320": 100.33339,
+    "SC-4-0-321": 100.33338,
+    "SC-4-0-350": 100.20565,
+    "SC-4-0-351": 100.20564,
+    "SC-4-0-352": 100.20565,
+    "SC-4-0-353": 100.20564
+  },
+  "profiles": [
+    {
+      "profile": "SC-4-0-177",
+      "locator": [
+        -90.2000272498,
+        21.0922838252
+      ],
+      "previous": [
+        -90.1999796,
+        21.09250262
+      ],
+      "pan_land_edge_m": -63,
+      "quicklook_peak_m": -15,
+      "estimated_offset_before_spacing_m": -17.12
+    },
+    {
+      "profile": "SC-4-0-178",
+      "locator": [
+        -90.2008264299,
+        21.0917805953
+      ],
+      "previous": [
+        -90.20076368,
+        21.09197422
+      ],
+      "pan_land_edge_m": -51,
+      "quicklook_peak_m": -21,
+      "estimated_offset_before_spacing_m": -13.24
+    },
+    {
+      "profile": "SC-4-0-179",
+      "locator": [
+        -90.2015852012,
+        21.0912250023
+      ],
+      "previous": [
+        -90.20148635,
+        21.09137765
+      ],
+      "pan_land_edge_m": -49,
+      "quicklook_peak_m": -2,
+      "estimated_offset_before_spacing_m": -7.92
+    },
+    {
+      "profile": "SC-4-0-180",
+      "locator": [
+        -90.2023895868,
+        21.090729139
+      ],
+      "previous": [
+        -90.2022534515,
+        21.0908294411
+      ],
+      "pan_land_edge_m": -49,
+      "quicklook_peak_m": 7,
+      "estimated_offset_before_spacing_m": -1.59
+    },
+    {
+      "profile": "SC-4-0-181",
+      "locator": [
+        -90.2032039506,
+        21.090247838
+      ],
+      "previous": [
+        -90.2030272307,
+        21.0902872455
+      ],
+      "pan_land_edge_m": -26,
+      "quicklook_peak_m": 11,
+      "estimated_offset_before_spacing_m": 5.7
+    },
+    {
+      "profile": "SC-4-0-182",
+      "locator": [
+        -90.204025729,
+        21.089777772
+      ],
+      "previous": [
+        -90.2038352297,
+        21.0897909609
+      ],
+      "pan_land_edge_m": -26,
+      "quicklook_peak_m": 11,
+      "estimated_offset_before_spacing_m": 10.28
+    },
+    {
+      "profile": "SC-4-0-183",
+      "locator": [
+        -90.204796229,
+        21.0892365951
+      ],
+      "previous": [
+        -90.2045977353,
+        21.089241026
+      ],
+      "pan_land_edge_m": -12,
+      "quicklook_peak_m": 10,
+      "estimated_offset_before_spacing_m": 10.86
+    },
+    {
+      "profile": "SC-4-0-184",
+      "locator": [
+        -90.2056205266,
+        21.0887704389
+      ],
+      "previous": [
+        -90.2054355869,
+        21.0887904536
+      ],
+      "pan_land_edge_m": -23,
+      "quicklook_peak_m": -70,
+      "estimated_offset_before_spacing_m": 8.52
+    },
+    {
+      "profile": "SC-4-0-185",
+      "locator": [
+        -90.2064319295,
+        21.088284769
+      ],
+      "previous": [
+        -90.2062314187,
+        21.0882771557
+      ],
+      "pan_land_edge_m": -24,
+      "quicklook_peak_m": -20,
+      "estimated_offset_before_spacing_m": 11.25
+    },
+    {
+      "profile": "SC-4-0-186",
+      "locator": [
+        -90.207273825,
+        21.0878471983
+      ],
+      "previous": [
+        -90.2070474191,
+        21.0877925549
+      ],
+      "pan_land_edge_m": -16,
+      "quicklook_peak_m": 31,
+      "estimated_offset_before_spacing_m": 17.14
+    },
+    {
+      "profile": "SC-4-0-187",
+      "locator": [
+        -90.2080926013,
+        21.0873725604
+      ],
+      "previous": [
+        -90.20785848,
+        21.08730118
+      ],
+      "pan_land_edge_m": -14,
+      "quicklook_peak_m": 23,
+      "estimated_offset_before_spacing_m": 20.05
+    },
+    {
+      "profile": "SC-4-0-188",
+      "locator": [
+        -90.2088838517,
+        21.0868584477
+      ],
+      "previous": [
+        -90.2086535151,
+        21.0867881024
+      ],
+      "pan_land_edge_m": -11,
+      "quicklook_peak_m": 34,
+      "estimated_offset_before_spacing_m": 20.01
+    },
+    {
+      "profile": "SC-4-0-189",
+      "locator": [
+        -90.209679308,
+        21.0863500876
+      ],
+      "previous": [
+        -90.2094650488,
+        21.0862969513
+      ],
+      "pan_land_edge_m": -13,
+      "quicklook_peak_m": 9,
+      "estimated_offset_before_spacing_m": 17.52
+    },
+    {
+      "profile": "SC-4-0-190",
+      "locator": [
+        -90.2104709055,
+        21.085836453
+      ],
+      "previous": [
+        -90.2102757184,
+        21.0858045486
+      ],
+      "pan_land_edge_m": -18,
+      "quicklook_peak_m": 19,
+      "estimated_offset_before_spacing_m": 14.6
+    },
+    {
+      "profile": "SC-4-0-191",
+      "locator": [
+        -90.2112670019,
+        21.0853289836
+      ],
+      "previous": [
+        -90.2110792575,
+        21.0853019604
+      ],
+      "pan_land_edge_m": -21,
+      "quicklook_peak_m": -70,
+      "estimated_offset_before_spacing_m": 12.74
+    },
+    {
+      "profile": "SC-4-0-192",
+      "locator": [
+        -90.212107627,
+        21.0848892947
+      ],
+      "previous": [
+        -90.2119142137,
+        21.0848467139
+      ],
+      "pan_land_edge_m": -20,
+      "quicklook_peak_m": 21,
+      "estimated_offset_before_spacing_m": 13.98
+    },
+    {
+      "profile": "SC-4-0-193",
+      "locator": [
+        -90.2129455264,
+        21.0844450507
+      ],
+      "previous": [
+        -90.2127498522,
+        21.0843925757
+      ],
+      "pan_land_edge_m": -24,
+      "quicklook_peak_m": 27,
+      "estimated_offset_before_spacing_m": 15.38
+    },
+    {
+      "profile": "SC-4-0-194",
+      "locator": [
+        -90.2137653127,
+        21.0839719793
+      ],
+      "previous": [
+        -90.2135715864,
+        21.0839166173
+      ],
+      "pan_land_edge_m": -24,
+      "quicklook_peak_m": 29,
+      "estimated_offset_before_spacing_m": 16.0
+    },
+    {
+      "profile": "SC-4-0-195",
+      "locator": [
+        -90.2145726104,
+        21.083480358
+      ],
+      "previous": [
+        -90.2143826991,
+        21.0834248764
+      ],
+      "pan_land_edge_m": -22,
+      "quicklook_peak_m": 29,
+      "estimated_offset_before_spacing_m": 15.94
+    },
+    {
+      "profile": "SC-4-0-196",
+      "locator": [
+        -90.2153804954,
+        21.0829895912
+      ],
+      "previous": [
+        -90.2152088482,
+        21.0829557066
+      ],
+      "pan_land_edge_m": -22,
+      "quicklook_peak_m": 25,
+      "estimated_offset_before_spacing_m": 12.94
+    },
+    {
+      "profile": "SC-4-0-197",
+      "locator": [
+        -90.2161906737,
+        21.0825021696
+      ],
+      "previous": [
+        -90.2160521542,
+        21.0825142468
+      ],
+      "pan_land_edge_m": -30,
+      "quicklook_peak_m": 5,
+      "estimated_offset_before_spacing_m": 6.48
+    },
+    {
+      "profile": "SC-4-0-198",
+      "locator": [
+        -90.2170179292,
+        21.08204071
+      ],
+      "previous": [
+        -90.2169037386,
+        21.0820870187
+      ],
+      "pan_land_edge_m": -44,
+      "quicklook_peak_m": -7,
+      "estimated_offset_before_spacing_m": 1.43
+    },
+    {
+      "profile": "SC-4-0-199",
+      "locator": [
+        -90.217860687,
+        21.0816046632
+      ],
+      "previous": [
+        -90.2177492048,
+        21.0816492219
+      ],
+      "pan_land_edge_m": -41,
+      "quicklook_peak_m": 7,
+      "estimated_offset_before_spacing_m": 1.33
+    },
+    {
+      "profile": "SC-4-0-200",
+      "locator": [
+        -90.218701486,
+        21.0811653024
+      ],
+      "previous": [
+        -90.2185821699,
+        21.0811908062
+      ],
+      "pan_land_edge_m": -34,
+      "quicklook_peak_m": 13,
+      "estimated_offset_before_spacing_m": 3.5
+    },
+    {
+      "profile": "SC-4-0-201",
+      "locator": [
+        -90.2195464489,
+        21.0807330395
+      ],
+      "previous": [
+        -90.2194274347,
+        21.0807526757
+      ],
+      "pan_land_edge_m": -36,
+      "quicklook_peak_m": 10,
+      "estimated_offset_before_spacing_m": 4.13
+    },
+    {
+      "profile": "SC-4-0-202",
+      "locator": [
+        -90.2203785334,
+        21.0802793078
+      ],
+      "previous": [
+        -90.220272023,
+        21.0803134014
+      ],
+      "pan_land_edge_m": -33,
+      "quicklook_peak_m": 10,
+      "estimated_offset_before_spacing_m": 2.77
+    },
+    {
+      "profile": "SC-4-0-203",
+      "locator": [
+        -90.2211775864,
+        21.0797759892
+      ],
+      "previous": [
+        -90.2210898459,
+        21.0798340492
+      ],
+      "pan_land_edge_m": -40,
+      "quicklook_peak_m": -1,
+      "estimated_offset_before_spacing_m": -0.73
+    },
+    {
+      "profile": "SC-4-0-204",
+      "locator": [
+        -90.222015097,
+        21.0793311474
+      ],
+      "previous": [
+        -90.2219398796,
+        21.079404136
+      ],
+      "pan_land_edge_m": -45,
+      "quicklook_peak_m": -2,
+      "estimated_offset_before_spacing_m": -3.32
+    },
+    {
+      "profile": "SC-4-0-205",
+      "locator": [
+        -90.2228573159,
+        21.0788942102
+      ],
+      "previous": [
+        -90.2227869914,
+        21.0789691761
+      ],
+      "pan_land_edge_m": -44,
+      "quicklook_peak_m": 2,
+      "estimated_offset_before_spacing_m": -3.24
+    },
+    {
+      "profile": "SC-4-0-206",
+      "locator": [
+        -90.2236639264,
+        21.0784016357
+      ],
+      "previous": [
+        -90.2235768878,
+        21.0784497282
+      ],
+      "pan_land_edge_m": -41,
+      "quicklook_peak_m": -5,
+      "estimated_offset_before_spacing_m": -0.25
+    },
+    {
+      "profile": "SC-4-0-207",
+      "locator": [
+        -90.2245228277,
+        21.0779943182
+      ],
+      "previous": [
+        -90.224404274,
+        21.0779825253
+      ],
+      "pan_land_edge_m": -34,
+      "quicklook_peak_m": 16,
+      "estimated_offset_before_spacing_m": 7.08
+    },
+    {
+      "profile": "SC-4-0-208",
+      "locator": [
+        -90.2253569945,
+        21.077543992
+      ],
+      "previous": [
+        -90.2252067343,
+        21.0774784796
+      ],
+      "pan_land_edge_m": -18,
+      "quicklook_peak_m": 33,
+      "estimated_offset_before_spacing_m": 14.06
+    },
+    {
+      "profile": "SC-4-0-209",
+      "locator": [
+        -90.2261975629,
+        21.0771042808
+      ],
+      "previous": [
+        -90.2260377184,
+        21.0770169445
+      ],
+      "pan_land_edge_m": -27,
+      "quicklook_peak_m": 26,
+      "estimated_offset_before_spacing_m": 16.6
+    },
+    {
+      "profile": "SC-4-0-210",
+      "locator": [
+        -90.2270427285,
+        21.0766724065
+      ],
+      "previous": [
+        -90.2268750946,
+        21.0765657056
+      ],
+      "pan_land_edge_m": -15,
+      "quicklook_peak_m": 42,
+      "estimated_offset_before_spacing_m": 18.53
+    },
+    {
+      "profile": "SC-4-0-211",
+      "locator": [
+        -90.2279084077,
+        21.0762779509
+      ],
+      "previous": [
+        -90.2277409176,
+        21.0761645426
+      ],
+      "pan_land_edge_m": -19,
+      "quicklook_peak_m": 41,
+      "estimated_offset_before_spacing_m": 19.03
+    },
+    {
+      "profile": "SC-4-0-212",
+      "locator": [
+        -90.2287717133,
+        21.0758789432
+      ],
+      "previous": [
+        -90.2286114283,
+        21.075772423
+      ],
+      "pan_land_edge_m": -19,
+      "quicklook_peak_m": 29,
+      "estimated_offset_before_spacing_m": 17.96
+    },
+    {
+      "profile": "SC-4-0-213",
+      "locator": [
+        -90.2296328107,
+        21.0754757582
+      ],
+      "previous": [
+        -90.2294844764,
+        21.0753853091
+      ],
+      "pan_land_edge_m": -22,
+      "quicklook_peak_m": 24,
+      "estimated_offset_before_spacing_m": 16.5
+    },
+    {
+      "profile": "SC-4-0-214",
+      "locator": [
+        -90.2304282803,
+        21.0749674992
+      ],
+      "previous": [
+        -90.230293859,
+        21.0748911298
+      ],
+      "pan_land_edge_m": -21,
+      "quicklook_peak_m": 25,
+      "estimated_offset_before_spacing_m": 14.99
+    },
+    {
+      "profile": "SC-4-0-215",
+      "locator": [
+        -90.2312096962,
+        21.074440388
+      ],
+      "previous": [
+        -90.2310972778,
+        21.074388454
+      ],
+      "pan_land_edge_m": -26,
+      "quicklook_peak_m": 23,
+      "estimated_offset_before_spacing_m": 11.37
+    },
+    {
+      "profile": "SC-4-0-216",
+      "locator": [
+        -90.2320170907,
+        21.0739489808
+      ],
+      "previous": [
+        -90.2319380248,
+        21.0739427953
+      ],
+      "pan_land_edge_m": -31,
+      "quicklook_peak_m": 5,
+      "estimated_offset_before_spacing_m": 5.11
+    },
+    {
+      "profile": "SC-4-0-217",
+      "locator": [
+        -90.2328160641,
+        21.0734455978
+      ],
+      "previous": [
+        -90.2327715751,
+        21.0734876951
+      ],
+      "pan_land_edge_m": -27,
+      "quicklook_peak_m": -70,
+      "estimated_offset_before_spacing_m": -1.09
+    },
+    {
+      "profile": "SC-4-0-218",
+      "locator": [
+        -90.2335810127,
+        21.0728976301
+      ],
+      "previous": [
+        -90.2335472449,
+        21.0729583749
+      ],
+      "pan_land_edge_m": -35,
+      "quicklook_peak_m": -70,
+      "estimated_offset_before_spacing_m": -3.53
+    },
+    {
+      "profile": "SC-4-0-219",
+      "locator": [
+        -90.2343933848,
+        21.0724135161
+      ],
+      "previous": [
+        -90.2343528453,
+        21.0724625616
+      ],
+      "pan_land_edge_m": -30,
+      "quicklook_peak_m": 13,
+      "estimated_offset_before_spacing_m": -2.63
+    },
+    {
+      "profile": "SC-4-0-220",
+      "locator": [
+        -90.235244527,
+        21.0719921554
+      ],
+      "previous": [
+        -90.2352160065,
+        21.0720564213
+      ],
+      "pan_land_edge_m": -44,
+      "quicklook_peak_m": -4,
+      "estimated_offset_before_spacing_m": -4.76
+    },
+    {
+      "profile": "SC-4-0-221",
+      "locator": [
+        -90.2360699145,
+        21.0715278489
+      ],
+      "previous": [
+        -90.23606533,
+        21.07162562
+      ],
+      "pan_land_edge_m": -53,
+      "quicklook_peak_m": -2,
+      "estimated_offset_before_spacing_m": -9.03
+    },
+    {
+      "profile": "SC-4-0-222",
+      "locator": [
+        -90.2368874733,
+        21.0710515003
+      ],
+      "previous": [
+        -90.23690649,
+        21.07118238
+      ],
+      "pan_land_edge_m": -55,
+      "quicklook_peak_m": -9,
+      "estimated_offset_before_spacing_m": -13.41
+    },
+    {
+      "profile": "SC-4-0-223",
+      "locator": [
+        -90.2377031868,
+        21.0705723766
+      ],
+      "previous": [
+        -90.23774306,
+        21.07073082
+      ],
+      "pan_land_edge_m": -66,
+      "quicklook_peak_m": -15,
+      "estimated_offset_before_spacing_m": -17.05
+    },
+    {
+      "profile": "SC-4-0-224",
+      "locator": [
+        -90.2385019207,
+        21.0700686839
+      ],
+      "previous": [
+        -90.2385416,
+        21.07022208
+      ],
+      "pan_land_edge_m": -64,
+      "quicklook_peak_m": -13,
+      "estimated_offset_before_spacing_m": -16.56
+    },
+    {
+      "profile": "SC-4-0-225",
+      "locator": [
+        -90.239318156,
+        21.0695903517
+      ],
+      "previous": [
+        -90.2393250042,
+        21.0696970124
+      ],
+      "pan_land_edge_m": -57,
+      "quicklook_peak_m": -6,
+      "estimated_offset_before_spacing_m": -10.6
+    },
+    {
+      "profile": "SC-4-0-226",
+      "locator": [
+        -90.2401473297,
+        21.0691320479
+      ],
+      "previous": [
+        -90.240100926,
+        21.0691576579
+      ],
+      "pan_land_edge_m": -45,
+      "quicklook_peak_m": 9,
+      "estimated_offset_before_spacing_m": 0.18
+    },
+    {
+      "profile": "SC-4-0-227",
+      "locator": [
+        -90.2409511377,
+        21.0686355284
+      ],
+      "previous": [
+        -90.24084105,
+        21.06858052
+      ],
+      "pan_land_edge_m": -19,
+      "quicklook_peak_m": 27,
+      "estimated_offset_before_spacing_m": 11.0
+    },
+    {
+      "profile": "SC-4-0-228",
+      "locator": [
+        -90.2418116193,
+        21.0682312647
+      ],
+      "previous": [
+        -90.24168878,
+        21.06814744
+      ],
+      "pan_land_edge_m": -21,
+      "quicklook_peak_m": 28,
+      "estimated_offset_before_spacing_m": 14.17
+    },
+    {
+      "profile": "SC-4-0-229",
+      "locator": [
+        -90.2426571674,
+        21.0678001368
+      ],
+      "previous": [
+        -90.24255029,
+        21.06773852
+      ],
+      "pan_land_edge_m": -29,
+      "quicklook_peak_m": 18,
+      "estimated_offset_before_spacing_m": 11.75
+    },
+    {
+      "profile": "SC-4-0-230",
+      "locator": [
+        -90.2434380083,
+        21.0672723237
+      ],
+      "previous": [
+        -90.2433412272,
+        21.0672216312
+      ],
+      "pan_land_edge_m": -29,
+      "quicklook_peak_m": 17,
+      "estimated_offset_before_spacing_m": 10.24
+    },
+    {
+      "profile": "SC-4-0-231",
+      "locator": [
+        -90.2442626247,
+        21.0668068522
+      ],
+      "previous": [
+        -90.2441676528,
+        21.0667530288
+      ],
+      "pan_land_edge_m": -34,
+      "quicklook_peak_m": 30,
+      "estimated_offset_before_spacing_m": 10.28
+    },
+    {
+      "profile": "SC-4-0-232",
+      "locator": [
+        -90.2450816322,
+        21.06633274
+      ],
+      "previous": [
+        -90.24499179,
+        21.06628477
+      ],
+      "pan_land_edge_m": -29,
+      "quicklook_peak_m": 23,
+      "estimated_offset_before_spacing_m": 9.32
+    },
+    {
+      "profile": "SC-4-0-233",
+      "locator": [
+        -90.2459238879,
+        21.0658959891
+      ],
+      "previous": [
+        -90.24583989,
+        21.06585508
+      ],
+      "pan_land_edge_m": -32,
+      "quicklook_peak_m": -70,
+      "estimated_offset_before_spacing_m": 8.19
+    },
+    {
+      "profile": "SC-4-0-234",
+      "locator": [
+        -90.2467717169,
+        21.0654688488
+      ],
+      "previous": [
+        -90.2466819302,
+        21.0654123892
+      ],
+      "pan_land_edge_m": -25,
+      "quicklook_peak_m": 20,
+      "estimated_offset_before_spacing_m": 9.94
+    },
+    {
+      "profile": "SC-4-0-235",
+      "locator": [
+        -90.2476213347,
+        21.065044856
+      ],
+      "previous": [
+        -90.2475293822,
+        21.0649781491
+      ],
+      "pan_land_edge_m": -28,
+      "quicklook_peak_m": 18,
+      "estimated_offset_before_spacing_m": 11.23
+    },
+    {
+      "profile": "SC-4-0-236",
+      "locator": [
+        -90.2484354985,
+        21.0645634638
+      ],
+      "previous": [
+        -90.2483510755,
+        21.0645022898
+      ],
+      "pan_land_edge_m": -26,
+      "quicklook_peak_m": 25,
+      "estimated_offset_before_spacing_m": 10.39
+    },
+    {
+      "profile": "SC-4-0-237",
+      "locator": [
+        -90.2492642841,
+        21.0641045862
+      ],
+      "previous": [
+        -90.2491917685,
+        21.0640566331
+      ],
+      "pan_land_edge_m": -44,
+      "quicklook_peak_m": 26,
+      "estimated_offset_before_spacing_m": 8.37
+    },
+    {
+      "profile": "SC-4-0-238",
+      "locator": [
+        -90.2501106799,
+        21.0636749664
+      ],
+      "previous": [
+        -90.2500381675,
+        21.0636206004
+      ],
+      "pan_land_edge_m": -34,
+      "quicklook_peak_m": 45,
+      "estimated_offset_before_spacing_m": 8.86
+    },
+    {
+      "profile": "SC-4-0-239",
+      "locator": [
+        -90.2509753792,
+        21.0632787658
+      ],
+      "previous": [
+        -90.25090324,
+        21.06322155
+      ],
+      "pan_land_edge_m": -36,
+      "quicklook_peak_m": 36,
+      "estimated_offset_before_spacing_m": 9.23
+    },
+    {
+      "profile": "SC-4-0-240",
+      "locator": [
+        -90.2517866228,
+        21.0627930635
+      ],
+      "previous": [
+        -90.25173218,
+        21.06275783
+      ],
+      "pan_land_edge_m": -35,
+      "quicklook_peak_m": 29,
+      "estimated_offset_before_spacing_m": 6.35
+    },
+    {
+      "profile": "SC-4-0-241",
+      "locator": [
+        -90.2525972641,
+        21.0623064799
+      ],
+      "previous": [
+        -90.2525744,
+        21.06231961
+      ],
+      "pan_land_edge_m": -43,
+      "quicklook_peak_m": 5,
+      "estimated_offset_before_spacing_m": 0.08
+    },
+    {
+      "profile": "SC-4-0-242",
+      "locator": [
+        -90.2533978041,
+        21.0618053815
+      ],
+      "previous": [
+        -90.25339542,
+        21.06184622
+      ],
+      "pan_land_edge_m": -54,
+      "quicklook_peak_m": 1,
+      "estimated_offset_before_spacing_m": -3.62
+    },
+    {
+      "profile": "SC-4-0-243",
+      "locator": [
+        -90.2541922085,
+        21.0612957558
+      ],
+      "previous": [
+        -90.254185,
+        21.06132484
+      ],
+      "pan_land_edge_m": -46,
+      "quicklook_peak_m": 15,
+      "estimated_offset_before_spacing_m": -2.3
+    },
+    {
+      "profile": "SC-4-0-244",
+      "locator": [
+        -90.2550104766,
+        21.0608205655
+      ],
+      "previous": [
+        -90.2549975947,
+        21.0608354949
+      ],
+      "pan_land_edge_m": -43,
+      "quicklook_peak_m": 8,
+      "estimated_offset_before_spacing_m": -0.76
+    },
+    {
+      "profile": "SC-4-0-245",
+      "locator": [
+        -90.2558509216,
+        21.0603808039
+      ],
+      "previous": [
+        -90.2558332369,
+        21.0603815788
+      ],
+      "pan_land_edge_m": -38,
+      "quicklook_peak_m": 0,
+      "estimated_offset_before_spacing_m": 0.82
+    },
+    {
+      "profile": "SC-4-0-246",
+      "locator": [
+        -90.2566912343,
+        21.0599408238
+      ],
+      "previous": [
+        -90.2566508696,
+        21.0598996336
+      ],
+      "pan_land_edge_m": -31,
+      "quicklook_peak_m": -4,
+      "estimated_offset_before_spacing_m": 6.09
+    },
+    {
+      "profile": "SC-4-0-247",
+      "locator": [
+        -90.2574987671,
+        21.0594497293
+      ],
+      "previous": [
+        -90.25741373,
+        21.0593481
+      ],
+      "pan_land_edge_m": -19,
+      "quicklook_peak_m": 30,
+      "estimated_offset_before_spacing_m": 14.25
+    },
+    {
+      "profile": "SC-4-0-248",
+      "locator": [
+        -90.2583393877,
+        21.0590102764
+      ],
+      "previous": [
+        -90.2582374,
+        21.05887619
+      ],
+      "pan_land_edge_m": -18,
+      "quicklook_peak_m": 35,
+      "estimated_offset_before_spacing_m": 18.22
+    },
+    {
+      "profile": "SC-4-0-249",
+      "locator": [
+        -90.259183216,
+        21.0585762785
+      ],
+      "previous": [
+        -90.259089006,
+        21.058449885
+      ],
+      "pan_land_edge_m": -19,
+      "quicklook_peak_m": 33,
+      "estimated_offset_before_spacing_m": 17.06
+    },
+    {
+      "profile": "SC-4-0-250",
+      "locator": [
+        -90.2600333083,
+        21.0581531934
+      ],
+      "previous": [
+        -90.2599586949,
+        21.0580563617
+      ],
+      "pan_land_edge_m": -25,
+      "quicklook_peak_m": 20,
+      "estimated_offset_before_spacing_m": 13.18
+    },
+    {
+      "profile": "SC-4-0-251",
+      "locator": [
+        -90.2608816498,
+        21.0577270271
+      ],
+      "previous": [
+        -90.2608203526,
+        21.0576475719
+      ],
+      "pan_land_edge_m": -31,
+      "quicklook_peak_m": 13,
+      "estimated_offset_before_spacing_m": 10.83
+    },
+    {
+      "profile": "SC-4-0-252",
+      "locator": [
+        -90.261717215,
+        21.0572791753
+      ],
+      "previous": [
+        -90.2616523383,
+        21.0571878038
+      ],
+      "pan_land_edge_m": -24,
+      "quicklook_peak_m": 22,
+      "estimated_offset_before_spacing_m": 12.12
+    },
+    {
+      "profile": "SC-4-0-253",
+      "locator": [
+        -90.2625925791,
+        21.0569042528
+      ],
+      "previous": [
+        -90.2625255751,
+        21.0568012802
+      ],
+      "pan_land_edge_m": -27,
+      "quicklook_peak_m": 26,
+      "estimated_offset_before_spacing_m": 13.35
+    },
+    {
+      "profile": "SC-4-0-254",
+      "locator": [
+        -90.2634499117,
+        21.0564942602
+      ],
+      "previous": [
+        -90.2633848217,
+        21.0563931502
+      ],
+      "pan_land_edge_m": -27,
+      "quicklook_peak_m": 29,
+      "estimated_offset_before_spacing_m": 13.13
+    },
+    {
+      "profile": "SC-4-0-255",
+      "locator": [
+        -90.2642607251,
+        21.0560079791
+      ],
+      "previous": [
+        -90.2641961336,
+        21.0559130103
+      ],
+      "pan_land_edge_m": -30,
+      "quicklook_peak_m": 21,
+      "estimated_offset_before_spacing_m": 12.53
+    },
+    {
+      "profile": "SC-4-0-256",
+      "locator": [
+        -90.2650641404,
+        21.0555109995
+      ],
+      "previous": [
+        -90.2650107911,
+        21.0554266817
+      ],
+      "pan_land_edge_m": -23,
+      "quicklook_peak_m": 31,
+      "estimated_offset_before_spacing_m": 10.9
+    },
+    {
+      "profile": "SC-4-0-257",
+      "locator": [
+        -90.2658702926,
+        21.0550179446
+      ],
+      "previous": [
+        -90.2658450791,
+        21.0549706243
+      ],
+      "pan_land_edge_m": -40,
+      "quicklook_peak_m": 11,
+      "estimated_offset_before_spacing_m": 5.89
+    },
+    {
+      "profile": "SC-4-0-294",
+      "locator": [
+        -90.2961032252,
+        21.0373043139
+      ],
+      "previous": [
+        -90.2960944264,
+        21.0372924177
+      ],
+      "pan_land_edge_m": -21,
+      "quicklook_peak_m": 37,
+      "estimated_offset_before_spacing_m": 13.01
+    },
+    {
+      "profile": "SC-4-0-295",
+      "locator": [
+        -90.2969173915,
+        21.0368188135
+      ],
+      "previous": [
+        -90.2969036335,
+        21.036807562
+      ],
+      "pan_land_edge_m": -27,
+      "quicklook_peak_m": 24,
+      "estimated_offset_before_spacing_m": 12.65
+    },
+    {
+      "profile": "SC-4-0-296",
+      "locator": [
+        -90.2977244456,
+        21.0363229609
+      ],
+      "previous": [
+        -90.297706462,
+        21.0363043409
+      ],
+      "pan_land_edge_m": -7,
+      "quicklook_peak_m": 35,
+      "estimated_offset_before_spacing_m": 12.95
+    },
+    {
+      "profile": "SC-4-0-297",
+      "locator": [
+        -90.2985470787,
+        21.0358502156
+      ],
+      "previous": [
+        -90.2985281136,
+        21.035828656
+      ],
+      "pan_land_edge_m": -12,
+      "quicklook_peak_m": 21,
+      "estimated_offset_before_spacing_m": 12.68
+    },
+    {
+      "profile": "SC-4-0-298",
+      "locator": [
+        -90.2993660817,
+        21.0353719511
+      ],
+      "previous": [
+        -90.2993501106,
+        21.0353535012
+      ],
+      "pan_land_edge_m": -13,
+      "quicklook_peak_m": 19,
+      "estimated_offset_before_spacing_m": 11.63
+    },
+    {
+      "profile": "SC-4-0-299",
+      "locator": [
+        -90.3001827112,
+        21.0348901265
+      ],
+      "previous": [
+        -90.3001716092,
+        21.0348775913
+      ],
+      "pan_land_edge_m": -23,
+      "quicklook_peak_m": 20,
+      "estimated_offset_before_spacing_m": 10.2
+    },
+    {
+      "profile": "SC-4-0-300",
+      "locator": [
+        -90.300982369,
+        21.0343838363
+      ],
+      "previous": [
+        -90.300977691,
+        21.0343789901
+      ],
+      "pan_land_edge_m": -21,
+      "quicklook_peak_m": 11,
+      "estimated_offset_before_spacing_m": 8.53
+    },
+    {
+      "profile": "SC-4-0-301",
+      "locator": [
+        -90.301820689,
+        21.0339360563
+      ],
+      "previous": [
+        -90.3018225495,
+        21.0339406156
+      ],
+      "pan_land_edge_m": -29,
+      "quicklook_peak_m": -4,
+      "estimated_offset_before_spacing_m": 6.67
+    },
+    {
+      "profile": "SC-4-0-302",
+      "locator": [
+        -90.302638958,
+        21.0334567014
+      ],
+      "previous": [
+        -90.3026440103,
+        21.03346466
+      ],
+      "pan_land_edge_m": -33,
+      "quicklook_peak_m": -2,
+      "estimated_offset_before_spacing_m": 5.57
+    },
+    {
+      "profile": "SC-4-0-308",
+      "locator": [
+        -90.3074377969,
+        21.0304222917
+      ],
+      "previous": [
+        -90.3074378142,
+        21.0304224432
+      ],
+      "pan_land_edge_m": -32,
+      "quicklook_peak_m": 10,
+      "estimated_offset_before_spacing_m": 3.19
+    },
+    {
+      "profile": "SC-4-0-309",
+      "locator": [
+        -90.3082489829,
+        21.0299311102
+      ],
+      "previous": [
+        -90.3082480003,
+        21.0299297736
+      ],
+      "pan_land_edge_m": -34,
+      "quicklook_peak_m": 1,
+      "estimated_offset_before_spacing_m": 2.58
+    },
+    {
+      "profile": "SC-4-0-310",
+      "locator": [
+        -90.3090077893,
+        21.0293709809
+      ],
+      "previous": [
+        -90.3090084034,
+        21.029371524
+      ],
+      "pan_land_edge_m": -32,
+      "quicklook_peak_m": 3,
+      "estimated_offset_before_spacing_m": 1.51
+    },
+    {
+      "profile": "SC-4-0-311",
+      "locator": [
+        -90.3098233558,
+        21.0288862442
+      ],
+      "previous": [
+        -90.3098276515,
+        21.0288922524
+      ],
+      "pan_land_edge_m": -42,
+      "quicklook_peak_m": -3,
+      "estimated_offset_before_spacing_m": -0.0
+    },
+    {
+      "profile": "SC-4-0-318",
+      "locator": [
+        -90.3153193325,
+        21.0252316143
+      ],
+      "previous": [
+        -90.3153169786,
+        21.0252279589
+      ],
+      "pan_land_edge_m": -42,
+      "quicklook_peak_m": -1,
+      "estimated_offset_before_spacing_m": -2.87
+    },
+    {
+      "profile": "SC-4-0-319",
+      "locator": [
+        -90.3160996177,
+        21.0246982318
+      ],
+      "previous": [
+        -90.3160984803,
+        21.0246960458
+      ],
+      "pan_land_edge_m": -42,
+      "quicklook_peak_m": -7,
+      "estimated_offset_before_spacing_m": -3.36
+    },
+    {
+      "profile": "SC-4-0-320",
+      "locator": [
+        -90.3168739631,
+        21.0241572755
+      ],
+      "previous": [
+        -90.3168669757,
+        21.0241486172
+      ],
+      "pan_land_edge_m": -39,
+      "quicklook_peak_m": -1,
+      "estimated_offset_before_spacing_m": -2.73
+    },
+    {
+      "profile": "SC-4-0-350",
+      "locator": [
+        -90.3379426716,
+        21.0057491008
+      ],
+      "previous": [
+        -90.3379175633,
+        21.0057294318
+      ],
+      "pan_land_edge_m": -29,
+      "quicklook_peak_m": 14,
+      "estimated_offset_before_spacing_m": -4.47
+    },
+    {
+      "profile": "SC-4-0-351",
+      "locator": [
+        -90.3385464421,
+        21.0050436279
+      ],
+      "previous": [
+        -90.3385223,
+        21.0050231313
+      ],
+      "pan_land_edge_m": -34,
+      "quicklook_peak_m": -4,
+      "estimated_offset_before_spacing_m": -5.89
+    },
+    {
+      "profile": "SC-4-0-352",
+      "locator": [
+        -90.3391892734,
+        21.0043692747
+      ],
+      "previous": [
+        -90.3391689733,
+        21.0043503895
+      ],
+      "pan_land_edge_m": -38,
+      "quicklook_peak_m": 2,
+      "estimated_offset_before_spacing_m": -7.65
+    }
+  ]
+}
