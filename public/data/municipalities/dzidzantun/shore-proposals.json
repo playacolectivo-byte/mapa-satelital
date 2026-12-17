@@ -1,0 +1,1512 @@
+{
+  "reference_version": "dzidzantun-reference-2011-20261209-spot-espaciado-02",
+  "reference_release": 11019,
+  "release": 26334,
+  "method": "Detección RGB experimental en 25 transectos paralelos. Se requiere coincidencia en los niveles 17 y 18. La incertidumbre combina registro y diferencia entre escalas. No incluye marea, oleaje ni errores al distinguir la arena del sargazo.",
+  "calibration": {
+    "controls": 60,
+    "compared": 43,
+    "rejected": [
+      "GRID100-dzidzantun-001-0040",
+      "GRID100-dzidzantun-001-0055",
+      "GRID100-dzidzantun-001-0056",
+      "GRID100-dzidzantun-001-0057",
+      "GRID100-dzidzantun-001-0061",
+      "GRID100-dzidzantun-001-0064",
+      "GRID100-dzidzantun-001-0073",
+      "GRID100-dzidzantun-001-0074",
+      "GRID100-dzidzantun-001-0075",
+      "GRID100-dzidzantun-001-0076",
+      "GRID100-dzidzantun-001-0078",
+      "GRID100-dzidzantun-001-0079",
+      "GRID100-dzidzantun-001-0081",
+      "GRID100-dzidzantun-002-0000",
+      "GRID100-dzidzantun-002-0004",
+      "GRID100-dzidzantun-002-0006",
+      "GRID100-dzidzantun-002-0007"
+    ],
+    "median_m": 2.62,
+    "p90_m": 5.2,
+    "maximum_m": 7.44
+  },
+  "sources": {
+    "2023-09-27": {
+      "date": "2023-09-27",
+      "provider": "Vantor",
+      "source": "WV02",
+      "resolution_m": 0.6,
+      "accuracy_m": 5,
+      "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+    },
+    "2024-11-30": {
+      "date": "2024-11-30",
+      "provider": "Vantor",
+      "source": "WV03",
+      "resolution_m": 0.6,
+      "accuracy_m": 5,
+      "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+    },
+    "2025-06-07": {
+      "date": "2025-06-07",
+      "provider": "Vantor",
+      "source": "LG03",
+      "resolution_m": 0.6,
+      "accuracy_m": 5,
+      "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+    },
+    "2025-09-14": {
+      "date": "2025-09-14",
+      "provider": "Vantor",
+      "source": "LG05",
+      "resolution_m": 0.6,
+      "accuracy_m": 5,
+      "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+    }
+  },
+  "skipped": [],
+  "proposals": [
+    {
+      "profile": "GRID100-dzidzantun-001-0000",
+      "release": 26334,
+      "capture_bounds": [
+        -89.0682275823,
+        21.3669464705,
+        -89.0671275823,
+        21.3680464705
+      ],
+      "reference": {
+        "coordinate": [
+          -89.0676775823,
+          21.3674964705
+        ],
+        "axis": [
+          -0.047154546,
+          0.998887606
+        ],
+        "date": "2011-08-01",
+        "status": "proposed_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0676696258,
+          21.3673385926
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -17.5,
+        "registration_proxy_m": 11.76,
+        "support_18": 23,
+        "support_17": 25,
+        "scale_difference_m": 3.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0001",
+      "release": 26334,
+      "capture_bounds": [
+        -89.067268215,
+        21.367003338,
+        -89.066168215,
+        21.368103338
+      ],
+      "reference": {
+        "coordinate": [
+          -89.066718215,
+          21.367553338
+        ],
+        "axis": [
+          0.008728774,
+          0.999961904
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.06671872,
+          21.3674991502
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -6.0,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0002",
+      "release": 26334,
+      "capture_bounds": [
+        -89.066318454,
+        21.366967592,
+        -89.065218454,
+        21.368067592
+      ],
+      "reference": {
+        "coordinate": [
+          -89.065768454,
+          21.367517592
+        ],
+        "axis": [
+          -0.404883516,
+          0.914368273
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0657665021,
+          21.3675134629
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -0.5,
+        "registration_proxy_m": 11.38,
+        "support_18": 24,
+        "support_17": 23,
+        "scale_difference_m": 0.5
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0003",
+      "release": 26334,
+      "capture_bounds": [
+        -89.065381734,
+        21.367171071,
+        -89.064281734,
+        21.368271071
+      ],
+      "reference": {
+        "coordinate": [
+          -89.064831734,
+          21.367721071
+        ],
+        "axis": [
+          -0.261258178,
+          0.96526896
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0647838724,
+          21.3675554297
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -19.0,
+        "registration_proxy_m": 11.37,
+        "support_18": 24,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0004",
+      "release": 26334,
+      "capture_bounds": [
+        -89.064428317,
+        21.367349627,
+        -89.063328317,
+        21.368449627
+      ],
+      "reference": {
+        "coordinate": [
+          -89.063878317,
+          21.367899627
+        ],
+        "axis": [
+          -0.185312233,
+          0.982679692
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0638801038,
+          21.3679085022
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": 1.0,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0005",
+      "release": 26334,
+      "capture_bounds": [
+        -89.063478314,
+        21.367467215,
+        -89.062378314,
+        21.368567215
+      ],
+      "reference": {
+        "coordinate": [
+          -89.062928314,
+          21.368017215
+        ],
+        "axis": [
+          -0.205768032,
+          0.978600796
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0629481541,
+          21.3681055987
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": 10.0,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0008",
+      "release": 26334,
+      "capture_bounds": [
+        -89.060705645,
+        21.368157293,
+        -89.059605645,
+        21.369257293
+      ],
+      "reference": {
+        "coordinate": [
+          -89.060155645,
+          21.368707293
+        ],
+        "axis": [
+          -0.07562042,
+          0.997136677
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0601505411,
+          21.3686442525
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -7.0,
+        "registration_proxy_m": 11.38,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.5
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0009",
+      "release": 26334,
+      "capture_bounds": [
+        -89.059733826,
+        21.368193838,
+        -89.058633826,
+        21.369293838
+      ],
+      "reference": {
+        "coordinate": [
+          -89.059183826,
+          21.368743838
+        ],
+        "axis": [
+          -0.160790929,
+          0.986988489
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0592101819,
+          21.3688953781
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": 17.0,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0010",
+      "release": 26334,
+      "capture_bounds": [
+        -89.0588025549,
+        21.3684153453,
+        -89.0577025549,
+        21.3695153453
+      ],
+      "reference": {
+        "coordinate": [
+          -89.0582525549,
+          21.3689653453
+        ],
+        "axis": [
+          -0.175385803,
+          0.984499782
+        ],
+        "date": "2011-08-01",
+        "status": "proposed_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0582753844,
+          21.3690853825
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": 13.5,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0011",
+      "release": 26334,
+      "capture_bounds": [
+        -89.057905302,
+        21.368646837,
+        -89.056805302,
+        21.369746837
+      ],
+      "reference": {
+        "coordinate": [
+          -89.057355302,
+          21.369196837
+        ],
+        "axis": [
+          -0.293449882,
+          0.955974459
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0573765229,
+          21.3692615921
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": 7.5,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0012",
+      "release": 26334,
+      "capture_bounds": [
+        -89.056988601,
+        21.368889749,
+        -89.055888601,
+        21.369989749
+      ],
+      "reference": {
+        "coordinate": [
+          -89.056438601,
+          21.369439749
+        ],
+        "axis": [
+          -0.427280982,
+          0.904118887
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0564550805,
+          21.3694724117
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": 4.0,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0013",
+      "release": 26334,
+      "capture_bounds": [
+        -89.0560603754,
+        21.3691325841,
+        -89.0549603754,
+        21.3702325841
+      ],
+      "reference": {
+        "coordinate": [
+          -89.0555103754,
+          21.3696825841
+        ],
+        "axis": [
+          -0.395610846,
+          0.918418237
+        ],
+        "date": "2011-08-01",
+        "status": "proposed_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0555351697,
+          21.3697365004
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": 6.5,
+        "registration_proxy_m": 11.38,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.5
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0014",
+      "release": 26334,
+      "capture_bounds": [
+        -89.05513881,
+        21.369353863,
+        -89.05403881,
+        21.370453863
+      ],
+      "reference": {
+        "coordinate": [
+          -89.05458881,
+          21.369903863
+        ],
+        "axis": [
+          -0.214224815,
+          0.976784382
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.054603269,
+          21.3699656167
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": 7.0,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0015",
+      "release": 26334,
+      "capture_bounds": [
+        -89.054196476,
+        21.369504347,
+        -89.053096476,
+        21.370604347
+      ],
+      "reference": {
+        "coordinate": [
+          -89.053646476,
+          21.370054347
+        ],
+        "axis": [
+          -0.199918498,
+          0.97981253
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0536580418,
+          21.3701074429
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": 6.0,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0016",
+      "release": 26334,
+      "capture_bounds": [
+        -89.053264737,
+        21.369740672,
+        -89.052164737,
+        21.370840672
+      ],
+      "reference": {
+        "coordinate": [
+          -89.052714737,
+          21.370290672
+        ],
+        "axis": [
+          -0.158338234,
+          0.987384932
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0527055767,
+          21.3702371658
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -6.0,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0017",
+      "release": 26334,
+      "capture_bounds": [
+        -89.052304534,
+        21.369816469,
+        -89.051204534,
+        21.370916469
+      ],
+      "reference": {
+        "coordinate": [
+          -89.051754534,
+          21.370366469
+        ],
+        "axis": [
+          -0.082552722,
+          0.996586699
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0517648818,
+          21.3704834795
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": 13.0,
+        "registration_proxy_m": 11.38,
+        "support_18": 24,
+        "support_17": 18,
+        "scale_difference_m": 0.5
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0018",
+      "release": 26334,
+      "capture_bounds": [
+        -89.051374914,
+        21.370061074,
+        -89.050274914,
+        21.371161074
+      ],
+      "reference": {
+        "coordinate": [
+          -89.050824914,
+          21.370611074
+        ],
+        "axis": [
+          -0.2630954,
+          0.964769822
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0508261824,
+          21.3706154307
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": 0.5,
+        "registration_proxy_m": 11.38,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.5
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0019",
+      "release": 26334,
+      "capture_bounds": [
+        -89.050439147,
+        21.370252525,
+        -89.049339147,
+        21.371352525
+      ],
+      "reference": {
+        "coordinate": [
+          -89.049889147,
+          21.370802525
+        ],
+        "axis": [
+          -0.275606533,
+          0.961270534
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0498918044,
+          21.3708112068
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": 1.0,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0020",
+      "release": 26334,
+      "capture_bounds": [
+        -89.049509644,
+        21.370410575,
+        -89.048409644,
+        21.371510575
+      ],
+      "reference": {
+        "coordinate": [
+          -89.048959644,
+          21.370960575
+        ],
+        "axis": [
+          -0.134126497,
+          0.990964219
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0489699901,
+          21.3710321752
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": 8.0,
+        "registration_proxy_m": 11.38,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.5
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0021",
+      "release": 26334,
+      "capture_bounds": [
+        -89.048571957,
+        21.37062111,
+        -89.047471957,
+        21.37172111
+      ],
+      "reference": {
+        "coordinate": [
+          -89.048021957,
+          21.37117111
+        ],
+        "axis": [
+          -0.214409783,
+          0.976743797
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0480229907,
+          21.3711755208
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": 0.5,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0022",
+      "release": 26334,
+      "capture_bounds": [
+        -89.047635219,
+        21.370802563,
+        -89.046535219,
+        21.371902563
+      ],
+      "reference": {
+        "coordinate": [
+          -89.047085219,
+          21.371352563
+        ],
+        "axis": [
+          -0.370260943,
+          0.928927788
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0470691535,
+          21.3713148092
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -4.5,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0023",
+      "release": 26334,
+      "capture_bounds": [
+        -89.046681838,
+        21.370926361,
+        -89.045581838,
+        21.372026361
+      ],
+      "reference": {
+        "coordinate": [
+          -89.046131838,
+          21.371476361
+        ],
+        "axis": [
+          -0.172459967,
+          0.985016528
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.0461335009,
+          21.3714852573
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": 1.0,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0024",
+      "release": 26334,
+      "capture_bounds": [
+        -89.045443379,
+        21.371409378,
+        -89.044943379,
+        21.371909378
+      ],
+      "reference": {
+        "coordinate": [
+          -89.045193379,
+          21.371659378
+        ],
+        "axis": [
+          -0.349108525,
+          0.9370823
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "endpoint": [
+          -89.045193379,
+          21.371659378
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -0.0,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0028",
+      "release": 26334,
+      "capture_bounds": [
+        -89.0419357019,
+        21.3716569537,
+        -89.0408357019,
+        21.3727569537
+      ],
+      "reference": {
+        "coordinate": [
+          -89.0413857019,
+          21.3722069537
+        ],
+        "axis": [
+          -0.214653542,
+          0.976690256
+        ],
+        "date": "2011-08-01",
+        "status": "proposed_2011"
+      },
+      "observation": {
+        "date": "2025-06-07",
+        "endpoint": [
+          -89.041369144,
+          21.3721363848
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -8.0,
+        "registration_proxy_m": 11.47,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 1.5
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0029",
+      "release": 26334,
+      "capture_bounds": [
+        -89.0409769956,
+        21.3717250075,
+        -89.0398769956,
+        21.3728250075
+      ],
+      "reference": {
+        "coordinate": [
+          -89.0404269956,
+          21.3722750075
+        ],
+        "axis": [
+          -0.071097398,
+          0.997469378
+        ],
+        "date": "2011-08-01",
+        "status": "proposed_2011"
+      },
+      "observation": {
+        "date": "2025-06-07",
+        "endpoint": [
+          -89.0404252818,
+          21.3722524855
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -2.5,
+        "registration_proxy_m": 11.41,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 1.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0030",
+      "release": 26334,
+      "capture_bounds": [
+        -89.040021316,
+        21.371833372,
+        -89.038921316,
+        21.372933372
+      ],
+      "reference": {
+        "coordinate": [
+          -89.039471316,
+          21.372383372
+        ],
+        "axis": [
+          -0.2059786,
+          0.978556496
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-06-07",
+        "endpoint": [
+          -89.0394623786,
+          21.3723436011
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -4.5,
+        "registration_proxy_m": 11.64,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 2.5
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0033",
+      "release": 26334,
+      "capture_bounds": [
+        -89.0371518518,
+        21.3721407317,
+        -89.0360518518,
+        21.3732407317
+      ],
+      "reference": {
+        "coordinate": [
+          -89.0366018518,
+          21.3726907317
+        ],
+        "axis": [
+          -0.081184852,
+          0.996699062
+        ],
+        "date": "2011-08-01",
+        "status": "proposed_2011"
+      },
+      "observation": {
+        "date": "2025-06-07",
+        "endpoint": [
+          -89.0365877613,
+          21.3725286989
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -18.0,
+        "registration_proxy_m": 11.38,
+        "support_18": 21,
+        "support_17": 18,
+        "scale_difference_m": 0.5
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0035",
+      "release": 26334,
+      "capture_bounds": [
+        -89.035234353,
+        21.372322682,
+        -89.034134353,
+        21.373422682
+      ],
+      "reference": {
+        "coordinate": [
+          -89.034684353,
+          21.372872682
+        ],
+        "axis": [
+          -0.131415006,
+          0.991327441
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2025-06-07",
+        "endpoint": [
+          -89.0346583767,
+          21.3726891392
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -20.5,
+        "registration_proxy_m": 11.41,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 1.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0037",
+      "release": 26334,
+      "capture_bounds": [
+        -89.0328120972,
+        21.3729365985,
+        -89.0327120972,
+        21.3730365985
+      ],
+      "reference": {
+        "coordinate": [
+          -89.0327620972,
+          21.3729865985
+        ],
+        "axis": [
+          -0.059815938,
+          0.998209424
+        ],
+        "date": "2011-08-01",
+        "status": "proposed_2011"
+      },
+      "observation": {
+        "date": "2025-06-07",
+        "endpoint": [
+          -89.0327520039,
+          21.3728288279
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -17.5,
+        "registration_proxy_m": 11.38,
+        "support_18": 20,
+        "support_17": 20,
+        "scale_difference_m": 0.5
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0041",
+      "release": 26334,
+      "capture_bounds": [
+        -89.029464987,
+        21.3726176104,
+        -89.028364987,
+        21.3737176104
+      ],
+      "reference": {
+        "coordinate": [
+          -89.028914987,
+          21.3731676104
+        ],
+        "axis": [
+          -0.075549619,
+          0.997142044
+        ],
+        "date": "2011-08-01",
+        "status": "proposed_2011"
+      },
+      "observation": {
+        "date": "2024-11-30",
+        "endpoint": [
+          -89.028908795,
+          21.3730910609
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -8.5,
+        "registration_proxy_m": 11.37,
+        "support_18": 24,
+        "support_17": 21,
+        "scale_difference_m": 0.25
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0042",
+      "release": 26334,
+      "capture_bounds": [
+        -89.0285058605,
+        21.3727070604,
+        -89.0274058605,
+        21.3738070604
+      ],
+      "reference": {
+        "coordinate": [
+          -89.0279558605,
+          21.3732570604
+        ],
+        "axis": [
+          -0.088222422,
+          0.9961008
+        ],
+        "date": "2011-08-01",
+        "status": "proposed_2011"
+      },
+      "observation": {
+        "date": "2024-11-30",
+        "endpoint": [
+          -89.0279456525,
+          21.3731491034
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -12.0,
+        "registration_proxy_m": 11.41,
+        "support_18": 25,
+        "support_17": 20,
+        "scale_difference_m": 1.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0043",
+      "release": 26334,
+      "capture_bounds": [
+        -89.0275448407,
+        21.3727694798,
+        -89.0264448407,
+        21.3738694798
+      ],
+      "reference": {
+        "coordinate": [
+          -89.0269948407,
+          21.3733194798
+        ],
+        "axis": [
+          -0.042533008,
+          0.999095062
+        ],
+        "date": "2011-08-01",
+        "status": "proposed_2011"
+      },
+      "observation": {
+        "date": "2024-11-30",
+        "endpoint": [
+          -89.0269901244,
+          21.37321571
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -11.5,
+        "registration_proxy_m": 11.37,
+        "support_18": 22,
+        "support_17": 21,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0044",
+      "release": 26334,
+      "capture_bounds": [
+        -89.026590857,
+        21.372890435,
+        -89.025490857,
+        21.373990435
+      ],
+      "reference": {
+        "coordinate": [
+          -89.026040857,
+          21.373440435
+        ],
+        "axis": [
+          -0.088004756,
+          0.996120054
+        ],
+        "date": "2011-08-01",
+        "status": "marked_2011"
+      },
+      "observation": {
+        "date": "2024-11-30",
+        "endpoint": [
+          -89.0260353413,
+          21.3733819571
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -6.5,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 14,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0045",
+      "release": 26334,
+      "capture_bounds": [
+        -89.02533883,
+        21.3733185691,
+        -89.02483883,
+        21.3738185691
+      ],
+      "reference": {
+        "coordinate": [
+          -89.02508883,
+          21.3735685691
+        ],
+        "axis": [
+          -0.093111897,
+          0.995655651
+        ],
+        "date": "2011-08-01",
+        "status": "proposed_2011"
+      },
+      "observation": {
+        "date": "2024-11-30",
+        "endpoint": [
+          -89.0250825453,
+          21.3735056223
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -7.0,
+        "registration_proxy_m": 11.37,
+        "support_18": 20,
+        "support_17": 14,
+        "scale_difference_m": 0.25
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0046",
+      "release": 26334,
+      "capture_bounds": [
+        -89.0243933808,
+        21.3734775121,
+        -89.0238933808,
+        21.3739775121
+      ],
+      "reference": {
+        "coordinate": [
+          -89.0241433808,
+          21.3737275121
+        ],
+        "axis": [
+          -0.190270619,
+          0.98173168
+        ],
+        "date": "2011-08-01",
+        "status": "proposed_2011"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "endpoint": [
+          -89.0241259516,
+          21.373643279
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -9.5,
+        "registration_proxy_m": 11.37,
+        "support_18": 22,
+        "support_17": 22,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0047",
+      "release": 26334,
+      "capture_bounds": [
+        -89.0237512274,
+        21.3733663139,
+        -89.0226512274,
+        21.3744663139
+      ],
+      "reference": {
+        "coordinate": [
+          -89.0232012274,
+          21.3739163139
+        ],
+        "axis": [
+          -0.214178504,
+          0.976794537
+        ],
+        "date": "2011-08-01",
+        "status": "proposed_2011"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "endpoint": [
+          -89.023179543,
+          21.3738236824
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -10.5,
+        "registration_proxy_m": 11.37,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.0
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0048",
+      "release": 26334,
+      "capture_bounds": [
+        -89.022810794,
+        21.3735625539,
+        -89.021710794,
+        21.3746625539
+      ],
+      "reference": {
+        "coordinate": [
+          -89.022260794,
+          21.3741125539
+        ],
+        "axis": [
+          -0.239003382,
+          0.971018735
+        ],
+        "date": "2011-08-01",
+        "status": "proposed_2011"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "endpoint": [
+          -89.0222089416,
+          21.3739152314
+        ],
+        "previous_coordinate": null,
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "along_reference_axis_m": -22.5,
+        "registration_proxy_m": 11.38,
+        "support_18": 25,
+        "support_17": 25,
+        "scale_difference_m": 0.5
+      }
+    }
+  ]
+}

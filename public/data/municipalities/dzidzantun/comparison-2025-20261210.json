@@ -1,12 +1,15 @@
 {
-  "version": "dzidzantun-2025-20261210-orilla-capturas-01",
+  "version": "dzidzantun-2025-20261217-orilla-capturas-04",
   "municipality": "Dzidzantún",
   "year": 2025,
   "release": 26334,
   "method": "Registro de capturas contra los mosaicos en los niveles 17 y 18. El centro de la marca se proyectó a WGS84 desde el centro de cada referencia. Se verificaron las huellas en ambos extremos y alrededor de la marca.",
   "notes": [
     "Las líneas de las observaciones son guías visuales para el fondo que se usó en las capturas.",
-    "La incertidumbre de registro combina el residual de la alineación histórica, la exactitud declarada de la imagen reciente y el ajuste local de la captura. El indicador no incluye marea ni oleaje."
+    "La incertidumbre de registro combina el residual de la alineación histórica, la exactitud declarada de la imagen reciente y el ajuste local de la captura. El indicador no incluye marea ni oleaje.",
+    "En el tramo 001, las capturas 1 a 11 del 17 de diciembre corresponden a los perfiles 0081 a 0071. La referencia provisional de 0071 se encuentra en la transición entre SPOT y DigitalGlobe. Su incertidumbre incluye la exactitud de ambas fuentes históricas.",
+    "Las 10 capturas del segundo lote del 17 de diciembre cubren los perfiles 0049 a 0070 del tramo 001. La incertidumbre incluye la exactitud de la imagen del 1 de agosto de 2011 y, de 0067 a 0070, el residual de la superposición parcial de SPOT del 25 de febrero de 2011.",
+    "El tercer lote del 17 de diciembre sustituye 11 propuestas automáticas y añade la marca de 0040. Se cotejaron las ediciones 11019 y 26334. Los perfiles pendientes conservan la marca como guía hasta verificar la referencia o la toma de 2025."
   ],
   "sources": {
     "2023-09-27": {
@@ -24,9 +27,707 @@
       "resolution_m": 0.6,
       "accuracy_m": 5,
       "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+    },
+    "2025-09-14": {
+      "date": "2025-09-14",
+      "provider": "Vantor",
+      "source": "LG05",
+      "resolution_m": 0.6,
+      "accuracy_m": 5,
+      "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+    },
+    "2025-06-07": {
+      "date": "2025-06-07",
+      "provider": "Vantor",
+      "source": "LG03",
+      "resolution_m": 0.6,
+      "accuracy_m": 5,
+      "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
+    },
+    "2024-11-30": {
+      "date": "2024-11-30",
+      "provider": "Vantor",
+      "source": "WV03",
+      "resolution_m": 0.6,
+      "accuracy_m": 5,
+      "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5"
     }
   },
-  "profiles": [],
+  "verified_capture_areas": [
+    {
+      "date": "2023-09-27",
+      "bounds": [
+        -89.000541,
+        21.376183,
+        -88.991073,
+        21.378092
+      ],
+      "tile_zooms": [
+        17,
+        18
+      ],
+      "evidence": "La consulta de las capas 6 y 5 de metadatos de Esri devuelve una única huella WV02 que cubre este rectángulo en ambos niveles."
+    },
+    {
+      "date": "2023-09-27",
+      "bounds": [
+        -89.0214226,
+        21.3738607,
+        -89.0012352,
+        21.3763616
+      ],
+      "tile_zooms": [
+        17,
+        18
+      ],
+      "evidence": "La consulta de las capas 6 y 5 de metadatos de Esri devuelve una única huella WV02 que cubre este rectángulo en ambos niveles."
+    },
+    {
+      "date": "2025-09-14",
+      "bounds": [
+        -89.062562386,
+        21.367772345,
+        -89.061462386,
+        21.368872345
+      ],
+      "tile_zooms": [
+        17,
+        18
+      ],
+      "evidence": "Huella única de Esri en las capas 5 y 6. Se verificaron ambos extremos y el entorno de la marca."
+    },
+    {
+      "date": "2025-09-14",
+      "bounds": [
+        -89.0616399077,
+        21.3679979177,
+        -89.0605399077,
+        21.3690979177
+      ],
+      "tile_zooms": [
+        17,
+        18
+      ],
+      "evidence": "Huella única de Esri en las capas 5 y 6. Se verificaron ambos extremos y el entorno de la marca."
+    },
+    {
+      "date": "2025-06-07",
+      "bounds": [
+        -89.0448028245,
+        21.3713062695,
+        -89.0437028245,
+        21.3724062695
+      ],
+      "tile_zooms": [
+        17,
+        18
+      ],
+      "evidence": "Huella única de Esri en las capas 5 y 6. Se verificaron ambos extremos y el entorno de la marca."
+    },
+    {
+      "date": "2025-06-07",
+      "bounds": [
+        -89.043849918,
+        21.37144589,
+        -89.042749918,
+        21.37254589
+      ],
+      "tile_zooms": [
+        17,
+        18
+      ],
+      "evidence": "Huella única de Esri en las capas 5 y 6. Se verificaron ambos extremos y el entorno de la marca."
+    },
+    {
+      "date": "2025-06-07",
+      "bounds": [
+        -89.0428921173,
+        21.3715510283,
+        -89.0417921173,
+        21.3726510283
+      ],
+      "tile_zooms": [
+        17,
+        18
+      ],
+      "evidence": "Huella única de Esri en las capas 5 y 6. Se verificaron ambos extremos y el entorno de la marca."
+    },
+    {
+      "date": "2025-06-07",
+      "bounds": [
+        -89.039065021,
+        21.371945786,
+        -89.037965021,
+        21.373045786
+      ],
+      "tile_zooms": [
+        17,
+        18
+      ],
+      "evidence": "Huella única de Esri en las capas 5 y 6. Se verificaron ambos extremos y el entorno de la marca."
+    },
+    {
+      "date": "2025-06-07",
+      "bounds": [
+        -89.0381075701,
+        21.3720431772,
+        -89.0370075701,
+        21.3731431772
+      ],
+      "tile_zooms": [
+        17,
+        18
+      ],
+      "evidence": "Huella única de Esri en las capas 5 y 6. Se verificaron ambos extremos y el entorno de la marca."
+    },
+    {
+      "date": "2025-06-07",
+      "bounds": [
+        -89.0361960149,
+        21.3722559106,
+        -89.0350960149,
+        21.3733559106
+      ],
+      "tile_zooms": [
+        17,
+        18
+      ],
+      "evidence": "Huella única de Esri en las capas 5 y 6. Se verificaron ambos extremos y el entorno de la marca."
+    },
+    {
+      "date": "2025-06-07",
+      "bounds": [
+        -89.03427255,
+        21.372375601,
+        -89.03317255,
+        21.373475601
+      ],
+      "tile_zooms": [
+        17,
+        18
+      ],
+      "evidence": "Huella única de Esri en las capas 5 y 6. Se verificaron ambos extremos y el entorno de la marca."
+    },
+    {
+      "date": "2024-11-30",
+      "bounds": [
+        -89.0323505849,
+        21.3724946611,
+        -89.0312505849,
+        21.3735946611
+      ],
+      "tile_zooms": [
+        17,
+        18
+      ],
+      "evidence": "Huella única de Esri en las capas 5 y 6. Se verificaron ambos extremos y el entorno de la marca."
+    },
+    {
+      "date": "2024-11-30",
+      "bounds": [
+        -89.0313886738,
+        21.3725086791,
+        -89.0302886738,
+        21.3736086791
+      ],
+      "tile_zooms": [
+        17,
+        18
+      ],
+      "evidence": "Huella única de Esri en las capas 5 y 6. Se verificaron ambos extremos y el entorno de la marca."
+    },
+    {
+      "date": "2024-11-30",
+      "bounds": [
+        -89.0304277022,
+        21.3725710118,
+        -89.0293277022,
+        21.3736710118
+      ],
+      "tile_zooms": [
+        17,
+        18
+      ],
+      "evidence": "Huella única de Esri en las capas 5 y 6. Se verificaron ambos extremos y el entorno de la marca."
+    }
+  ],
+  "profiles": [
+    {
+      "version": "dzidzantun-2025-20261217-orilla-capturas-04",
+      "profile": "GRID100-dzidzantun-001-0006",
+      "municipality": "Dzidzantún",
+      "year": 2025,
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "status": "marked_2011",
+        "coordinate": [
+          -89.062012386,
+          21.368322345
+        ],
+        "axis": [
+          -0.345753603,
+          0.938325341
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "axis": {
+        "comparison_origin": [
+          -89.062012386,
+          21.368322345
+        ],
+        "seaward_unit_east_north": [
+          -0.345753603,
+          0.938325341
+        ]
+      },
+      "source": {
+        "date": "2025-09-14",
+        "provider": "Vantor",
+        "source": "LG05",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+        "release": 26334,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "native_tile_zoom": 18
+      },
+      "endpoint": [
+        -89.0619981413,
+        21.3682906496
+      ],
+      "apparent_change_m": -3.8077,
+      "combined_position_proxy_m": 11.36,
+      "previous_geometry": [
+        [
+          -89.062012386,
+          21.368322345
+        ],
+        [
+          -89.0620023848,
+          21.3682969211
+        ]
+      ],
+      "method": "Centro de la marca roja respecto de la referencia fija de 2011 sobre la edición 26334.",
+      "limitations": "El cambio aparente incluye los efectos de marea, oleaje y registro de las imágenes.",
+      "evidence": {
+        "date": "2025-09-14",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": [
+          -89.0620023848,
+          21.3682969211
+        ],
+        "endpoint": [
+          -89.0619981413,
+          21.3682906496
+        ],
+        "separation_m": 3.808,
+        "along_reference_axis_m": -3.804,
+        "lateral_to_reference_axis_m": 0.173,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-03",
+        "capture_number": 1,
+        "capture_sha256": "8eaf186e2b56c67d18e57cbc32ca2529b739a7f8a25f675abb5a7e48fe679ab2",
+        "white_center_px": [
+          154.8783783783784,
+          86.12162162162163
+        ],
+        "red_center_px": [
+          165.5,
+          111.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999819,
+        "context_raster_correlation": 0.999959,
+        "independent_raster_correlation": 0.999901
+      }
+    },
+    {
+      "version": "dzidzantun-2025-20261217-orilla-capturas-04",
+      "profile": "SC-84-0-41",
+      "municipality": "Dzidzantún",
+      "year": 2025,
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "status": "marked_2011",
+        "coordinate": [
+          -89.043299918,
+          21.37199589
+        ],
+        "axis": [
+          -0.10655138,
+          0.9943072
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "axis": {
+        "comparison_origin": [
+          -89.043299918,
+          21.37199589
+        ],
+        "seaward_unit_east_north": [
+          -0.10655138,
+          0.9943072
+        ]
+      },
+      "source": {
+        "date": "2025-06-07",
+        "provider": "Vantor",
+        "source": "LG03",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+        "release": 26334,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "native_tile_zoom": 18
+      },
+      "endpoint": [
+        -89.0432938362,
+        21.3719300187
+      ],
+      "apparent_change_m": -7.3206,
+      "combined_position_proxy_m": 11.36,
+      "previous_geometry": [
+        [
+          -89.043299918,
+          21.37199589
+        ],
+        [
+          -89.0432942673,
+          21.3719464988
+        ]
+      ],
+      "method": "Centro de la marca roja respecto de la referencia fija de 2011 sobre la edición 26334.",
+      "limitations": "El cambio aparente incluye los efectos de marea, oleaje y registro de las imágenes.",
+      "evidence": {
+        "date": "2025-06-07",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": [
+          -89.0432942673,
+          21.3719464988
+        ],
+        "endpoint": [
+          -89.0432938362,
+          21.3719300187
+        ],
+        "separation_m": 7.321,
+        "along_reference_axis_m": -7.319,
+        "lateral_to_reference_axis_m": -0.15,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-03",
+        "capture_number": 3,
+        "capture_sha256": "0f5226abc42f7cfe83d819da49cb08e8b6ef52192a798dcc33b7cfac85c9c187",
+        "white_center_px": [
+          812.9651162790698,
+          6.755813953488372
+        ],
+        "red_center_px": [
+          817.5,
+          59.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999581,
+        "context_raster_correlation": 0.999927,
+        "independent_raster_correlation": 0.999943
+      }
+    },
+    {
+      "version": "dzidzantun-2025-20261217-orilla-capturas-04",
+      "profile": "SC-84-0-42",
+      "municipality": "Dzidzantún",
+      "year": 2025,
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "status": "verified",
+        "coordinate": [
+          -89.04234211730632,
+          21.37210102829413
+        ],
+        "axis": [
+          -0.09885992,
+          0.99510136
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "axis": {
+        "comparison_origin": [
+          -89.04234211730632,
+          21.37210102829413
+        ],
+        "seaward_unit_east_north": [
+          -0.09885992,
+          0.99510136
+        ]
+      },
+      "source": {
+        "date": "2025-06-07",
+        "provider": "Vantor",
+        "source": "LG03",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+        "release": 26334,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "native_tile_zoom": 18
+      },
+      "endpoint": [
+        -89.042333237,
+        21.3720340612
+      ],
+      "apparent_change_m": -7.4717,
+      "combined_position_proxy_m": 11.36,
+      "previous_geometry": [
+        [
+          -89.04234211730632,
+          21.37210102829413
+        ],
+        [
+          -89.0423359213,
+          21.3720426102
+        ]
+      ],
+      "method": "Centro de la marca roja respecto de la referencia fija de 2011 sobre la edición 26334.",
+      "limitations": "El cambio aparente incluye los efectos de marea, oleaje y registro de las imágenes.",
+      "evidence": {
+        "date": "2025-06-07",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": [
+          -89.0423359213,
+          21.3720426102
+        ],
+        "endpoint": [
+          -89.042333237,
+          21.3720340612
+        ],
+        "separation_m": 7.472,
+        "along_reference_axis_m": -7.469,
+        "lateral_to_reference_axis_m": 0.183,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-03",
+        "capture_number": 4,
+        "capture_sha256": "8f3832b72e4da91d6eb67fd62d3b2575464a0357a3a2d02091c236e30b48a131",
+        "white_center_px": [
+          132.8783783783784,
+          100.87837837837837
+        ],
+        "red_center_px": [
+          139.5,
+          154.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999936,
+        "context_raster_correlation": 0.999877,
+        "independent_raster_correlation": 0.999945
+      }
+    },
+    {
+      "version": "dzidzantun-2025-20261217-orilla-capturas-04",
+      "profile": "GRID100-dzidzantun-001-0031",
+      "municipality": "Dzidzantún",
+      "year": 2025,
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "status": "marked_2011",
+        "coordinate": [
+          -89.038515021,
+          21.372495786
+        ],
+        "axis": [
+          -0.153086188,
+          0.988212841
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "axis": {
+        "comparison_origin": [
+          -89.038515021,
+          21.372495786
+        ],
+        "seaward_unit_east_north": [
+          -0.153086188,
+          0.988212841
+        ]
+      },
+      "source": {
+        "date": "2025-06-07",
+        "provider": "Vantor",
+        "source": "LG03",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+        "release": 26334,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "native_tile_zoom": 18
+      },
+      "endpoint": [
+        -89.0385051099,
+        21.3724326415
+      ],
+      "apparent_change_m": -7.0666,
+      "combined_position_proxy_m": 11.36,
+      "previous_geometry": [
+        [
+          -89.038515021,
+          21.372495786
+        ],
+        [
+          -89.0385054264,
+          21.3724377723
+        ]
+      ],
+      "method": "Centro de la marca roja respecto de la referencia fija de 2011 sobre la edición 26334.",
+      "limitations": "El cambio aparente incluye los efectos de marea, oleaje y registro de las imágenes.",
+      "evidence": {
+        "date": "2025-06-07",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": [
+          -89.0385054264,
+          21.3724377723
+        ],
+        "endpoint": [
+          -89.0385051099,
+          21.3724326415
+        ],
+        "separation_m": 7.067,
+        "along_reference_axis_m": -7.066,
+        "lateral_to_reference_axis_m": -0.055,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-03",
+        "capture_number": 5,
+        "capture_sha256": "a3bb8b90e58bfabcc58efe175ee45a2f200f6460d95aaecb1942b16f9d30242e",
+        "white_center_px": [
+          235.109756097561,
+          147.9390243902439
+        ],
+        "red_center_px": [
+          242.5,
+          198.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999863,
+        "context_raster_correlation": 0.999746,
+        "independent_raster_correlation": 0.999923
+      }
+    },
+    {
+      "version": "dzidzantun-2025-20261217-orilla-capturas-04",
+      "profile": "GRID100-dzidzantun-001-0036",
+      "municipality": "Dzidzantún",
+      "year": 2025,
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "status": "marked_2011",
+        "coordinate": [
+          -89.03372255,
+          21.372925601
+        ],
+        "axis": [
+          -0.054587836,
+          0.998508972
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "axis": {
+        "comparison_origin": [
+          -89.03372255,
+          21.372925601
+        ],
+        "seaward_unit_east_north": [
+          -0.054587836,
+          0.998508972
+        ]
+      },
+      "source": {
+        "date": "2025-06-07",
+        "provider": "Vantor",
+        "source": "LG03",
+        "resolution_m": 0.6,
+        "accuracy_m": 5,
+        "metadata_layer_url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r07/MapServer/5",
+        "release": 26334,
+        "tile_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26334/{level}/{row}/{col}",
+        "native_tile_zoom": 18
+      },
+      "endpoint": [
+        -89.0337125735,
+        21.3727540178
+      ],
+      "apparent_change_m": -19.0262,
+      "combined_position_proxy_m": 11.36,
+      "previous_geometry": [
+        [
+          -89.03372255,
+          21.372925601
+        ],
+        [
+          -89.0337133389,
+          21.372767783
+        ]
+      ],
+      "method": "Centro de la marca roja respecto de la referencia fija de 2011 sobre la edición 26334.",
+      "limitations": "El cambio aparente incluye los efectos de marea, oleaje y registro de las imágenes.",
+      "evidence": {
+        "date": "2025-06-07",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": [
+          -89.0337133389,
+          21.372767783
+        ],
+        "endpoint": [
+          -89.0337125735,
+          21.3727540178
+        ],
+        "separation_m": 19.026,
+        "along_reference_axis_m": -19.026,
+        "lateral_to_reference_axis_m": -0.004,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-03",
+        "capture_number": 8,
+        "capture_sha256": "0a23416b301e8390bcb95f6ade7905612ded3323242505c042a00f7a2709104b",
+        "white_center_px": [
+          124.0609756097561,
+          111.10975609756098
+        ],
+        "red_center_px": [
+          131.5,
+          248.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999857,
+        "context_raster_correlation": 0.99976,
+        "independent_raster_correlation": 0.999831
+      }
+    }
+  ],
   "pending_profiles": [
     {
       "profile": "GRID100-dzidzantun-002-0000",
@@ -967,6 +1668,2071 @@
         "raster_correlation": 0.999898,
         "independent_raster_correlation": 0.999898
       }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0071",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 es provisional y se superpone con la toma SPOT del 25 de febrero.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.6392,
+        "coordinate": [
+          -89.0004210173,
+          21.3763797039
+        ],
+        "axis": [
+          -0.101004024,
+          0.994886017
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0004055765,
+          21.376302883
+        ],
+        "separation_m": 8.655,
+        "along_reference_axis_m": -8.624,
+        "lateral_to_reference_axis_m": 0.734,
+        "registration_proxy_m": 12.1,
+        "capture_batch": "2026-12-17",
+        "capture_number": 11,
+        "capture_sha256": "5565d1ee4e12758f8d084a72c21809ca5fc0a29af3867d67c3c8223f6d37572d",
+        "white_center_px": [
+          111.74324324324324,
+          115.74324324324324
+        ],
+        "red_center_px": [
+          117.5,
+          146.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999695,
+        "context_raster_correlation": 0.970474,
+        "independent_raster_correlation": 0.999652
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0072",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025.",
+      "reference": {
+        "date": "2011-02-25",
+        "status": "aligned_spot_2011",
+        "spot_overlay_alpha": 0.8078,
+        "coordinate": [
+          -88.9994708228,
+          21.3765638489
+        ],
+        "axis": [
+          -0.206174551,
+          0.97851523
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -88.9994375634,
+          21.376452238
+        ],
+        "separation_m": 12.83,
+        "along_reference_axis_m": -12.803,
+        "lateral_to_reference_axis_m": 0.827,
+        "registration_proxy_m": 6.51,
+        "capture_batch": "2026-12-17",
+        "capture_number": 10,
+        "capture_sha256": "3d33effb22040d409d7f396de2ecd40b3e7f39b41083a3aed6d91e24a0277d17",
+        "white_center_px": [
+          66.1,
+          87.81428571428572
+        ],
+        "red_center_px": [
+          78.5,
+          132.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999648,
+        "context_raster_correlation": 0.995969,
+        "independent_raster_correlation": 0.999638
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0073",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025.",
+      "reference": {
+        "date": "2011-02-25",
+        "status": "aligned_spot_2011",
+        "spot_overlay_alpha": 0.9373,
+        "coordinate": [
+          -88.9985245894,
+          21.3766712309
+        ],
+        "axis": [
+          -0.247009912,
+          0.969012953
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -88.9985074233,
+          21.3766095738
+        ],
+        "separation_m": 7.055,
+        "along_reference_axis_m": -7.055,
+        "lateral_to_reference_axis_m": 0.039,
+        "registration_proxy_m": 6.51,
+        "capture_batch": "2026-12-17",
+        "capture_number": 9,
+        "capture_sha256": "9ef34f6374d64ba7ae1224306764107e460058845e128736d4319892a8509f98",
+        "white_center_px": [
+          131.1,
+          106.81428571428572
+        ],
+        "red_center_px": [
+          137.5,
+          131.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999518,
+        "context_raster_correlation": 0.630939,
+        "independent_raster_correlation": 0.999507
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0074",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025.",
+      "reference": {
+        "date": "2011-02-25",
+        "status": "aligned_spot_2011",
+        "spot_overlay_alpha": 0.9961,
+        "coordinate": [
+          -88.9976475917,
+          21.376978841
+        ],
+        "axis": [
+          -0.573292661,
+          0.819350673
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -88.9976109125,
+          21.3768531452
+        ],
+        "separation_m": 14.428,
+        "along_reference_axis_m": -13.584,
+        "lateral_to_reference_axis_m": -4.862,
+        "registration_proxy_m": 6.51,
+        "capture_batch": "2026-12-17",
+        "capture_number": 8,
+        "capture_sha256": "4686439c900ba5897127e4916cea0964f3f7259ea17de68c993b76e439604a64",
+        "white_center_px": [
+          99.825,
+          89.175
+        ],
+        "red_center_px": [
+          113.5,
+          139.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999833,
+        "context_raster_correlation": 0.996763,
+        "independent_raster_correlation": 0.999422
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0075",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025.",
+      "reference": {
+        "date": "2011-02-25",
+        "status": "aligned_spot_2011",
+        "spot_overlay_alpha": 1.0,
+        "coordinate": [
+          -88.9967481813,
+          21.3772225759
+        ],
+        "axis": [
+          -0.215735769,
+          0.97645178
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -88.9967231984,
+          21.3770317534
+        ],
+        "separation_m": 21.287,
+        "along_reference_axis_m": -21.19,
+        "lateral_to_reference_axis_m": -2.028,
+        "registration_proxy_m": 6.51,
+        "capture_batch": "2026-12-17",
+        "capture_number": 7,
+        "capture_sha256": "2a072cf9c906806078298b6111ed2abbe942f414eda1928fa7a564ec6d83eae0",
+        "white_center_px": [
+          120.18571428571428,
+          145.1
+        ],
+        "red_center_px": [
+          129.5,
+          221.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999746,
+        "context_raster_correlation": 0.962705,
+        "independent_raster_correlation": 0.999746
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0076",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025.",
+      "reference": {
+        "date": "2011-02-25",
+        "status": "aligned_spot_2011",
+        "spot_overlay_alpha": 1.0,
+        "coordinate": [
+          -88.9958165709,
+          21.3773827517
+        ],
+        "axis": [
+          0.00163395,
+          0.999998665
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -88.9958093438,
+          21.3770473
+        ],
+        "separation_m": 37.149,
+        "along_reference_axis_m": -37.141,
+        "lateral_to_reference_axis_m": 0.81,
+        "registration_proxy_m": 6.51,
+        "capture_batch": "2026-12-17",
+        "capture_number": 6,
+        "capture_sha256": "f82a423256cde26a2ddf65e3582499bc466df677a0ed71d9eaa9e2cb1bf878ae",
+        "white_center_px": [
+          168.80555555555554,
+          109.19444444444444
+        ],
+        "red_center_px": [
+          171.5,
+          243.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999793,
+        "context_raster_correlation": 0.796674,
+        "independent_raster_correlation": 0.999781
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0077",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025.",
+      "reference": {
+        "date": "2011-02-25",
+        "status": "aligned_spot_2011",
+        "spot_overlay_alpha": 1.0,
+        "coordinate": [
+          -88.9948766434,
+          21.3772707991
+        ],
+        "axis": [
+          -0.112355208,
+          0.993668107
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -88.9948618913,
+          21.3770676548
+        ],
+        "separation_m": 22.545,
+        "along_reference_axis_m": -22.522,
+        "lateral_to_reference_axis_m": -1.007,
+        "registration_proxy_m": 6.51,
+        "capture_batch": "2026-12-17",
+        "capture_number": 5,
+        "capture_sha256": "e3d6b4f81283e79641715aa6faf79075d54f12e58d1f3116359ad417c1229410",
+        "white_center_px": [
+          126.0,
+          127.16666666666667
+        ],
+        "red_center_px": [
+          131.5,
+          208.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999737,
+        "context_raster_correlation": 0.30903,
+        "independent_raster_correlation": 0.999723
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0078",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025.",
+      "reference": {
+        "date": "2011-02-25",
+        "status": "aligned_spot_2011",
+        "spot_overlay_alpha": 1.0,
+        "coordinate": [
+          -88.9939678902,
+          21.3775972786
+        ],
+        "axis": [
+          -0.435318951,
+          0.900276297
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -88.9938624411,
+          21.3772366148
+        ],
+        "separation_m": 41.404,
+        "along_reference_axis_m": -40.712,
+        "lateral_to_reference_axis_m": -7.539,
+        "registration_proxy_m": 6.51,
+        "capture_batch": "2026-12-17",
+        "capture_number": 4,
+        "capture_sha256": "482b87777960fb85b56967a91a5b24393a77c70cbbacd304cfdeee8a4655e223",
+        "white_center_px": [
+          120.18571428571428,
+          116.1
+        ],
+        "red_center_px": [
+          159.5,
+          260.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999798,
+        "context_raster_correlation": 0.860551,
+        "independent_raster_correlation": 0.999793
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0079",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025.",
+      "reference": {
+        "date": "2011-02-25",
+        "status": "aligned_spot_2011",
+        "spot_overlay_alpha": 1.0,
+        "coordinate": [
+          -88.9930785879,
+          21.3778762896
+        ],
+        "axis": [
+          -0.161584544,
+          0.986858873
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -88.9930727294,
+          21.3775224096
+        ],
+        "separation_m": 39.187,
+        "along_reference_axis_m": -38.766,
+        "lateral_to_reference_axis_m": -5.732,
+        "registration_proxy_m": 6.51,
+        "capture_batch": "2026-12-17",
+        "capture_number": 3,
+        "capture_sha256": "a23c4ee923661850137dfa5dad68bd0b67713a6b10eb7482fe862e325d61a2b9",
+        "white_center_px": [
+          213.31578947368422,
+          103.8157894736842
+        ],
+        "red_center_px": [
+          215.5,
+          245.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.99977,
+        "context_raster_correlation": 0.987181,
+        "independent_raster_correlation": 0.999768
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0080",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025.",
+      "reference": {
+        "date": "2011-02-25",
+        "status": "aligned_spot_2011",
+        "spot_overlay_alpha": 1.0,
+        "coordinate": [
+          -88.9921250575,
+          21.3778280885
+        ],
+        "axis": [
+          -0.098531532,
+          0.995133929
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -88.9921287279,
+          21.377872192
+        ],
+        "separation_m": 4.898,
+        "along_reference_axis_m": 4.897,
+        "lateral_to_reference_axis_m": 0.102,
+        "registration_proxy_m": 6.51,
+        "capture_batch": "2026-12-17",
+        "capture_number": 2,
+        "capture_sha256": "a3d484d56b067c266c9abd493cab55e587fb677baba76f13969f57643c9aabda",
+        "white_center_px": [
+          218.8684210526316,
+          142.1578947368421
+        ],
+        "red_center_px": [
+          217.5,
+          124.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.976262,
+        "context_raster_correlation": 0.997699,
+        "independent_raster_correlation": 0.999698
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0081",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025.",
+      "reference": {
+        "date": "2011-02-25",
+        "status": "aligned_spot_2011",
+        "spot_overlay_alpha": 1.0,
+        "coordinate": [
+          -88.9911945952,
+          21.3779283076
+        ],
+        "axis": [
+          -0.275679215,
+          0.961249692
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -88.991192756,
+          21.3779722665
+        ],
+        "separation_m": 4.871,
+        "along_reference_axis_m": 4.626,
+        "lateral_to_reference_axis_m": 1.525,
+        "registration_proxy_m": 6.51,
+        "capture_batch": "2026-12-17",
+        "capture_number": 1,
+        "capture_sha256": "030aafceb46aee41d5f1d9b9f8caddd3ee5fa7152ff0f32e5135b9a4e0e30729",
+        "white_center_px": [
+          185.81428571428572,
+          188.1
+        ],
+        "red_center_px": [
+          186.5,
+          170.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999852,
+        "context_raster_correlation": 0.999911,
+        "independent_raster_correlation": 0.999691
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0049",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.021302646,
+          21.3741744446
+        ],
+        "axis": [
+          -0.055929306,
+          0.998434731
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0212979521,
+          21.3740514315
+        ],
+        "separation_m": 13.629,
+        "along_reference_axis_m": -13.626,
+        "lateral_to_reference_axis_m": -0.276,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 10,
+        "capture_sha256": "d0418f8dc060c8ea5fc0e1010efdeb1c98fff941ab364205a709e288ce74ff00",
+        "white_center_px": [
+          106.0,
+          93.0
+        ],
+        "red_center_px": [
+          109.5,
+          191.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999895,
+        "context_raster_correlation": 0.996029,
+        "independent_raster_correlation": 0.999893
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0050",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.020340106,
+          21.3742117681
+        ],
+        "axis": [
+          0.013479193,
+          0.999909152
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0203447999,
+          21.3740038322
+        ],
+        "separation_m": 23.028,
+        "along_reference_axis_m": -23.028,
+        "lateral_to_reference_axis_m": -0.176,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 10,
+        "capture_sha256": "d0418f8dc060c8ea5fc0e1010efdeb1c98fff941ab364205a709e288ce74ff00",
+        "white_center_px": [
+          823.0,
+          63.0
+        ],
+        "red_center_px": [
+          819.5,
+          229.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999895,
+        "context_raster_correlation": 0.996029,
+        "independent_raster_correlation": 0.999893
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0051",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.0193776434,
+          21.3742060343
+        ],
+        "axis": [
+          0.081188405,
+          0.996698772
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0193742906,
+          21.3739806143
+        ],
+        "separation_m": 24.961,
+        "along_reference_axis_m": -24.848,
+        "lateral_to_reference_axis_m": 2.373,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 9,
+        "capture_sha256": "7fee5480d911777f78c99d544e44c4947da3eebae0aeb791a1d44bb0e871f864",
+        "white_center_px": [
+          63.0,
+          33.0
+        ],
+        "red_center_px": [
+          65.5,
+          213.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999398,
+        "context_raster_correlation": 0.994007,
+        "independent_raster_correlation": 0.999884
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0052",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "marked_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.018417799,
+          21.374151534
+        ],
+        "axis": [
+          0.035977656,
+          0.999352595
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0184131051,
+          21.3740447561
+        ],
+        "separation_m": 11.833,
+        "along_reference_axis_m": -11.797,
+        "lateral_to_reference_axis_m": 0.912,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 9,
+        "capture_sha256": "7fee5480d911777f78c99d544e44c4947da3eebae0aeb791a1d44bb0e871f864",
+        "white_center_px": [
+          779.0,
+          76.0
+        ],
+        "red_center_px": [
+          782.5,
+          161.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999398,
+        "context_raster_correlation": 0.994007,
+        "independent_raster_correlation": 0.999884
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0053",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.017455057,
+          21.37415436
+        ],
+        "axis": [
+          -0.075849329,
+          0.99711929
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0174396343,
+          21.3739976275
+        ],
+        "separation_m": 17.427,
+        "along_reference_axis_m": -17.425,
+        "lateral_to_reference_axis_m": 0.279,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 8,
+        "capture_sha256": "03a9bc90b5221e36b3d20e7faa176139d6a9bc0fb81feeb2a11129e8d321e7d8",
+        "white_center_px": [
+          45.0,
+          93.0
+        ],
+        "red_center_px": [
+          56.5,
+          218.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999895,
+        "context_raster_correlation": 0.995068,
+        "independent_raster_correlation": 0.999827
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0054",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.0164928294,
+          21.3741694498
+        ],
+        "axis": [
+          0.022500593,
+          0.99974683
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0164841122,
+          21.3740326992
+        ],
+        "separation_m": 15.168,
+        "along_reference_axis_m": -15.117,
+        "lateral_to_reference_axis_m": 1.245,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 8,
+        "capture_sha256": "03a9bc90b5221e36b3d20e7faa176139d6a9bc0fb81feeb2a11129e8d321e7d8",
+        "white_center_px": [
+          762.0,
+          81.0
+        ],
+        "red_center_px": [
+          768.5,
+          190.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999895,
+        "context_raster_correlation": 0.995068,
+        "independent_raster_correlation": 0.999827
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0055",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "marked_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.015540503,
+          21.374296142
+        ],
+        "axis": [
+          -0.130702737,
+          0.991421603
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.015534468,
+          21.374228079
+        ],
+        "separation_m": 7.562,
+        "along_reference_axis_m": -7.553,
+        "lateral_to_reference_axis_m": -0.364,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 7,
+        "capture_sha256": "a76004ae9eeefa779340549fe5efd821c89e1b4743026f98e52fa3689e9f742b",
+        "white_center_px": [
+          142.0,
+          128.0
+        ],
+        "red_center_px": [
+          146.5,
+          182.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999608,
+        "context_raster_correlation": 0.996843,
+        "independent_raster_correlation": 0.999869
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0056",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.0145808553,
+          21.3743512364
+        ],
+        "axis": [
+          -0.133108054,
+          0.991101532
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0145694559,
+          21.3742532007
+        ],
+        "separation_m": 10.919,
+        "along_reference_axis_m": -10.915,
+        "lateral_to_reference_axis_m": -0.273,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 7,
+        "capture_sha256": "a76004ae9eeefa779340549fe5efd821c89e1b4743026f98e52fa3689e9f742b",
+        "white_center_px": [
+          858.0,
+          84.0
+        ],
+        "red_center_px": [
+          866.5,
+          162.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999608,
+        "context_raster_correlation": 0.996843,
+        "independent_raster_correlation": 0.999869
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0057",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "marked_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.013651945,
+          21.374473279
+        ],
+        "axis": [
+          -0.369025661,
+          0.929419206
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0136244524,
+          21.3743552616
+        ],
+        "separation_m": 13.375,
+        "along_reference_axis_m": -13.197,
+        "lateral_to_reference_axis_m": -2.172,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 6,
+        "capture_sha256": "cd0683dfe7fbb4e2c46e2fb9f7fb68933ae37faa33f1f539814e6de5725a9bd1",
+        "white_center_px": [
+          73.0,
+          250.0
+        ],
+        "red_center_px": [
+          93.5,
+          344.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999766,
+        "context_raster_correlation": 0.997182,
+        "independent_raster_correlation": 0.999795
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0058",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.0127381474,
+          21.3747020458
+        ],
+        "axis": [
+          -0.286681502,
+          0.958025948
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0127146781,
+          21.3745740377
+        ],
+        "separation_m": 14.381,
+        "along_reference_axis_m": -14.276,
+        "lateral_to_reference_axis_m": -1.731,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 6,
+        "capture_sha256": "cd0683dfe7fbb4e2c46e2fb9f7fb68933ae37faa33f1f539814e6de5725a9bd1",
+        "white_center_px": [
+          755.0,
+          66.0
+        ],
+        "red_center_px": [
+          772.5,
+          168.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999766,
+        "context_raster_correlation": 0.997182,
+        "independent_raster_correlation": 0.999795
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0059",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.011795765,
+          21.3748546265
+        ],
+        "axis": [
+          -0.198554001,
+          0.980089949
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0117816834,
+          21.3746391984
+        ],
+        "separation_m": 23.897,
+        "along_reference_axis_m": -23.668,
+        "lateral_to_reference_axis_m": -3.305,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 5,
+        "capture_sha256": "da5d6ae12c6222c48a43fdce760090e3c7923c79e1c675c26b8db58c48cc58ff",
+        "white_center_px": [
+          55.0,
+          107.0
+        ],
+        "red_center_px": [
+          65.5,
+          279.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999913,
+        "context_raster_correlation": 0.948725,
+        "independent_raster_correlation": 0.99992
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0060",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.0108372969,
+          21.3748993842
+        ],
+        "axis": [
+          -0.058119327,
+          0.998309643
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0108138276,
+          21.3747089333
+        ],
+        "separation_m": 21.227,
+        "along_reference_axis_m": -21.193,
+        "lateral_to_reference_axis_m": 1.204,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 5,
+        "capture_sha256": "da5d6ae12c6222c48a43fdce760090e3c7923c79e1c675c26b8db58c48cc58ff",
+        "white_center_px": [
+          770.0,
+          71.0
+        ],
+        "red_center_px": [
+          787.5,
+          223.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999913,
+        "context_raster_correlation": 0.948725,
+        "independent_raster_correlation": 0.99992
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0061",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.009880742,
+          21.3749434778
+        ],
+        "axis": [
+          -0.121709732,
+          0.992565736
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0098606254,
+          21.3748298318
+        ],
+        "separation_m": 12.755,
+        "along_reference_axis_m": -12.743,
+        "lateral_to_reference_axis_m": 0.539,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 4,
+        "capture_sha256": "fc6f863f11cd69edd26959b8c1093c7d474cdb7bcc0213e06f6729f612c36e31",
+        "white_center_px": [
+          130.0,
+          201.0
+        ],
+        "red_center_px": [
+          137.5,
+          246.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999706,
+        "context_raster_correlation": 0.995792,
+        "independent_raster_correlation": 0.999941
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0062",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "marked_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.008937826,
+          21.37511731
+        ],
+        "axis": [
+          -0.104655779,
+          0.994508506
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0089150272,
+          21.3750311389
+        ],
+        "separation_m": 9.83,
+        "along_reference_axis_m": -9.736,
+        "lateral_to_reference_axis_m": 1.353,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 4,
+        "capture_sha256": "fc6f863f11cd69edd26959b8c1093c7d474cdb7bcc0213e06f6729f612c36e31",
+        "white_center_px": [
+          482.0,
+          131.0
+        ],
+        "red_center_px": [
+          490.5,
+          165.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999706,
+        "context_raster_correlation": 0.995792,
+        "independent_raster_correlation": 0.999941
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0063",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "marked_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.007980758,
+          21.375233531
+        ],
+        "axis": [
+          -0.148197656,
+          0.988957762
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0079499126,
+          21.3750924104
+        ],
+        "separation_m": 15.949,
+        "along_reference_axis_m": -15.927,
+        "lateral_to_reference_axis_m": 0.848,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 3,
+        "capture_sha256": "efaa9d069d8ce01d9a5a0847a18f3df4edd45af4256f2fc208d3f46e20541d62",
+        "white_center_px": [
+          170.0,
+          178.0
+        ],
+        "red_center_px": [
+          181.5,
+          234.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999421,
+        "context_raster_correlation": 0.986876,
+        "independent_raster_correlation": 0.999918
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0064",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.0070313812,
+          21.3753641027
+        ],
+        "axis": [
+          0.027052375,
+          0.999634018
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0070085824,
+          21.3753054066
+        ],
+        "separation_m": 6.916,
+        "along_reference_axis_m": -6.433,
+        "lateral_to_reference_axis_m": 2.539,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 3,
+        "capture_sha256": "efaa9d069d8ce01d9a5a0847a18f3df4edd45af4256f2fc208d3f46e20541d62",
+        "white_center_px": [
+          524.0,
+          126.0
+        ],
+        "red_center_px": [
+          532.5,
+          149.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999421,
+        "context_raster_correlation": 0.986876,
+        "independent_raster_correlation": 0.999918
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0065",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.0060803805,
+          21.3754980529
+        ],
+        "axis": [
+          -0.107542391,
+          0.9942005
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0060495351,
+          21.3753844073
+        ],
+        "separation_m": 12.983,
+        "along_reference_axis_m": -12.854,
+        "lateral_to_reference_axis_m": 1.827,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 2,
+        "capture_sha256": "e81685313af801140548f30b24348d955bc1caee1cc5a8ae8e78b13d0eda9b0e",
+        "white_center_px": [
+          47.0,
+          188.0
+        ],
+        "red_center_px": [
+          58.5,
+          233.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999768,
+        "context_raster_correlation": 0.998139,
+        "independent_raster_correlation": 0.999792
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0066",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.0,
+        "coordinate": [
+          -89.0051281788,
+          21.37563755
+        ],
+        "axis": [
+          -0.091107341,
+          0.995841078
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0050973334,
+          21.3754889366
+        ],
+        "separation_m": 16.763,
+        "along_reference_axis_m": -16.678,
+        "lateral_to_reference_axis_m": 1.686,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 2,
+        "capture_sha256": "e81685313af801140548f30b24348d955bc1caee1cc5a8ae8e78b13d0eda9b0e",
+        "white_center_px": [
+          402.0,
+          132.0
+        ],
+        "red_center_px": [
+          413.5,
+          191.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999768,
+        "context_raster_correlation": 0.998139,
+        "independent_raster_correlation": 0.999792
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0067",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.0196,
+        "coordinate": [
+          -89.0041790326,
+          21.3757184313
+        ],
+        "axis": [
+          -0.446695003,
+          0.894686299
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0041535516,
+          21.3756247675
+        ],
+        "separation_m": 10.702,
+        "along_reference_axis_m": -10.459,
+        "lateral_to_reference_axis_m": -2.268,
+        "registration_proxy_m": 12.1,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 2,
+        "capture_sha256": "e81685313af801140548f30b24348d955bc1caee1cc5a8ae8e78b13d0eda9b0e",
+        "white_center_px": [
+          756.0,
+          100.0
+        ],
+        "red_center_px": [
+          765.5,
+          137.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999768,
+        "context_raster_correlation": 0.998139,
+        "independent_raster_correlation": 0.999792
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0068",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.1137,
+        "coordinate": [
+          -89.0032556852,
+          21.3759530293
+        ],
+        "axis": [
+          -0.031125328,
+          0.99951549
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0032462975,
+          21.3758868403
+        ],
+        "separation_m": 7.393,
+        "along_reference_axis_m": -7.355,
+        "lateral_to_reference_axis_m": 0.745,
+        "registration_proxy_m": 12.1,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 1,
+        "capture_sha256": "e4921cc4251e3fc32cc5c6c621b1f66468410d2911c5fc15586bd598deeba0c6",
+        "white_center_px": [
+          28.0,
+          235.0
+        ],
+        "red_center_px": [
+          31.5,
+          261.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.99978,
+        "context_raster_correlation": 0.992349,
+        "independent_raster_correlation": 0.999802
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0069",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.2667,
+        "coordinate": [
+          -89.0023079141,
+          21.376113511
+        ],
+        "axis": [
+          -0.15687685,
+          0.987618172
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0022770687,
+          21.3760173497
+        ],
+        "separation_m": 11.117,
+        "along_reference_axis_m": -11.017,
+        "lateral_to_reference_axis_m": 1.489,
+        "registration_proxy_m": 12.1,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 1,
+        "capture_sha256": "e4921cc4251e3fc32cc5c6c621b1f66468410d2911c5fc15586bd598deeba0c6",
+        "white_center_px": [
+          382.0,
+          171.0
+        ],
+        "red_center_px": [
+          393.5,
+          209.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.99978,
+        "context_raster_correlation": 0.992349,
+        "independent_raster_correlation": 0.999802
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0070",
+      "release": 26334,
+      "reason": "La marca corresponde a la foto del 27 de septiembre de 2023. Falta verificar el cruce en una toma de 2025. La referencia del 1 de agosto de 2011 sigue pendiente de revisión.",
+      "reference": {
+        "date": "2011-08-01",
+        "status": "proposed_2011",
+        "spot_overlay_alpha": 0.4471,
+        "coordinate": [
+          -89.0013618597,
+          21.3762416134
+        ],
+        "axis": [
+          -0.144826869,
+          0.989457012
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2023-09-27",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0013551542,
+          21.3761904107
+        ],
+        "separation_m": 5.712,
+        "along_reference_axis_m": -5.71,
+        "lateral_to_reference_axis_m": -0.133,
+        "registration_proxy_m": 12.1,
+        "capture_batch": "2026-12-17-02",
+        "capture_number": 1,
+        "capture_sha256": "e4921cc4251e3fc32cc5c6c621b1f66468410d2911c5fc15586bd598deeba0c6",
+        "white_center_px": [
+          734.0,
+          119.0
+        ],
+        "red_center_px": [
+          736.5,
+          139.5
+        ],
+        "display_zoom": 19,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.99978,
+        "context_raster_correlation": 0.992349,
+        "independent_raster_correlation": 0.999802
+      }
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0007",
+      "release": 26334,
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "status": "proposed_2011",
+        "coordinate": [
+          -89.0610899077,
+          21.3685479177
+        ],
+        "axis": [
+          -0.17935649,
+          0.983784148
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2025-09-14",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": [
+          -89.0610786669,
+          21.368490164
+        ],
+        "endpoint": [
+          -89.0610786041,
+          21.3684846871
+        ],
+        "separation_m": 7.098,
+        "along_reference_axis_m": -7.098,
+        "lateral_to_reference_axis_m": -0.102,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-03",
+        "capture_number": 2,
+        "capture_sha256": "fb2e2fd1c888730b624d8b68d9f35c3fde979e4970145cb921b1297cf4de0187",
+        "white_center_px": [
+          116.07142857142857,
+          91.87142857142857
+        ],
+        "red_center_px": [
+          124.5,
+          142.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999897,
+        "context_raster_correlation": 0.999281,
+        "independent_raster_correlation": 0.9999
+      },
+      "reason": "Falta revisar la referencia del 1 de agosto de 2011."
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0025",
+      "release": 26334,
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "status": "proposed_2011",
+        "coordinate": [
+          -89.0442528245,
+          21.3718562695
+        ],
+        "axis": [
+          -0.282289096,
+          0.959329384
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2025-06-07",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": [
+          -89.0442351322,
+          21.3717999515
+        ],
+        "endpoint": [
+          -89.0442333785,
+          21.3717917438
+        ],
+        "separation_m": 7.424,
+        "along_reference_axis_m": -7.423,
+        "lateral_to_reference_axis_m": -0.082,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-03",
+        "capture_number": 3,
+        "capture_sha256": "0f5226abc42f7cfe83d819da49cb08e8b6ef52192a798dcc33b7cfac85c9c187",
+        "white_center_px": [
+          103.0,
+          118.83333333333333
+        ],
+        "red_center_px": [
+          117.5,
+          170.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999581,
+        "context_raster_correlation": 0.999927,
+        "independent_raster_correlation": 0.999943
+      },
+      "reason": "Falta revisar la referencia del 1 de agosto de 2011."
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0032",
+      "release": 26334,
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "status": "proposed_2011",
+        "coordinate": [
+          -89.0375575701,
+          21.3725931772
+        ],
+        "axis": [
+          -0.068803085,
+          0.99763026
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2025-06-07",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": [
+          -89.0375489457,
+          21.3724760442
+        ],
+        "endpoint": [
+          -89.0375460889,
+          21.3724615577
+        ],
+        "separation_m": 14.622,
+        "along_reference_axis_m": -14.621,
+        "lateral_to_reference_axis_m": 0.185,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-03",
+        "capture_number": 6,
+        "capture_sha256": "f663b1496cd25357da97fb00d81460763bda1120a92628dc1905be6a2468d0ab",
+        "white_center_px": [
+          174.9390243902439,
+          141.109756097561
+        ],
+        "red_center_px": [
+          183.5,
+          246.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.99973,
+        "context_raster_correlation": 0.999799,
+        "independent_raster_correlation": 0.999807
+      },
+      "reason": "Falta revisar la referencia del 1 de agosto de 2011."
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0034",
+      "release": 26334,
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "status": "proposed_2011",
+        "coordinate": [
+          -89.0356460149,
+          21.3728059106
+        ],
+        "axis": [
+          -0.106566045,
+          0.994305626
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2025-06-07",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": [
+          -89.0356316294,
+          21.3726801877
+        ],
+        "endpoint": [
+          -89.0356290787,
+          21.3726717457
+        ],
+        "separation_m": 14.958,
+        "along_reference_axis_m": -14.958,
+        "lateral_to_reference_axis_m": 0.163,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-03",
+        "capture_number": 7,
+        "capture_sha256": "bbd3d904f971585d38857f9b75d4ea9aeed13d58b6b21cf19dd1c5c9dea5b616",
+        "white_center_px": [
+          166.87142857142857,
+          64.07142857142857
+        ],
+        "red_center_px": [
+          179.5,
+          171.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999729,
+        "context_raster_correlation": 0.999861,
+        "independent_raster_correlation": 0.999774
+      },
+      "reason": "Falta revisar la referencia del 1 de agosto de 2011."
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0038",
+      "release": 26334,
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "status": "proposed_2011",
+        "coordinate": [
+          -89.0318005849,
+          21.3730446611
+        ],
+        "axis": [
+          -0.010152395,
+          0.999948463
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2024-11-30",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": [
+          -89.0317994102,
+          21.3729362871
+        ],
+        "endpoint": [
+          -89.0317971576,
+          21.3729054117
+        ],
+        "separation_m": 15.422,
+        "along_reference_axis_m": -15.421,
+        "lateral_to_reference_axis_m": 0.199,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-03",
+        "capture_number": 9,
+        "capture_sha256": "25e21d7bd3a8339efcbec1e66513b5c302fc30dfcf97220ddc05939c5c0dd41b",
+        "white_center_px": [
+          93.94444444444444,
+          88.0
+        ],
+        "red_center_px": [
+          96.5,
+          199.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999897,
+        "context_raster_correlation": 0.999638,
+        "independent_raster_correlation": 0.999926
+      },
+      "reason": "Falta revisar la referencia del 1 de agosto de 2011. La marca corresponde al 30 de noviembre de 2024. Falta verificar la orilla en una toma de 2025."
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0039",
+      "release": 26334,
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "status": "proposed_2011",
+        "coordinate": [
+          -89.0308386738,
+          21.3730586791
+        ],
+        "axis": [
+          -0.044213697,
+          0.999022096
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2024-11-30",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": [
+          -89.0308346238,
+          21.3729729625
+        ],
+        "endpoint": [
+          -89.0308299566,
+          21.3729358732
+        ],
+        "separation_m": 13.627,
+        "along_reference_axis_m": -13.624,
+        "lateral_to_reference_axis_m": 0.302,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-03",
+        "capture_number": 9,
+        "capture_sha256": "25e21d7bd3a8339efcbec1e66513b5c302fc30dfcf97220ddc05939c5c0dd41b",
+        "white_center_px": [
+          811.0,
+          77.16666666666667
+        ],
+        "red_center_px": [
+          817.5,
+          175.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999897,
+        "context_raster_correlation": 0.999638,
+        "independent_raster_correlation": 0.999926
+      },
+      "reason": "Falta revisar la referencia del 1 de agosto de 2011. La marca corresponde al 30 de noviembre de 2024. Falta verificar la orilla en una toma de 2025."
+    },
+    {
+      "profile": "GRID100-dzidzantun-001-0040",
+      "release": 26334,
+      "reference": {
+        "year": 2011,
+        "date": "2011-08-01",
+        "release": 11019,
+        "status": "proposed_2011",
+        "coordinate": [
+          -89.0298777022,
+          21.3731210118
+        ],
+        "axis": [
+          -0.039617708,
+          0.99921491
+        ],
+        "version": "dzidzantun-reference-2011-20261209-spot-espaciado-02"
+      },
+      "observation": {
+        "date": "2024-11-30",
+        "reviewed_tile_zooms": [
+          17,
+          18
+        ],
+        "previous_coordinate": null,
+        "endpoint": [
+          -89.0298704079,
+          21.3729854329
+        ],
+        "separation_m": 15.031,
+        "along_reference_axis_m": -15.03,
+        "lateral_to_reference_axis_m": 0.161,
+        "registration_proxy_m": 11.36,
+        "capture_batch": "2026-12-17-03",
+        "capture_number": 10,
+        "capture_sha256": "5bf722c8dc5ee5f8f92ec25357d193b6a85df66e20f810812121dc22084b3ac6",
+        "white_center_px": [
+          129.0609756097561,
+          99.9390243902439
+        ],
+        "red_center_px": [
+          134.5,
+          208.5
+        ],
+        "display_zoom": 20,
+        "matched_tile_zoom": 18,
+        "raster_correlation": 0.999889,
+        "context_raster_correlation": 0.99993,
+        "independent_raster_correlation": 0.999889
+      },
+      "reason": "Falta revisar la referencia del 1 de agosto de 2011. La marca corresponde al 30 de noviembre de 2024. Falta verificar la orilla en una toma de 2025."
     }
   ]
 }

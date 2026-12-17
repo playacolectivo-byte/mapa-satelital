@@ -35,7 +35,7 @@ import { applyMarkedShorelineReview } from '@/lib/marked-shoreline-review';
 import { applyTelchacReferenceReview, telchacFixedReference, telchacReviewedPhoto } from '@/lib/telchac-reference-review';
 import { municipalReferenceReview } from '@/lib/municipal-reference-review';
 import { applyYobainReferenceReview, yobainReviewLocation } from '@/lib/yobain-reference-review';
-import { dzidzantunReviewLocation, dzidzantunSpotReference, readDzidzantunReviewFrame } from '@/lib/dzidzantun-reference-review';
+import { dzidzantunReviewCapture, dzidzantunReviewLocation, dzidzantunSpotReference, readDzidzantunReviewFrame } from '@/lib/dzidzantun-reference-review';
 import sinancheReference from '@/public/data/municipalities/sinanche/reference-2011-20261201.json';
 import sinancheComparison from '@/public/data/municipalities/sinanche/comparison-2025-20261201.json';
 import {applyCoastal100mGrid,ixilSamplingSegments,sampleObservedCoast,type Coastal100mGrid} from '@/lib/coastal-100m-grid';
@@ -209,6 +209,8 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   useEffect(()=>{if(!municipalityScope)return;const controller=new AbortController();void scopeAsset<{records:RoadSearchRecord[]}>(municipalityScope.road_search,controller.signal).then(d=>{if(!controller.signal.aborted)setRoadSearchRecords(d.records);}).catch(()=>{});return()=>controller.abort();},[municipalityScope]);
   const isMunicipalReview = reviewMode && municipalityScope !== undefined;
   const reviewSlug = isMunicipalReview ? municipalityScope.municipality.slug : null;
+  const [shoreProposals, setShoreProposals] = useState(() =>
+    reviewSlug === 'dzidzantun' && new URLSearchParams(window.location.search).get('autoShore') === '1');
   const fixedReviewLocation = reviewSlug === 'telchac-puerto' ? telchacFixedReference
     : reviewSlug === 'sinanche' ? sinancheReview.fixedReference
     : reviewSlug === 'yobain' ? yobainReviewLocation
@@ -476,13 +478,13 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const alignmentZoom = dzidzantunReferenceOnly ? undefined : displayedAlignmentZoom;
   const alignedCoastCandidate=useMemo(()=>{
     if(!scenarioActive||coastalResultView!=='scenario'||!alignedCoastCache||waitsForPhoto)return null;
-    if (dzidzantunPreview) return readDzidzantunReviewFrame(alignedCoastCache, backgroundYear, alignmentRelease, alignmentZoom);
+    if (dzidzantunPreview) return readDzidzantunReviewFrame(alignedCoastCache, backgroundYear, alignmentRelease, alignmentZoom, shoreProposals);
     if(imageSource==='detail'&&alignmentRelease===null&&!showAlternativeLocators)return null;
     const frame=alignedCoastCache.read(backgroundYear,alignmentRelease,alignmentZoom);
     if (alignmentScope === 'telchac-puerto') return applyTelchacReferenceReview(frame);
     if (alignmentScope === 'sinanche') return sinancheReview.apply(frame);
     return frame;
-  },[scenarioActive,coastalResultView,waitsForPhoto,alignedCoastCache,backgroundYear,alignmentRelease,alignmentZoom,imageSource,showAlternativeLocators,alignmentScope,dzidzantunPreview]);
+  },[scenarioActive,coastalResultView,waitsForPhoto,alignedCoastCache,backgroundYear,alignmentRelease,alignmentZoom,imageSource,showAlternativeLocators,alignmentScope,dzidzantunPreview,shoreProposals]);
   const [retainedAlignedCoast,setRetainedAlignedCoast]=useState<{scope:string;tileZoom:number|undefined;frame:CoastalAlignedFrame}|null>(null);
   const retainedOnDisplayedImage=retainedAlignedCoast?.scope===alignmentScope&&
     retainedAlignedCoast.frame.release===displayedAlignmentRelease&&retainedAlignedCoast.tileZoom===displayedAlignmentZoom;
@@ -789,7 +791,21 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
     note: spotInset.display_note,
     url: spotInset.catalogue_url,
   } : null;
-  const imageInfo=spotInfo??(referenceEsriFallback||!displayedDatedInView?null:multiArchive?(multiArchiveReady?archiveImageInfo:null):displayedDatedRaster?.info??displayedEsriInfo??displayedNativeSentinel);
+  const reviewedCapture = dzidzantunPreview && coastalChapter === 'current' && backgroundYear === 2025
+    && center && !displayedEsriInfo?.captureDate
+    ? dzidzantunReviewCapture(center, displayedAlignmentRelease, displayedAlignmentZoom, shoreProposals) : undefined;
+  const reviewedInfo: ImageInfo | null = reviewedCapture ? {
+    title: 'Esri · ' + reviewedCapture.source,
+    frameKey: displayedRasterKey ?? undefined,
+    captureDate: reviewedCapture.date,
+    capture: new Date(reviewedCapture.date).toLocaleDateString('es-MX', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}),
+    provider: reviewedCapture.provider,
+    resolution: reviewedCapture.resolution_m + ' m/píxel',
+    resolutionMeters: reviewedCapture.resolution_m,
+    note: 'Fecha de la toma verificada en la huella de Esri para este tramo.',
+    url: reviewedCapture.metadata_layer_url,
+  } : null;
+  const imageInfo=spotInfo??reviewedInfo??(referenceEsriFallback||!displayedDatedInView?null:multiArchive?(multiArchiveReady?archiveImageInfo:null):displayedDatedRaster?.info??displayedEsriInfo??displayedNativeSentinel);
   const visibleBackgroundLabel=spotInfo?'SPOT 5 · color de visualización':referenceEsriFallback||!displayedDatedInView?'Esri · referencia visible':multiArchive?(multiArchiveReady?archiveImageInfo?.provider??'Archivo parcial':'Archivo parcial · en preparación'):displayedDatedRaster?.label??(displayedRasterKey?.startsWith('sentinel:')?'Sentinel · referencia visible':'Esri · referencia visible');
   const visibleBackgroundAttribution=spotInset&&loadedHistoricalInset===spotInset.image?spotInset.provider+' / © Esri · Vantor · Earthstar':referenceEsriFallback||!displayedDatedInView?'© Esri · Vantor · Earthstar · referencia temporal':multiArchive?(multiArchiveReady?archiveImageInfo?.provider:'Archivo parcial · comprobando imágenes'):displayedDatedRaster?.attribution??(displayedRasterKey?.startsWith('sentinel:')?'Copernicus Sentinel-2 / Microsoft Planetary Computer':'© Esri · Vantor · Earthstar · referencia temporal');
   const requestedPhotoCaption='Análisis '+backgroundYear+' · '+(imageInfo?imageInfo.capture:!displayedDatedInView?'fuera de cobertura':multiArchive?'preparando archivo':'fecha visible en consulta');
@@ -1364,6 +1380,24 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
         <label>Perfil de revisión <input aria-label="Perfil de revisión" value={reviewProfile} onChange={e=>setReviewProfile(e.target.value)} style={{color:'#183c41',width:140,background:'#fff',padding:4,margin:4}}/></label>
         <label>Zoom <select aria-label="Zoom de revisión" value={reviewZoom} onChange={e=>setReviewZoom(Number(e.target.value))} style={{background:'#183c41',padding:4}}>{REVIEW_ZOOMS.map(z=><option key={z}>{z}</option>)}</select></label>
         <button type="submit" style={{padding:5,border:'1px solid #abc',borderRadius:6,margin:4}}>Revisar punto</button>
+        {dzidzantunPreview && backgroundYear === 2025 && (
+          <label style={{display:'flex', alignItems:'center', gap:5, margin:'4px 0 7px'}}>
+            <input type="checkbox" checked={shoreProposals} onChange={event=>{
+              const enabled = event.target.checked;
+              setShoreProposals(enabled);
+              const url = new URL(window.location.href);
+              if (enabled) url.searchParams.set('autoShore','1');
+              else url.searchParams.delete('autoShore');
+              window.history.replaceState(window.history.state,'',url);
+            }}/>
+            Propuestas automáticas de orilla
+          </label>
+        )}
+        {dzidzantunPreview && backgroundYear === 2025 && (
+          <div style={{marginBottom:6}}>
+            Cambio aparente · <span style={{color:'#67d793'}}>Ganancia</span> · <span style={{color:'#ff695b'}}>Pérdida</span>
+          </div>
+        )}
         <output style={{display:'block'}} aria-label="Estado del recorrido">{reviewError||`${photoLocation?.municipality??'Panorámica'} · año ${backgroundYear} · visible ${coastalResultView==='scenario'?backgroundYear:photoComparisonPresentation?.year??'pendiente'} · ${activeRegional?.features.length??0} resultados · ${displayedRasterKey??'sin imagen'} · centro ${center?.map(n=>n.toFixed(6)).join(',')??'pendiente'} · zoom ${viewZoom.toFixed(1)}`}</output>
       </form>}
       {mapConfig && data && (

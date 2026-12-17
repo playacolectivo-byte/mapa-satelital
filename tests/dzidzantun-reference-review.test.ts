@@ -4,8 +4,9 @@ import test from 'node:test';
 import { coastalLocalDistance, coastalLocalVector } from '../lib/coastal-100m-grid.ts';
 import { createCoastalImageAlignment } from '../lib/coastal-image-alignment.ts';
 import { coastalGridSpacingLinks } from '../lib/coastal-spacing.ts';
-import { applyDzidzantunReferenceReview, dzidzantunReferenceGrid as grid, dzidzantunReviewLocation, readDzidzantunReviewFrame } from '../lib/dzidzantun-reference-review.ts';
+import { applyDzidzantunReferenceReview, dzidzantunReferenceGrid as grid, dzidzantunReviewCapture, dzidzantunReviewLocation, readDzidzantunReviewFrame } from '../lib/dzidzantun-reference-review.ts';
 import comparison from '../public/data/municipalities/dzidzantun/comparison-2025-20261210.json' with { type: 'json' };
+import pilot from '../public/data/municipalities/dzidzantun/shore-proposals.json' with { type: 'json' };
 
 type Coordinate = [number, number];
 const read = (path: string) => JSON.parse(readFileSync(new URL('../public/data/' + path, import.meta.url), 'utf8'));
@@ -147,7 +148,8 @@ test('2010 annotations survive alongside the new 2011 SPOT anchors', () => {
   const observed = stations.filter(station => station.evidence.other_date_mark);
   assert.deepEqual(observed.map(station => station.evidence.other_date_mark?.capture_number), [2, 3, 4, 5, 6, 7]);
   assert.equal(observed[0].evidence.other_date_mark_history?.[0].capture_number, 3);
-  const [historic, recent] = [alignment.read(2011, 11019), alignment.read(2025, 26334)].map(applyDzidzantunReferenceReview);
+  const [historic, recent] = [alignment.read(2011, 11019), alignment.read(2025, 26334)]
+    .map(frame => applyDzidzantunReferenceReview(frame));
   for (const station of observed) {
     const observation = station.evidence.other_date_mark!;
     assert.equal(observation.capture_date, '2010-11-14');
@@ -163,25 +165,33 @@ test('2010 annotations survive alongside the new 2011 SPOT anchors', () => {
   }
 });
 
-test('the 20 marked shorelines are guides on their verified edition and are never 2025 measurements', () => {
+test('60 pending marks remain guides on their verified edition without a measured delta', () => {
   const reference = applyDzidzantunReferenceReview(alignment.read(2011, 11019), 18);
   const recent = alignment.read(2025, 26334);
   const guides = applyDzidzantunReferenceReview(recent, 18);
   const overview = applyDzidzantunReferenceReview(recent, 14);
   const unreviewedDetail = applyDzidzantunReferenceReview(recent, 19);
   const otherEdition = applyDzidzantunReferenceReview(alignment.read(2025, 22252), 18);
-  assert.equal(comparison.profiles.length, 0);
-  assert.equal(comparison.pending_profiles.length, 20);
+  assert.equal(comparison.profiles.length, 5);
+  assert.equal(comparison.pending_profiles.length, 60);
+  assert.equal(new Set(comparison.pending_profiles.map(row => row.profile)).size, 60);
   assert.equal(comparison.pending_profiles.filter(row => row.observation.date === '2020-04-22').length, 11);
-  assert.equal(comparison.pending_profiles.filter(row => row.observation.date === '2023-09-27').length, 9);
+  assert.equal(comparison.pending_profiles.filter(row => row.observation.date === '2023-09-27').length, 42);
+  const seaward = new Set(['0080', '0081'].map(id => 'GRID100-dzidzantun-001-' + id));
   for (const row of comparison.pending_profiles) {
     const start = dzidzantunReviewLocation(row.profile)!;
     const old = reference.layer.features.find(feature => feature.id === row.profile)!;
     const visible = guides.layer.features.find(feature => feature.id === row.profile)!;
-    assert.deepEqual(old.geometry, { type: 'Point', coordinates: start });
+    const latest = 'capture_batch' in row.observation && row.observation.capture_batch === '2026-12-17-02';
+    const index = Number(row.profile.slice(-4));
+    const fixed = latest && [52, 55, 57, 62, 63].includes(index);
+    const anchor = fixed ? { type: 'LineString', coordinates: [start, start] } : { type: 'Point', coordinates: start };
+    assert.deepEqual(old.geometry, anchor);
     assert.deepEqual(visible.geometry, { type: 'LineString', coordinates: [start, row.observation.endpoint] });
     assert.equal(visible.properties.visual_guide, true);
-    assert.equal(visible.properties.visual_guide_direction, 'toward-land');
+    assert.equal(visible.properties.visual_guide_direction, seaward.has(row.profile) ? 'toward-water' : 'toward-land');
+    assert.equal(visible.properties.direction_unresolved, true);
+    assert.ok(Math.abs(Number(visible.properties.visual_guide_distance_m) - row.observation.separation_m) < 0.25);
     assert.equal(visible.properties.photo_date, row.observation.date);
     assert.equal(visible.properties.photo_review_pending, true);
     assert.equal(visible.properties.photo_interpretation, false);
@@ -190,9 +200,58 @@ test('the 20 marked shorelines are guides on their verified edition and are neve
     assert.deepEqual(distant, visible);
     for (const frame of [unreviewedDetail, otherEdition]) {
       const hidden = frame.layer.features.find(feature => feature.id === row.profile)!;
-      assert.deepEqual(hidden.geometry, { type: 'Point', coordinates: start });
+      assert.deepEqual(hidden.geometry, anchor);
       assert.equal(hidden.properties.visual_guide, undefined);
     }
+  }
+});
+
+test('the September 2023 caption only applies inside its verified Esri extent and tile levels', () => {
+  const center = dzidzantunReviewLocation('GRID100-dzidzantun-001-0076')!;
+  for (const level of [17, 18]) {
+    assert.equal(dzidzantunReviewCapture(center, 26334, level)?.date, '2023-09-27');
+    assert.equal(dzidzantunReviewCapture(center, 11019, level), undefined);
+    assert.equal(dzidzantunReviewCapture([-89.056439, 21.369440], 26334, level), undefined);
+  }
+  for (const level of [undefined, 16, 19]) assert.equal(dzidzantunReviewCapture(center, 26334, level), undefined);
+});
+
+test('the first two December 17 batches preserve the 2011 origins and reproduce each red pixel offset', () => {
+  const guides = readDzidzantunReviewFrame(alignment, 2025, 26334, 17);
+  const batch = comparison.pending_profiles.filter(({observation}) =>
+    observation.capture_batch === '2026-12-17' || observation.capture_batch === '2026-12-17-02');
+  assert.equal(batch.length, 33);
+  assert.equal(new Set(batch.map(row => row.observation.capture_sha256)).size, 21);
+  const captures = [[68, 69, 70], [65, 66, 67], [63, 64], [61, 62], [59, 60], [57, 58], [55, 56], [53, 54], [51, 52], [49, 50]];
+  for (const {profile, reference, observation} of batch) {
+    const index = Number(profile.slice(-4));
+    if (index <= 70) {
+      assert.ok('capture_batch' in observation && observation.capture_batch === '2026-12-17-02');
+      assert.ok(captures[observation.capture_number - 1].includes(index));
+      for (const level of [17, 18]) {
+        assert.equal(dzidzantunReviewCapture(reference.coordinate, 26334, level)?.date, observation.date);
+        assert.equal(dzidzantunReviewCapture(observation.endpoint, 26334, level)?.date, observation.date);
+      }
+    } else {
+      assert.equal(index, 82 - observation.capture_number);
+    }
+    assert.equal(profile, 'GRID100-dzidzantun-001-' + String(index).padStart(4, '0'));
+    const feature = guides.layer.features.find(row => row.id === profile)!;
+    assert.deepEqual(reference.coordinate, dzidzantunReviewLocation(profile));
+    const fixed = index > 71 || [52, 55, 57, 62, 63].includes(index);
+    assert.equal(feature.properties.baseline_fixed, fixed);
+    assert.equal(feature.properties.provisional_reference === true, !fixed);
+    assert.equal(feature.properties.baseline_date, index <= 71 ? '2011-08-01' : '2011-02-25');
+    assert.equal(observation.date, '2023-09-27');
+    const pixel = ([lon, lat]: number[]) => [
+      (lon + 180) / 360 * 256 * 2 ** observation.display_zoom,
+      (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) * 128 * 2 ** observation.display_zoom,
+    ];
+    const start = pixel(reference.coordinate);
+    pixel(observation.endpoint).forEach((value, i) => {
+      const offset = observation.red_center_px[i] - observation.white_center_px[i];
+      assert.ok(Math.abs(value - start[i] - offset) < 0.01);
+    });
   }
 });
 
@@ -218,6 +277,121 @@ test('all Dzidzantún anchors stay fixed while zoom tiles or a different edition
     assert.equal(frame.layer.features.some(feature => feature.properties.visual_guide === true), false);
   }
   assert.ok(distant.layer.features.some(feature => feature.properties.visual_guide_direction === 'toward-land'));
+});
+
+test('12 manual marks replace 11 proposals and fill 0040 without moving the 2011 points', () => {
+  const rows = [
+    ...comparison.profiles.map(row => ({profile: row.profile, observation: row.evidence, measured: true})),
+    ...comparison.pending_profiles.flatMap(({profile, observation}) =>
+      'capture_batch' in observation && observation.capture_batch === '2026-12-17-03'
+        ? [{profile, observation, measured: false}] : []),
+  ];
+  const byCapture = [['0006'], ['0007'], ['0025', 'SC-84-0-41'], ['SC-84-0-42'], ['0031'],
+    ['0032'], ['0034'], ['0036'], ['0038', '0039'], ['0040']];
+  assert.equal(rows.length, 12);
+  assert.equal(new Set(rows.map(row => row.observation.capture_sha256)).size, 10);
+  const historical = readDzidzantunReviewFrame(alignment, 2011, 11019, 17);
+  for (const z of [17, 18]) {
+    const current = readDzidzantunReviewFrame(alignment, 2025, 26334, z);
+    assert.equal(current.summary.photoComparisons, 5);
+    assert.equal(current.summary.pendingPositions, 97);
+    for (const {profile, observation: obs, measured} of rows) {
+      const id = profile.replace('GRID100-dzidzantun-001-', '');
+      assert.ok(byCapture[obs.capture_number - 1].includes(id));
+      const date = obs.capture_number < 3 ? '2025-09-14' : obs.capture_number < 9 ? '2025-06-07' : '2024-11-30';
+      const start = dzidzantunReviewLocation(profile)!;
+      assert.deepEqual(historical.layer.features.find(f => f.id === profile)?.properties.baseline_coordinate, start);
+      assert.equal(obs.previous_coordinate === null, id === '0040');
+      assert.equal(pilot.proposals.some(p => p.profile === profile), false);
+      const f = current.layer.features.find(f => f.id === profile)!;
+      assert.deepEqual(f.geometry, {type:'LineString', coordinates:[start, obs.endpoint]});
+      assert.equal(f.properties.photo_date, date);
+      assert.equal(f.properties.baseline_date, '2011-08-01');
+      assert.equal(f.properties.baseline_fixed, measured);
+      assert.equal(f.properties.photo_review_pending, !measured);
+      assert.equal(f.properties.marked_shoreline_comparison === true, measured);
+      assert.equal(dzidzantunReviewCapture(start, 26334, z)?.date, date);
+      assert.equal(dzidzantunReviewCapture(obs.endpoint, 26334, z)?.date, date);
+      if (measured) {
+        assert.ok(Math.abs(Number(f.properties.delta_m) + obs.separation_m) < .001);
+        assert.equal(f.properties.direction_unresolved, id !== '0036');
+      } else {
+        assert.equal(f.properties.delta_m, null);
+        assert.equal(f.properties.visual_guide_direction, 'toward-land');
+      }
+      const pixel = ([lon, lat]: number[]) => [
+        (lon + 180) / 360 * 256 * 2 ** obs.display_zoom,
+        (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) * 128 * 2 ** obs.display_zoom,
+      ];
+      pixel(obs.endpoint).forEach((v, i) => {
+        assert.ok(Math.abs(v - pixel(start)[i] - (obs.red_center_px[i] - obs.white_center_px[i])) < .01);
+      });
+    }
+  }
+  for (const [edition, zoom] of [[22252,18], [26334,19]]) {
+    const hidden = readDzidzantunReviewFrame(alignment, 2025, edition, zoom, true);
+    assert.ok(hidden.layer.features.every(f => !f.properties.marked_shoreline_comparison && !f.properties.visual_guide));
+  }
+});
+
+test('optional shoreline proposals preserve manual guides, verified origins and measurements', () => {
+  assert.equal(pilot.proposals.length, 37);
+  assert.equal(pilot.proposals.filter(p => p.observation.date.startsWith('2025-')).length, 29);
+  assert.deepEqual(pilot.skipped, []);
+  assert.equal(pilot.calibration.compared + pilot.calibration.rejected.length, comparison.pending_profiles.length);
+  for (const z of [17, 18]) {
+    const plain = readDzidzantunReviewFrame(alignment, 2025, 26334, z);
+    const preview = readDzidzantunReviewFrame(alignment, 2025, 26334, z, true);
+    assert.deepEqual(preview.summary, plain.summary);
+    assert.equal(coastalGridSpacingLinks(preview.layer).length, 100);
+    assert.equal(preview.layer.features.filter(f => f.properties.automatic_shore_proposal).length, 37);
+    for (const f of preview.layer.features) {
+      const previous = plain.layer.features.find(g => g.id === f.id)!;
+      const proposal = pilot.proposals.find(p => p.profile === f.id);
+      if (!proposal) {
+        assert.deepEqual(f, previous);
+        continue;
+      }
+      const { observation, reference } = proposal;
+      assert.equal(previous.properties.automatic_shore_proposal, undefined);
+      assert.deepEqual(reference.coordinate, dzidzantunReviewLocation(proposal.profile));
+      assert.deepEqual(f.geometry, {type:'LineString', coordinates:[reference.coordinate, observation.endpoint]});
+      assert.equal(f.properties.photo_date, observation.date);
+      assert.equal(f.properties.baseline_fixed, previous.properties.baseline_fixed);
+      assert.equal(f.properties.delta_m, null);
+      assert.equal(f.properties.photo_review_pending, true);
+      assert.ok(observation.support_17 >= 13 && observation.support_18 >= 13 && observation.scale_difference_m <= 3);
+      if (proposal.capture_bounds.length) {
+        assert.equal(dzidzantunReviewCapture(reference.coordinate, 26334, z, true)?.date, observation.date);
+      }
+    }
+  }
+  for (const [year, release, zoom] of [[2011,11019,17],[2025,22252,18],[2025,26334,19]]) {
+    assert.deepEqual(readDzidzantunReviewFrame(alignment, year, release, zoom, true),
+      readDzidzantunReviewFrame(alignment, year, release, zoom));
+  }
+});
+
+test('apparent colours follow each guide axis at detail and overview scales without approving measurements', () => {
+  for (const z of [12, 16, 17, 18]) {
+    const preview = readDzidzantunReviewFrame(alignment, 2025, 26334, z, true);
+    const guides = preview.layer.features.filter(f => f.properties.visual_guide);
+    assert.equal(guides.length, 97);
+    assert.equal(guides.filter(f => f.properties.visual_guide_direction === 'toward-water').length, 17);
+    assert.equal(guides.filter(f => f.properties.visual_guide_direction === 'toward-land').length, 79);
+    for (const { geometry, properties } of guides) {
+      assert.ok(geometry.type === 'LineString');
+      const station = grid.segments.flatMap(s => s.stations).find(s => s.profile === properties.profile_id)!;
+      const [a, b] = geometry.coordinates;
+      const [east, north] = coastalLocalVector(a as Coordinate, b as Coordinate);
+      const [x, y] = station.axis.seaward_unit_east_north;
+      const along = x * east + y * north;
+      assert.equal(properties.visual_guide_direction, along > 0 ? 'toward-water' : along < 0 ? 'toward-land' : undefined);
+      assert.equal(properties.photo_review_pending, true);
+      assert.equal(properties.direction_unresolved, true);
+      assert.equal(properties.delta_m, null);
+    }
+  }
 });
 
 test('the 28 original SPOT anchors retain their 100 m stationing and source trace', () => {
