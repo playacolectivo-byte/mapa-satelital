@@ -26,21 +26,84 @@ test('Celestún keeps separate banks, unique ids and WGS84 spacing including pro
   for (const p of grid.excluded) assert.equal(celestunReviewLocation(p.profile), undefined);
   const links = coastalGridSpacingLinks(layer);
   assert.equal(links.length, 372);
-  // Hand-marked anchors and their reviewed neighbours stay fixed.
+  // Fixed manual anchors can leave a residual between neighbouring stations.
   const markedLinks = new Map<string,number>([
-    ['SC-4-0-264',100.54259], ['SC-4-0-288',100.92432], ['SC-4-0-308',100.36002],
-    ['SC-4-0-309',100.48524], ['SC-4-0-310',100.57092], ['SC-4-0-312',100.77691],
-    ['SC-4-0-318',100.88992], ['SC-4-0-320',100.63992], ['SC-4-0-326',99.59886],
-    ['SC-4-0-327',100.53097], ['SC-4-0-373',100.47725], ['SC-4-0-375',100.77946],
+    ['SC-4-0-264',100.54259], ['SC-4-0-288',100.92432],
+    ['SC-4-0-309',100.48524], ['SC-4-0-310',100.57092],
+    ['SC-4-0-326',99.59886],
+    ['SC-4-0-327',100.53097], ['SC-4-0-375',100.77946],
     ['SC-4-0-417',100.93362], ['SC-4-0-418',99.06158], ['SC-6-0-0',99.30293],
-    ['SC-6-0-1',100.88554], ['SC-6-0-2',98.38555], ['SC-6-0-9',100.55171],
+    ['SC-6-0-1',100.88554], ['SC-6-0-9',100.55171],
   ]);
+  // The reviewed 314 and 317 split the bend into separate runs.
+  for (let n=312;n<=314;n++) markedLinks.set('SC-4-0-'+n,100.65353);
+  for (let n=315;n<=317;n++) markedLinks.set('SC-4-0-'+n,100.57894);
+  markedLinks.set('SC-4-0-318',100.6538);
+  // The inlet skips the excluded profile 3.
+  for (const n of [2,4,5]) markedLinks.set('SC-6-0-'+n,99.47994);
   for (const link of links) {
     const distance = photoCoastDistance(link.from.coordinate, link.to.coordinate);
     const marked = markedLinks.get(link.to.id);
     if (marked) assert.ok(Math.abs(distance - marked) < 0.001, link.to.id);
     else assert.ok(Math.abs(distance - 100) < 0.36, link.to.id);
     assert.ok(Math.abs(distance - link.display_distance_m!) < 0.001);
+  }
+});
+
+test('Celestún waterline corrections retain their dates and share the spacing residual between anchors', () => {
+  const location = (n: number) => celestunReviewLocation('SC-4-0-' + n)!;
+  for (const [start,end] of [[205,209],[277,281],[282,286],[288,290],[302,306],[306,308],[311,314],[314,317],[319,323]]) {
+    const spacing = photoCoastDistance(location(start),location(start+1));
+    for (let n=start+1;n<=end;n++) {
+      assert.ok(Math.abs(photoCoastDistance(location(n-1),location(n))-spacing)<0.001,String(n));
+    }
+  }
+  const profiles = [...grid.profiles,...shoreline.profiles]
+    .filter(p => p.shore_review?.method === 'shore-contact');
+  assert.deepEqual(profiles.map(p => Number(p.profile.split('-').at(-1))).sort((a,b)=>a-b),
+    [208,278,280,283,285,306,307,314,317,320]);
+  for (const p of profiles) {
+    const row = survey.profiles.find(r => r.profile === p.profile)!;
+    assert.deepEqual(row.reference,celestunReviewLocation(p.profile));
+    if ('support_date' in p) {
+      assert.ok(row.pending);
+      assert.equal(p.support_date,p.profile==='SC-4-0-208'?'2013-04-11':null);
+    } else {
+      assert.equal(row.reference_date,p.source_date);
+      assert.equal(row.pending,null);
+    }
+  }
+});
+
+test('Celestún follow-up keeps the original ten positions and the marked controls separate from new edge picks', () => {
+  const points = [...grid.profiles,...shoreline.profiles];
+  const picks = points.filter(p => p.edge_review?.method === 'visible-edge');
+  assert.equal(picks.length,28);
+  assert.equal(picks.filter(p => 'support_date' in p).length,16);
+  for (const p of points) {
+    if (p.mark || p.shore_review?.method==='shore-contact') assert.ok(!p.edge_review,p.profile);
+    if (!p.edge_review) continue;
+    const current = celestunReviewLocation(p.profile)!;
+    const shift = photoCoastDistance(p.edge_review.previous as [number,number],current);
+    assert.ok(shift <= (p.edge_review.method==='spacing' ? 0.7 : 3.2),p.profile);
+    const [east,north] = coastalLocalVector(current,survey.profiles.find(s=>s.profile===p.profile)!.endpoint as [number,number]);
+    const [a,b] = grid.profiles.find(s=>s.profile===p.profile)!.axis.seaward_unit_east_north;
+    assert.ok(Math.abs(east*b-north*a)<0.001,p.profile);
+  }
+});
+
+test('Celestún north starts at the reviewed 263 and follows the visible shore every 100 m', () => {
+  const location = (n: number) => celestunReviewLocation('SC-4-0-' + n)!;
+  assert.deepEqual(location(263),[-90.2708361111,21.0522484016]);
+  const recent = frame(2025,26334,true);
+  for (let n=262;n>=177;n--) {
+    const id = 'SC-4-0-' + n;
+    const f = recent.layer.features.find(row => row.id === id)!;
+    const distance = photoCoastDistance(location(n+1),location(n));
+    assert.ok(Math.abs(distance-100)<0.001,id);
+    assert.equal(f.properties.photo_review_pending,n<258,id);
+    if (n<258) assert.equal(f.properties.delta_m,null,id);
+    else assert.equal(f.properties.baseline_date,'2011-11-14',id);
   }
 });
 
