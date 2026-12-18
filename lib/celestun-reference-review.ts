@@ -111,8 +111,11 @@ const reviews = grid.sources.filter(s => s.date.startsWith('2011-')).map(source 
 export function applyCelestunReferenceReview(frame: CoastalAlignedFrame, mosaic = false): CoastalAlignedFrame {
   if (frame.year !== grid.year && frame.year !== 2025) return frame;
   const historical = frame.year === grid.year;
+  const editions = historical ? [11019, 27946] : [22252, 26334];
+  const alternate = mosaic && frame.release !== null && editions.includes(frame.release)
+    ? editions.find(edition => edition !== frame.release) : undefined;
   const features: CoastalAlignedFrame['layer']['features'] = locations.map(p => {
-    const pending = !p.fixed || (historical && frame.release !== p.release);
+    const pending = !p.fixed || (historical && frame.release !== p.release && alternate !== p.release);
     return {
       type: 'Feature', id: p.profile, geometry: { type: 'Point', coordinates: p.locator },
       properties: {
@@ -136,10 +139,11 @@ export function applyCelestunReferenceReview(frame: CoastalAlignedFrame, mosaic 
   const apply = (input: CoastalAlignedFrame) =>
     reviews.reduce<CoastalAlignedFrame>((f, review) => review.apply(f), input);
   const reviewed = apply(initial);
-  if (!historical) {
-    // Only the split Celestún raster presents these two editions together.
-    const other = mosaic && (frame.release === 26334 || frame.release === 22252)
-      ? apply({ ...initial, release: frame.release === 26334 ? 22252 : 26334 }) : null;
+  const other = alternate ? apply({ ...initial, release: alternate }) : null;
+  if (historical && other) {
+    reviewed.layer.features = reviewed.layer.features.map((feature, i) =>
+      locations[i].release === other.release ? other.layer.features[i] : feature);
+  } else if (!historical) {
     reviewed.layer.features = reviewed.layer.features.map((feature, i) => {
       const p = stations.get(String(feature.id))!;
       const f = other && p.recent_release === other.release ? other.layer.features[i] : feature;

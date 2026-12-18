@@ -99,14 +99,14 @@
     "SC-4-0-301": 100.29915,
     "SC-4-0-302": 100.29915,
     "SC-4-0-303": 100.29914,
-    "SC-4-0-308": 100.35303,
-    "SC-4-0-309": 100.35302,
-    "SC-4-0-310": 100.35303,
-    "SC-4-0-311": 100.35303,
-    "SC-4-0-312": 100.35302,
-    "SC-4-0-318": 100.35298,
-    "SC-4-0-319": 100.35298,
-    "SC-4-0-320": 100.35298,
+    "SC-4-0-308": 100.36002,
+    "SC-4-0-309": 100.48524,
+    "SC-4-0-310": 100.57092,
+    "SC-4-0-311": 100.35803,
+    "SC-4-0-312": 100.77691,
+    "SC-4-0-318": 100.88992,
+    "SC-4-0-319": 100.03047,
+    "SC-4-0-320": 100.63992,
     "SC-4-0-321": 100.35298,
     "SC-4-0-350": 100.32945,
     "SC-4-0-351": 100.32945,
@@ -1921,8 +1921,8 @@
         21.0304222917
       ],
       "locator": [
-        -90.3074117446,
-        21.0303874869
+        -90.3073949808,
+        21.0303668326
       ],
       "support_date": "2013-04-11",
       "release": 6984,
@@ -1930,9 +1930,32 @@
         -90.3074029141,
         21.0303744914
       ],
-      "offset_from_edge_m": 1.71,
-      "shift_m": 4.71,
-      "lateral_m": -0.059
+      "offset_from_edge_m": 1.18,
+      "shift_m": 7.58,
+      "lateral_m": -0.31,
+      "mark": {
+        "capture": "0ec7ce1b",
+        "zoom": 20,
+        "white_px": [
+          120,
+          89
+        ],
+        "red_px": [
+          132.5,
+          105.5
+        ],
+        "previous": [
+          -90.3074117446,
+          21.0303874869
+        ],
+        "previous_endpoint_2025": [
+          -90.3074132174,
+          21.0303896671
+        ],
+        "registration": "Web Mercator offset checked against rendered Wayback mosaic at z17",
+        "registration_uncertainty_px": 1,
+        "previous_lateral_m": -0.059
+      }
     },
     {
       "profile": "SC-4-0-309",
@@ -1961,8 +1984,8 @@
         21.0293709809
       ],
       "locator": [
-        -90.3089864282,
-        21.0293384919
+        -90.3089750288,
+        21.0293203411
       ],
       "support_date": "2013-04-11",
       "release": 6984,
@@ -1970,9 +1993,32 @@
         -90.3089738773,
         21.0293217144
       ],
-      "offset_from_edge_m": 2.27,
-      "shift_m": 4.23,
-      "lateral_m": 0.272
+      "offset_from_edge_m": 0.19,
+      "shift_m": 6.56,
+      "lateral_m": 0.443,
+      "mark": {
+        "capture": "2eb168d6",
+        "zoom": 20,
+        "white_px": [
+          179,
+          122
+        ],
+        "red_px": [
+          187.5,
+          136.5
+        ],
+        "previous": [
+          -90.3089864282,
+          21.0293384919
+        ],
+        "previous_endpoint_2025": [
+          -90.3090288086,
+          21.0293954772
+        ],
+        "registration": "Web Mercator offset checked against rendered Wayback mosaic at z17",
+        "registration_uncertainty_px": 1,
+        "previous_lateral_m": 0.272
+      }
     },
     {
       "profile": "SC-4-0-311",
@@ -1981,8 +2027,8 @@
         21.0288862442
       ],
       "locator": [
-        -90.3097894681,
-        21.0288354121
+        -90.3097606344,
+        21.0287934772
       ],
       "support_date": "2013-04-11",
       "release": 6984,
@@ -1990,9 +2036,32 @@
         -90.3097612864,
         21.0287927236
       ],
-      "offset_from_edge_m": 5.56,
-      "shift_m": 6.64,
-      "lateral_m": 0.038
+      "offset_from_edge_m": 0.11,
+      "shift_m": 12.17,
+      "lateral_m": -0.095,
+      "mark": {
+        "capture": "5c87310d",
+        "zoom": 20,
+        "white_px": [
+          147,
+          94
+        ],
+        "red_px": [
+          168.5,
+          127.5
+        ],
+        "previous": [
+          -90.3097894681,
+          21.0288354121
+        ],
+        "previous_endpoint_2025": [
+          -90.3098707532,
+          21.0289592628
+        ],
+        "registration": "Web Mercator offset checked against rendered Wayback mosaic at z17",
+        "registration_uncertainty_px": 1,
+        "previous_lateral_m": 0.038
+      }
     },
     {
       "profile": "SC-4-0-318",
@@ -2001,8 +2070,8 @@
         21.0252316143
       ],
       "locator": [
-        -90.3153188587,
-        21.0252305638
+        -90.3153450102,
+        21.0252624851
       ],
       "support_date": "2013-04-11",
       "release": 6984,
@@ -2010,9 +2079,32 @@
         -90.3153455907,
         21.0252728268
       ],
-      "offset_from_edge_m": 5.44,
-      "shift_m": 0.13,
-      "lateral_m": -0.619
+      "offset_from_edge_m": 1.15,
+      "shift_m": 4.34,
+      "lateral_m": -0.082,
+      "mark": {
+        "capture": "64143e82",
+        "zoom": 20,
+        "white_px": [
+          173,
+          116
+        ],
+        "red_px": [
+          153.5,
+          90.5
+        ],
+        "previous": [
+          -90.3153188587,
+          21.0252305638
+        ],
+        "previous_endpoint_2025": [
+          -90.3153138091,
+          21.0252225336
+        ],
+        "registration": "Web Mercator offset checked against rendered Wayback mosaic at z17",
+        "registration_uncertainty_px": 1,
+        "previous_lateral_m": -0.619
+      }
     },
     {
       "profile": "SC-4-0-319",
@@ -2021,8 +2113,8 @@
         21.0246982318
       ],
       "locator": [
-        -90.3161130859,
-        21.0247153296
+        -90.3161298497,
+        21.0247397401
       ],
       "support_date": "2013-04-11",
       "release": 6984,
@@ -2030,9 +2122,32 @@
         -90.3161416384,
         21.0247486599
       ],
-      "offset_from_edge_m": 4.74,
-      "shift_m": 2.35,
-      "lateral_m": -0.0
+      "offset_from_edge_m": 1.57,
+      "shift_m": 5.57,
+      "lateral_m": -0.33,
+      "mark": {
+        "capture": "f16a6f7d",
+        "zoom": 20,
+        "white_px": [
+          174,
+          133
+        ],
+        "red_px": [
+          161.5,
+          113.5
+        ],
+        "previous": [
+          -90.3161130859,
+          21.0247153296
+        ],
+        "previous_endpoint_2025": [
+          -90.3160052906,
+          21.0245887576
+        ],
+        "registration": "Web Mercator offset checked against rendered Wayback mosaic at z17",
+        "registration_uncertainty_px": 1,
+        "previous_lateral_m": -0.0
+      }
     },
     {
       "profile": "SC-4-0-320",

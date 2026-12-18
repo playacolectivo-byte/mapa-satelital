@@ -26,10 +26,64 @@ test('Celestún keeps separate banks, unique ids and WGS84 spacing including pro
   for (const p of grid.excluded) assert.equal(celestunReviewLocation(p.profile), undefined);
   const links = coastalGridSpacingLinks(layer);
   assert.equal(links.length, 372);
+  // Hand-marked anchors and their reviewed neighbours stay fixed.
+  const markedLinks = new Map<string,number>([
+    ['SC-4-0-264',100.54259], ['SC-4-0-288',100.92432], ['SC-4-0-308',100.36002],
+    ['SC-4-0-309',100.48524], ['SC-4-0-310',100.57092], ['SC-4-0-312',100.77691],
+    ['SC-4-0-318',100.88992], ['SC-4-0-320',100.63992], ['SC-4-0-326',99.59886],
+    ['SC-4-0-327',100.53097], ['SC-4-0-373',100.47725], ['SC-4-0-375',100.77946],
+    ['SC-4-0-417',100.93362], ['SC-4-0-418',99.06158], ['SC-6-0-0',99.30293],
+    ['SC-6-0-1',100.88554], ['SC-6-0-2',98.38555], ['SC-6-0-9',100.55171],
+  ]);
   for (const link of links) {
     const distance = photoCoastDistance(link.from.coordinate, link.to.coordinate);
-    assert.ok(Math.abs(distance - 100) < 0.36, link.to.id);
+    const marked = markedLinks.get(link.to.id);
+    if (marked) assert.ok(Math.abs(distance - marked) < 0.001, link.to.id);
+    else assert.ok(Math.abs(distance - 100) < 0.36, link.to.id);
     assert.ok(Math.abs(distance - link.display_distance_m!) < 0.001);
+  }
+});
+
+test('manual anchors and auxiliary guides reproduce the marked pixels on their own images', () => {
+  const guides = shoreline.profiles.filter(p => p.mark);
+  assert.equal(grid.profiles.filter(p => p.mark).length,14);
+  assert.equal(guides.length,5);
+  for (const p of grid.profiles) {
+    const guide = guides.find(g => g.profile === p.profile);
+    const mark = guide?.mark ?? p.mark;
+    if (!mark) continue;
+    if (guide) {
+      assert.equal(guide.support_date,'2013-04-11');
+      assert.equal(p.fixed,null);
+    }
+    const {previous, zoom, white_px, red_px} = mark;
+    const pixels = ([x,y]: number[]) => [x/360, -Math.asinh(Math.tan(y*Math.PI/180))/(2*Math.PI)]
+      .map(v => v * 256 * 2**zoom);
+    const start = pixels(previous);
+    const position = celestunReviewLocation(p.profile)!;
+    pixels(position).forEach((v,i) => assert.ok(Math.abs(v-start[i]+white_px[i]-red_px[i])<0.001,p.profile));
+    const [e,n] = coastalLocalVector(p.nominal as [number,number],position);
+    const [a,b] = p.axis.seaward_unit_east_north;
+    assert.ok(Math.abs(n*a-e*b-(guide?.lateral_m ?? p.axis.lateral_m))<0.001,p.profile);
+  }
+});
+
+test('panning between editions keeps the same tiles and historical features on both sides', () => {
+  const historical = frame(2011,11019,true);
+  assert.deepEqual(historical.layer,frame(2011,27946,true).layer);
+  for (const [i,p] of grid.profiles.entries()) {
+    assert.equal(historical.layer.features[i].properties.baseline_fixed,!!p.fixed,p.profile);
+    for (let z=11;z<=20;z++) {
+      const x=(celestunReviewLocation(p.profile)![0]+180)/360*2**z;
+      const tile={x:Math.floor(x),y:0,z};
+      const parts=celestunTileParts(tile,11019);
+      assert.deepEqual(parts,celestunTileParts(tile,27946));
+      assert.deepEqual(celestunTileParts(tile,22252),celestunTileParts(tile,26334));
+      const px=(x-tile.x)*256;
+      const part=parts.find(t=>px>=t.left && px<t.left+t.width);
+      assert.equal(part?.release,p.release,p.profile);
+      if (z>=17) assert.equal(part?.blend,undefined,p.profile);
+    }
   }
 });
 
@@ -161,7 +215,9 @@ test('2025 mosaic uses the correct edition, geometry and apparent direction for 
       const parts=celestunTileParts({x:Math.floor(x),y:0,z},26334);
       assert.equal(parts.reduce((s,t)=>s+t.width,0),256);
       const px=(x-Math.floor(x))*256;
-      assert.equal(parts.find(t=>px>=t.left&&px<t.left+t.width)?.release,row.release,row.profile);
+      const part=parts.find(t=>px>=t.left&&px<t.left+t.width);
+      assert.equal(part?.release,row.release,row.profile);
+      if (z>=17) assert.equal(part?.blend,undefined,row.profile);
     }
   }
 });

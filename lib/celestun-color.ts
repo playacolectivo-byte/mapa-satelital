@@ -79,13 +79,49 @@ export function gradeCelestun(data: Uint8ClampedArray, tile: Tile, release: numb
   }
 }
 
-// At x=32649 (z17) the two editions overlap on the April 26 beach.
-// East of the cut the older edition shows 2024, west the newer shows 2026.
+// Fixed z17 cuts between stations 377/376, 350/349 and 321/320. At 376
+// edition 27946 already contains December 2012. The recent editions overlap
+// on April 26 between 334/333. Never select a whole scene by viewport centre.
+// Keep the short cross-fades inside the same-year overlap, away from the
+// survey points. Coordinates are in tile units at zoom 17, not screen pixels.
+// Each band ends with [fade start, fade end, edition, overview cut].
+const historicalBands = [
+  [32639.91,32640,27946,32640],
+  [32645,32645.15,11019,32645],
+  [32652.355,32652.37,27946,32652.375],
+] as const;
+const recentBands = [[32649,32649.032,22252,32649]] as const;
 export function celestunTileParts(tile: Tile, release: number) {
-  if (release !== 26334 && release !== 22252) return [{ release, left: 0, width: 256 }];
-  const cut = Math.round(256 * clamp(32649 * 2**(tile.z - 17) - tile.x));
-  return [{ release: 22252, left: 0, width: cut }, { release: 26334, left: cut, width: 256-cut }]
-    .filter(part => part.width);
+  const historical = release === 11019 || release === 27946;
+  const bands = historical ? historicalBands : release === 26334 || release === 22252 ? recentBands : [];
+  const parts: { release: number; left: number; width: number; blend?: number; weights?: number[] }[] = [];
+  let left = 0;
+  function add(right: number, edition: number, blend?: number, weights?: number[]) {
+    if (right > left) parts.push({release: edition, left, width: right-left, blend, weights});
+    left = right;
+  }
+  const px = (x: number) => 256 * (x * 2**(tile.z - 17) - tile.x);
+  const edge = (x: number) => Math.round(256 * clamp(x/256));
+  const last = historical ? 11019 : bands.length ? 26334 : release;
+  for (const [i,[start,end,edition,cut]] of bands.entries()) {
+    const a=px(start), b=px(end);
+    // At overview scale use a single source for sub-pixel transitions.
+    if (b-a < 1) {
+      add(edge(px(cut)),edition);
+      continue;
+    }
+    add(edge(a),edition);
+    const right=edge(b);
+    if (right>left) {
+      const weights=Array.from({length:right-left},(_,j)=>{
+        const t=clamp((left+j+.5-a)/(b-a));
+        return t*t*(3-2*t);
+      });
+      add(right,edition,bands[i+1]?.[2] ?? last,weights);
+    }
+  }
+  add(256,last);
+  return parts;
 }
 
 export function celestunRaster(L: typeof Leaflet, frame: RasterFrame) {
@@ -99,19 +135,37 @@ export function celestunRaster(L: typeof Leaflet, frame: RasterFrame) {
       tile.width=tile.height=256;
       const source={ x:coords.x, y:coords.y, z:coords.z+(frame.options.zoomOffset??0) };
       const parts=celestunTileParts(source, release);
-      let pending=parts.length;
+      // One request per edition even when a low-zoom tile crosses several bands.
+      const editions=[...new Set(parts.flatMap(p=>p.blend ? [p.release,p.blend] : [p.release]))];
+      const images=new Map<number,ImageData>();
+      let pending=editions.length;
       const ctx=tile.getContext('2d')!;
-      requests.set(tile,parts.map(({release:edition,left,width})=>{
+      // Keep the visible canvas empty until both sides of a join are ready.
+      const buffer=editions.length===1 ? ctx : document.createElement('canvas').getContext('2d')!;
+      if (buffer!==ctx) buffer.canvas.width=buffer.canvas.height=256;
+      requests.set(tile,editions.map(edition=>{
         const img=new Image();
         img.crossOrigin='anonymous';
         img.onload=()=>{
           recovery.cancel(img);
           if (!pending) return;
-          ctx.drawImage(img,left,0,width,256,left,0,width,256);
+          buffer.drawImage(img,0,0);
+          const pixels=buffer.getImageData(0,0,256,256);
+          gradeCelestun(pixels.data,source,edition);
+          images.set(edition,pixels);
           if (--pending) return;
-          const pixels=ctx.getImageData(0,0,256,256);
-          gradeCelestun(pixels.data,source,release);
-          ctx.putImageData(pixels,0,0);
+          for (const part of parts) {
+            const base=images.get(part.release)!;
+            if (part.blend && part.weights) {
+              const over=images.get(part.blend)!.data;
+              for (let y=0;y<256;y++) for (let x=0;x<part.width;x++) {
+                const k=4*(y*256+part.left+x);
+                for (let c=k;c<k+3;c++) base.data[c]=mix(base.data[c],over[c],part.weights[x]);
+              }
+            }
+            ctx.putImageData(base,0,0,part.left,0,part.width,256);
+          }
+          images.clear();
           done(undefined,tile);
         };
         img.onerror=()=>{

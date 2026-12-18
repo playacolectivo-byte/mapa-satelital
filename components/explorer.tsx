@@ -664,7 +664,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const satelliteTileZoomLimits=useMemo(()=>{
     if (coastalChapter !== 'current') return undefined;
     const limits = reviewedEsriTileZoomLimits(scenarioModel,photoCoastData,reviewedMunicipality,datedReviewForMunicipality(reviewedMunicipality)?.tile_zoom_limits);
-    return celestunPreview ? { ...limits, 11019: 17, 22252: 18, 26334: 18 } : limits;
+    return celestunPreview ? { ...limits, 11019: 17, 27946: 17, 22252: 18, 26334: 18 } : limits;
   },[coastalChapter,scenarioModel,photoCoastData,reviewedMunicipality,celestunPreview]);
   const selectedEsriNativeZoom=historicalSatellite?satelliteTileZoomLimits?.[historicalSatellite.releaseNum]:undefined;
   const requestedEsriMetadataZoom=reviewedEsriMetadataZoom(esriPhotoMetadataZoom(viewZoom,satellitePixelRatio()),selectedEsriNativeZoom);
@@ -789,7 +789,8 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const [clearClouds, setClearClouds] = useState(true);
   const [clearVisible, setClearVisible] = useState(false);
   const historicalDetail = coastalChapter === 'current' && imageSource === 'detail' && backgroundYear === 2011;
-  const celestunClouds = historicalDetail && celestunPreview && clearClouds && displayedRasterKey === 'esri:11019';
+  const celestunClouds = historicalDetail && celestunPreview && clearClouds
+    && (displayedRasterKey === 'esri:11019' || displayedRasterKey === 'esri:27946');
   const cloudInfo: ImageInfo | null = celestunClouds && clearVisible ? {
     title: 'Celestún · Fondo auxiliar sin nubes', provider: 'Esri Wayback · DigitalGlobe',
     capture: 'Mosaico auxiliar 2012–2013', resolution: 'WorldView-2 · 0,5 m/píxel',

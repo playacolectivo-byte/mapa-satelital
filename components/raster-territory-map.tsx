@@ -213,7 +213,7 @@ function coastalReferenceAnchor(feature: GeoJSON.Feature): GeoJSON.Position | nu
   return properties.reference_only===true||sitsOnBaseline?geometry.coordinates:null;
 }
 
-function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisData,color:string,bars:boolean,continuousBars=false,onStationEdition?:TerritoryMapProps['onStationEdition']){
+function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisData,color:string,bars:boolean,continuousBars=false,onStationEdition?:TerritoryMapProps['onStationEdition'],spacingOffsetPx=13){
   const pane=m.getPane('coastal-observed')??m.createPane('coastal-observed');pane.style.zIndex='645';
   const linesPane=m.getPane('coastal-observed-lines')??m.createPane('coastal-observed-lines');linesPane.style.zIndex='644';
   const locator=(feature:GeoJSON.Feature):GeoJSON.Position|null=>feature.geometry.type==='Point'?feature.geometry.coordinates:feature.geometry.type==='LineString'?feature.geometry.coordinates.at(-1)??null:null;
@@ -260,7 +260,7 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
             const dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy);if(length<.1)continue;
             let nx=dy/length,ny=-dx/length;if(ny>0){nx=-nx;ny=-ny;}
             const width=Math.max(1,length-14),height=Math.min(16,Math.max(2,width*.35));
-            const x=(a.x+b.x)/2+nx*13,y=(a.y+b.y)/2+ny*13;
+            const x=(a.x+b.x)/2+nx*spacingOffsetPx,y=(a.y+b.y)/2+ny*spacingOffsetPx;
             let angle=Math.atan2(dy,dx);if(angle>Math.PI/2)angle-=Math.PI;if(angle<-Math.PI/2)angle+=Math.PI;
             context.save();context.translate(x,y);context.rotate(angle);
             context.beginPath();context.roundRect(-width/2,-height/2,width,height,height/2);
@@ -1590,8 +1590,10 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
     useEffect(()=>{
       const m=map.current,L=api.current;
       if(!loaded || !m || !L || !props.coastalAnalysis)return;
-      return mountCoastalLayer(m,L,props.coastalAnalysis,'#f0c975',true,props.continuousCoastalBars,(year,release,date)=>latest.current.onStationEdition?.(year,release,date));
-    },[props.coastalAnalysis,props.continuousCoastalBars,loaded]);
+      // Keep Celestún's interval guides collinear with the two reference dots at every zoom.
+      return mountCoastalLayer(m,L,props.coastalAnalysis,'#f0c975',true,props.continuousCoastalBars,
+        (year,release,date)=>latest.current.onStationEdition?.(year,release,date),props.celestunColor ? 0 : undefined);
+    },[props.coastalAnalysis,props.continuousCoastalBars,props.celestunColor,loaded]);
     useEffect(()=>{
       const m=map.current,L=api.current,data=props.coastalCoverage;
       if(!loaded||!m||!L||!data)return;
