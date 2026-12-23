@@ -79,6 +79,8 @@ import progresoStationEditions from '@/lib/generated/progreso-estaciones-edicion
 import progresoPendingStations from '@/lib/generated/progreso-estaciones-pendientes.json';
 import progresoDirectStations from '@/public/data/shorelines/photo-alignment/progreso-estaciones-directas-20261116.json';
 import {chapterBounds,initialChapterYears,withChapterYear} from '@/lib/coastal-chapters';
+import {rioLagartosMark} from '@/lib/rio-lagartos-shoreline';
+import {indexRioLagartosPhotos,rioLagartosPairAt,rioLagartosRecentZoom,rioLagartosReview,rioLagartosYear} from '@/lib/rio-lagartos';
 const municipalPhotoCatalogueJson=reviewedMunicipalPhotoCatalogueJson as unknown as MunicipalPhotoCatalogue;
 const currentPhotoOptions=(location:PhotoLocation,resultView:CoastalResultView,chuburnaInlet=false,sectorLongitude?:number)=>{
   const items=receivedPhotoCatalogueJson.items as WaybackItem[];
@@ -103,7 +105,7 @@ import { geometryBounds, type Bounds } from '@/lib/view';
 import { DateSourcePicker } from './date-source-picker';
 import { useSatelliteDetail } from '@/lib/satellite-detail';
 import {esriPhotoMetadataZoom,ESRI_TEMPORAL_MAX_ZOOM} from '@/lib/esri-photo-options';
-import {cachedRenderedEsriMetadata} from '@/lib/esri-catalogue';
+import {cachedEsriNativeZoom,cachedRenderedEsriMetadata} from '@/lib/esri-catalogue';
 import {satellitePixelRatio} from '@/lib/satellite-detail';
 import { initialIssues, type IssueVisibility } from '@/lib/coastal-issues';
 import type {
@@ -187,8 +189,10 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const [roadSearchRecords,setRoadSearchRecords]=useState<RoadSearchRecord[]>([]);
   const [roadSearchSelection,setRoadSearchSelection]=useState<RoadSearchRecord|null>(null);
   useEffect(()=>{if(!municipalityScope)return;const controller=new AbortController();void scopeAsset<{records:RoadSearchRecord[]}>(municipalityScope.road_search,controller.signal).then(d=>{if(!controller.signal.aborted)setRoadSearchRecords(d.records);}).catch(()=>{});return()=>controller.abort();},[municipalityScope]);
-  const [reviewProfile,setReviewProfile]=useState('');
-  const [reviewZoom,setReviewZoom]=useState(17);
+  const [openRioReview] = useState(() => reviewMode && municipalityScope?.municipality.slug === 'rio-lagartos' &&
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('tramo') === rioLagartosReview.tramo);
+  const [reviewProfile,setReviewProfile]=useState(openRioReview ? rioLagartosReview.profile : '');
+  const [reviewZoom,setReviewZoom]=useState(openRioReview ? rioLagartosReview.zoom : 17);
   const [reviewError,setReviewError]=useState('');
   const [attempt, setAttempt] = useState(0);
   const [config, setConfig] = useState<MapConfig | null>(null);
@@ -329,7 +333,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const [archiveKind, setArchiveKind] = useState<ArchiveKind>('geomedian');
   const [archiveManifests, setArchiveManifests] = useState<Record<ArchiveKind, HistoricalManifest | null>>({ landsat: null, inegi: null, nasa: null, geomedian: null });
   // Current studies offer only years with compatible dated photo pairs.
-  const [chapterYears,setChapterYears]=useState(initialChapterYears);
+  const [chapterYears,setChapterYears]=useState(() => initialChapterYears(openRioReview ? rioLagartosReview.years[0] : undefined));
   const activeYearBounds=chapterBounds(coastalChapter);
   const exactProgresoPhotos=coastalChapter==='current'&&photoLocation?.municipality==='Progreso';
   const chuburnaInlet = exactProgresoPhotos && !pilotMode && viewCentersOnChuburnaInlet(center);
@@ -346,16 +350,33 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   },[center]);
 
   const markedSeptemberSector = exactProgresoPhotos && inProgresoMarkedSeptemberSector(sectorLongitude);
+  const inRio = coastalChapter === 'current' && photoLocation?.municipality === 'Río Lagartos';
+  const rioIndex = useMemo(() => inRio && scenarioModel && photoCoastData
+    ? indexRioLagartosPhotos(scenarioModel, photoCoastData, receivedPhotoCatalogueJson.items as WaybackItem[])
+    : null, [inRio, scenarioModel, photoCoastData]);
+  const rioPair = useMemo(() => center && rioIndex ? rioIndex(center) : null, [center, rioIndex]);
+  const rioRecent = rioPair?.[1].item;
+  const rioZoom = rioLagartosRecentZoom(esriPhotoMetadataZoom(viewZoom, satellitePixelRatio()),
+    rioRecent?.releaseNum, displayedRaster, rioRecent && center
+      ? cachedEsriNativeZoom(rioRecent, center[0], center[1]) : undefined);
+  const rioMetadata = rioPair && center ? cachedRenderedEsriMetadata(rioPair[1].item, center[0], center[1], rioZoom) : null;
+  const rioOptions = useMemo(() => rioPair && center
+    ? rioLagartosPairAt(rioPair, center, rioZoom, rioMetadata) : null, [rioPair, center, rioZoom, rioMetadata]);
   const availableComparisonPhotos=useMemo(()=>{
     if(!photoLocation)return [];
+    if(rioOptions)return rioOptions;
     const options=currentPhotoOptions(photoLocation,coastalResultView,chuburnaInlet,sectorLongitude).filter(photo=>
       photo.year>=activeYearBounds.first&&photo.year<=activeYearBounds.last&&
+      // Mientras llegan los perfiles, limitar el selector al par inicial.
+      (!inRio || photo.year===rioLagartosReview.years[0] || photo.year===rioLagartosReview.years[1])&&
       (coastalChapter!=='current'||!['Progreso','Ixil'].includes(photoLocation.municipality)||photo.year===2011||photo.year===2025||
         (markedSeptemberSector && photo.date==='2023-09-21' && photo.item.releaseNum===26334)));
     return localStationPhoto?options.map(option=>option.year===localStationPhoto.year?localStationPhoto:option):options;
-  },[coastalChapter,coastalResultView,photoLocation,activeYearBounds.first,activeYearBounds.last,chuburnaInlet,sectorLongitude,localStationPhoto,markedSeptemberSector]);
+  },[coastalChapter,coastalResultView,photoLocation,activeYearBounds.first,activeYearBounds.last,chuburnaInlet,sectorLongitude,localStationPhoto,markedSeptemberSector,inRio,rioOptions]);
   const availableAnalysisYears=useMemo(()=>availableComparisonPhotos.map(photo=>photo.year),[availableComparisonPhotos]);
-  const imageYear=coastalChapter==='current'?(compatibleAnalysisYear(availableAnalysisYears,chapterYears.current)??chapterYears.current):chapterYears[coastalChapter];
+  const imageYear = inRio ? rioLagartosYear(chapterYears.current, availableAnalysisYears)
+    : coastalChapter === 'current' ? compatibleAnalysisYear(availableAnalysisYears, chapterYears.current) ?? chapterYears.current
+    : chapterYears[coastalChapter];
   useEffect(()=>{
     if(coastalChapter==='current'&&['2015','2020'].includes(coastalAnalysisMode)&&imageYear<Number(coastalAnalysisMode))setCoastalAnalysisMode('regional');
   },[coastalChapter,coastalAnalysisMode,imageYear]);
@@ -410,7 +431,10 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   useEffect(()=>{
     if(imageSource==='detail'&&photoComparisonCandidate&&photoComparisonPresentation===photoComparisonCandidate)setRetainedPhotoComparison(previous=>previous===photoComparisonCandidate?previous:photoComparisonCandidate);
   },[imageSource,photoComparisonCandidate,photoComparisonPresentation]);
-  const alignedCoastCache=useMemo(()=>scenarioModel&&photoCoastData?createCoastalImageAlignment(scenarioModel,photoCoastData,photoSourceReviewJson as unknown as PhotoSourceReview):null,[scenarioModel,photoCoastData]);
+  const alignedCoastCache=useMemo(()=>scenarioModel && photoCoastData
+    ? createCoastalImageAlignment(scenarioModel, photoCoastData, photoSourceReviewJson as unknown as PhotoSourceReview,
+        inRio ? rioLagartosMark : undefined)
+    : null, [scenarioModel,photoCoastData,inRio]);
   // Only the committed raster may place photographic results. A pending
   // requested edition must never move points onto the still-visible image.
   const displayedAlignmentRelease=imageSource==='detail'&&displayedRasterKey?.startsWith('esri:')&&displayedRaster?.tileZoom!==undefined?Number(displayedRasterKey.slice(5)):null;
@@ -561,7 +585,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
     for(const feature of activeRegional?.features??[]){
       const b=geometryBounds(feature.geometry);
       if(!b||b[0]>viewBounds[2]||b[2]<viewBounds[0]||b[1]>viewBounds[3]||b[3]<viewBounds[1])continue;
-      if(feature.properties.sampling_gap===true)pendingStations++;
+      if(feature.properties.sampling_gap===true || feature.properties.photo_review_pending===true)pendingStations++;
       else profiles++;
     }
     return {profiles,pendingStations};
@@ -953,10 +977,11 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
       const options=scope?currentPhotoOptions(scope,coastalResultView):[];
       const years=coastalChapter==='current'?options.map(o=>o.year).filter(year=>year>=activeYearBounds.first&&year<=activeYearBounds.last):municipalPhotoYears(catalogue,municipality,activeYearBounds.first,activeYearBounds.last);
       return {municipality,places:coastalPlaces.filter(place=>place.municipality===municipality),
-        years:coastalChapter==='current'&&['Progreso','Ixil'].includes(municipality)
+        years:inRio && municipality === 'Río Lagartos' ? availableAnalysisYears
+          :coastalChapter==='current'&&['Progreso','Ixil'].includes(municipality)
           ?years.filter(year=>year===2011||year===2025):years};
     });
-  },[coastalPlaces,coastalChapter,coastalResultView,activeYearBounds.first,activeYearBounds.last]);
+  },[coastalPlaces,coastalChapter,coastalResultView,activeYearBounds.first,activeYearBounds.last,inRio,availableAnalysisYears]);
 
   const map = useRef<MapHandle>(null);
   const nav = useRef<HTMLElement>(null);
@@ -1179,9 +1204,10 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
     };
   }, [sentinelAttempt, imageSource]);
   const onReady = useCallback(() => {
+    if (openRioReview) map.current?.restore({center:rioLagartosReview.center, zoom:rioLagartosReview.zoom, bearing:0});
     setReady(true);
     setError('');
-  }, []);
+  }, [openRioReview]);
   const onError = useCallback((s: string) => setError(s), []);
   const onView = useCallback((p: [number, number], z: number, bounds: Bounds) => {
     setCenter(previous => previous?.[0] === p[0] && previous?.[1] === p[1] ? previous : p);
@@ -1264,7 +1290,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
         <label>Perfil de revisión <input aria-label="Perfil de revisión" value={reviewProfile} onChange={e=>setReviewProfile(e.target.value)} style={{color:'#183c41',width:140,background:'#fff',padding:4,margin:4}}/></label>
         <label>Zoom <select aria-label="Zoom de revisión" value={reviewZoom} onChange={e=>setReviewZoom(Number(e.target.value))} style={{background:'#183c41',padding:4}}>{[11,13,15,16,17,18,19].map(z=><option key={z}>{z}</option>)}</select></label>
         <button type="submit" style={{padding:5,border:'1px solid #abc',borderRadius:6,margin:4}}>Revisar punto</button>
-        <output style={{display:'block'}} aria-label="Estado del recorrido">{reviewError||`${photoLocation?.municipality??'Panorámica'} · año ${backgroundYear} · visible ${coastalResultView==='scenario'?backgroundYear:photoComparisonPresentation?.year??'pendiente'} · ${activeRegional?.features.length??0} resultados · ${displayedRasterKey??'sin imagen'} · centro ${center?.map(n=>n.toFixed(6)).join(',')??'pendiente'} · zoom ${viewZoom.toFixed(1)}`}</output>
+        <output style={{display:'block'}} aria-label="Estado del recorrido">{reviewError||`${photoLocation?.municipality??'Panorámica'} · año ${backgroundYear} · visible ${coastalResultView==='scenario'?backgroundYear:photoComparisonPresentation?.year??'pendiente'} · ${activeRegional?.features.length??0} ${inRio && alignedCoast ? 'perfiles · '+alignedCoast.summary.pendingPositions+' pendientes' : 'resultados'} · ${displayedRasterKey??'sin imagen'} · centro ${center?.map(n=>n.toFixed(6)).join(',')??'pendiente'} · zoom ${viewZoom.toFixed(1)}`}</output>
       </form>}
       {mapConfig && data && (
         <TerritoryMap
@@ -1377,7 +1403,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
       {coastalChapter==='current' && evolutionMode && coastalAnalysisMode === '1993' && researchVisible && <CoastalEvolutionLegend index={evolutionIndex} year={backgroundYear} status={evolutionStatus} historicalContext={!!historicalContext?.features.length} trendStatus={trendStatus} />}
       {!evolutionMode && pilotMode && pilotCut && pilotSeries && <LittoralLegend cut={pilotCut} count={pilotSeries.pilot.transects.features.length} />}
       <CoastalPeriodSections historicalEvidence={<Suspense fallback={<p>Cargando cálculo histórico…</p>}><HistoricalErosionSummary year={backgroundYear} onYear={setImageYear}/></Suspense>} onPartialYear={year=>{setImageYear(year);setPhotoYear(year,'archive');setImageSourceState('archive');setArchiveKind('inegi');setPanel(null);setSatelliteStatus('loading');const epoch=historicalEpochForYear(archiveManifests.inegi,year);const bounds=historicalEpochBounds(archiveManifests.inegi,epoch?.id??null);if(bounds)map.current?.coverage(bounds);}} chapter={coastalChapter} onChapter={chapter=>{setCoastalChapter(chapter);setPanel(null);setEvidenceSelected(null);setResearchSelectedId(null);setPilotMode(false);setEvolutionMode(chapter!=='alec');if(chapter==='alec'){setResearchFollowsTime(false);}}} series={researchSeriesId} onSeries={series=>{setManualResearchSeries(series);setImageYear(series==='L5'?2011:2021);setResearchFollowsTime(false);setResearchSelectedId(null);}} count={researchData?.features.length??0} status={researchStatus} onRetry={()=>setResearchAttempt(n=>n+1)}>
-        <CoastalAnalysisControls reviewedMunicipality={['Progreso','Hunucmá','Dzemul','Yobaín'].includes(municipalityScope?.municipality.name??photoLocation?.municipality??'')} scopeLabel={municipalityScope?.municipality.name} resultView={coastalResultView} alignmentSummary={alignedCoast?.summary} visibleCount={viewResults.profiles} pendingStations={observedSampling?viewResults.pendingStations:undefined} displayedYear={coastalResultView==='scenario'?alignedCoast?.year??null:photoComparisonPresentation?.year??null} year={backgroundYear} years={availableAnalysisYears} referenceYear={exactProgresoPhotos?availableComparisonPhotos.find(photo=>photo.referenceOnly)?.year:undefined} municipality={photoLocation?.municipality??null} onYearChange={setImageYear} comparableCount={activeRegional?.features.filter(f=>f.properties.reference_only!==true).length??0} referenceCount={activeRegional?.features.filter(f=>f.properties.reference_only===true).length??0} status={alignmentPending?'loading':scenarioStatus!=='ready'?scenarioStatus:photoComparisonStatus==='ready'&&coastalResultView==='photos'&&imageSource==='detail'&&photoComparisonCandidate!==photoComparisonPresentation?'loading':photoComparisonStatus} onRetry={()=>setAttempt(n=>n+1)}/>
+        <CoastalAnalysisControls reviewedMunicipality={['Progreso','Hunucmá','Dzemul','Yobaín'].includes(municipalityScope?.municipality.name??photoLocation?.municipality??'')} scopeLabel={municipalityScope?.municipality.name} resultView={coastalResultView} alignmentSummary={alignedCoast?.summary} visibleCount={viewResults.profiles} pendingStations={observedSampling?viewResults.pendingStations:undefined} displayedYear={coastalResultView==='scenario'?alignedCoast?.year??null:photoComparisonPresentation?.year??null} year={backgroundYear} years={availableAnalysisYears} referenceYear={exactProgresoPhotos?availableComparisonPhotos.find(photo=>photo.referenceOnly)?.year:undefined} municipality={photoLocation?.municipality??null} onYearChange={setImageYear} comparableCount={activeRegional?.features.filter(f=>f.properties.reference_only!==true && f.properties.photo_review_pending!==true).length??0} referenceCount={activeRegional?.features.filter(f=>f.properties.reference_only===true).length??0} status={alignmentPending?'loading':scenarioStatus!=='ready'?scenarioStatus:photoComparisonStatus==='ready'&&coastalResultView==='photos'&&imageSource==='detail'&&photoComparisonCandidate!==photoComparisonPresentation?'loading':photoComparisonStatus} onRetry={()=>setAttempt(n=>n+1)}/>
         {chicxulubGeotube && (
           <button type="button" className="coastal-popup-retry" onClick={() => {
             const bounds = boundsOfEvidence([chicxulubGeotube]);

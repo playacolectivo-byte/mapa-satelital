@@ -117,11 +117,12 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
   }
   if(p.photo_review_pending===true){
     const markedReason=typeof p.marked_pending_reason==='string'?p.marked_pending_reason:null;
-    const title=document.createElement('strong');title.textContent=markedReason?'Marca pendiente de medición':p.baseline_fixed===false?'Referencia de 2011 pendiente':'Sin comparación fotográfica revisada';el.appendChild(title);
+    const pendingBaseYear = p.baseline_year ?? 2011;
+    const title=document.createElement('strong');title.textContent=markedReason?'Marca pendiente de medición':p.baseline_fixed===false?'Referencia de '+pendingBaseYear+' pendiente':'Sin comparación fotográfica revisada';el.appendChild(title);
     addText(el,markedReason??`${p.year}: sin cambio cuantificable con las fotos revisadas.`);
     addText(el,coastalValue(feature,'municipality')+(p.photo_date?' · foto '+coastalValue(feature,'photo_date'):'')+'.');
     const pendingDetails=document.createElement('details'),pendingSummary=document.createElement('summary');pendingSummary.textContent='Datos y método';pendingDetails.appendChild(pendingSummary);addUserReference(pendingDetails);
-    addText(pendingDetails,p.baseline_fixed===false?'No hay una orilla de 2011 interpretable y verificada en este perfil. El localizador indica el lugar de muestreo.':`Referencia fija: ${String(p.baseline_date??p.baseline_year)}. Para ${p.year} no hay una posición revisada compatible con esta imagen.`);
+    addText(pendingDetails,p.baseline_fixed===false?'No hay una orilla de '+pendingBaseYear+' interpretable y verificada en este perfil. '+(p.photo_location_matched===true?'El círculo indica la orilla visible en la foto reciente.':'El localizador indica el lugar de muestreo.'):`Referencia fija: ${String(p.baseline_date??p.baseline_year)}. Para ${p.year} no hay una posición revisada compatible con esta imagen.`);
     addText(pendingDetails,p.baseline_fixed===false?'Sin esa base no se calcula un cambio en metros.':'Se conserva el punto de referencia y no se le asignan metros mediante interpolación ni mediante el modelo.');
     const id=coastalValue(feature,'profile_id'),year=String(p.year);
     const alternatives=regionalAlternativeComparisons(id,Number(year));
@@ -160,8 +161,8 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
     const details=document.createElement('details'),summary=document.createElement('summary');details.className='coastal-method-details';summary.textContent='Cómo se calculó';details.appendChild(summary);
     addUserReference(details);
     if(markedComparison)addText(details,p.reference_only===true
-      ? 'El punto blanco marca el borde visible de la arena en la foto de 2011 y es el inicio de la barra de comparación.'
-      : 'La barra une el punto blanco de 2011 con la marca de 2025 sobre la misma vertical. Los metros y el sentido se calculan entre esas dos marcas.');
+      ? 'El punto blanco marca el borde visible de la arena en la foto de '+p.baseline_year+' y es el inicio de la barra de comparación.'
+      : 'La barra une el punto blanco de '+p.baseline_year+' con la marca de '+p.year+' sobre la misma vertical. Los metros y el sentido se calculan entre esas dos marcas.');
     else addDirectionQuality(details);
     if(p.direct_marked_profile===true)addText(details,p.sampling_station===true
       ? 'Los cruces de esta estación se leyeron directamente en las dos fotos a partir de la marca.'
@@ -179,7 +180,7 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
     for (const [label, separation] of [['anterior',separations?.previous],['siguiente',separations?.next]] as const) {
       if (!separation) continue;
       const observed = typeof separation.observed === 'number' ? ' · ≈ '+wholeMetres(separation.observed)+' m en '+p.year : '';
-      addText(details,'Separación con la estación '+label+': ≈ '+wholeMetres(separation.reference)+' m en 2011'+observed+'.');
+      addText(details,'Separación con la estación '+label+': ≈ '+wholeMetres(separation.reference)+' m en '+p.baseline_year+observed+'.');
     }
     if(p.photo_detail_review_pending===true)addText(details,'Se conserva la posición revisada en la imagen general de esta edición. El detalle HD aún no fue verificado; ampliar la foto no aumenta la precisión de la lectura.');
     if(hasProjectCoastLabel(String(p.municipality)))addText(details,'El nombre de esta costa es un rótulo del proyecto.');
@@ -199,9 +200,9 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
     const seen=new Set<string>();
     for(const source of Array.isArray(p.photo_sources)?p.photo_sources:[]){const c=source as {date?:string;provider?:string;source?:string};if(!c.date||seen.has(c.date))continue;seen.add(c.date);addText(sources,c.date+' · '+c.provider+' · '+c.source);}
     const anchor=p.photo_anchor_coordinate;
-    const probes=Array.isArray(p.photo_metadata_points)?p.photo_metadata_points as {release:number;coordinate:number[];date?:string}[]:(Array.isArray(p.photo_source_releases)?p.photo_source_releases:[]).map(release=>({release:Number(release),coordinate:Array.isArray(anchor)?anchor as number[]:[],date:undefined}));
+    const probes=Array.isArray(p.photo_metadata_points)?p.photo_metadata_points as {release:number;coordinate:number[];date?:string;tile_zoom?:number}[]:(Array.isArray(p.photo_source_releases)?p.photo_source_releases:[]).map(release=>({release:Number(release),coordinate:Array.isArray(anchor)?anchor as number[]:[],date:undefined}));
     const linked=new Set<string>();
-    for(const probe of probes){if(!Array.isArray(probe.coordinate)||probe.coordinate.length!==2||probe.coordinate.some(v=>!Number.isFinite(v)))continue;const key=probe.release+':'+probe.coordinate.join(',');if(linked.has(key))continue;linked.add(key);const item=receivedEsriCatalogue.items.find(i=>i.releaseNum===probe.release);if(!item)continue;const url=new URL(item.metadataLayerUrl+'/6/query');url.search=new URLSearchParams({f:'json',where:'1=1',outFields:'SRC_DATE2,NICE_DESC,SRC_DESC,SAMP_RES,SRC_ACC',geometry:JSON.stringify({spatialReference:{wkid:4326},x:probe.coordinate[0],y:probe.coordinate[1]}),geometryType:'esriGeometryPoint',returnGeometry:'false',spatialRel:'esriSpatialRelIntersects'}).toString();const a=document.createElement('a');a.href=url.toString();a.target='_blank';a.rel='noreferrer';a.textContent='Metadatos del extremo'+(probe.date?' · '+probe.date:'')+' · edición '+item.releaseDateLabel;sources.appendChild(a);}
+    for(const probe of probes){if(!Array.isArray(probe.coordinate)||probe.coordinate.length!==2||probe.coordinate.some(v=>!Number.isFinite(v)))continue;const key=probe.release+':'+probe.coordinate.join(',');if(linked.has(key))continue;linked.add(key);const item=receivedEsriCatalogue.items.find(i=>i.releaseNum===probe.release);if(!item)continue;const url=new URL(item.metadataLayerUrl+'/'+(23-('tile_zoom' in probe && typeof probe.tile_zoom==='number'?probe.tile_zoom:17))+'/query');url.search=new URLSearchParams({f:'json',where:'1=1',outFields:'SRC_DATE2,NICE_DESC,SRC_DESC,SAMP_RES,SRC_ACC',geometry:JSON.stringify({spatialReference:{wkid:4326},x:probe.coordinate[0],y:probe.coordinate[1]}),geometryType:'esriGeometryPoint',returnGeometry:'false',spatialRel:'esriSpatialRelIntersects'}).toString();const a=document.createElement('a');a.href=url.toString();a.target='_blank';a.rel='noreferrer';a.textContent='Metadatos del extremo'+(probe.date?' · '+probe.date:'')+' · edición '+item.releaseDateLabel;sources.appendChild(a);}
     addText(sources,'Perfil '+coastalValue(feature,'profile_id')+'.');el.appendChild(sources);
     const audit=(p.photo_endpoint_audit??p.photo_baseline_audit) as {timestamp?:string}|undefined;
     if(audit)addText(sources,'Revisión visual registrada: '+String(audit.timestamp??'').slice(0,10)+'. La posición conserva su evidencia y el historial de revisiones.');

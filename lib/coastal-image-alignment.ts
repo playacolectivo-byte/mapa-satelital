@@ -1,7 +1,7 @@
 import type {CoastalAnalysisData} from './coastal-analysis.ts';
 import type {CoastalScenario,ScenarioTarget} from './coastal-scenario.ts';
 import {createScenarioLayerCache} from './coastal-result-view.ts';
-import {photoCoastBaselineYear,photoCoastPosition,photoCoastCoordinate,photoCoastDistance,photoCoastUncertainty,photoCoastFixedReference,type PhotoCoastData,type PhotoCoastReading} from './photo-coast.ts';
+import {photoCoastBaselineYear,photoCoastPosition,photoCoastCoordinate,photoCoastDistance,photoCoastUncertainty,photoCoastFixedReference,type PhotoCoastData,type PhotoCoastReading,type PhotoCoastCapture} from './photo-coast.ts';
 import {datedImageReviews,datedReviewForMethod} from './dated-image-reviews.ts';
 import type {PhotoSourceReview} from './photo-source-review.ts';
 import {coastalAuditForReading,coastalAuditFeatureProperties} from './coastal-audit-provenance.ts';
@@ -36,6 +36,11 @@ function interpolatedAnchor(model:CoastalScenario,t:ScenarioTarget,reading:Photo
  return {coordinate:at(model,t,offset),kind:'spatial_estimate',capture:reading.capture,sourceKey,offset,donors:[model.targets[left.i].id,model.targets[right.i].id]};
 }
 
+type MarkedProfileReader = (
+  target: ScenarioTarget, year: number, release: number, capture: PhotoCoastCapture,
+  captureFor: (edition: number) => PhotoCoastCapture | undefined,
+) => CoastalAnalysisData['features'][number] | undefined;
+
 /** Every trajectory retains one fixed reference, independent of the camera,
  * displayed edition and selected year. Photo pairs remain apparent measured
  * differences; missing dates/references use explicitly estimated trajectories.
@@ -43,7 +48,7 @@ function interpolatedAnchor(model:CoastalScenario,t:ScenarioTarget,reading:Photo
  *
  * The release must be the image actually displayed, not the requested image.
  * Per-point capture years can differ within that same Esri release. */
-export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCoastData,sourceReview?:PhotoSourceReview){
+export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCoastData,sourceReview?:PhotoSourceReview,readMarked?:MarkedProfileReader){
  if(photos.model_sha256.length!==64||photos.targets.length!==model.targets.length||photos.targets.some((r,i)=>r.id!==model.targets[i].id))throw new Error('Inventario de alineación incompatible');
  if(sourceReview&&(sourceReview.version!==1||sourceReview.algorithm!=='source-aware-photo-anchors-v1'||sourceReview.model_sha256!==photos.model_sha256))throw new Error('Revisión de fuentes incompatible');
  const isBeach=(i:number)=>model.targets[i].type.startsWith('Playa')||photos.targets[i].reviewed_beach_control===true;
@@ -131,6 +136,23 @@ export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCo
    const anchor=anchors[i],reading=readings[i],capture=reading?photos.captures[reading.capture]:null;
    const fixed=photos.targets[i].fixed_reference;
    const sourceIssue=verifiedEndpoint(i,reading,release)?undefined:sourceBlocked.get(release+':'+t.id);
+   // Count a verified pair only on its own photograph, before the model fallback.
+   const marked = !sourceIssue && capture && release !== null && !fixed &&
+     !photos.targets[i].reference_unavailable && !photos.targets[i].review_policy &&
+     readMarked?.(t, year, release, capture, edition => {
+       const other = photos.targets[i].readings.find(r => r.releases.includes(edition));
+       if (!other || (sourceBlocked.has(edition+':'+t.id) && !verifiedEndpoint(i,other,edition))) return;
+       return photos.captures[other.capture];
+     });
+   if (marked) {
+    features.push(marked);
+    if (marked.properties.photo_review_pending === true) summary.pendingPositions++;
+    else {
+      summary.photoPositions++;
+      if (marked.properties.reference_only !== true) summary.photoComparisons++;
+    }
+    return;
+   }
    const reference=references[i],baselineYear=reference.year,base=reference.kind==='photo'?reference:null;
    const baselineCoordinate=at(model,t,reference.offset);
    const row=photos.targets[i],baselineReading=base?row.readings.find(r=>r.accepted&&r.offset_m===base.offset&&base.captures.includes(photos.captures[r.capture])):row.reference_unavailable?row.readings.find(r=>coastalAuditForReading(r)?.review_id===row.reference_unavailable!.method):undefined;

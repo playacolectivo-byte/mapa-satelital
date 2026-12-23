@@ -240,6 +240,8 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
           }
           spacing.dataset.pillCount=String(pills);spacing.dataset.labelCount=String(labels);
         };
+        const pendingShore = (feature?: GeoJSON.Feature) =>
+          bars && feature?.properties?.photo_review_pending === true && feature.properties.municipality === 'Río Lagartos';
         const paint = (feature: GeoJSON.Feature | undefined) => {
           if(!bars)return color;
           const direction=coastalApparentDirection(feature?.properties??{});
@@ -250,9 +252,9 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
           style: feature => {
             const estimated = feature?.properties?.estimated === true || feature?.properties?.spatial_estimate === true || feature?.properties?.quality === 'spatial_estimate';
             const review = feature?.properties?.context_review === true;
-            return { color:paint(feature), weight: bars ? 4 : 2.5, opacity: .96, dashArray: !continuousBars && (estimated || review) ? '4 4' : undefined, bubblingMouseEvents:false };
+            return { color:paint(feature), weight: pendingShore(feature) ? 1.5 : bars ? 4 : 2.5, opacity: .96, dashArray: !continuousBars && (estimated || review) ? '4 4' : undefined, bubblingMouseEvents:false };
           },
-          pointToLayer: (feature, latlng) => L.circleMarker(latlng, { pane:bars?'coastal-observed':'coastal-observed-lines', radius:2.5, color:bars ? paint(feature) : '#193d40', weight:1.25, fillColor:paint(feature), fillOpacity:feature.properties?.sampling_gap ? 0 : feature.properties?.spatial_estimate ? .25 : .9, bubblingMouseEvents:false }),
+          pointToLayer: (feature, latlng) => L.circleMarker(latlng, { pane:bars?'coastal-observed':'coastal-observed-lines', radius:pendingShore(feature) ? 4 : 2.5, color:bars ? paint(feature) : '#193d40', weight:1.25, fillColor:paint(feature), fillOpacity:pendingShore(feature) || feature.properties?.sampling_gap ? 0 : feature.properties?.spatial_estimate ? .25 : .9, bubblingMouseEvents:false }),
           onEachFeature: (feature, shape) => {
             live.set(addingIndex,{shape,kind:feature.geometry.type});
             shape.bindPopup(() => coastalPopup(feature,onStationEdition), { minWidth:280, maxWidth:320, maxHeight:340, autoPan:false });
@@ -260,7 +262,9 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
               const path = (shape as Leaflet.Path).getElement?.();
               if (!path) return;
               path.setAttribute('role','button'); path.setAttribute('tabindex','0');
-              const label = feature.properties?.sampling_gap
+              const label = pendingShore(feature)
+                ? 'Ver perfil pendiente ' + String(feature.properties.profile_id)
+                : feature.properties?.sampling_gap
                 ? 'Ver estación de muestreo sin comparación'
                 : bars ? 'Ver cálculo y fuentes de la barra ' + String(feature.properties?.profile_id ?? '')
                 : 'Ver fecha y fuente del borde del agua ' + String(feature.properties?.date ?? feature.properties?.year ?? '');

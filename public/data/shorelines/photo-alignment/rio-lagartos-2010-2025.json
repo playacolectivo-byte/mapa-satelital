@@ -1,0 +1,58 @@
+{
+  "municipality": "Río Lagartos",
+  "review_date": "2026-12-18",
+  "field_validated": false,
+  "method": "En cada perfil se leyó la orilla de 2010 a la longitud de la marca de 2025. Se tomó el contacto entre el mar y la arena continua, incluida la húmeda. No hay foto de 2011 en estos cinco perfiles. La referencia es la fotografía visible del 14 de noviembre, sin mezclarla con la del 16.",
+  "measurement": "Distancia aparente norte-sur sobre WGS84. Hacia tierra es negativa en este tramo. No se corrigieron marea, oleaje ni desplazamiento entre mosaicos. Cada foto incorpora la precisión del proveedor y los 3 m de lectura del visor, combinados en cuadratura. Ampliar la imagen no mejora su precisión.",
+  "baseline": {
+    "date": "2010-11-14",
+    "provider": "DigitalGlobe",
+    "source": "WV02",
+    "resolution_m": 0.5,
+    "accuracy_m": 10.2,
+    "release": 11019,
+    "tile_zoom": 17
+  },
+  "recent": {
+    "date": "2025-07-05",
+    "provider": "Vantor",
+    "source": "LG02",
+    "resolution_m": 0.6,
+    "accuracy_m": 5,
+    "release": 26334,
+    "tile_zoom": 18
+  },
+  "verification": "Esri Wayback. Fecha, proveedor, sensor y resolución verificados en cada extremo. Las marcas rojas de la captura aportada fijan la orilla reciente. Las posiciones son aproximadas.",
+  "profiles": [
+    {
+      "id": "SC-264-0-52",
+      "longitude": -88.18867843,
+      "latitude_2010": 21.60381558,
+      "latitude_2025": 21.60345223
+    },
+    {
+      "id": "SC-264-0-53",
+      "longitude": -88.18775012,
+      "latitude_2010": 21.60401757,
+      "latitude_2025": 21.60362904
+    },
+    {
+      "id": "SC-264-0-54",
+      "longitude": -88.1868497,
+      "latitude_2010": 21.60435174,
+      "latitude_2025": 21.60415822
+    },
+    {
+      "id": "SC-264-0-55",
+      "longitude": -88.18592783,
+      "latitude_2010": 21.60458117,
+      "latitude_2025": 21.60432206
+    },
+    {
+      "id": "SC-264-0-56",
+      "longitude": -88.18498503,
+      "latitude_2010": 21.60476571,
+      "latitude_2025": 21.60459039
+    }
+  ]
+}

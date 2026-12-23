@@ -12,6 +12,7 @@ export function CoastalAnalysisControls({year,displayedYear=year,years,reference
  alignmentSummary?:CoastalAlignmentSummary;
 }) {
  const present=years.includes(year),scenario=resultView==='scenario',review=datedReviewForMunicipality(municipality),interpreted=scenario&&!!review;
+ const rio=scenario && municipality==='Río Lagartos';
  const exactProgreso=municipality==='Progreso';
  const projectNames=municipality!==null&&hasProjectCoastLabel(municipality);
  const municipalMethod=municipality==='Hunucmá'||municipality==='Yobaín'?'/data/shorelines/photo-alignment/hunucma-yobain-method.md':'/data/shorelines/photo-alignment/municipal-review-20261105-method.md';
@@ -35,7 +36,7 @@ export function CoastalAnalysisControls({year,displayedYear=year,years,reference
     </select>
    </span>
   </label>
-  {scenario&&<output className="coastal-estimate-label">{year} · {interpreted?'orilla interpretada en fotos':exactProgreso?'comparaciones de fotos revisadas':reviewedMunicipality?'fotos revisadas · pendientes sin metros':'fotos o modelo, según el punto'}</output>}
+  {scenario&&<output className="coastal-estimate-label">{year} · {rio||interpreted?'orilla interpretada en fotos':exactProgreso?'comparaciones de fotos revisadas':reviewedMunicipality?'fotos revisadas · pendientes sin metros':'fotos o modelo, según el punto'}</output>}
   <div className="coastal-change-key is-compact" aria-label="Colores de las barras de cambio"><span><i style={{borderColor:'#f46c55'}}/>Hacia tierra</span><span><i style={{borderColor:'#52d08b'}}/>Hacia el agua</span><span><i style={{borderColor:'#becdd4'}}/>{scenario&&!exactProgreso?'Por revisar / incierta':'Incierta'}</span></div>
   {status==='loading'&&<output className="coastal-inline-status">{displayedYear!==null&&displayedYear!==year?'Cargando '+year+' · visible '+displayedYear:'Cargando '+year+'…'}</output>}
   {status==='error'&&<p className="coastal-inline-status" role="alert">No se pudieron cargar las comparaciones. <button onClick={onRetry}>Reintentar</button></p>}
@@ -43,7 +44,13 @@ export function CoastalAnalysisControls({year,displayedYear=year,years,reference
    <summary>Datos y método</summary>
    {pendingStations!==undefined&&<p className="coastal-inline-status">Estaciones cada 100 m. Cada barra conserva el perfil fotografiado más cercano disponible. Un círculo vacío indica que falta una comparación compatible para esa estación.</p>}
    <div className="coastal-analysis-details-body">
-    {interpreted?<>
+    {rio?<>
+     <p>El punto blanco marca la orilla en 2010. Cada barra llega al borde de la arena, incluida la húmeda, en la foto reciente de ese tramo. Si las posiciones coinciden, se ve un punto.</p>
+     <p>Al acercarte, un círculo vacío indica una lectura pendiente. Tócalo para ver el motivo.</p>
+     <p>Son cambios aparentes sin corrección de marea ni oleaje y sin validación de campo. Revisión asistida por ChatGPT.</p>
+     <a className="compact-link" href="/data/shorelines/photo-alignment/rio-lagartos-tramos.json" target="_blank" rel="noreferrer">Lecturas y fechas por perfil</a>
+     <a className="compact-link" href="/data/shorelines/photo-alignment/rio-lagartos-2010-2025.json" target="_blank" rel="noreferrer">Cinco marcas de referencia</a>
+    </>:interpreted?<>
      <p>{review!.profiles} perfiles de playa revisados en {review!.capture_dates} fechas de captura. La base fija es la primera foto interpretable de cada punto, preferentemente 2010 o 2011.</p>
      <p>Las barras comparan posiciones leídas en las fotos. Se omiten las lecturas ocultas o incompatibles; gris indica que la dirección no se distingue del error de posición.</p>
      <p>Revisión asistida por ChatGPT. Sin corrección de marea ni validación de campo.</p>
