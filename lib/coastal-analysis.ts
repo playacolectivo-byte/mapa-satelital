@@ -143,6 +143,34 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
     const link=document.createElement('a');link.href=String(p.photo_audit_method_url??p.method_url??'/data/shorelines/photo-alignment/position-method.md');link.target='_blank';link.rel='noreferrer';link.textContent='Fechas revisadas y método';pendingDetails.appendChild(link);el.appendChild(pendingDetails);
     return el;
   }
+  if(typeof p.shoreline_mark_capture==='number' && typeof p.delta_m==='number'){
+    const title=document.createElement('strong');
+    title.textContent=p.estimated?'Cambio con base estimada':'Cambio aparente';
+    el.appendChild(title);
+    const metres=Math.abs(p.delta_m);
+    const change=metres===0?'la marca coincide con el punto blanco':
+      (metres<1?'menos de 1 m':'≈ '+metres.toLocaleString('es-MX',{maximumFractionDigits:1})+' m')+' '+directionLabel(p.delta_m);
+    addText(el,`${p.baseline_year} → ${p.year} · ${change}.`);
+    addText(el,`${p.municipality} · foto ${p.photo_date} · ${p.profile_id}`);
+    const details=document.createElement('details'),summary=document.createElement('summary');
+    details.className='coastal-method-details';
+    summary.textContent='Cálculo y fuentes';
+    details.appendChild(summary);
+    addText(details,p.estimated
+      ? `El punto blanco indica la posición estimada por el modelo para ${p.baseline_year}. La base carece de una lectura fotográfica fiable.`
+      : `El punto blanco conserva la orilla leída en la foto del ${p.baseline_date}.`);
+    addText(details,`La punta conserva la altura de la marca roja de la captura ${p.shoreline_mark_capture} sobre la vertical del punto blanco.`);
+    if(typeof p.registration_proxy_m==='number')addText(details,`Incertidumbre de posición aproximada de ${Math.round(p.registration_proxy_m)} m.`);
+    if(coastalDirectionUnresolved(p))addText(details,'La comparación no permite confirmar el sentido físico del cambio.');
+    addText(details,'Sin validación de campo ni corrección por marea u oleaje.');
+    for(const c of Array.isArray(p.photo_sources)?p.photo_sources:[]){
+      addText(details,`${c.date} · ${c.provider} ${c.source} · ${c.resolution_m} m/px · Esri ${c.release}`);
+    }
+    const link=document.createElement('a');
+    link.href=String(p.method_url);link.target='_blank';link.rel='noreferrer';link.textContent='Registro de las marcas';
+    details.appendChild(link);el.appendChild(details);
+    return el;
+  }
   if(p.photo_interpretation===true){
     const delta=typeof p.delta_m==='number'&&Number.isFinite(p.delta_m)?p.delta_m:null;
     const markedComparison=p.marked_shoreline_comparison===true;

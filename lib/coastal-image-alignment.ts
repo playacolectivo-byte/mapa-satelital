@@ -1,12 +1,18 @@
 import type {CoastalAnalysisData} from './coastal-analysis.ts';
 import type {CoastalScenario,ScenarioTarget} from './coastal-scenario.ts';
 import {createScenarioLayerCache} from './coastal-result-view.ts';
-import {photoCoastBaselineYear,photoCoastPosition,photoCoastCoordinate,photoCoastDistance,photoCoastUncertainty,photoCoastFixedReference,type PhotoCoastData,type PhotoCoastReading} from './photo-coast.ts';
+import {photoCoastBaselineYear,photoCoastPosition,photoCoastCoordinate,photoCoastDistance,photoCoastUncertainty,photoCoastFixedReference,type PhotoCoastCapture,type PhotoCoastData,type PhotoCoastReading} from './photo-coast.ts';
 import {datedImageReviews,datedReviewForMethod} from './dated-image-reviews.ts';
 import type {PhotoSourceReview} from './photo-source-review.ts';
 import {coastalAuditForReading,coastalAuditFeatureProperties} from './coastal-audit-provenance.ts';
 
 type Coordinate=[number,number];
+export type MarkedTipReader = (input: {
+  target: ScenarioTarget; year: number; release: number; capture: PhotoCoastCapture;
+  reference: {kind: string; year: number; date: string | null; captures: PhotoCoastCapture[]; error: number | null};
+  start: Coordinate; common: Record<string, unknown>;
+}) => CoastalAnalysisData['features'][number] | undefined;
+
 type Anchor={coordinate:Coordinate;kind:'photo'|'spatial_estimate'|'cartography';capture:number|null;sourceKey:string|null;offset:number|null;donors:string[]};
 type Neighbour={i:number;along:number;distance:number;anchor:Anchor};
 export type CoastalAlignmentSummary={audited:number;beachProfiles:number;structures:number;otherCoasts:number;photoPositions:number;spatialPositions:number;pendingPositions:number;photoComparisons:number;modelLocators:number};
@@ -43,7 +49,7 @@ function interpolatedAnchor(model:CoastalScenario,t:ScenarioTarget,reading:Photo
  *
  * The release must be the image actually displayed, not the requested image.
  * Per-point capture years can differ within that same Esri release. */
-export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCoastData,sourceReview?:PhotoSourceReview){
+export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCoastData,sourceReview?:PhotoSourceReview,readMarkedTip?:MarkedTipReader){
  if(photos.model_sha256.length!==64||photos.targets.length!==model.targets.length||photos.targets.some((r,i)=>r.id!==model.targets[i].id))throw new Error('Inventario de alineación incompatible');
  if(sourceReview&&(sourceReview.version!==1||sourceReview.algorithm!=='source-aware-photo-anchors-v1'||sourceReview.model_sha256!==photos.model_sha256))throw new Error('Revisión de fuentes incompatible');
  const isBeach=(i:number)=>model.targets[i].type.startsWith('Playa')||photos.targets[i].reviewed_beach_control===true;
@@ -142,6 +148,17 @@ export function createCoastalImageAlignment(model:CoastalScenario,photos:PhotoCo
    if(unavailableDated&&!auditProperties.photo_audit_preserve_control)return;
    const policy=row.review_policy;
    const reviewedEndpoint=!policy||year>=policy.first_year&&year<=policy.last_year&&(policy.reviewed_captures?policy.reviewed_captures.some(r=>r.capture===reading?.capture&&r.releases.includes(release!)):policy.reviewed_releases.includes(release!)&&(reading?.manual_review?.id===policy.method||reading?.capture===row.fixed_reference?.capture));
+   // A reviewed tip may replace a local estimate, never a blocked source or audited decision.
+   const marked = readMarkedTip && sameYear && capture && release !== null &&
+     !sourceIssue && !endpointAudit && !fixed && !policy && !row.reference_unavailable &&
+     readMarkedTip({target:t,year,release,capture,reference,start:baselineCoordinate,common});
+   if (marked) {
+    features.push(marked);
+    summary.photoPositions++;
+    if (marked.properties.photo_interpretation) summary.photoComparisons++;
+    else summary.modelLocators++;
+    return;
+   }
    if(policy&&!reviewedEndpoint||row.reference_unavailable)summary.pendingPositions++;else if(anchor.kind==='photo')summary.photoPositions++;else if(anchor.kind==='spatial_estimate')summary.spatialPositions++;else summary.pendingPositions++;
    if(endpointAudit&&!reading?.accepted){
     features.push({type:'Feature',id:t.id,geometry:{type:'Point',coordinates:base?baselineCoordinate:t.p},properties:{...common,baseline_year:baselineYear,comparison_start_year:baselineYear,comparison_end_year:year,baseline_date:reference.date,baseline_fixed:!!base,delta_m:null,scenario_delta_m:null,estimated:false,scenario_unvalidated:false,photo_interpretation:false,photo_review_pending:true,photo_review_method:endpointAudit.review_id,photo_review_reason:endpointAudit.reason,direction_unresolved:true,context_review:true,reference_only:false}});

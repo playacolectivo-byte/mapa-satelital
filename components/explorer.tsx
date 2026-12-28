@@ -104,6 +104,8 @@ import { DateSourcePicker } from './date-source-picker';
 import { useSatelliteDetail } from '@/lib/satellite-detail';
 import {esriPhotoMetadataZoom,ESRI_TEMPORAL_MAX_ZOOM} from '@/lib/esri-photo-options';
 import {cachedRenderedEsriMetadata} from '@/lib/esri-catalogue';
+import {tiziminMarkedTip} from '@/lib/tizimin-shoreline';
+import {indexTiziminPhotos,tiziminMetadataAt,tiziminPhotoAt,tiziminYear} from '@/lib/tizimin-photos';
 import {satellitePixelRatio} from '@/lib/satellite-detail';
 import { initialIssues, type IssueVisibility } from '@/lib/coastal-issues';
 import type {
@@ -187,8 +189,9 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const [roadSearchRecords,setRoadSearchRecords]=useState<RoadSearchRecord[]>([]);
   const [roadSearchSelection,setRoadSearchSelection]=useState<RoadSearchRecord|null>(null);
   useEffect(()=>{if(!municipalityScope)return;const controller=new AbortController();void scopeAsset<{records:RoadSearchRecord[]}>(municipalityScope.road_search,controller.signal).then(d=>{if(!controller.signal.aborted)setRoadSearchRecords(d.records);}).catch(()=>{});return()=>controller.abort();},[municipalityScope]);
-  const [reviewProfile,setReviewProfile]=useState('');
-  const [reviewZoom,setReviewZoom]=useState(17);
+  const startWest = reviewMode && municipalityScope?.municipality.slug === 'tizimin';
+  const [reviewProfile,setReviewProfile]=useState(startWest ? 'SC-9-0-138' : '');
+  const [reviewZoom,setReviewZoom]=useState(startWest ? 18 : 17);
   const [reviewError,setReviewError]=useState('');
   const [attempt, setAttempt] = useState(0);
   const [config, setConfig] = useState<MapConfig | null>(null);
@@ -317,19 +320,19 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
     if(coastPanorama)return null;
     if(activePlace?.startsWith('municipality:')){
       const location=municipalPhotoLocation(municipalPhotoCatalogueJson as unknown as MunicipalPhotoCatalogue,activePlace.slice('municipality:'.length));
-      return datedReviewForMunicipality(location?.municipality??null)&&location&&center?{...location,coordinates:center}:location;
+      return (startWest || datedReviewForMunicipality(location?.municipality??null))&&location&&center?{...location,coordinates:center}:location;
     }
     const place=coastalPlaces.find(p=>p.id===activePlace)??coastalPlaces.find(p=>p.name==='Progreso');
     if(place?.municipality)return {name:place.name,municipality:place.municipality,coordinates:datedReviewForMunicipality(place.municipality)&&center?center:place.coordinates,bounds:coastalViews.find(p=>p.id===place.id)?.bounds??place.bounds};
     const site=receivedPhotoCatalogueJson.sites.find(site=>site.name==='Progreso')!;
     return {name:'Progreso',municipality:'Progreso',coordinates:site.coordinates as [number,number]};
-  },[activePlace,coastalPlaces,coastPanorama,center]);
+  },[activePlace,coastalPlaces,coastPanorama,center,startWest]);
   const [chapterSources,setChapterSources]=useState<Record<CoastalChapter,ImageSource>>({current:'detail',alec:'detail',historical:'archive'});
   const imageSource=coastalChapter==='historical'?chapterSources.historical:'detail';
   const [archiveKind, setArchiveKind] = useState<ArchiveKind>('geomedian');
   const [archiveManifests, setArchiveManifests] = useState<Record<ArchiveKind, HistoricalManifest | null>>({ landsat: null, inegi: null, nasa: null, geomedian: null });
   // Current studies offer only years with compatible dated photo pairs.
-  const [chapterYears,setChapterYears]=useState(initialChapterYears);
+  const [chapterYears,setChapterYears]=useState(() => startWest ? withChapterYear(initialChapterYears(), 'current', 2026) : initialChapterYears());
   const activeYearBounds=chapterBounds(coastalChapter);
   const exactProgresoPhotos=coastalChapter==='current'&&photoLocation?.municipality==='Progreso';
   const chuburnaInlet = exactProgresoPhotos && !pilotMode && viewCentersOnChuburnaInlet(center);
@@ -346,16 +349,31 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   },[center]);
 
   const markedSeptemberSector = exactProgresoPhotos && inProgresoMarkedSeptemberSector(sectorLongitude);
+  const inTizimin=coastalChapter==='current'&&photoLocation?.municipality==='Tizimín';
+  const tiziminIndex=useMemo(()=>inTizimin&&scenarioModel&&photoCoastData
+    ?indexTiziminPhotos(scenarioModel,photoCoastData,receivedPhotoCatalogueJson.items as WaybackItem[]):null,
+    [inTizimin,scenarioModel,photoCoastData]);
+  const tiziminPoint=center??photoLocation?.coordinates;
+  const tiziminPair=useMemo(()=>tiziminIndex&&tiziminPoint?tiziminIndex(tiziminPoint):null,[tiziminIndex,tiziminPoint]);
+  const tiziminMetadata=(index:0|1)=>tiziminPair&&tiziminPoint
+    ?tiziminMetadataAt(tiziminPair[index],tiziminPoint,esriPhotoMetadataZoom(viewZoom,satellitePixelRatio()),displayedRaster):null;
+  const baseMetadata=tiziminMetadata(0), recentMetadata=tiziminMetadata(1);
+  const tiziminOptions=useMemo<[CoastalPhotoOption,CoastalPhotoOption]|null>(()=>tiziminPoint&&tiziminPair?[
+    tiziminPhotoAt(tiziminPair[0],tiziminPoint,baseMetadata),
+    tiziminPhotoAt(tiziminPair[1],tiziminPoint,recentMetadata),
+  ]:null,[tiziminPair,tiziminPoint,baseMetadata,recentMetadata]);
   const availableComparisonPhotos=useMemo(()=>{
     if(!photoLocation)return [];
+    if(inTizimin)return tiziminOptions??[];
     const options=currentPhotoOptions(photoLocation,coastalResultView,chuburnaInlet,sectorLongitude).filter(photo=>
       photo.year>=activeYearBounds.first&&photo.year<=activeYearBounds.last&&
       (coastalChapter!=='current'||!['Progreso','Ixil'].includes(photoLocation.municipality)||photo.year===2011||photo.year===2025||
         (markedSeptemberSector && photo.date==='2023-09-21' && photo.item.releaseNum===26334)));
     return localStationPhoto?options.map(option=>option.year===localStationPhoto.year?localStationPhoto:option):options;
-  },[coastalChapter,coastalResultView,photoLocation,activeYearBounds.first,activeYearBounds.last,chuburnaInlet,sectorLongitude,localStationPhoto,markedSeptemberSector]);
+  },[coastalChapter,coastalResultView,photoLocation,activeYearBounds.first,activeYearBounds.last,chuburnaInlet,sectorLongitude,localStationPhoto,markedSeptemberSector,inTizimin,tiziminOptions]);
   const availableAnalysisYears=useMemo(()=>availableComparisonPhotos.map(photo=>photo.year),[availableComparisonPhotos]);
-  const imageYear=coastalChapter==='current'?(compatibleAnalysisYear(availableAnalysisYears,chapterYears.current)??chapterYears.current):chapterYears[coastalChapter];
+  const imageYear=tiziminOptions?tiziminYear(chapterYears.current,tiziminOptions)
+    :coastalChapter==='current'?(compatibleAnalysisYear(availableAnalysisYears,chapterYears.current)??chapterYears.current):chapterYears[coastalChapter];
   useEffect(()=>{
     if(coastalChapter==='current'&&['2015','2020'].includes(coastalAnalysisMode)&&imageYear<Number(coastalAnalysisMode))setCoastalAnalysisMode('regional');
   },[coastalChapter,coastalAnalysisMode,imageYear]);
@@ -410,7 +428,9 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   useEffect(()=>{
     if(imageSource==='detail'&&photoComparisonCandidate&&photoComparisonPresentation===photoComparisonCandidate)setRetainedPhotoComparison(previous=>previous===photoComparisonCandidate?previous:photoComparisonCandidate);
   },[imageSource,photoComparisonCandidate,photoComparisonPresentation]);
-  const alignedCoastCache=useMemo(()=>scenarioModel&&photoCoastData?createCoastalImageAlignment(scenarioModel,photoCoastData,photoSourceReviewJson as unknown as PhotoSourceReview):null,[scenarioModel,photoCoastData]);
+  const alignedCoastCache=useMemo(()=>scenarioModel&&photoCoastData?createCoastalImageAlignment(
+    scenarioModel,photoCoastData,photoSourceReviewJson as unknown as PhotoSourceReview,inTizimin?tiziminMarkedTip:undefined,
+  ):null,[scenarioModel,photoCoastData,inTizimin]);
   // Only the committed raster may place photographic results. A pending
   // requested edition must never move points onto the still-visible image.
   const displayedAlignmentRelease=imageSource==='detail'&&displayedRasterKey?.startsWith('esri:')&&displayedRaster?.tileZoom!==undefined?Number(displayedRasterKey.slice(5)):null;
@@ -953,12 +973,24 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
       const options=scope?currentPhotoOptions(scope,coastalResultView):[];
       const years=coastalChapter==='current'?options.map(o=>o.year).filter(year=>year>=activeYearBounds.first&&year<=activeYearBounds.last):municipalPhotoYears(catalogue,municipality,activeYearBounds.first,activeYearBounds.last);
       return {municipality,places:coastalPlaces.filter(place=>place.municipality===municipality),
-        years:coastalChapter==='current'&&['Progreso','Ixil'].includes(municipality)
+        years:inTizimin&&municipality==='Tizimín'?availableAnalysisYears
+          :coastalChapter==='current'&&['Progreso','Ixil'].includes(municipality)
           ?years.filter(year=>year===2011||year===2025):years};
     });
-  },[coastalPlaces,coastalChapter,coastalResultView,activeYearBounds.first,activeYearBounds.last]);
+  },[coastalPlaces,coastalChapter,coastalResultView,activeYearBounds.first,activeYearBounds.last,inTizimin,availableAnalysisYears]);
 
   const map = useRef<MapHandle>(null);
+  // Los enlaces de revisión local pueden retomar una estación sin cambiar el inicio normal.
+  const initialReviewApplied = useRef(false);
+  useEffect(() => {
+    if (!startWest || !ready || !scenarioModel || !map.current || initialReviewApplied.current) return;
+    initialReviewApplied.current = true;
+    const id = new URLSearchParams(window.location.search).get('perfil');
+    const target = id && scenarioModel.targets.find(t => t.id === id);
+    if (!target) return;
+    setReviewProfile(target.id);
+    map.current.restore({center: target.p, zoom: 18, bearing: 0});
+  }, [startWest, ready, scenarioModel]);
   const nav = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!pilotMode) { pilotLocated.current = false; return; }
@@ -1179,9 +1211,11 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
     };
   }, [sentinelAttempt, imageSource]);
   const onReady = useCallback(() => {
+    // Primer perfil de playa del inventario de Tizimín en sentido poniente-oriente.
+    if (startWest) map.current?.restore({center:[-87.86085399,21.57145654],zoom:18,bearing:0});
     setReady(true);
     setError('');
-  }, []);
+  }, [startWest]);
   const onError = useCallback((s: string) => setError(s), []);
   const onView = useCallback((p: [number, number], z: number, bounds: Bounds) => {
     setCenter(previous => previous?.[0] === p[0] && previous?.[1] === p[1] ? previous : p);
@@ -1277,7 +1311,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
           fallbackRetryToken={fallbackAttempt}
           coastalCoverage={researchVisible&&!scenarioActive&&coastalChapter==='current'&&coverageVisible&&['regional','2015','2020'].includes(coastalAnalysisMode)?completeAssessment:null}
           shorelinePair={researchVisible&&coastalChapter==='current'&&shorelineVisible ? activeShorelines : null}
-          continuousCoastalBars={exactProgresoPhotos}
+          continuousCoastalBars={exactProgresoPhotos || inTizimin}
           coastalAnalysis={researchVisible&&coastalChapter==='current'&&coastalAnalysisMode !== '1993' ? activeRegional : null}
           config={mapConfig}
           data={data}
