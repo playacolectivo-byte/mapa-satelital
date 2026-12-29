@@ -59,6 +59,12 @@ const mapLocations = locations.map(p => {
   const spot = mxRows.get(p.profile);
   return { ...p, spot, locator: spot?.reference ?? p.locator };
 });
+// These are the reviewed origins, including MX corrections, never the sampling
+// positions or the tips of the 2025 bars. Keep one array across raster changes.
+export const celestunReferences = mapLocations.map(p => ({
+  id: p.profile, coordinate: p.locator as Coordinate,
+}));
+
 export function nearestCelestunStation([lng, lat]: Coordinate) {
   const scale = Math.cos(lat * Math.PI / 180);
   const distance = (p: typeof locations[number]) =>

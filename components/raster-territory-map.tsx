@@ -40,6 +40,7 @@ import { resilientTileLayer } from '@/lib/resilient-tile-layer';
 import { celestunCloudLayer } from '@/lib/celestun-clouds';
 import { celestunRaster } from '@/lib/celestun-color';
 import { onMapSettled } from '@/lib/map-settled';
+import { mountFixedCoastalReferences } from '@/lib/fixed-coastal-references';
 import { guardMapDragRelease } from '@/lib/map-drag-release';
 import {keepMapPopupsVisible} from '@/lib/popup-viewport';
 import {
@@ -213,7 +214,9 @@ function coastalReferenceAnchor(feature: GeoJSON.Feature): GeoJSON.Position | nu
   return properties.reference_only===true||sitsOnBaseline?geometry.coordinates:null;
 }
 
-function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisData,color:string,bars:boolean,continuousBars=false,onStationEdition?:TerritoryMapProps['onStationEdition'],spacingOffsetPx=13){
+function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisData,color:string,bars:boolean,continuousBars=false,onStationEdition?:TerritoryMapProps['onStationEdition'],spacingOffsetPx=13,hasFixedReferences=false){
+  // Keep the popup target, but paint each fixed dot only once across zoom levels.
+  const pointStyle = hasFixedReferences ? { ...REFERENCE_POINT_STYLE, opacity: 0, fillOpacity: 0 } : REFERENCE_POINT_STYLE;
   const pane=m.getPane('coastal-observed')??m.createPane('coastal-observed');pane.style.zIndex='645';
   const linesPane=m.getPane('coastal-observed-lines')??m.createPane('coastal-observed-lines');linesPane.style.zIndex='644';
   const locator=(feature:GeoJSON.Feature):GeoJSON.Position|null=>feature.geometry.type==='Point'?feature.geometry.coordinates:feature.geometry.type==='LineString'?feature.geometry.coordinates.at(-1)??null:null;
@@ -282,7 +285,7 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
         const layer = L.geoJSON(undefined, {
           pane: bars?'coastal-observed':'coastal-observed-lines',
           style: feature => {
-            if(bars&&feature?.geometry.type==='Point'&&coastalReferenceAnchor(feature))return REFERENCE_POINT_STYLE;
+            if(bars&&feature?.geometry.type==='Point'&&coastalReferenceAnchor(feature))return pointStyle;
             const estimated = feature?.properties?.estimated === true || feature?.properties?.spatial_estimate === true || feature?.properties?.quality === 'spatial_estimate';
             const review = feature?.properties?.context_review === true;
             // The round caps fill a four-pixel gap on a four-pixel line.
@@ -291,7 +294,7 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
           },
           pointToLayer: (feature, latlng) => {
             if(bars&&coastalReferenceAnchor(feature)){
-              return L.circleMarker(latlng,{...REFERENCE_POINT_STYLE,pane:'coastal-observed',className:'coastal-reference-point'});
+              return L.circleMarker(latlng,{...pointStyle,pane:'coastal-observed',className:'coastal-reference-point'});
             }
             return L.circleMarker(latlng,{pane:bars?'coastal-observed':'coastal-observed-lines',radius:2.5,
               color:bars?paint(feature):'#193d40',weight:1.25,fillColor:paint(feature),
@@ -350,7 +353,7 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
           overview.clearLayers();
           referenceMarks.clearLayers();
           // Reference locators already carry the marker in the interactive layer.
-          const references=bars?entries.flatMap(({feature},index)=>{
+          const references=bars&&!hasFixedReferences?entries.flatMap(({feature},index)=>{
             if(!overviewMode&&features[index].geometry.type==='Point'&&coastalReferenceAnchor(features[index]))return [];
             const anchor=coastalReferenceAnchor(feature);
             return anchor?[anchor]:[];
@@ -1590,11 +1593,17 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
     },[props.shorelinePair,loaded]);
     useEffect(()=>{
       const m=map.current,L=api.current;
+      if(!loaded || !m || !L || !props.fixedCoastalReferences?.length)return;
+      return mountFixedCoastalReferences(m,L,props.fixedCoastalReferences);
+    },[loaded,props.fixedCoastalReferences]);
+    useEffect(()=>{
+      const m=map.current,L=api.current;
       if(!loaded || !m || !L || !props.coastalAnalysis)return;
       // Keep Celestún's interval guides collinear with the two reference dots at every zoom.
       return mountCoastalLayer(m,L,props.coastalAnalysis,'#f0c975',true,props.continuousCoastalBars,
-        (year,release,date)=>latest.current.onStationEdition?.(year,release,date),props.celestunColor ? 0 : undefined);
-    },[props.coastalAnalysis,props.continuousCoastalBars,props.celestunColor,loaded]);
+        (year,release,date)=>latest.current.onStationEdition?.(year,release,date),props.celestunColor ? 0 : undefined,
+        !!props.fixedCoastalReferences?.length);
+    },[props.coastalAnalysis,props.continuousCoastalBars,props.celestunColor,props.fixedCoastalReferences,loaded]);
     useEffect(()=>{
       const m=map.current,L=api.current,data=props.coastalCoverage;
       if(!loaded||!m||!L||!data)return;

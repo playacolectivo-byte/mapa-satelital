@@ -36,7 +36,7 @@ import { applyTelchacReferenceReview, telchacFixedReference, telchacReviewedPhot
 import { municipalReferenceReview } from '@/lib/municipal-reference-review';
 import { applyYobainReferenceReview, yobainReviewLocation } from '@/lib/yobain-reference-review';
 import { dzidzantunReviewCapture, dzidzantunReviewLocation, dzidzantunSpotReference, readDzidzantunReviewFrame } from '@/lib/dzidzantun-reference-review';
-import { applyCelestunReferenceReview, celestunBalance, celestunMxInset, celestunReviewLocation, celestunReviewPhotos, nearestCelestunStation, inCelestunSpot } from '@/lib/celestun-reference-review';
+import { applyCelestunReferenceReview, celestunBalance, celestunMxInset, celestunReferences, celestunReviewLocation, celestunReviewPhotos, nearestCelestunStation, inCelestunSpot } from '@/lib/celestun-reference-review';
 import sinancheReference from '@/public/data/municipalities/sinanche/reference-2011-20261201.json';
 import sinancheComparison from '@/public/data/municipalities/sinanche/comparison-2025-20261201.json';
 import {applyCoastal100mGrid,ixilSamplingSegments,sampleObservedCoast,type Coastal100mGrid} from '@/lib/coastal-100m-grid';
@@ -1457,6 +1457,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
           shorelinePair={researchVisible&&coastalChapter==='current'&&shorelineVisible ? activeShorelines : null}
           continuousCoastalBars={exactProgresoPhotos}
           coastalAnalysis={researchVisible&&coastalChapter==='current'&&coastalAnalysisMode !== '1993' ? activeRegional : null}
+          fixedCoastalReferences={researchVisible && scenarioActive && celestunPreview ? celestunReferences : undefined}
           config={mapConfig}
           data={data}
           visibility={allHidden}

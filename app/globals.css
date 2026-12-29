@@ -54,6 +54,13 @@ p { text-wrap: pretty; }
 .map-canvas { position: absolute; inset: 0; }
 .raster-map { z-index: 0; font: inherit; }
 .raster-map .leaflet-control-scale { font: .75rem var(--sans); }
+.coastal-fixed-dot {
+  box-sizing: border-box;
+  border: 2px solid #565d63;
+  border-radius: 50%;
+  background: #f1f7f5;
+  pointer-events: none;
+}
 .raster-map .leaflet-control-scale-line { background: #f7f4edbb; color: #102b2d; border-color: #102b2d; }
 .raster-map .leaflet-bottom.leaflet-right { bottom: 44px; right: 24px; }
 .raster-place { overflow: visible; }

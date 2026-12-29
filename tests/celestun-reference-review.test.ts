@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyCelestunReferenceReview, applyCelestunAuxiliaryReview, celestunAuxiliaryLocation, celestunBalance, celestunReviewLocation, nearestCelestunStation, celestunReviewPhotos, celestunSpotReference, inCelestunSpot } from '../lib/celestun-reference-review.ts';
+import { applyCelestunReferenceReview, applyCelestunAuxiliaryReview, celestunAuxiliaryLocation, celestunBalance, celestunReferences, celestunReviewLocation, nearestCelestunStation, celestunReviewPhotos, celestunSpotReference, inCelestunSpot } from '../lib/celestun-reference-review.ts';
 import mx from '../public/data/municipalities/celestun/spot-mx-2011.json' with { type: 'json' };
 import { coastalGridSpacingLinks } from '../lib/coastal-spacing.ts';
 import { celestunCloudOpacity } from '../lib/celestun-clouds.ts';
@@ -20,6 +20,23 @@ function frame(year: number, release: number, mosaic = false, review = applyCele
       spatialPositions: 0, pendingPositions: 0, photoComparisons: 0, modelLocators: 0 },
   }, mosaic);
 }
+
+void test('persistent dots match every 2011 origin and 2025 bar in both mosaic editions', () => {
+  const dots = new Map(celestunReferences.map(p => [p.id, p.coordinate]));
+  assert.equal(dots.size, 374);
+  assert.equal(dots.size, celestunReferences.length);
+  for (const [year, release] of [[2011,11019], [2011,27946], [2025,22252], [2025,26334]]) {
+    const { layer } = frame(year, release, true);
+    assert.equal(layer.features.length, dots.size);
+    for (const f of layer.features) {
+      const id = String(f.id);
+      assert.ok(f.geometry.type === 'LineString' || f.geometry.type === 'Point', id);
+      const origin = f.geometry.type === 'LineString' ? f.geometry.coordinates[0] : f.geometry.coordinates;
+      assert.deepEqual(dots.get(id), origin, id);
+      assert.deepEqual(dots.get(id), f.properties.baseline_coordinate, id);
+    }
+  }
+});
 
 test('Celestún keeps separate banks, unique ids and WGS84 spacing including provisional stations', () => {
   const { layer } = frame(2011, 27946);

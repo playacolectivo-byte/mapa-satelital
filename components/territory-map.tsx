@@ -4,6 +4,7 @@ import type { MapConfig, TerritoryData, TerritoryFeature, Visibility } from '@/l
 import type { Bounds } from '@/lib/view';
 import type { HistoricalManifest } from '@/lib/history';
 import type { CoastalAnalysisData, ShorelinePair } from '@/lib/coastal-analysis';
+import type { CoastalReference } from '@/lib/fixed-coastal-references';
 import type { ErosionData, ErosionFeature } from '@/lib/problems';
 import type {RasterFrame} from '@/lib/raster-frame-cache';
 import type { WaybackItem } from '@esri/wayback-core';
@@ -30,6 +31,7 @@ export type TerritoryMapProps = {
   fallbackRetryToken?:number;
   shorelinePair?: ShorelinePair | null;
   coastalAnalysis?: CoastalAnalysisData | null;
+  fixedCoastalReferences?: readonly CoastalReference[];
   continuousCoastalBars?: boolean;
   coastalCoverage?:CoastalAnalysisData|null;
   roadKilometres?: RoadKilometres | null;
