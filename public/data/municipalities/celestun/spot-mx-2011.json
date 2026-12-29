@@ -1,0 +1,3714 @@
+{
+  "date": "2011-04-23",
+  "provider": "CNES · SPOT 5 · Spot World Heritage",
+  "source": "SPOT 5 HRG-2 J MX",
+  "resolution_m": 10,
+  "image": "/data/municipalities/celestun/spot-mx-2011.webp",
+  "bounds": [
+    -90.3422498703003,
+    21.00132921852025,
+    -90.19762516021729,
+    21.094450237055984
+  ],
+  "catalogue_url": "https://geodes-portal.cnes.fr/api/stac/collections/SWH_SPOT5_L1/items/URN:FEATURE:DATA:gdh:0b8aa8e5-59ec-3b6b-8b0b-8f49408307da:V1",
+  "display_note": "Color natural aproximado a partir de cuatro bandas sin azul. Los reflejos pueden confundirse con arena.",
+  "method": "Malla WGS84 de 100 m. En el norte se ajustó el eje lateralmente y se intersectó con la orilla local de la misma toma de 2025. Al sur se conservó la malla de muestreo y se leyó el borde de abril en el eje original. La marca del 311 es una aproximación auxiliar de 2013.",
+  "uncertainty": "El margen de revisión suma la diferencia P90 en 82 controles, el error de registro, la precisión reciente, el trazado y el ajuste lateral. Los perfiles dudosos no establecen dirección.",
+  "p90_m": 12.25,
+  "registration_m": 2.41,
+  "profiles": [
+    {
+      "profile": "SC-4-0-177",
+      "station": [
+        -90.2001057776,
+        21.0921357997
+      ],
+      "reference": [
+        -90.2001057776,
+        21.0921357997
+      ],
+      "prior_reference": [
+        -90.2000012198,
+        21.0921541205
+      ],
+      "prior_endpoint": [
+        -90.2001597834,
+        21.0923363693
+      ],
+      "axis": [
+        -0.63246226,
+        0.77459117
+      ],
+      "date": "2025-01-13",
+      "release": 26334,
+      "endpoint": [
+        -90.2002354688,
+        21.0922848634
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-178",
+      "neighbour_endpoint": [
+        -90.2009362933,
+        21.091807934
+      ],
+      "nir_m": 5,
+      "swir_m": 6,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-178",
+      "station": [
+        -90.2009028646,
+        21.0916296557
+      ],
+      "reference": [
+        -90.2009028646,
+        21.0916296557
+      ],
+      "prior_reference": [
+        -90.2008036844,
+        21.0916555163
+      ],
+      "prior_endpoint": [
+        -90.2009362933,
+        21.091807934
+      ],
+      "axis": [
+        -0.63246226,
+        0.77459117
+      ],
+      "date": "2025-01-13",
+      "release": 26334,
+      "endpoint": [
+        -90.2010127214,
+        21.0917559227
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-177",
+      "neighbour_endpoint": [
+        -90.2001597834,
+        21.0923363693
+      ],
+      "nir_m": 4,
+      "swir_m": 5,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-179",
+      "station": [
+        -90.2016863473,
+        21.0911051404
+      ],
+      "reference": [
+        -90.2016863473,
+        21.0911051404
+      ],
+      "prior_reference": [
+        -90.2015775376,
+        21.0911185577
+      ],
+      "prior_endpoint": [
+        -90.2015811831,
+        21.0911227478
+      ],
+      "axis": [
+        -0.63246226,
+        0.77459117
+      ],
+      "date": "2025-01-13",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "Nube sobre la orilla de 2025.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 6,
+      "swir_m": 6,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-180",
+      "station": [
+        -90.202520816,
+        21.0906551882
+      ],
+      "reference": [
+        -90.202520816,
+        21.0906551882
+      ],
+      "prior_reference": [
+        -90.2023741555,
+        21.0906117711
+      ],
+      "prior_endpoint": [
+        -90.2025231363,
+        21.0907854758
+      ],
+      "axis": [
+        -0.62702379,
+        0.77900011
+      ],
+      "date": "2025-01-13",
+      "release": 26334,
+      "endpoint": [
+        -90.2025924733,
+        21.0907387373
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-181",
+      "neighbour_endpoint": [
+        -90.2032914348,
+        21.0902675824
+      ],
+      "nir_m": 13,
+      "swir_m": 14,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-181",
+      "station": [
+        -90.2033531207,
+        21.0902017236
+      ],
+      "reference": [
+        -90.2033531207,
+        21.0902017236
+      ],
+      "prior_reference": [
+        -90.2031874589,
+        21.0901288945
+      ],
+      "prior_endpoint": [
+        -90.2032914348,
+        21.0902675824
+      ],
+      "axis": [
+        -0.57543445,
+        0.81784791
+      ],
+      "date": "2025-01-13",
+      "release": 26334,
+      "endpoint": [
+        -90.2033575193,
+        21.0902075907
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-182",
+      "neighbour_endpoint": [
+        -90.2039888204,
+        21.0896344944
+      ],
+      "nir_m": 18,
+      "swir_m": 13,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-182",
+      "station": [
+        -90.204125958,
+        21.0896634874
+      ],
+      "reference": [
+        -90.204125958,
+        21.0896634874
+      ],
+      "prior_reference": [
+        -90.2040235642,
+        21.0896816351
+      ],
+      "prior_endpoint": [
+        -90.2039888204,
+        21.0896344944
+      ],
+      "axis": [
+        -0.56886684,
+        0.82242965
+      ],
+      "date": "2025-01-13",
+      "release": 26334,
+      "endpoint": [
+        -90.2040624773,
+        21.0895773562
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-183",
+      "neighbour_endpoint": [
+        -90.2047353108,
+        21.0890554164
+      ],
+      "nir_m": 5,
+      "swir_m": 3,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-183",
+      "station": [
+        -90.2049436131,
+        21.0891871353
+      ],
+      "reference": [
+        -90.2049436131,
+        21.0891871353
+      ],
+      "prior_reference": [
+        -90.2048595913,
+        21.089234251
+      ],
+      "prior_endpoint": [
+        -90.2047353108,
+        21.0890554164
+      ],
+      "axis": [
+        -0.54628577,
+        0.83759886
+      ],
+      "date": "2025-01-13",
+      "release": 26334,
+      "endpoint": [
+        -90.2048188513,
+        21.0890076082
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-184",
+      "neighbour_endpoint": [
+        -90.2055570577,
+        21.0885851506
+      ],
+      "nir_m": 1,
+      "swir_m": -1,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-184",
+      "station": [
+        -90.2057297826,
+        21.0886661896
+      ],
+      "reference": [
+        -90.2057297826,
+        21.0886661896
+      ],
+      "prior_reference": [
+        -90.2056796586,
+        21.0887615689
+      ],
+      "prior_endpoint": [
+        -90.2055570577,
+        21.0885851506
+      ],
+      "axis": [
+        -0.54628577,
+        0.83759886
+      ],
+      "date": "2025-01-13",
+      "release": 26334,
+      "endpoint": [
+        -90.2056388816,
+        21.0885353864
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-185",
+      "neighbour_endpoint": [
+        -90.2063639779,
+        21.088094392
+      ],
+      "nir_m": -6,
+      "swir_m": -6,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-185",
+      "station": [
+        -90.2065492586,
+        21.0881926098
+      ],
+      "reference": [
+        -90.2065492586,
+        21.0881926098
+      ],
+      "prior_reference": [
+        -90.2065041852,
+        21.0882957736
+      ],
+      "prior_endpoint": [
+        -90.2063639779,
+        21.088094392
+      ],
+      "axis": [
+        -0.54699372,
+        0.83713671
+      ],
+      "date": "2025-01-13",
+      "release": 26334,
+      "endpoint": [
+        -90.2064448164,
+        21.0880425982
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-186",
+      "neighbour_endpoint": [
+        -90.2071588013,
+        21.087585143
+      ],
+      "nir_m": -7,
+      "swir_m": -7,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-186",
+      "station": [
+        -90.2073713557,
+        21.0877230521
+      ],
+      "reference": [
+        -90.2073713557,
+        21.0877230521
+      ],
+      "prior_reference": [
+        -90.2073202176,
+        21.0878169881
+      ],
+      "prior_endpoint": [
+        -90.2071588013,
+        21.087585143
+      ],
+      "axis": [
+        -0.54699372,
+        0.83713671
+      ],
+      "date": "2025-01-13",
+      "release": 26334,
+      "endpoint": [
+        -90.2072400783,
+        21.0875344961
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-187",
+      "neighbour_endpoint": [
+        -90.207959861,
+        21.0870859715
+      ],
+      "nir_m": -7,
+      "swir_m": -3,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-187",
+      "station": [
+        -90.2082008027,
+        21.0872650249
+      ],
+      "reference": [
+        -90.2082008027,
+        21.0872650249
+      ],
+      "prior_reference": [
+        -90.2081130548,
+        21.08730503
+      ],
+      "prior_endpoint": [
+        -90.207959861,
+        21.0870859715
+      ],
+      "axis": [
+        -0.54870047,
+        0.83601901
+      ],
+      "date": "2025-01-13",
+      "release": 26334,
+      "endpoint": [
+        -90.2080404615,
+        21.0870357462
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-186",
+      "neighbour_endpoint": [
+        -90.2071588013,
+        21.087585143
+      ],
+      "nir_m": 1,
+      "swir_m": 2,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-188",
+      "station": [
+        -90.2090106119,
+        21.0867770297
+      ],
+      "reference": [
+        -90.2090106119,
+        21.0867770297
+      ],
+      "prior_reference": [
+        -90.2089223439,
+        21.086816275
+      ],
+      "prior_endpoint": [
+        -90.2088095263,
+        21.0866549517
+      ],
+      "axis": [
+        -0.54870047,
+        0.83601901
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 2,
+      "swir_m": 0,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-189",
+      "station": [
+        -90.2098016811,
+        21.0862626757
+      ],
+      "reference": [
+        -90.2098016811,
+        21.0862626757
+      ],
+      "prior_reference": [
+        -90.2096826926,
+        21.0862626147
+      ],
+      "prior_endpoint": [
+        -90.2096107289,
+        21.0861554945
+      ],
+      "axis": [
+        -0.53333867,
+        0.8459018
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 6,
+      "swir_m": 8,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-190",
+      "station": [
+        -90.2105870506,
+        21.0857406885
+      ],
+      "reference": [
+        -90.2105870506,
+        21.0857406885
+      ],
+      "prior_reference": [
+        -90.2104826659,
+        21.0857605411
+      ],
+      "prior_endpoint": [
+        -90.2104087495,
+        21.0856567518
+      ],
+      "axis": [
+        -0.55569224,
+        0.83138808
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 3,
+      "swir_m": 7,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-191",
+      "station": [
+        -90.2114035905,
+        21.0852626866
+      ],
+      "reference": [
+        -90.2114035905,
+        21.0852626866
+      ],
+      "prior_reference": [
+        -90.2112910039,
+        21.0852704138
+      ],
+      "prior_endpoint": [
+        -90.2112392643,
+        21.0851842791
+      ],
+      "axis": [
+        -0.49108987,
+        0.87110891
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 5,
+      "swir_m": 5,
+      "review_reason": "Saturación o dato ausente",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-192",
+      "station": [
+        -90.2122182149,
+        21.0847818185
+      ],
+      "reference": [
+        -90.2122182149,
+        21.0847818185
+      ],
+      "prior_reference": [
+        -90.2121025355,
+        21.0847849612
+      ],
+      "prior_endpoint": [
+        -90.212047849,
+        21.0846939203
+      ],
+      "axis": [
+        -0.49108987,
+        0.87110891
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 5,
+      "swir_m": 7,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-193",
+      "station": [
+        -90.2130144308,
+        21.084274522
+      ],
+      "reference": [
+        -90.2130144308,
+        21.084274522
+      ],
+      "prior_reference": [
+        -90.2129332151,
+        21.0843289317
+      ],
+      "prior_endpoint": [
+        -90.2128638043,
+        21.0842209202
+      ],
+      "axis": [
+        -0.51645891,
+        0.85631197
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": -2,
+      "swir_m": 2,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-194",
+      "station": [
+        -90.2138747027,
+        21.0838696977
+      ],
+      "reference": [
+        -90.2138747027,
+        21.0838696977
+      ],
+      "prior_reference": [
+        -90.2137498564,
+        21.0838510939
+      ],
+      "prior_endpoint": [
+        -90.2136886758,
+        21.0837587591
+      ],
+      "axis": [
+        -0.52808315,
+        0.84919267
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 8,
+      "swir_m": 10,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-195",
+      "station": [
+        -90.214633373,
+        21.083314031
+      ],
+      "reference": [
+        -90.214633373,
+        21.083314031
+      ],
+      "prior_reference": [
+        -90.2145918715,
+        21.083413768
+      ],
+      "prior_endpoint": [
+        -90.2145163179,
+        21.0832997407
+      ],
+      "axis": [
+        -0.52808315,
+        0.84919267
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": -8,
+      "swir_m": -5,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-196",
+      "station": [
+        -90.2154852698,
+        21.0828939057
+      ],
+      "reference": [
+        -90.2154852698,
+        21.0828939057
+      ],
+      "prior_reference": [
+        -90.2154025101,
+        21.0829270176
+      ],
+      "prior_endpoint": [
+        -90.215353952,
+        21.0828434749
+      ],
+      "axis": [
+        -0.47889093,
+        0.87787441
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 0,
+      "swir_m": 3,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-197",
+      "station": [
+        -90.2162940667,
+        21.0824044681
+      ],
+      "reference": [
+        -90.2162940667,
+        21.0824044681
+      ],
+      "prior_reference": [
+        -90.2162060356,
+        21.0824299906
+      ],
+      "prior_endpoint": [
+        -90.2161788617,
+        21.0823832387
+      ],
+      "axis": [
+        -0.47889093,
+        0.87787441
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 1,
+      "swir_m": 4,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-198",
+      "station": [
+        -90.2170846288,
+        21.0818894588
+      ],
+      "reference": [
+        -90.2170846288,
+        21.0818894588
+      ],
+      "prior_reference": [
+        -90.2170275825,
+        21.081959634
+      ],
+      "prior_endpoint": [
+        -90.2169959155,
+        21.0819048888
+      ],
+      "axis": [
+        -0.47711634,
+        0.87884015
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": -4,
+      "swir_m": -4,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-199",
+      "station": [
+        -90.2179449624,
+        21.0814847756
+      ],
+      "reference": [
+        -90.2179449624,
+        21.0814847756
+      ],
+      "prior_reference": [
+        -90.2178420872,
+        21.0814786139
+      ],
+      "prior_endpoint": [
+        -90.2178207684,
+        21.0814417584
+      ],
+      "axis": [
+        -0.47711634,
+        0.87884015
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 6,
+      "swir_m": 5,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-200",
+      "station": [
+        -90.2188183584,
+        21.0811055443
+      ],
+      "reference": [
+        -90.2188183584,
+        21.0811055443
+      ],
+      "prior_reference": [
+        -90.2186541368,
+        21.080993955
+      ],
+      "prior_endpoint": [
+        -90.2186630164,
+        21.0810093059
+      ],
+      "axis": [
+        -0.47711634,
+        0.87884015
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 19,
+      "swir_m": 19,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-201",
+      "station": [
+        -90.2195766224,
+        21.080549406
+      ],
+      "reference": [
+        -90.2195766224,
+        21.080549406
+      ],
+      "prior_reference": [
+        -90.2194869504,
+        21.0805414008
+      ],
+      "prior_endpoint": [
+        -90.2195069994,
+        21.0805752726
+      ],
+      "axis": [
+        -0.48563023,
+        0.87416433
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 5,
+      "swir_m": 6,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-202",
+      "station": [
+        -90.220409386,
+        21.0800967749
+      ],
+      "reference": [
+        -90.220409386,
+        21.0800967749
+      ],
+      "prior_reference": [
+        -90.2202966346,
+        21.0800532758
+      ],
+      "prior_endpoint": [
+        -90.22036446,
+        21.0801678638
+      ],
+      "axis": [
+        -0.48563023,
+        0.87416433
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 9,
+      "swir_m": 12,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-203",
+      "station": [
+        -90.2212916878,
+        21.0797361773
+      ],
+      "reference": [
+        -90.2212916878,
+        21.0797361773
+      ],
+      "prior_reference": [
+        -90.2210864949,
+        21.0795373354
+      ],
+      "prior_endpoint": [
+        -90.2211809488,
+        21.0796969114
+      ],
+      "axis": [
+        -0.48563023,
+        0.87416433
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 29,
+      "swir_m": 31,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-204",
+      "station": [
+        -90.2220614889,
+        21.0791941891
+      ],
+      "reference": [
+        -90.2220614889,
+        21.0791941891
+      ],
+      "prior_reference": [
+        -90.2219223243,
+        21.0790897189
+      ],
+      "prior_endpoint": [
+        -90.2220089527,
+        21.0792427349
+      ],
+      "axis": [
+        -0.46922793,
+        0.88307709
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 17,
+      "swir_m": 17,
+      "review_reason": "Saturación o dato ausente",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-205",
+      "station": [
+        -90.2228924122,
+        21.0787386005
+      ],
+      "reference": [
+        -90.2228924122,
+        21.0787386005
+      ],
+      "prior_reference": [
+        -90.2227642214,
+        21.0786522381
+      ],
+      "prior_endpoint": [
+        -90.2228534986,
+        21.0787944759
+      ],
+      "axis": [
+        -0.50757336,
+        0.86160854
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 13,
+      "swir_m": 16,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-206",
+      "station": [
+        -90.2237264418,
+        21.0782880437
+      ],
+      "reference": [
+        -90.2237264418,
+        21.0782880437
+      ],
+      "prior_reference": [
+        -90.2236212167,
+        21.0782413969
+      ],
+      "prior_endpoint": [
+        -90.2236766575,
+        21.0783297263
+      ],
+      "axis": [
+        -0.50757336,
+        0.86160854
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 10,
+      "swir_m": 10,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-207",
+      "station": [
+        -90.2245609469,
+        21.0778382672
+      ],
+      "reference": [
+        -90.2245609469,
+        21.0778382672
+      ],
+      "prior_reference": [
+        -90.2244464785,
+        21.07777684
+      ],
+      "prior_endpoint": [
+        -90.224479001,
+        21.0778268911
+      ],
+      "axis": [
+        -0.52067795,
+        0.85375317
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 10,
+      "swir_m": 9,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-208",
+      "station": [
+        -90.2254351906,
+        21.0774608036
+      ],
+      "reference": [
+        -90.2254351906,
+        21.0774608036
+      ],
+      "prior_reference": [
+        -90.2252809125,
+        21.0773269519
+      ],
+      "prior_endpoint": [
+        -90.2253365136,
+        21.0774125203
+      ],
+      "axis": [
+        -0.52067795,
+        0.85375317
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 17,
+      "swir_m": 45,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-209",
+      "station": [
+        -90.2263250591,
+        21.0771170102
+      ],
+      "reference": [
+        -90.2263250591,
+        21.0771170102
+      ],
+      "prior_reference": [
+        -90.2261511791,
+        21.0769414834
+      ],
+      "prior_endpoint": [
+        -90.2261376294,
+        21.0769206307
+      ],
+      "axis": [
+        -0.52067795,
+        0.85375317
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 32,
+      "swir_m": 34,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-210",
+      "station": [
+        -90.2271884892,
+        21.0767182308
+      ],
+      "reference": [
+        -90.2271884892,
+        21.0767182308
+      ],
+      "prior_reference": [
+        -90.2270116616,
+        21.0765371322
+      ],
+      "prior_endpoint": [
+        -90.2269778259,
+        21.0764703691
+      ],
+      "axis": [
+        -0.42955213,
+        0.90304206
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 25,
+      "swir_m": 26,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-211",
+      "station": [
+        -90.2280389468,
+        21.076295611
+      ],
+      "reference": [
+        -90.2280389468,
+        21.076295611
+      ],
+      "prior_reference": [
+        -90.2278717747,
+        21.0761320937
+      ],
+      "prior_endpoint": [
+        -90.2278385332,
+        21.0760665028
+      ],
+      "axis": [
+        -0.42955213,
+        0.90304206
+      ],
+      "date": "2024-03-30",
+      "release": 26334,
+      "endpoint": null,
+      "pending": "La toma reciente es de 2024.",
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 45,
+      "swir_m": 45,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Interpolación entre 210 y 212"
+    },
+    {
+      "profile": "SC-4-0-212",
+      "station": [
+        -90.2288893985,
+        21.075872985
+      ],
+      "reference": [
+        -90.2288893985,
+        21.075872985
+      ],
+      "prior_reference": [
+        -90.2287387707,
+        21.0757401999
+      ],
+      "prior_endpoint": [
+        -90.2287225441,
+        21.0757081821
+      ],
+      "axis": [
+        -0.42955213,
+        0.90304206
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2287911249,
+        21.0756790747
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-213",
+      "neighbour_endpoint": [
+        -90.2295994871,
+        21.0753359852
+      ],
+      "nir_m": 20,
+      "swir_m": 45,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-213",
+      "station": [
+        -90.2297323639,
+        21.0754373509
+      ],
+      "reference": [
+        -90.2297323639,
+        21.0754373509
+      ],
+      "prior_reference": [
+        -90.2295813821,
+        21.0753039642
+      ],
+      "prior_endpoint": [
+        -90.2295994871,
+        21.0753359852
+      ],
+      "axis": [
+        -0.46876521,
+        0.8833228
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2296547232,
+        21.0753000331
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-214",
+      "neighbour_endpoint": [
+        -90.230393821,
+        21.0748189694
+      ],
+      "nir_m": 21,
+      "swir_m": 19,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-214",
+      "station": [
+        -90.2305434024,
+        21.0749512508
+      ],
+      "reference": [
+        -90.2305434024,
+        21.0749512508
+      ],
+      "prior_reference": [
+        -90.2303702529,
+        21.0747867254
+      ],
+      "prior_endpoint": [
+        -90.230393821,
+        21.0748189694
+      ],
+      "axis": [
+        -0.56571057,
+        0.82460387
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2304297334,
+        21.0747957374
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-215",
+      "neighbour_endpoint": [
+        -90.2311855432,
+        21.0743068
+      ],
+      "nir_m": 24,
+      "swir_m": 28,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-215",
+      "station": [
+        -90.2313398392,
+        21.0744443316
+      ],
+      "reference": [
+        -90.2313398392,
+        21.0744443316
+      ],
+      "prior_reference": [
+        -90.23119476,
+        21.0743210191
+      ],
+      "prior_endpoint": [
+        -90.2311855432,
+        21.0743068
+      ],
+      "axis": [
+        -0.51976083,
+        0.85431182
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2312319149,
+        21.0742778339
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-216",
+      "neighbour_endpoint": [
+        -90.2319890819,
+        21.073804868
+      ],
+      "nir_m": 18,
+      "swir_m": 23,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-216",
+      "station": [
+        -90.2320681151,
+        21.0738539786
+      ],
+      "reference": [
+        -90.2320681151,
+        21.0738539786
+      ],
+      "prior_reference": [
+        -90.2320401638,
+        21.0738895828
+      ],
+      "prior_endpoint": [
+        -90.2319890819,
+        21.073804868
+      ],
+      "axis": [
+        -0.4925468,
+        0.87028596
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2320276861,
+        21.0737869308
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-217",
+      "neighbour_endpoint": [
+        -90.2328522205,
+        21.0734038171
+      ],
+      "nir_m": -2,
+      "swir_m": 11,
+      "review_reason": "Desacuerdo entre bandas",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-217",
+      "station": [
+        -90.2329253185,
+        21.0734435703
+      ],
+      "reference": [
+        -90.2329253185,
+        21.0734435703
+      ],
+      "prior_reference": [
+        -90.2328596713,
+        21.0734161737
+      ],
+      "prior_endpoint": [
+        -90.2328522205,
+        21.0734038171
+      ],
+      "axis": [
+        -0.4925468,
+        0.87028596
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2328830983,
+        21.0733735517
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-218",
+      "neighbour_endpoint": [
+        -90.233533686,
+        21.0727358679
+      ],
+      "nir_m": -45,
+      "swir_m": 8,
+      "review_reason": "Borde fuera de la ventana",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-218",
+      "station": [
+        -90.2337020601,
+        21.0729104177
+      ],
+      "reference": [
+        -90.2337020601,
+        21.0729104177
+      ],
+      "prior_reference": [
+        -90.233587895,
+        21.0728257693
+      ],
+      "prior_endpoint": [
+        -90.233533686,
+        21.0727358679
+      ],
+      "axis": [
+        -0.4925468,
+        0.87028596
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2335796586,
+        21.0727074244
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-219",
+      "neighbour_endpoint": [
+        -90.2343388935,
+        21.0722376808
+      ],
+      "nir_m": 14,
+      "swir_m": 26,
+      "review_reason": "Desacuerdo entre bandas",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-219",
+      "station": [
+        -90.2345035691,
+        21.0724106062
+      ],
+      "reference": [
+        -90.2345035691,
+        21.0724106062
+      ],
+      "prior_reference": [
+        -90.2344189533,
+        21.0723704542
+      ],
+      "prior_endpoint": [
+        -90.2343388935,
+        21.0722376808
+      ],
+      "axis": [
+        -0.4925468,
+        0.87028596
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2343829368,
+        21.0722105464
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-220",
+      "neighbour_endpoint": [
+        -90.235142311,
+        21.0717427073
+      ],
+      "nir_m": 7,
+      "swir_m": 11,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-220",
+      "station": [
+        -90.2353182307,
+        21.0719298973
+      ],
+      "reference": [
+        -90.2353182307,
+        21.0719298973
+      ],
+      "prior_reference": [
+        -90.2352450887,
+        21.0719073177
+      ],
+      "prior_endpoint": [
+        -90.235142311,
+        21.0717427073
+      ],
+      "axis": [
+        -0.50561044,
+        0.86276189
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2351870276,
+        21.0717197605
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-221",
+      "neighbour_endpoint": [
+        -90.2359867019,
+        21.0713093983
+      ],
+      "nir_m": 9,
+      "swir_m": -2,
+      "review_reason": "Desacuerdo entre bandas",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-221",
+      "station": [
+        -90.236190127,
+        21.0715477499
+      ],
+      "reference": [
+        -90.236190127,
+        21.0715477499
+      ],
+      "prior_reference": [
+        -90.2360619044,
+        21.0714298441
+      ],
+      "prior_endpoint": [
+        -90.2359867019,
+        21.0713093983
+      ],
+      "axis": [
+        -0.50561044,
+        0.86276189
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2360316547,
+        21.0712939374
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-222",
+      "neighbour_endpoint": [
+        -90.236903087,
+        21.0709942194
+      ],
+      "nir_m": 21,
+      "swir_m": 28,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-222",
+      "station": [
+        -90.236985472,
+        21.0710393477
+      ],
+      "reference": [
+        -90.236985472,
+        21.0710393477
+      ],
+      "prior_reference": [
+        -90.2369207949,
+        21.0710225808
+      ],
+      "prior_endpoint": [
+        -90.236903087,
+        21.0709942194
+      ],
+      "axis": [
+        -0.50561044,
+        0.86276189
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2369451675,
+        21.070974795
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-223",
+      "neighbour_endpoint": [
+        -90.2377687062,
+        21.0705946486
+      ],
+      "nir_m": 8,
+      "swir_m": -2,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-223",
+      "station": [
+        -90.2377622506,
+        21.0705062585
+      ],
+      "reference": [
+        -90.2377622506,
+        21.0705062585
+      ],
+      "prior_reference": [
+        -90.2377600218,
+        21.0705806791
+      ],
+      "prior_endpoint": [
+        -90.2377687062,
+        21.0705946486
+      ],
+      "axis": [
+        -0.50398403,
+        0.86371297
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2378046152,
+        21.0705744048
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-224",
+      "neighbour_endpoint": [
+        -90.2385956701,
+        21.0701284453
+      ],
+      "nir_m": -7,
+      "swir_m": -10,
+      "review_reason": "Saturación o dato ausente",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-224",
+      "station": [
+        -90.2386024272,
+        21.0700659543
+      ],
+      "reference": [
+        -90.2386024272,
+        21.0700659543
+      ],
+      "prior_reference": [
+        -90.2385636881,
+        21.0700839466
+      ],
+      "prior_endpoint": [
+        -90.2385956701,
+        21.0701284453
+      ],
+      "axis": [
+        -0.55924551,
+        0.82900209
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.238631206,
+        21.0701059962
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-225",
+      "neighbour_endpoint": [
+        -90.2393929748,
+        21.0696247637
+      ],
+      "nir_m": 0,
+      "swir_m": 2,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-225",
+      "station": [
+        -90.2394036561,
+        21.0695657687
+      ],
+      "reference": [
+        -90.2394036561,
+        21.0695657687
+      ],
+      "prior_reference": [
+        -90.2393902052,
+        21.0696214303
+      ],
+      "prior_endpoint": [
+        -90.2393929748,
+        21.0696247637
+      ],
+      "axis": [
+        -0.61496987,
+        0.7885506
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2394361998,
+        21.0696049369
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-226",
+      "neighbour_endpoint": [
+        -90.2402758675,
+        21.0692197905
+      ],
+      "nir_m": -4,
+      "swir_m": -5,
+      "review_reason": "Saturación o dato ausente",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-226",
+      "station": [
+        -90.2402427111,
+        21.0691235931
+      ],
+      "reference": [
+        -90.2402427111,
+        21.0691235931
+      ],
+      "prior_reference": [
+        -90.2401889142,
+        21.0691177098
+      ],
+      "prior_endpoint": [
+        -90.2402758675,
+        21.0692197905
+      ],
+      "axis": [
+        -0.62447046,
+        0.78104843
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2403074233,
+        21.0691995633
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-227",
+      "neighbour_endpoint": [
+        -90.2410602982,
+        21.0687169725
+      ],
+      "nir_m": 4,
+      "swir_m": 1,
+      "review_reason": "Saturación o dato ausente",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-227",
+      "station": [
+        -90.2410606949,
+        21.0686479074
+      ],
+      "reference": [
+        -90.2410606949,
+        21.0686479074
+      ],
+      "prior_reference": [
+        -90.2409993802,
+        21.0686308189
+      ],
+      "prior_endpoint": [
+        -90.2410602982,
+        21.0687169725
+      ],
+      "axis": [
+        -0.5529814,
+        0.83319359
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2410949593,
+        21.068696366
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-228",
+      "neighbour_endpoint": [
+        -90.2418624229,
+        21.068240099
+      ],
+      "nir_m": 6,
+      "swir_m": 3,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-228",
+      "station": [
+        -90.2419152512,
+        21.0682327181
+      ],
+      "reference": [
+        -90.2419152512,
+        21.0682327181
+      ],
+      "prior_reference": [
+        -90.2418184453,
+        21.0681567793
+      ],
+      "prior_endpoint": [
+        -90.2418624229,
+        21.068240099
+      ],
+      "axis": [
+        -0.44393109,
+        0.89606093
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.241900668,
+        21.0682050888
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-229",
+      "neighbour_endpoint": [
+        -90.2425738653,
+        21.0675888315
+      ],
+      "nir_m": 14,
+      "swir_m": 4,
+      "review_reason": "Borde discontinuo",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-229",
+      "station": [
+        -90.2427559198,
+        21.0677932635
+      ],
+      "reference": [
+        -90.2427559198,
+        21.0677932635
+      ],
+      "prior_reference": [
+        -90.2426216094,
+        21.06765935
+      ],
+      "prior_endpoint": [
+        -90.2425738653,
+        21.0675888315
+      ],
+      "axis": [
+        -0.53635411,
+        0.84399305
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2426028267,
+        21.0675671437
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-230",
+      "neighbour_endpoint": [
+        -90.2433330311,
+        21.0670203282
+      ],
+      "nir_m": 28,
+      "swir_m": 30,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-230",
+      "station": [
+        -90.2435859363,
+        21.0673363217
+      ],
+      "reference": [
+        -90.2435859363,
+        21.0673363217
+      ],
+      "prior_reference": [
+        -90.2434918866,
+        21.0672740141
+      ],
+      "prior_endpoint": [
+        -90.2433330311,
+        21.0670203282
+      ],
+      "axis": [
+        -0.50671832,
+        0.86211168
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2433742421,
+        21.0669982547
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-231",
+      "neighbour_endpoint": [
+        -90.2441672022,
+        21.0665735285
+      ],
+      "nir_m": 10,
+      "swir_m": 13,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-231",
+      "station": [
+        -90.2443564384,
+        21.0667952911
+      ],
+      "reference": [
+        -90.2443564384,
+        21.0667952911
+      ],
+      "prior_reference": [
+        -90.244289258,
+        21.0667684474
+      ],
+      "prior_endpoint": [
+        -90.2441672022,
+        21.0665735285
+      ],
+      "axis": [
+        -0.50671832,
+        0.86211168
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2442070971,
+        21.0665567984
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-232",
+      "neighbour_endpoint": [
+        -90.2450501784,
+        21.0662032478
+      ],
+      "nir_m": 7,
+      "swir_m": 4,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-232",
+      "station": [
+        -90.2451548593,
+        21.0662911894
+      ],
+      "reference": [
+        -90.2451548593,
+        21.0662911894
+      ],
+      "prior_reference": [
+        -90.245141389,
+        21.0663489085
+      ],
+      "prior_endpoint": [
+        -90.2450501784,
+        21.0662032478
+      ],
+      "axis": [
+        -0.50671832,
+        0.86211168
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2450895707,
+        21.0661869255
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-233",
+      "neighbour_endpoint": [
+        -90.2459361757,
+        21.0658361331
+      ],
+      "nir_m": -6,
+      "swir_m": -2,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-233",
+      "station": [
+        -90.2459511888,
+        21.0657841851
+      ],
+      "reference": [
+        -90.2459511888,
+        21.0657841851
+      ],
+      "prior_reference": [
+        -90.2459602237,
+        21.0658745372
+      ],
+      "prior_endpoint": [
+        -90.2459361757,
+        21.0658361331
+      ],
+      "axis": [
+        -0.50671832,
+        0.86211168
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2459725153,
+        21.065818243
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-234",
+      "neighbour_endpoint": [
+        -90.2467871783,
+        21.0654171828
+      ],
+      "nir_m": -10,
+      "swir_m": -7,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-234",
+      "station": [
+        -90.2468371997,
+        21.0654318768
+      ],
+      "reference": [
+        -90.2468371997,
+        21.0654318768
+      ],
+      "prior_reference": [
+        -90.2467532267,
+        21.0653629628
+      ],
+      "prior_endpoint": [
+        -90.2467871783,
+        21.0654171828
+      ],
+      "axis": [
+        -0.50671832,
+        0.86211168
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2468154569,
+        21.065397154
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-235",
+      "neighbour_endpoint": [
+        -90.2475577216,
+        21.0648714313
+      ],
+      "nir_m": 8,
+      "swir_m": 17,
+      "review_reason": "Contraste bajo",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-235",
+      "station": [
+        -90.2476502199,
+        21.0649487818
+      ],
+      "reference": [
+        -90.2476502199,
+        21.0649487818
+      ],
+      "prior_reference": [
+        -90.2475394581,
+        21.0648422647
+      ],
+      "prior_endpoint": [
+        -90.2475577216,
+        21.0648714313
+      ],
+      "axis": [
+        -0.50671832,
+        0.86211168
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2475907001,
+        21.0648537296
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-236",
+      "neighbour_endpoint": [
+        -90.2483938765,
+        21.0644226127
+      ],
+      "nir_m": -45,
+      "swir_m": 19,
+      "review_reason": "Borde fuera de la ventana",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-236",
+      "station": [
+        -90.2484753165,
+        21.0644840805
+      ],
+      "reference": [
+        -90.2484753165,
+        21.0644840805
+      ],
+      "prior_reference": [
+        -90.248364878,
+        21.0643780703
+      ],
+      "prior_endpoint": [
+        -90.2483938765,
+        21.0644226127
+      ],
+      "axis": [
+        -0.52143834,
+        0.85328896
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2484234786,
+        21.0644044561
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-237",
+      "neighbour_endpoint": [
+        -90.2491984537,
+        21.0639291202
+      ],
+      "nir_m": 14,
+      "swir_m": 23,
+      "review_reason": "Contraste bajo",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-237",
+      "station": [
+        -90.2491904438,
+        21.0638797817
+      ],
+      "reference": [
+        -90.2491904438,
+        21.0638797817
+      ],
+      "prior_reference": [
+        -90.2492130278,
+        21.0639515065
+      ],
+      "prior_endpoint": [
+        -90.2491984537,
+        21.0639291202
+      ],
+      "axis": [
+        -0.52143834,
+        0.85328896
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2492163769,
+        21.0639196157
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-238",
+      "neighbour_endpoint": [
+        -90.2500359157,
+        21.063485024
+      ],
+      "nir_m": -3,
+      "swir_m": -10,
+      "review_reason": "Contraste bajo",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-238",
+      "station": [
+        -90.2500934965,
+        21.0635679473
+      ],
+      "reference": [
+        -90.2500934965,
+        21.0635679473
+      ],
+      "prior_reference": [
+        -90.2500552552,
+        21.0635147301
+      ],
+      "prior_endpoint": [
+        -90.2500359157,
+        21.063485024
+      ],
+      "axis": [
+        -0.52143834,
+        0.85328896
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2500386008,
+        21.0634836256
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-239",
+      "neighbour_endpoint": [
+        -90.2508777205,
+        21.0630466048
+      ],
+      "nir_m": 5,
+      "swir_m": 12,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-239",
+      "station": [
+        -90.2509673466,
+        21.0631898509
+      ],
+      "reference": [
+        -90.2509673466,
+        21.0631898509
+      ],
+      "prior_reference": [
+        -90.2508621167,
+        21.0630226367
+      ],
+      "prior_endpoint": [
+        -90.2508777205,
+        21.0630466048
+      ],
+      "axis": [
+        -0.52143834,
+        0.85328896
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2508750092,
+        21.0630480169
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-238",
+      "neighbour_endpoint": [
+        -90.2500359157,
+        21.063485024
+      ],
+      "nir_m": 20,
+      "swir_m": 25,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-240",
+      "station": [
+        -90.2517835227,
+        21.0627114857
+      ],
+      "reference": [
+        -90.2517835227,
+        21.0627114857
+      ],
+      "prior_reference": [
+        -90.2517003949,
+        21.0625792256
+      ],
+      "prior_endpoint": [
+        -90.2517250709,
+        21.0626171291
+      ],
+      "axis": [
+        -0.52143834,
+        0.85328896
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2517228329,
+        21.0626182634
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-239",
+      "neighbour_endpoint": [
+        -90.2508777205,
+        21.0630466048
+      ],
+      "nir_m": 16,
+      "swir_m": 16,
+      "review_reason": "Borde discontinuo",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-241",
+      "station": [
+        -90.2526393602,
+        21.0622986897
+      ],
+      "reference": [
+        -90.2526393602,
+        21.0622986897
+      ],
+      "prior_reference": [
+        -90.2525085388,
+        21.0620889971
+      ],
+      "prior_endpoint": [
+        -90.2525558867,
+        21.0621617259
+      ],
+      "axis": [
+        -0.52143834,
+        0.85328896
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2525516912,
+        21.0621640256
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-240",
+      "neighbour_endpoint": [
+        -90.2517250709,
+        21.0626171291
+      ],
+      "nir_m": 26,
+      "swir_m": 29,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-242",
+      "station": [
+        -90.253373193,
+        21.0617144953
+      ],
+      "reference": [
+        -90.253373193,
+        21.0617144953
+      ],
+      "prior_reference": [
+        -90.253273053,
+        21.0615405661
+      ],
+      "prior_endpoint": [
+        -90.2534128973,
+        21.0617383687
+      ],
+      "axis": [
+        -0.55294753,
+        0.83321608
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2533959797,
+        21.0617467259
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-241",
+      "neighbour_endpoint": [
+        -90.2525558867,
+        21.0621617259
+      ],
+      "nir_m": 23,
+      "swir_m": 19,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-243",
+      "station": [
+        -90.2542056343,
+        21.0612615108
+      ],
+      "reference": [
+        -90.2542056343,
+        21.0612615108
+      ],
+      "prior_reference": [
+        -90.254113942,
+        21.0611015463
+      ],
+      "prior_endpoint": [
+        -90.2542055365,
+        21.0612274528
+      ],
+      "axis": [
+        -0.56392773,
+        0.82582414
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2541887359,
+        21.0612382821
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-242",
+      "neighbour_endpoint": [
+        -90.2534128973,
+        21.0617383687
+      ],
+      "nir_m": 19,
+      "swir_m": 22,
+      "review_reason": "Saturación o dato ausente",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-244",
+      "station": [
+        -90.2550379953,
+        21.0608084005
+      ],
+      "reference": [
+        -90.2550379953,
+        21.0608084005
+      ],
+      "prior_reference": [
+        -90.2549558225,
+        21.0606642081
+      ],
+      "prior_endpoint": [
+        -90.255071766,
+        21.0608235856
+      ],
+      "axis": [
+        -0.56392773,
+        0.82582414
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2550547974,
+        21.0608314969
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-243",
+      "neighbour_endpoint": [
+        -90.2542055365,
+        21.0612274528
+      ],
+      "nir_m": 14,
+      "swir_m": 17,
+      "review_reason": "Borde discontinuo",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-245",
+      "station": [
+        -90.2558785581,
+        21.0603688375
+      ],
+      "reference": [
+        -90.2558785581,
+        21.0603688375
+      ],
+      "prior_reference": [
+        -90.2558147932,
+        21.0602572082
+      ],
+      "prior_endpoint": [
+        -90.2558626933,
+        21.0603304447
+      ],
+      "axis": [
+        -0.52320471,
+        0.85220704
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2558561257,
+        21.0603345396
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-244",
+      "neighbour_endpoint": [
+        -90.255071766,
+        21.0608235856
+      ],
+      "nir_m": 14,
+      "swir_m": 14,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-246",
+      "station": [
+        -90.2567473779,
+        21.059980698
+      ],
+      "reference": [
+        -90.2567473779,
+        21.059980698
+      ],
+      "prior_reference": [
+        -90.2566836126,
+        21.0598690691
+      ],
+      "prior_endpoint": [
+        -90.2566603921,
+        21.0598335661
+      ],
+      "axis": [
+        -0.52320471,
+        0.85220704
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2566538232,
+        21.0598376578
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-245",
+      "neighbour_endpoint": [
+        -90.2558626933,
+        21.0603304447
+      ],
+      "nir_m": 15,
+      "swir_m": 2,
+      "review_reason": "Desacuerdo entre bandas",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-247",
+      "station": [
+        -90.2576118729,
+        21.0595841455
+      ],
+      "reference": [
+        -90.2576118729,
+        21.0595841455
+      ],
+      "prior_reference": [
+        -90.257525797,
+        21.0594322585
+      ],
+      "prior_endpoint": [
+        -90.2574437275,
+        21.059309348
+      ],
+      "axis": [
+        -0.53108107,
+        0.84732101
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2574331239,
+        21.059316444
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-246",
+      "neighbour_endpoint": [
+        -90.2566603921,
+        21.0598335661
+      ],
+      "nir_m": 18,
+      "swir_m": 26,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-248",
+      "station": [
+        -90.2584253856,
+        21.0591018285
+      ],
+      "reference": [
+        -90.2584253856,
+        21.0591018285
+      ],
+      "prior_reference": [
+        -90.2583341302,
+        21.0589423296
+      ],
+      "prior_endpoint": [
+        -90.2582510205,
+        21.0588178608
+      ],
+      "axis": [
+        -0.53108107,
+        0.84732101
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.258240182,
+        21.0588244594
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-247",
+      "neighbour_endpoint": [
+        -90.2574437275,
+        21.059309348
+      ],
+      "nir_m": 24,
+      "swir_m": 28,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-249",
+      "station": [
+        -90.2592125063,
+        21.058582359
+      ],
+      "reference": [
+        -90.2592125063,
+        21.058582359
+      ],
+      "prior_reference": [
+        -90.2591730175,
+        21.0584999726
+      ],
+      "prior_endpoint": [
+        -90.2591038449,
+        21.0583636808
+      ],
+      "axis": [
+        -0.43010025,
+        0.90278113
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2591020146,
+        21.0583646556
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-248",
+      "neighbour_endpoint": [
+        -90.2582510205,
+        21.0588178608
+      ],
+      "nir_m": -4,
+      "swir_m": -2,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-250",
+      "station": [
+        -90.2600211826,
+        21.0580929359
+      ],
+      "reference": [
+        -90.2600211826,
+        21.0580929359
+      ],
+      "prior_reference": [
+        -90.2599970572,
+        21.0580336768
+      ],
+      "prior_endpoint": [
+        -90.2599610086,
+        21.0579631584
+      ],
+      "axis": [
+        -0.4326244,
+        0.90157425
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2599560303,
+        21.0579654846
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-249",
+      "neighbour_endpoint": [
+        -90.2591038449,
+        21.0583636808
+      ],
+      "nir_m": 3,
+      "swir_m": 10,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-251",
+      "station": [
+        -90.2609193854,
+        21.0577690798
+      ],
+      "reference": [
+        -90.2609193854,
+        21.0577690798
+      ],
+      "prior_reference": [
+        -90.2608425452,
+        21.057602544
+      ],
+      "prior_endpoint": [
+        -90.2607846516,
+        21.057504309
+      ],
+      "axis": [
+        -0.48407387,
+        0.87502713
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.260768612,
+        21.0575132446
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-250",
+      "neighbour_endpoint": [
+        -90.2599610086,
+        21.0579631584
+      ],
+      "nir_m": 19,
+      "swir_m": 25,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-252",
+      "station": [
+        -90.261757463,
+        21.0573253835
+      ],
+      "reference": [
+        -90.261757463,
+        21.0573253835
+      ],
+      "prior_reference": [
+        -90.2616808688,
+        21.0571592588
+      ],
+      "prior_endpoint": [
+        -90.2616404,
+        21.0570850245
+      ],
+      "axis": [
+        -0.45554922,
+        0.8902106
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2616293759,
+        21.0570904259
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-251",
+      "neighbour_endpoint": [
+        -90.2607846516,
+        21.057504309
+      ],
+      "nir_m": 20,
+      "swir_m": 34,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-253",
+      "station": [
+        -90.2626217808,
+        21.0569285201
+      ],
+      "reference": [
+        -90.2626217808,
+        21.0569285201
+      ],
+      "prior_reference": [
+        -90.2625410423,
+        21.0567545409
+      ],
+      "prior_endpoint": [
+        -90.2625246592,
+        21.056722137
+      ],
+      "axis": [
+        -0.4287616,
+        0.90341767
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2625186767,
+        21.0567245921
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-252",
+      "neighbour_endpoint": [
+        -90.2616404,
+        21.0570850245
+      ],
+      "nir_m": 36,
+      "swir_m": 37,
+      "review_reason": "Brillo irregular sobre el agua",
+      "method": "Estimación por contraste y continuidad"
+    },
+    {
+      "profile": "SC-4-0-254",
+      "station": [
+        -90.2634389489,
+        21.0564517007
+      ],
+      "reference": [
+        -90.2634389489,
+        21.0564517007
+      ],
+      "prior_reference": [
+        -90.2633885468,
+        21.0563269235
+      ],
+      "prior_endpoint": [
+        -90.263389587,
+        21.0563286431
+      ],
+      "axis": [
+        -0.49377377,
+        0.8695904
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2633699228,
+        21.0563375892
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-253",
+      "neighbour_endpoint": [
+        -90.2625246592,
+        21.056722137
+      ],
+      "nir_m": 14,
+      "swir_m": 16,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-255",
+      "station": [
+        -90.2642314719,
+        21.0559395389
+      ],
+      "reference": [
+        -90.2642314719,
+        21.0559395389
+      ],
+      "prior_reference": [
+        -90.2641677261,
+        21.0557970283
+      ],
+      "prior_endpoint": [
+        -90.264170386,
+        21.0558010514
+      ],
+      "axis": [
+        -0.52733196,
+        0.84965934
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2641493203,
+        21.0558152857
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-254",
+      "neighbour_endpoint": [
+        -90.263389587,
+        21.0563286431
+      ],
+      "nir_m": 16,
+      "swir_m": 19,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-256",
+      "station": [
+        -90.2650179311,
+        21.0554192093
+      ],
+      "reference": [
+        -90.2650179311,
+        21.0554192093
+      ],
+      "prior_reference": [
+        -90.2650213433,
+        21.0553802721
+      ],
+      "prior_endpoint": [
+        -90.2650292863,
+        21.0553925423
+      ],
+      "axis": [
+        -0.51930625,
+        0.85458822
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2650074053,
+        21.0554029493
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-255",
+      "neighbour_endpoint": [
+        -90.264170386,
+        21.0558010514
+      ],
+      "nir_m": 2,
+      "swir_m": 7,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-257",
+      "station": [
+        -90.2658796634,
+        21.0550174427
+      ],
+      "reference": [
+        -90.2658796634,
+        21.0550174427
+      ],
+      "prior_reference": [
+        -90.2658182848,
+        21.0548741957
+      ],
+      "prior_endpoint": [
+        -90.2658162054,
+        21.0548705167
+      ],
+      "axis": [
+        -0.46869055,
+        0.88336242
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.26580196,
+        21.0548799668
+      ],
+      "pending": null,
+      "neighbour": "SC-4-0-256",
+      "neighbour_endpoint": [
+        -90.2650292863,
+        21.0553925423
+      ],
+      "nir_m": 20,
+      "swir_m": 10,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-294",
+      "station": [
+        -90.2961103265,
+        21.0373132828
+      ],
+      "reference": [
+        -90.2961431339,
+        21.0373578709
+      ],
+      "prior_reference": [
+        -90.2961103265,
+        21.0373132828
+      ],
+      "prior_endpoint": [
+        -90.2960708238,
+        21.0372595952
+      ],
+      "axis": [
+        -0.56835917,
+        0.82278056
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2960708238,
+        21.0372595952
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 6,
+      "swir_m": 6,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-295",
+      "station": [
+        -90.2969244086,
+        21.0368269406
+      ],
+      "reference": [
+        -90.2969631047,
+        21.0368893996
+      ],
+      "prior_reference": [
+        -90.2969244086,
+        21.0368269406
+      ],
+      "prior_endpoint": [
+        -90.2967991408,
+        21.036624747
+      ],
+      "axis": [
+        -0.50278291,
+        0.86441271
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2967991408,
+        21.036624747
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 8,
+      "swir_m": 8,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-296",
+      "station": [
+        -90.2977178093,
+        21.0363113565
+      ],
+      "reference": [
+        -90.2977516096,
+        21.0363596723
+      ],
+      "prior_reference": [
+        -90.2977178093,
+        21.0363113565
+      ],
+      "prior_endpoint": [
+        -90.2975849432,
+        21.0361214308
+      ],
+      "axis": [
+        -0.54896513,
+        0.83584525
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2975849432,
+        21.0361214308
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 7,
+      "swir_m": 5,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-297",
+      "station": [
+        -90.2985649656,
+        21.0358776598
+      ],
+      "reference": [
+        -90.2985519883,
+        21.0358575844
+      ],
+      "prior_reference": [
+        -90.2985649656,
+        21.0358776598
+      ],
+      "prior_endpoint": [
+        -90.298417045,
+        21.0356488323
+      ],
+      "axis": [
+        -0.51882035,
+        0.85488329
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.298417045,
+        21.0356488323
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": -2,
+      "swir_m": -4,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-298",
+      "station": [
+        -90.2993994366,
+        21.0354228068
+      ],
+      "reference": [
+        -90.2993832495,
+        21.0353971666
+      ],
+      "prior_reference": [
+        -90.2993994366,
+        21.0354228068
+      ],
+      "prior_endpoint": [
+        -90.2992491888,
+        21.035184816
+      ],
+      "axis": [
+        -0.50987454,
+        0.86024878
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.2992491888,
+        21.035184816
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": -3,
+      "swir_m": -4,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-299",
+      "station": [
+        -90.3002082338,
+        21.0349287686
+      ],
+      "reference": [
+        -90.3001842984,
+        21.034893823
+      ],
+      "prior_reference": [
+        -90.3002082338,
+        21.0349287686
+      ],
+      "prior_endpoint": [
+        -90.3000838154,
+        21.0347471181
+      ],
+      "axis": [
+        -0.5408688,
+        0.84110698
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.3000838154,
+        21.0347471181
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": -4,
+      "swir_m": -6,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-300",
+      "station": [
+        -90.3010262291,
+        21.0344482679
+      ],
+      "reference": [
+        -90.3010122967,
+        21.034425575
+      ],
+      "prior_reference": [
+        -90.3010262291,
+        21.0344482679
+      ],
+      "prior_endpoint": [
+        -90.3009592353,
+        21.034339149
+      ],
+      "axis": [
+        -0.49938626,
+        0.86637946
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.3009592353,
+        21.034339149
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": -2,
+      "swir_m": -5,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-301",
+      "station": [
+        -90.3017997609,
+        21.0339067411
+      ],
+      "reference": [
+        -90.3017929967,
+        21.0338958067
+      ],
+      "prior_reference": [
+        -90.3017997609,
+        21.0339067411
+      ],
+      "prior_endpoint": [
+        -90.3017468224,
+        21.0338211661
+      ],
+      "axis": [
+        -0.50222998,
+        0.86473409
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.3017468224,
+        21.0338211661
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": -2,
+      "swir_m": 0,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-302",
+      "station": [
+        -90.3025966225,
+        21.0333959041
+      ],
+      "reference": [
+        -90.3026003408,
+        21.0334011753
+      ],
+      "prior_reference": [
+        -90.3025966225,
+        21.0333959041
+      ],
+      "prior_endpoint": [
+        -90.3025450191,
+        21.0333227498
+      ],
+      "axis": [
+        -0.55216015,
+        0.83373807
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.3025450191,
+        21.0333227498
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 1,
+      "swir_m": 0,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-308",
+      "station": [
+        -90.3073949808,
+        21.0303668326
+      ],
+      "reference": [
+        -90.3073929198,
+        21.0303637817
+      ],
+      "prior_reference": [
+        -90.3073949808,
+        21.0303668326
+      ],
+      "prior_endpoint": [
+        -90.3074112095,
+        21.030390856
+      ],
+      "axis": [
+        -0.53559843,
+        0.84447281
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.3074112095,
+        21.030390856
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": -1,
+      "swir_m": 1,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-309",
+      "station": [
+        -90.30819777,
+        21.0298612458
+      ],
+      "reference": [
+        -90.3081916581,
+        21.0298531353
+      ],
+      "prior_reference": [
+        -90.30819777,
+        21.0298612458
+      ],
+      "prior_endpoint": [
+        -90.3081955102,
+        21.0298582471
+      ],
+      "axis": [
+        -0.57757258,
+        0.81633934
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.3081955102,
+        21.0298582471
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": -2,
+      "swir_m": 1,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-310",
+      "station": [
+        -90.3089750288,
+        21.0293203411
+      ],
+      "reference": [
+        -90.3089937541,
+        21.0293455194
+      ],
+      "prior_reference": [
+        -90.3089750288,
+        21.0293203411
+      ],
+      "prior_endpoint": [
+        -90.3090302231,
+        21.0293945561
+      ],
+      "axis": [
+        -0.57249945,
+        0.8199051
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.3090302231,
+        21.0293945561
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 4,
+      "swir_m": 2,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-311",
+      "station": [
+        -90.3097606344,
+        21.0287934772
+      ],
+      "reference": [
+        -90.3097606344,
+        21.0287934772
+      ],
+      "prior_reference": [
+        -90.3097606344,
+        21.0287934772
+      ],
+      "prior_endpoint": [
+        -90.3098698021,
+        21.0289598114
+      ],
+      "axis": [
+        -0.52460185,
+        0.85134769
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.3098698021,
+        21.0289598114
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 7,
+      "swir_m": 8,
+      "review_reason": "Saturación o dato ausente",
+      "method": "Marca auxiliar conservada del 311"
+    },
+    {
+      "profile": "SC-4-0-318",
+      "station": [
+        -90.3153450102,
+        21.0252624851
+      ],
+      "reference": [
+        -90.3153244691,
+        21.0252298191
+      ],
+      "prior_reference": [
+        -90.3153450102,
+        21.0252624851
+      ],
+      "prior_endpoint": [
+        -90.3153183232,
+        21.0252200455
+      ],
+      "axis": [
+        -0.50840684,
+        0.861117
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.3153183232,
+        21.0252200455
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": -3,
+      "swir_m": -7,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-319",
+      "station": [
+        -90.3161298497,
+        21.0247397401
+      ],
+      "reference": [
+        -90.3160643663,
+        21.0246628503
+      ],
+      "prior_reference": [
+        -90.3161298497,
+        21.0247397401
+      ],
+      "prior_endpoint": [
+        -90.3160028285,
+        21.0245905933
+      ],
+      "axis": [
+        -0.62451515,
+        0.7810127
+      ],
+      "date": "2025-09-11",
+      "release": 26334,
+      "endpoint": [
+        -90.3160028285,
+        21.0245905933
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": -10,
+      "swir_m": -13,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-320",
+      "station": [
+        -90.316895061,
+        21.0241872739
+      ],
+      "reference": [
+        -90.316822859,
+        21.0240881046
+      ],
+      "prior_reference": [
+        -90.316895061,
+        21.0241872739
+      ],
+      "prior_endpoint": [
+        -90.316842254,
+        21.0241147435
+      ],
+      "axis": [
+        -0.56433527,
+        0.8255457
+      ],
+      "date": "2025-04-26",
+      "release": 26334,
+      "endpoint": [
+        -90.316842254,
+        21.0241147435
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": -13,
+      "swir_m": -14,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-350",
+      "station": [
+        -90.3380230944,
+        21.0058146187
+      ],
+      "reference": [
+        -90.33794384,
+        21.0057573057
+      ],
+      "prior_reference": [
+        -90.3380230944,
+        21.0058146187
+      ],
+      "prior_endpoint": [
+        -90.3379006155,
+        21.0057260478
+      ],
+      "axis": [
+        -0.79228815,
+        0.6101471
+      ],
+      "date": "2025-04-17",
+      "release": 22252,
+      "endpoint": [
+        -90.3379006155,
+        21.0057260478
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": -11,
+      "swir_m": -9,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-351",
+      "station": [
+        -90.338603282,
+        21.0050902406
+      ],
+      "reference": [
+        -90.3386082084,
+        21.0050945502
+      ],
+      "prior_reference": [
+        -90.338603282,
+        21.0050902406
+      ],
+      "prior_endpoint": [
+        -90.338557641,
+        21.0050503145
+      ],
+      "axis": [
+        -0.73169391,
+        0.68163335
+      ],
+      "date": "2025-04-17",
+      "release": 22252,
+      "endpoint": [
+        -90.338557641,
+        21.0050503145
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": 1,
+      "swir_m": 0,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    },
+    {
+      "profile": "SC-4-0-352",
+      "station": [
+        -90.3392050491,
+        21.0043818309
+      ],
+      "reference": [
+        -90.3391948537,
+        21.0043735706
+      ],
+      "prior_reference": [
+        -90.3392050491,
+        21.0043818309
+      ],
+      "prior_endpoint": [
+        -90.339106939,
+        21.0043023418
+      ],
+      "axis": [
+        -0.75713555,
+        0.6532578
+      ],
+      "date": "2025-04-17",
+      "release": 22252,
+      "endpoint": [
+        -90.339106939,
+        21.0043023418
+      ],
+      "pending": null,
+      "neighbour": null,
+      "neighbour_endpoint": null,
+      "nir_m": -2,
+      "swir_m": 0,
+      "review_reason": null,
+      "method": "Borde infrarrojo"
+    }
+  ]
+}

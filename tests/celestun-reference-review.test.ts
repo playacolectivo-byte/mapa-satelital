@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyCelestunReferenceReview, celestunReviewLocation, nearestCelestunStation, celestunReviewPhotos, celestunSpotReference, inCelestunSpot } from '../lib/celestun-reference-review.ts';
+import { applyCelestunReferenceReview, applyCelestunAuxiliaryReview, celestunAuxiliaryLocation, celestunBalance, celestunReviewLocation, nearestCelestunStation, celestunReviewPhotos, celestunSpotReference, inCelestunSpot } from '../lib/celestun-reference-review.ts';
+import mx from '../public/data/municipalities/celestun/spot-mx-2011.json' with { type: 'json' };
 import { coastalGridSpacingLinks } from '../lib/coastal-spacing.ts';
 import { celestunCloudOpacity } from '../lib/celestun-clouds.ts';
 import { photoCoastDistance } from '../lib/photo-coast.ts';
@@ -12,8 +13,8 @@ import { coastalApparentDirection } from '../lib/coastal-direction.ts';
 import { celestunTileParts } from '../lib/celestun-color.ts';
 import type { WaybackItem } from '@esri/wayback-core';
 
-function frame(year: number, release: number, mosaic = false) {
-  return applyCelestunReferenceReview({
+function frame(year: number, release: number, mosaic = false, review = applyCelestunReferenceReview) {
+  return review({
     year, release, layer: { type: 'FeatureCollection', features: [] },
     summary: { audited: 0, beachProfiles: 0, structures: 0, otherCoasts: 0, photoPositions: 0,
       spatialPositions: 0, pendingPositions: 0, photoComparisons: 0, modelLocators: 0 },
@@ -51,7 +52,7 @@ test('Celestún keeps separate banks, unique ids and WGS84 spacing including pro
 });
 
 test('Celestún waterline corrections retain their dates and share the spacing residual between anchors', () => {
-  const location = (n: number) => celestunReviewLocation('SC-4-0-' + n)!;
+  const location = (n: number) => celestunAuxiliaryLocation('SC-4-0-' + n)!;
   for (const [start,end] of [[205,209],[277,281],[282,286],[288,290],[302,306],[306,308],[311,314],[314,317],[319,323]]) {
     const spacing = photoCoastDistance(location(start),location(start+1));
     for (let n=start+1;n<=end;n++) {
@@ -64,7 +65,7 @@ test('Celestún waterline corrections retain their dates and share the spacing r
     [208,278,280,283,285,306,307,314,317,320]);
   for (const p of profiles) {
     const row = survey.profiles.find(r => r.profile === p.profile)!;
-    assert.deepEqual(row.reference,celestunReviewLocation(p.profile));
+    assert.deepEqual(row.reference,celestunAuxiliaryLocation(p.profile));
     if ('support_date' in p) {
       assert.ok(row.pending);
       assert.equal(p.support_date,p.profile==='SC-4-0-208'?'2013-04-11':null);
@@ -83,7 +84,7 @@ test('Celestún follow-up keeps the original ten positions and the marked contro
   for (const p of points) {
     if (p.mark || p.shore_review?.method==='shore-contact') assert.ok(!p.edge_review,p.profile);
     if (!p.edge_review) continue;
-    const current = celestunReviewLocation(p.profile)!;
+    const current = celestunAuxiliaryLocation(p.profile)!;
     const shift = photoCoastDistance(p.edge_review.previous as [number,number],current);
     assert.ok(shift <= (p.edge_review.method==='spacing' ? 0.7 : 3.2),p.profile);
     const [east,north] = coastalLocalVector(current,survey.profiles.find(s=>s.profile===p.profile)!.endpoint as [number,number]);
@@ -101,9 +102,10 @@ test('Celestún north starts at the reviewed 263 and follows the visible shore e
     const f = recent.layer.features.find(row => row.id === id)!;
     const distance = photoCoastDistance(location(n+1),location(n));
     assert.ok(Math.abs(distance-100)<0.001,id);
-    assert.equal(f.properties.photo_review_pending,n<258,id);
-    if (n<258) assert.equal(f.properties.delta_m,null,id);
-    else assert.equal(f.properties.baseline_date,'2011-11-14',id);
+    const pending = n===179 || (n>=188 && n<=211);
+    assert.equal(f.properties.photo_review_pending,pending,id);
+    assert.equal(f.properties.delta_m===null,pending,id);
+    assert.equal(f.properties.baseline_date,n<258 ? '2011-04-23' : '2011-11-14',id);
   }
 });
 
@@ -123,7 +125,7 @@ test('manual anchors and auxiliary guides reproduce the marked pixels on their o
     const pixels = ([x,y]: number[]) => [x/360, -Math.asinh(Math.tan(y*Math.PI/180))/(2*Math.PI)]
       .map(v => v * 256 * 2**zoom);
     const start = pixels(previous);
-    const position = celestunReviewLocation(p.profile)!;
+    const position = celestunAuxiliaryLocation(p.profile)!;
     pixels(position).forEach((v,i) => assert.ok(Math.abs(v-start[i]+white_px[i]-red_px[i])<0.001,p.profile));
     const [e,n] = coastalLocalVector(p.nominal as [number,number],position);
     const [a,b] = p.axis.seaward_unit_east_north;
@@ -135,7 +137,7 @@ test('panning between editions keeps the same tiles and historical features on b
   const historical = frame(2011,11019,true);
   assert.deepEqual(historical.layer,frame(2011,27946,true).layer);
   for (const [i,p] of grid.profiles.entries()) {
-    assert.equal(historical.layer.features[i].properties.baseline_fixed,!!p.fixed,p.profile);
+    assert.equal(historical.layer.features[i].properties.baseline_fixed,true,p.profile);
     for (let z=11;z<=20;z++) {
       const x=(celestunReviewLocation(p.profile)![0]+180)/360*2**z;
       const tile={x:Math.floor(x),y:0,z};
@@ -157,10 +159,10 @@ test('visible shoreline guides preserve the original SPOT estimates without infe
   assert.equal(guides.size, 100);
   assert.equal(Object.keys(shoreline.spacing_m).length, 104);
   assert.equal(Object.values(shoreline.spacing_m).filter(d => Math.abs(d - 100) < 0.001).length, 81);
-  const base = frame(2011, 11019);
-  const recent = frame(2025, 26334, true);
+  const base = frame(2011, 11019, false, applyCelestunAuxiliaryReview);
+  const recent = frame(2025, 26334, true, applyCelestunAuxiliaryReview);
   for (const [i, p] of grid.profiles.entries()) {
-    const coordinate = celestunReviewLocation(p.profile)!;
+    const coordinate = celestunAuxiliaryLocation(p.profile)!;
     assert.equal(inCelestunSpot(coordinate), !p.fixed);
     if (p.fixed) {
       assert.deepEqual(coordinate, p.fixed);
@@ -194,7 +196,7 @@ test('visible shoreline guides preserve the original SPOT estimates without infe
 test('auxiliary imagery only masks cloud and shadow gaps and preserves all verified stations', () => {
   const obscured = [[195,221],[230,247],[294,302],[308,311],[318,320],[350,352]];
   for (const p of grid.profiles) {
-    const alpha = celestunCloudOpacity(celestunReviewLocation(p.profile)!);
+    const alpha = celestunCloudOpacity(celestunAuxiliaryLocation(p.profile)!);
     const n = Number(p.profile.split('-').at(-1));
     const masked = p.profile.startsWith('SC-4-0-') && obscured.some(([a,b]) => n >= a && n <= b);
     assert.equal(alpha, masked ? 1 : 0, p.profile);
@@ -216,8 +218,8 @@ test('Celestún resolves both editions at the actual station, with no false meas
     assert.deepEqual(base.properties.baseline_coordinate, coordinate);
     assert.deepEqual(recent.properties.baseline_coordinate, coordinate);
     assert.deepEqual(p.axis.comparison_origin, p.fixed);
-    assert.equal(base.properties.baseline_fixed, !!p.fixed);
-    assert.equal(recent.properties.baseline_fixed, !!p.fixed);
+    assert.equal(base.properties.baseline_fixed, true);
+    assert.equal(recent.properties.baseline_fixed, true);
     if (p.fixed) {
       assert.match(p.source_date, /^2011-/);
       assert.deepEqual(p.fixed, coordinate);
@@ -227,7 +229,12 @@ test('Celestún resolves both editions at the actual station, with no false meas
       assert.ok(p.reason && p.comparison_pending);
       assert.equal(base.properties.delta_m, null);
     }
-    if (row.pending) {
+    const spot = mx.profiles.find(r=>r.profile===row.profile);
+    if (spot?.endpoint) {
+      assert.equal(recent.properties.baseline_date, mx.date);
+      assert.equal(recent.properties.photo_review_pending,false);
+      assert.equal(typeof recent.properties.delta_m,'number');
+    } else if (row.pending) {
       assert.equal(recent.properties.delta_m, null);
       assert.equal(recent.properties.photo_review_pending, true);
     } else {
@@ -243,38 +250,55 @@ test('2025 mosaic uses the correct edition, geometry and apparent direction for 
   const south = frame(2025,22252,true);
   const single = [frame(2025,26334),frame(2025,22252)];
   assert.deepEqual(north.layer, south.layer);
-  assert.equal(north.summary.photoComparisons,273);
-  assert.equal(north.summary.pendingPositions,101);
+  assert.equal(north.summary.photoComparisons,348);
+  assert.equal(north.summary.pendingPositions,26);
+  assert.deepEqual(celestunBalance(north),{gain:161,loss:187,unchanged:0,pending:26,uncertain:248,provisional:27});
+  assert.equal(mx.profiles.filter(p=>p.review_reason).length,35);
+  assert.equal(mx.profiles.filter(p=>p.review_reason && p.endpoint).length,27);
   assert.equal(survey.profiles.filter(p => p.date.startsWith('2024-')).length,24);
   for (const [i, row] of survey.profiles.entries()) {
     const f = north.layer.features[i], p = f.properties;
     assert.equal(f.id,row.profile);
     const start = celestunReviewLocation(row.profile)!;
-    assert.deepEqual(start,row.reference);
+    const spot=mx.profiles.find(r=>r.profile===row.profile);
+    assert.deepEqual(start,spot?.reference??row.reference);
     assert.deepEqual(row.previous,grid.profiles[i].recent_endpoint);
-    assert.deepEqual(f.geometry,{type:'LineString',coordinates:[start,row.endpoint]});
+    const end = spot ? spot.endpoint : row.endpoint;
+    assert.deepEqual(f.geometry,end ? {type:'LineString',coordinates:[start,end]} : {type:'Point',coordinates:start});
     assert.equal(p.photo_date,row.date);
-    assert.equal(p.photo_review_pending,!!row.pending);
-    assert.equal(p.photo_interpretation,!row.pending);
-    const [e,n]=coastalLocalVector(start,row.endpoint as [number,number]);
+    const pending=spot ? !!spot.pending : !!row.pending;
+    assert.equal(p.photo_review_pending,pending);
+    assert.equal(p.photo_interpretation,!pending);
+    if (spot?.review_reason) assert.equal(p.direction_unresolved,true);
+    if (spot) assert.deepEqual(p.sampling_coordinate,spot.station);
+    if (spot?.neighbour) {
+      const neighbor = survey.profiles.find(q=>q.profile===spot.neighbour)!;
+      assert.equal(neighbor.date,row.date);
+      assert.equal(neighbor.release,row.release);
+      assert.deepEqual(neighbor.endpoint,spot.neighbour_endpoint);
+    }
+    const [e,n]=coastalLocalVector(start,(end??start) as [number,number]);
     const [a,b]=row.axis;
     assert.ok(Math.abs(e*b-n*a)<.001,row.profile);
     const d=e*a+n*b;
     const direction=d>0?'toward-water':d<0?'toward-land':'unchanged';
-    if (row.pending) {
+    if (pending) {
       assert.equal(p.delta_m,null);
-      assert.equal(p.visual_guide,true);
-      assert.equal(p.visual_guide_direction,direction);
+      if (spot) assert.equal(coastalApparentDirection(p),null);
+      else {
+        assert.equal(p.visual_guide,true);
+        assert.equal(p.visual_guide_direction,direction);
+      }
     } else {
       assert.equal(coastalApparentDirection(p),direction);
       assert.ok(Math.abs(Number(p.delta_m)-d)<.001);
-      assert.equal(p.baseline_date,row.reference_date);
+      assert.equal(p.baseline_date,spot ? mx.date : row.reference_date);
     }
     const wrong = single[row.release===22252?0:1].layer.features[i];
     assert.equal(wrong.properties.delta_m,null);
     assert.ok(!wrong.properties.visual_guide);
     for (const z of [11,15,17,18]) {
-      const x=(row.endpoint[0]+180)/360*2**z;
+      const x=((end??start)[0]+180)/360*2**z;
       const parts=celestunTileParts({x:Math.floor(x),y:0,z},26334);
       assert.equal(parts.reduce((s,t)=>s+t.width,0),256);
       const px=(x-Math.floor(x))*256;

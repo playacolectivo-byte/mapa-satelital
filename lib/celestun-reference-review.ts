@@ -6,6 +6,7 @@ import grid from '../public/data/municipalities/celestun/reference-2011-20261217
 import april from '../public/data/municipalities/celestun/spot-2011-04-23.json' with { type: 'json' };
 import shoreline from '../public/data/municipalities/celestun/visible-shore-review.json' with { type: 'json' };
 import survey from '../public/data/municipalities/celestun/shoreline-2025.json' with { type: 'json' };
+import mx from '../public/data/municipalities/celestun/spot-mx-2011.json' with { type: 'json' };
 import { coastalLocalVector } from './coastal-100m-grid.ts';
 import type { Bounds } from './view.ts';
 
@@ -14,6 +15,9 @@ const method = '/data/municipalities/celestun/reference-2011-20261217.json';
 const surveyMethod = '/data/municipalities/celestun/shoreline-2025.json';
 const readings = new Map(survey.profiles.map(p => [p.profile, p]));
 export const celestunSpotReference = { ...april, bounds: april.bounds as Bounds, attribution: april.provider };
+export const celestunMxInset = { ...mx, bounds: mx.bounds as Bounds, attribution: mx.provider };
+const mxMethod = '/data/municipalities/celestun/spot-mx-2011.json';
+const mxRows = new Map(mx.profiles.map(p => [p.profile, p]));
 // A guide on the visible shore is not proof of a 2011 waterline.
 const estimates = new Map(shoreline.profiles.map(p => [p.profile, p]));
 const spacing: Readonly<Record<string, number>> = shoreline.spacing_m;
@@ -43,15 +47,23 @@ const sourceFor = (date: string, release: number) =>
   survey.sources.find(s => s.date === date && s.release === release)
     ?? grid.sources.find(s => s.date === date && s.release === release)!;
 
-export function celestunReviewLocation(id: string): Coordinate | undefined {
+export function celestunAuxiliaryLocation(id: string): Coordinate | undefined {
   return stations.get(id)?.locator as Coordinate | undefined;
 }
 
+export function celestunReviewLocation(id: string): Coordinate | undefined {
+  return mxRows.get(id)?.reference as Coordinate | undefined ?? celestunAuxiliaryLocation(id);
+}
+
+const mapLocations = locations.map(p => {
+  const spot = mxRows.get(p.profile);
+  return { ...p, spot, locator: spot?.reference ?? p.locator };
+});
 export function nearestCelestunStation([lng, lat]: Coordinate) {
   const scale = Math.cos(lat * Math.PI / 180);
   const distance = (p: typeof locations[number]) =>
     ((p.locator[0] - lng) * scale) ** 2 + (p.locator[1] - lat) ** 2;
-  return locations.reduce((a, b) => distance(a) <= distance(b) ? a : b);
+  return mapLocations.reduce((a, b) => distance(a) <= distance(b) ? a : b);
 }
 
 // The transparent image contains five separate strips. Its bounding box
@@ -108,7 +120,7 @@ const reviews = grid.sources.filter(s => s.date.startsWith('2011-')).map(source 
   }, surveyMethod);
 });
 
-export function applyCelestunReferenceReview(frame: CoastalAlignedFrame, mosaic = false): CoastalAlignedFrame {
+export function applyCelestunAuxiliaryReview(frame: CoastalAlignedFrame, mosaic = false): CoastalAlignedFrame {
   if (frame.year !== grid.year && frame.year !== 2025) return frame;
   const historical = frame.year === grid.year;
   const editions = historical ? [11019, 27946] : [22252, 26334];
@@ -170,4 +182,82 @@ export function applyCelestunReferenceReview(frame: CoastalAlignedFrame, mosaic 
     photoPositions: measured, pendingPositions: total - measured, spatialPositions: 0,
     photoComparisons: historical ? 0 : measured, modelLocators: 0,
   } };
+}
+
+// The visible-shore guides remain the audit trail. Apply the registered MX
+// survey last, only on the two mosaics actually reviewed for Celestún.
+export function applyCelestunReferenceReview(frame: CoastalAlignedFrame, mosaic = false): CoastalAlignedFrame {
+  const base = applyCelestunAuxiliaryReview(frame, mosaic);
+  const historical = frame.year === 2011;
+  const editions = historical ? [11019,27946] : [22252,26334];
+  if ((!historical && frame.year !== 2025) || !editions.includes(frame.release ?? -1)) return base;
+  const source = { date: mx.date, provider: mx.provider, source: mx.source, resolution_m: mx.resolution_m };
+  const matches = (a: number[], b: number[]) => a.every((v,i) => v === b[i]);
+  const features: CoastalAlignedFrame['layer']['features'] = base.layer.features.map(f => {
+    const id = String(f.id);
+    const r = mxRows.get(id);
+    if (!r) return f;
+    const station = stations.get(id)!;
+    const row = station.reading;
+    const origin = r.reference as Coordinate;
+    const properties = {
+      municipality: grid.municipality, profile_id: id, coast_type: 'Playa · estación de revisión',
+      year: frame.year, baseline_year: 2011, baseline_date: mx.date, baseline_coordinate: origin,
+      sampling_coordinate: r.station, grid_spacing_m: 100, grid_segment: station.segment,
+      grid_chainage_m: station.chainage_m, grid_reference_spacing_m: station.spacing_m,
+      baseline_fixed: true, baseline_estimated: true, reference_only: historical,
+      spot_method: r.method, spot_review_reason: r.review_reason, reference_method_url: mxMethod,
+      method_url: mxMethod, photo_sources: [source], estimated: true, direction_unresolved: true,
+      photo_interpretation: historical, photo_review_pending: !historical, delta_m: null,
+    };
+    const neighbor = r.neighbour ? readings.get(r.neighbour) : null;
+    const valid = row && (mosaic || frame.release === r.release) &&
+      row.release === r.release && row.date === r.date && matches(row.axis,r.axis) &&
+      matches(row.reference,r.prior_reference) && matches(row.endpoint,r.prior_endpoint) &&
+      (!r.neighbour || (neighbor && neighbor.release === r.release && neighbor.date === r.date &&
+        r.neighbour_endpoint && matches(neighbor.endpoint,r.neighbour_endpoint)));
+    const end = r.endpoint as Coordinate | null;
+    const pending = r.pending ?? 'Falta revisar el cruce con esta edición o este eje.';
+    if (historical || !valid || !end || r.pending || !r.date.startsWith('2025-')) {
+      return { type: 'Feature', id, geometry: {type:'Point',coordinates:origin},
+        properties: { ...properties, provisional_reference: true,
+          photo_date: historical ? mx.date : valid ? r.date : undefined,
+          marked_pending_reason: historical ? undefined : valid ? pending : 'Sin pareja compatible con esta edición.' } };
+    }
+    const [a,b] = r.axis;
+    const project = (point: Coordinate) => {
+      const [e,n] = coastalLocalVector(origin,point);
+      return e*a+n*b;
+    };
+    const delta = project(end);
+    const recent = sourceFor(r.date,r.release);
+    const margin = mx.registration_m + mx.p90_m + recent.accuracy_m +
+      row.tracing_uncertainty_m + Math.abs(delta-project(r.prior_endpoint as Coordinate));
+    // Check both independent band picks. Continuity estimates never
+    // establish a direction, even if the signed distance is large.
+    const along = delta-project(r.prior_reference as Coordinate);
+    const unresolved = !!r.review_reason || Math.abs(delta)<=margin ||
+      [r.nir_m,r.swir_m].some(x => (along-x)*Math.sign(delta)<=margin);
+    return { type: 'Feature', id, geometry: { type:'LineString',coordinates:[origin,end] },
+      properties: { ...properties, photo_sources:[source,recent], photo_date:r.date,
+        date_before:mx.date, date_after:r.date, photo_interpretation:true, photo_review_pending:false,
+        marked_shoreline_comparison:true, direction_unresolved:unresolved, registration_proxy_m:margin,
+        spot_interpolated_endpoint:!!r.neighbour, delta_m:delta } };
+  });
+  const count = features.filter(f => f.properties.photo_interpretation).length;
+  return { ...base, layer:{ ...base.layer, features }, summary:{ ...base.summary,
+    photoPositions:count, pendingPositions:features.length-count, photoComparisons:historical ? 0 : count } };
+}
+
+export function celestunBalance(frame: CoastalAlignedFrame) {
+  let gain=0, loss=0, pending=0, uncertain=0, provisional=0, unchanged=0;
+  for (const {properties:p} of frame.layer.features) {
+    if (typeof p.delta_m !== 'number' || p.photo_review_pending || p.reference_only) { pending++; continue; }
+    if (p.delta_m>0) gain++;
+    else if (p.delta_m<0) loss++;
+    else unchanged++;
+    if (p.direction_unresolved) uncertain++;
+    if (p.spot_review_reason) provisional++;
+  }
+  return {gain,loss,unchanged,pending,uncertain,provisional};
 }

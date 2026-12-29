@@ -36,7 +36,7 @@ import { applyTelchacReferenceReview, telchacFixedReference, telchacReviewedPhot
 import { municipalReferenceReview } from '@/lib/municipal-reference-review';
 import { applyYobainReferenceReview, yobainReviewLocation } from '@/lib/yobain-reference-review';
 import { dzidzantunReviewCapture, dzidzantunReviewLocation, dzidzantunSpotReference, readDzidzantunReviewFrame } from '@/lib/dzidzantun-reference-review';
-import { applyCelestunReferenceReview, celestunReviewLocation, celestunReviewPhotos, nearestCelestunStation } from '@/lib/celestun-reference-review';
+import { applyCelestunReferenceReview, celestunBalance, celestunMxInset, celestunReviewLocation, celestunReviewPhotos, nearestCelestunStation, inCelestunSpot } from '@/lib/celestun-reference-review';
 import sinancheReference from '@/public/data/municipalities/sinanche/reference-2011-20261201.json';
 import sinancheComparison from '@/public/data/municipalities/sinanche/comparison-2025-20261201.json';
 import {applyCoastal100mGrid,ixilSamplingSegments,sampleObservedCoast,type Coastal100mGrid} from '@/lib/coastal-100m-grid';
@@ -496,6 +496,7 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
     retainedAlignedCoast.frame.release===displayedAlignmentRelease&&retainedAlignedCoast.tileZoom===displayedAlignmentZoom;
   const alignedCoast=waitsForPhoto&&scenarioActive&&coastalResultView==='scenario'&&retainedOnDisplayedImage
     ?retainedAlignedCoast.frame:alignedCoastCandidate;
+  const balance = celestunPreview && alignedCoast?.year === 2025 ? celestunBalance(alignedCoast) : null;
   useEffect(()=>{
     if(!alignedCoastCandidate||dzidzantunPreview)return;
     setRetainedAlignedCoast(previous=>previous?.scope===alignmentScope&&previous.frame===alignedCoastCandidate&&previous.tileZoom===displayedAlignmentZoom
@@ -791,21 +792,22 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
   const historicalDetail = coastalChapter === 'current' && imageSource === 'detail' && backgroundYear === 2011;
   const celestunClouds = historicalDetail && celestunPreview && clearClouds
     && (displayedRasterKey === 'esri:11019' || displayedRasterKey === 'esri:27946');
-  const cloudInfo: ImageInfo | null = celestunClouds && clearVisible ? {
+  const spotInset = historicalDetail ? (dzidzantunPreview ? dzidzantunSpotReference : celestunPreview ? celestunMxInset : null) : null;
+  const spotVisible = !!spotInset && loadedHistoricalInset === spotInset.image && !!center
+    && center[0] >= spotInset.bounds[0] && center[0] <= spotInset.bounds[2]
+    && center[1] >= spotInset.bounds[1] && center[1] <= spotInset.bounds[3]
+    && (!celestunPreview || inCelestunSpot(center));
+  const cloudInfo: ImageInfo | null = celestunClouds && clearVisible && !spotVisible ? {
     title: 'Celestún · Fondo auxiliar sin nubes', provider: 'Esri Wayback · DigitalGlobe',
     capture: 'Mosaico auxiliar 2012–2013', resolution: 'WorldView-2 · 0,5 m/píxel',
     note: 'Fotos de apoyo de 2012 y 2013. Los puntos conservan su posición de referencia y estas fotos no se usan para medir cambios.',
   } : null;
-  const spotInset = historicalDetail && dzidzantunPreview ? dzidzantunSpotReference : null;
-  const spotVisible = !!spotInset && loadedHistoricalInset === spotInset.image && !!center
-    && center[0] >= spotInset.bounds[0] && center[0] <= spotInset.bounds[2]
-    && center[1] >= spotInset.bounds[1] && center[1] <= spotInset.bounds[3];
   const spotInfo: ImageInfo | null = spotVisible && spotInset ? {
-    title: 'SPOT 5 · Dzidzantún',
-    capture: '25 feb 2011',
+    title: celestunPreview ? 'SPOT 5 · Celestún' : 'SPOT 5 · Dzidzantún',
+    capture: celestunPreview ? '23 abr 2011' : '25 feb 2011',
     captureDate: spotInset.date,
     provider: spotInset.provider,
-    resolution: '5 m/píxel en la toma pancromática original',
+    resolution: celestunPreview ? '10 m/píxel · multiespectral' : '5 m/píxel en la toma pancromática original',
     resolutionMeters: spotInset.resolution_m,
     note: spotInset.display_note,
     url: spotInset.catalogue_url,
@@ -1401,17 +1403,24 @@ export default function Explorer({reviewMode=false,municipalityScope}:{reviewMod
         <button type="submit" style={{padding:5,border:'1px solid #abc',borderRadius:6,margin:4}}>Revisar punto</button>
         {celestunStation && (
           <div style={{marginBlock:6}}>
-            {celestunStation.profile} · {cloudInfo ? cloudInfo.capture : backgroundYear===2011 ? 'Toma del ' + celestunStation.source_date : 'Foto en la orilla · ' + celestunStation.recent_date}
+            {celestunStation.profile} · {spotInfo ? 'SPOT 5 · 23 abr 2011 · color aproximado' : cloudInfo ? cloudInfo.capture : backgroundYear===2011 ? 'Toma del ' + celestunStation.source_date : 'Foto en la orilla · ' + celestunStation.recent_date}
             {historicalDetail && celestunStation.source_date === '2011-11-14' &&
               <div>Color orientativo · original en blanco y negro</div>}
             {historicalDetail && <label style={{display:'flex',alignItems:'center',gap:5,marginBlock:6}}>
               <input type="checkbox" checked={clearClouds} onChange={e=>setClearClouds(e.target.checked)}/>
               Despejar nubes con fotos de 2012 y 2013
             </label>}
-            <div style={{color:'#ffe0a0'}}>{backgroundYear===2011?celestunStation.reason:celestunStation.comparison_pending}</div>
+            <div style={{color:'#ffe0a0'}}>{celestunStation.spot
+              ? (backgroundYear===2011 ? celestunStation.spot.method : celestunStation.spot.pending ?? (celestunStation.spot.review_reason ? 'Estimación provisional · ' + celestunStation.spot.method : 'Referencia SPOT 5 · 23 abr 2011'))
+              : backgroundYear===2011?celestunStation.reason:celestunStation.comparison_pending}</div>
             {backgroundYear === 2025 && <>
               <div>Verde · ganancia aparente. Rojo · pérdida aparente.</div>
-              <div>Línea punteada · guía sin confirmar.</div>
+              <div>Línea punteada · estimación. Punto sin barra · pendiente.</div>
+              {balance && <div style={{borderTop:'1px solid #ffffff40',marginTop:5,paddingTop:5}}>
+                <strong>Celestún · 2011 a 2025</strong>
+                <div><span style={{color:'#8be6af'}}>{balance.gain} con ganancia</span> · <span style={{color:'#ff998e'}}>{balance.loss} con pérdida</span> · {balance.pending} pendientes</div>
+                <div>Dirección incierta en {balance.uncertain} perfiles, incluidos {balance.provisional} provisionales.</div>
+              </div>}
             </>}
           </div>
         )}

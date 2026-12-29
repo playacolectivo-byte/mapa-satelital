@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celestún · Revisión SPOT 5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f0;color:#123a3c;font:15px/1.45 system-ui,sans-serif}header{background:#103638;color:white}main,.wrap{max-width:1040px;margin:auto;padding:20px 24px}.wrap,nav,.title,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1,h2,p,figure{margin:0}h1{font-size:clamp(22px,4vw,31px);letter-spacing:-.8px}h2{font-size:21px}.kicker{font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1.7px;color:#9ad6c9}header a{color:#fff}a{color:#116560;font-weight:600;text-underline-offset:3px}button,select,.tag{font:inherit;border:1px solid #cedad4;background:white;border-radius:7px;color:inherit;padding:7px 10px}button,select,input,summary{cursor:pointer}button:hover,button:focus{background:#dbebe5}nav{margin:0 0 14px}nav div{display:flex;gap:5px;flex-wrap:wrap}.tag{background:#fff0cb;color:#745017;border:0;font-size:13px;font-weight:650}article{background:#fff;border:1px solid #dce4dc;border-radius:14px;padding:17px 20px}.pictures{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 10px}figure{overflow:hidden;border-radius:8px;background:#173e41;color:white}figcaption{padding:8px 12px;font-size:14px;font-weight:600}canvas{display:block;width:100%;aspect-ratio:1.32;object-fit:cover;background:#274847}.line,footer,details{font-size:13px}label{display:flex;gap:5px;align-items:center}input{accent-color:#10655b}.legend{display:flex;gap:15px;flex-wrap:wrap}.legend b{font-size:17px;vertical-align:middle}.explain{margin:12px 0;border-left:3px solid #c49438;background:#fcf8ed;padding:12px 14px;font-size:14px}.explain strong{display:block;margin-bottom:3px}footer{justify-content:flex-start;gap:20px}details{margin-top:15px;color:#345557}summary{font-weight:650}details p{margin:8px 0}#index{display:grid;grid-template-columns:repeat(auto-fill,minmax(49px,1fr));gap:4px;margin:8px 0}#index button{font-size:13px;padding:6px}#index .sel{background:#105e5b;color:white}small{color:#54706c}header p{font-size:14px;color:#c3dcd6;margin-top:3px}
+@media(max-width:650px){main,.wrap{padding:12px}article{padding:12px}.pictures{grid-template-columns:1fr}figcaption{font-size:13px}select,button{font-size:14px}.legend{gap:9px}.line{gap:6px}}
+</style>
+<header><div class="wrap"><div><div class="kicker">Colectivo Playa &nbsp; / &nbsp; Celestún</div>
+<h1>Orilla de 2011 · SPOT 5</h1><p>100 perfiles revisados · 75 estimaciones exploratorias · 0 mediciones nuevas confirmadas</p></div><a href="perfiles.csv" download>Descargar CSV ↓</a></div></header>
+<main><nav><div><select id="filter" aria-label="Filtrar perfiles"><option value="">Todos los perfiles (100)</option><option value="2025">Foto de 2025 (75)</option><option value="2024">Foto de 2024 (24)</option><option value="Nube">Nube en 2025 (1)</option></select>
+<select id="pick" aria-label="Elegir perfil"></select></div><div><button id="prev">← Anterior</button><button id="next">Siguiente →</button></div></nav>
+<article><div class="title"><h2 id="name">Cargando…</h2><span class="tag" id="status">Pendiente de confirmación</span></div>
+<div class="pictures"><figure><figcaption>23 abr 2011 &nbsp; · &nbsp; SPOT 5, 5 m por píxel</figcaption><canvas id="pan" width="800" height="600" aria-label="Imagen pancromática de 2011"></canvas></figure>
+<figure><figcaption id="date"></figcaption><canvas id="recent" width="800" height="600" aria-label="Vista reciente, en el mismo encuadre"></canvas></figure></div>
+<div class="line"><div class="legend"><span><b>○</b> Guía del mapa</span><span><b style="color:#b57300">◇</b> Estimación SPOT</span><span><b style="color:#028381">+</b> Cruce reciente</span></div><label><input type="checkbox" id="mask" checked>Azul sobre píxeles saturados</label><label><input type="checkbox" id="marks" checked>Marcas</label></div>
+<div class="explain"><strong id="value"></strong><p id="why"></p></div>
+<footer><a id="base" target="_blank">Ver guía en el mapa ↗</a><a id="map" target="_blank">Abrir mapa de 2025 ↗</a><small>Mar arriba · 100 m de ancho · Escala común</small></footer>
+</article>
+<details><summary>Cómo se revisaron los puntos y cómo leer las cifras</summary>
+<p>La imagen izquierda muestra los valores originales de la banda pancromática de SPOT 5 del CNES. La máscara azul señala el valor máximo de 255. Puede ocultar tanto mar como arena. Quitando la máscara se ve la toma en escala de grises. El rombo marca la estimación previa, obtenida con el límite terrestre, una vista previa multiespectral y referencias vecinas.</p>
+<p>Revisamos dos franjas de 35 m de ancho situadas a entre 5 y 20 m del rombo a cada lado. En 99 perfiles, al menos la mitad de los píxeles de una franja están saturados. En el 217 el contraste se interrumpe. Ninguno permite identificar directamente el contacto del agua con la arena. La guía blanca corresponde a la imagen auxiliar del visor.</p>
+<p>Para los 75 cruces de 2025 sin nube calculamos la distancia proyectada desde el rombo hasta el cruce reciente en el eje del perfil. El signo positivo apunta al mar. Los extremos pueden estar desplazados lateralmente hasta 7 m. Se excluyen el perfil 179 por nube y los perfiles 188 a 211 por fecha de 2024.</p>
+<p>Como prueba de sensibilidad sumamos el error histórico del percentil 90 (19.51 m en 82 controles vecinos), el error de alineación (2.31 m en 42 controles), la precisión reciente de 5 m, el margen de trazado y el desplazamiento lateral absoluto. Es un escenario conservador, sin probabilidad asignada. Puede sumar errores relacionados. El resultado tampoco corrige mareas ni oleaje. Ninguna estimación mantiene su signo en todo ese intervalo.</p>
+<p>Fuentes locales · CNES, SPOT World Heritage, 605-308 HRG-2 A. Imágenes recientes de Vantor vía Esri Wayback. Cada fecha reciente se verificó en el cruce y puede variar en el resto del encuadre.</p></details>
+<details open><summary>Ir a un perfil</summary><div id="index"></div></details></main>
+<script type="module">
+const $=id=>document.getElementById(id)
+const load=async src=>{const im=new Image(); im.src=src; await im.decode(); return im}
+const [rows,raw]=await Promise.all([fetch('audit.json').then(r=>r.json()),load('pan.png')])
+const temp=document.createElement('canvas');temp.width=temp.height=51
+const ctx=temp.getContext('2d',{willReadFrequently:true})
+let list=rows, active, version=0
+const code=p=>p.profile.slice(-3)
+function annotate(c,p){
+ c.setTransform(1,0,0,1,0,0)
+ if($('marks').checked){
+  function shape(x,y,path,col){
+   c.save();c.translate(400+x*8,300-y*8);c.lineJoin='round'
+   for(let [color,w] of [['#11272d',8],[col,4]]){c.lineWidth=w;c.strokeStyle=color;c.stroke(path)}c.restore()
+  }
+  const ring=new Path2D();ring.arc(0,0,10,0,2*Math.PI)
+  shape(p.guide_x,p.guide_y,ring,'white')
+  shape(0,0,new Path2D('M0 -13 L13 0 L0 13 L-13 0Z'),'#ffc44a')
+  shape(p.end_x,p.end_y,new Path2D('M-11 0H11 M0 -11V11'),'#64ffed')
+ }
+ c.fillStyle='#10262cce'; c.fillRect(16,539,198,49);c.fillStyle='white';c.font='20px Arial';c.fillText('20 m',73,564);c.fillRect(35,573,160,4)
+}
+async function show(p){
+ const token=++version;active=p
+ $('pick').value=code(p);location.hash=code(p)
+ for(const el of $('index').children)el.classList.toggle('sel',el.textContent===code(p))
+ $('name').textContent=p.profile
+ $('status').textContent='2011 · '+p.reason
+ $('date').textContent=new Date(p.recent+'T12:00:00Z').toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})+'  ·  Vantor / Esri Wayback'
+ const url='http://127.0.0.1:4173/municipio/celestun/?review=1&profile='+p.profile+'&zoom=18&year='
+ $('base').href=url+'2011';$('map').href=url+'2025'
+ $('value').textContent=p.projected_m===null?(p.status==='2024'?'Sin cálculo · La foto del cruce es de 2024.':'Sin cálculo · Una nube cubre el cruce de 2025.'):'Estimación de '+(p.projected_m>0?'avance':'retroceso')+' de '+Math.abs(p.projected_m).toFixed(1)+' m · Sentido sin confirmar'
+ $('why').textContent='Saturación hacia el mar del '+p.sea_pct+' % y hacia tierra del '+p.land_pct+' %. '+(p.reason==='Saturación'?'La toma de 2011 no permite fijar la orilla. ':'El contraste se corta junto al punto. ')+(p.support?'Guía apoyada en la foto del '+p.support+'. ':'Guía sin fecha confirmada. ')+(p.projected_m===null?'':'Prueba de sensibilidad de ±'+p.sensitivity_m.toFixed(1)+' m.')
+ const c=$('pan').getContext('2d'), d=$('recent').getContext('2d')
+ ctx.drawImage(raw,0,51*rows.indexOf(p),51,51,0,0,51,51)
+ if($('mask').checked){
+  const im=ctx.getImageData(0,0,51,51)
+  for(let i=0;i<im.data.length;i+=4)if(im.data[i]===255)im.data.set([87,142,171],i)
+  ctx.putImageData(im,0,0)
+ }
+ c.imageSmoothingEnabled=false;c.drawImage(temp,-8,-108,816,816);annotate(c,p)
+ d.clearRect(0,0,800,600)
+ const tiles=await Promise.all(p.tiles.map(([file])=>load(file)))
+ if(token!==version)return
+ const [a,b,e,f]=p.matrix
+ d.setTransform(a*8,e*8,b*8,f*8,400,300)
+ for(const [j,[file,x,y]] of p.tiles.entries())d.drawImage(tiles[j],x,y,256.2,256.2)
+ annotate(d,p)
+}
+function choose(id){show(list.find(p=>code(p)===id)||list[0])}
+function reset(){
+ list=rows.filter(p=>!$('filter').value||p.status===$('filter').value)
+ $('pick').replaceChildren(...list.map(p=>new Option('Perfil '+code(p),code(p))))
+ $('index').replaceChildren(...list.map(p=>{let b=document.createElement('button');b.textContent=code(p);b.onclick=()=>show(p);return b}))
+ choose(location.hash.slice(1))
+}
+const step=n=>show(list[(list.indexOf(active)+list.length+n)%list.length])
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+$('pick').onchange=e=>choose(e.target.value);$('filter').onchange=reset
+$('marks').onchange=$('mask').onchange=()=>show(active)
+window.onkeydown=e=>{if(e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowLeft'?-1:1)}
+window.onhashchange=()=>{if(code(active)!==location.hash.slice(1)){$('filter').value='';reset()}}
+reset()
+</script></html>

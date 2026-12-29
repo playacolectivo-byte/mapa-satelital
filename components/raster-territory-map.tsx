@@ -995,6 +995,7 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
       if (!loaded || !m || !L || !inset) return;
       const layer = L.imageOverlay(inset.image, latLngBounds(inset.bounds), {
         alt: inset.attribution,
+        zIndex: 2, // Above the auxiliary cloud tiles in the same pane.
         interactive: false,
       });
       layer.once('load', () => latest.current.onHistoricalInsetLoaded?.(inset.image));
