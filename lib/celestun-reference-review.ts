@@ -7,6 +7,8 @@ import april from '../public/data/municipalities/celestun/spot-2011-04-23.json' 
 import shoreline from '../public/data/municipalities/celestun/visible-shore-review.json' with { type: 'json' };
 import survey from '../public/data/municipalities/celestun/shoreline-2025.json' with { type: 'json' };
 import mx from '../public/data/municipalities/celestun/spot-mx-2011.json' with { type: 'json' };
+import spotMarks from '../public/data/municipalities/celestun/spot-shoreline-marks.json' with { type: 'json' };
+import sentinel from '../public/data/municipalities/celestun/sentinel-2025-03-12.json' with { type: 'json' };
 import { coastalLocalVector } from './coastal-100m-grid.ts';
 import type { Bounds } from './view.ts';
 
@@ -16,8 +18,21 @@ const surveyMethod = '/data/municipalities/celestun/shoreline-2025.json';
 const readings = new Map(survey.profiles.map(p => [p.profile, p]));
 export const celestunSpotReference = { ...april, bounds: april.bounds as Bounds, attribution: april.provider };
 export const celestunMxInset = { ...mx, bounds: mx.bounds as Bounds, attribution: mx.provider };
+export const celestunSentinelInset = { ...sentinel, bounds: sentinel.bounds as Bounds, attribution: sentinel.provider };
+const sentinelMethod = '/data/municipalities/celestun/sentinel-2025-03-12.json';
 const mxMethod = '/data/municipalities/celestun/spot-mx-2011.json';
-const mxRows = new Map(mx.profiles.map(p => [p.profile, p]));
+const markMethod = '/data/municipalities/celestun/spot-shoreline-marks.json';
+const matches = (a: number[], b: number[]) => a.every((v,i) => v === b[i]);
+// Keep manual crossings separate from the generated SPOT survey. A mark
+// belongs to one origin, axis and exposure, even within a single edition.
+const mxRows = new Map(mx.profiles.map(p => {
+  const mark = spotMarks.profiles.find(m => m.profile === p.profile &&
+    spotMarks.reference_date === mx.date && spotMarks.reference_source === mx.source &&
+    m.release === p.release && m.date === p.date && matches(m.reference,p.reference) && matches(m.axis,p.axis));
+  const crossing = sentinel.profiles.find(c => c.profile === p.profile && sentinel.reference_date === mx.date &&
+    matches(c.reference,p.reference) && matches(c.axis,p.axis) && mark?.date.startsWith('2024-'));
+  return [p.profile, { ...p, mark, crossing }];
+}));
 // A guide on the visible shore is not proof of a 2011 waterline.
 const estimates = new Map(shoreline.profiles.map(p => [p.profile, p]));
 const spacing: Readonly<Record<string, number>> = shoreline.spacing_m;
@@ -70,6 +85,16 @@ export function nearestCelestunStation([lng, lat]: Coordinate) {
   const distance = (p: typeof locations[number]) =>
     ((p.locator[0] - lng) * scale) ** 2 + (p.locator[1] - lat) ** 2;
   return mapLocations.reduce((a, b) => distance(a) <= distance(b) ? a : b);
+}
+
+// Same fully opaque strip as the Web Mercator inset. Outside the strip,
+// photography and dates still belong to the original Wayback mosaic.
+export function inCelestunSentinel(center: Coordinate) {
+  return sentinel.profiles.some(p => {
+    const [e,n]=coastalLocalVector(p.reference as Coordinate, center);
+    const [a,b]=p.axis;
+    return Math.abs(e*b-n*a)<=40 && Math.abs(e*a+n*b)<=72;
+  });
 }
 
 // The transparent image contains five separate strips. Its bounding box
@@ -172,7 +197,7 @@ export function applyCelestunAuxiliaryReview(frame: CoastalAlignedFrame, mosaic 
       const along = e*a + n*b;
       const source = sourceFor(p.recent_date,p.recent_release);
       return { ...f, geometry: { type: 'LineString', coordinates: [p.locator, end] },
-        properties: { ...f.properties, visual_guide: true, automatic_shore_proposal: true,
+        properties: { ...f.properties, visual_guide: true, automatic_shore_proposal: !p.reading.mark,
           visual_guide_distance_m: Math.hypot(e,n),
           visual_guide_direction: along > 0 ? 'toward-water' : along < 0 ? 'toward-land' : undefined,
           estimated: true, direction_unresolved: true, photo_date: source.date,
@@ -192,13 +217,12 @@ export function applyCelestunAuxiliaryReview(frame: CoastalAlignedFrame, mosaic 
 
 // The visible-shore guides remain the audit trail. Apply the registered MX
 // survey last, only on the two mosaics actually reviewed for Celestún.
-export function applyCelestunReferenceReview(frame: CoastalAlignedFrame, mosaic = false): CoastalAlignedFrame {
+export function applyCelestunReferenceReview(frame: CoastalAlignedFrame, mosaic = false, sentinelLoaded = false): CoastalAlignedFrame {
   const base = applyCelestunAuxiliaryReview(frame, mosaic);
   const historical = frame.year === 2011;
   const editions = historical ? [11019,27946] : [22252,26334];
   if ((!historical && frame.year !== 2025) || !editions.includes(frame.release ?? -1)) return base;
   const source = { date: mx.date, provider: mx.provider, source: mx.source, resolution_m: mx.resolution_m };
-  const matches = (a: number[], b: number[]) => a.every((v,i) => v === b[i]);
   const features: CoastalAlignedFrame['layer']['features'] = base.layer.features.map(f => {
     const id = String(f.id);
     const r = mxRows.get(id);
@@ -220,10 +244,33 @@ export function applyCelestunReferenceReview(frame: CoastalAlignedFrame, mosaic 
     const valid = row && (mosaic || frame.release === r.release) &&
       row.release === r.release && row.date === r.date && matches(row.axis,r.axis) &&
       matches(row.reference,r.prior_reference) && matches(row.endpoint,r.prior_endpoint) &&
-      (!r.neighbour || (neighbor && neighbor.release === r.release && neighbor.date === r.date &&
+      (r.mark || !r.neighbour || (neighbor && neighbor.release === r.release && neighbor.date === r.date &&
         r.neighbour_endpoint && matches(neighbor.endpoint,r.neighbour_endpoint)));
-    const end = r.endpoint as Coordinate | null;
+    const end = (r.mark?.endpoint ?? r.endpoint) as Coordinate | null;
     const pending = r.pending ?? 'Falta revisar el cruce con esta edición o este eje.';
+    // The archived 2024 mark remains available when the inset cannot load.
+    // Never apply this endpoint to the 2011 layer or an Esri-only frame.
+    if (!historical && mosaic && sentinelLoaded && valid && r.crossing) {
+      const tip = r.crossing.endpoint as Coordinate;
+      const [east,north] = coastalLocalVector(origin,tip);
+      const [a,b] = r.axis;
+      const delta = east*a+north*b;
+      const recent = {date:sentinel.date,provider:sentinel.provider,source:sentinel.scene,resolution_m:sentinel.resolution_m};
+      return { type:'Feature', id, geometry:{ type:'LineString',coordinates:[origin,tip] },
+        properties:{ ...properties, method_url:sentinelMethod, photo_sources:[source,recent],
+          photo_date:sentinel.date, date_before:mx.date, date_after:sentinel.date,
+          photo_interpretation:true, photo_review_pending:false, marked_shoreline_comparison:true,
+          sentinel_shoreline:true, delta_m:delta,
+          registration_proxy_m:mx.registration_m+mx.p90_m+sentinel.resolution_m+r.crossing.spread_m } };
+    }
+    if (!historical && valid && r.mark && end && (r.mark.pending || r.pending || !r.date.startsWith('2025-'))) {
+      const recent = sourceFor(r.date,r.release);
+      return { type: 'Feature', id, geometry: { type:'LineString',coordinates:[origin,end] },
+        properties: { ...properties, photo_sources:[source,recent], photo_date:r.date,
+          method_url:markMethod, visual_guide:true, automatic_shore_proposal:false,
+          visual_guide_distance_m:Math.hypot(...coastalLocalVector(origin,end)),
+          marked_pending_reason:r.mark.pending ?? pending } };
+    }
     if (historical || !valid || !end || r.pending || !r.date.startsWith('2025-')) {
       return { type: 'Feature', id, geometry: {type:'Point',coordinates:origin},
         properties: { ...properties, provisional_reference: true,
@@ -235,10 +282,11 @@ export function applyCelestunReferenceReview(frame: CoastalAlignedFrame, mosaic 
       const [e,n] = coastalLocalVector(origin,point);
       return e*a+n*b;
     };
-    const delta = project(end);
+    const signed = project(end);
+    const delta = r.mark ? Math.sign(signed)*Math.hypot(...coastalLocalVector(origin,end)) : signed;
     const recent = sourceFor(r.date,r.release);
     const margin = mx.registration_m + mx.p90_m + recent.accuracy_m +
-      row.tracing_uncertainty_m + Math.abs(delta-project(r.prior_endpoint as Coordinate));
+      row.tracing_uncertainty_m + (r.mark?.registration_uncertainty_m ?? Math.abs(delta-project(r.prior_endpoint as Coordinate)));
     // Check both independent band picks. Continuity estimates never
     // establish a direction, even if the signed distance is large.
     const along = delta-project(r.prior_reference as Coordinate);
@@ -248,11 +296,32 @@ export function applyCelestunReferenceReview(frame: CoastalAlignedFrame, mosaic 
       properties: { ...properties, photo_sources:[source,recent], photo_date:r.date,
         date_before:mx.date, date_after:r.date, photo_interpretation:true, photo_review_pending:false,
         marked_shoreline_comparison:true, direction_unresolved:unresolved, registration_proxy_m:margin,
-        spot_interpolated_endpoint:!!r.neighbour, delta_m:delta } };
+        ...(r.mark ? { method_url:markMethod, spot_manual_endpoint:true } : {}),
+        spot_interpolated_endpoint:!r.mark && !!r.neighbour, delta_m:delta } };
   });
   const count = features.filter(f => f.properties.photo_interpretation).length;
   return { ...base, layer:{ ...base.layer, features }, summary:{ ...base.summary,
     photoPositions:count, pendingPositions:features.length-count, photoComparisons:historical ? 0 : count } };
+}
+
+// The reviewed mosaics are split by longitude, not by camera position or
+// tile resolution. Keep their geometry while tiles of the same year refresh.
+const mosaics = new Map<number, CoastalAlignedFrame>();
+export function celestunMosaic(year: number, displayedKey: string | null, sentinelLoaded = false): CoastalAlignedFrame | null {
+  const editions = year === 2011 ? [11019, 27946] : year === 2025 ? [22252, 26334] : [];
+  const release = editions.find(id => displayedKey === 'esri:' + id);
+  if (!release) return null;
+  const key = sentinelLoaded && year===2025 ? -year : year;
+  let frame = mosaics.get(key);
+  if (!frame) {
+    frame = applyCelestunReferenceReview({
+      year, release, layer: { type: 'FeatureCollection', features: [] },
+      summary: { audited: 0, beachProfiles: 0, structures: 0, otherCoasts: 0, photoPositions: 0,
+        spatialPositions: 0, pendingPositions: 0, photoComparisons: 0, modelLocators: 0 },
+    }, true, sentinelLoaded);
+    mosaics.set(key, frame);
+  }
+  return frame.release === release ? frame : { ...frame, release };
 }
 
 export function celestunBalance(frame: CoastalAlignedFrame) {

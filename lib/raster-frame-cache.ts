@@ -2,6 +2,7 @@ import type * as Leaflet from 'leaflet';
 
 export type RasterFrame = {
   key: string;
+  progressiveFirstFrame?: boolean;
   url: string;
   options: Leaflet.TileLayerOptions;
   wms?: Pick<Leaflet.WMSOptions, 'layers' | 'version' | 'format'>;
@@ -210,6 +211,11 @@ export class RasterFrameCache {
         this.showFailure(entry);
         this.status('error');
       }
+    });
+    // Let the first mosaic appear tile by tile. When switching years, keep
+    // the previous image intact until its replacement is fully ready.
+    if (frame.progressiveFirstFrame) layer.on('tileload', () => {
+      if (!this.displayed && this.requested === frame.key && !entry.failed) this.display(entry, false);
     });
     layer.on('load', () => {
       entry.ready = !entry.failed;

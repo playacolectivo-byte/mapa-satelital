@@ -175,8 +175,13 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
     addUserReference(details);
     if(p.spot_method){
       addText(el,'SPOT 5 · 23 abr 2011 · '+String(p.spot_method)+'.');
+      if(p.sentinel_shoreline){
+        addText(el,'Sentinel-2B · 12 mar 2025 · orilla estimada con infrarrojo cercano.');
+        addText(details,'El cruce se estimó con la banda B08 y se contrastó con B11 y el índice de agua NDWI. El fondo usa las bandas visibles en color natural.');
+      }
       if(p.spot_review_reason)addText(el,'Referencia provisional. '+String(p.spot_review_reason)+'.');
       addText(details,'La imagen multiespectral tiene píxeles de 10 m y color natural aproximado. La medición sigue el eje del perfil desde la referencia de 2011.');
+      if(p.spot_manual_endpoint)addText(details,'La barra termina en la marca manual de la orilla de 2025.');
       if(p.spot_interpolated_endpoint)addText(details,'El cruce de 2025 se estimó con dos puntos de la misma toma sobre la orilla local.');
       if(typeof p.registration_proxy_m==='number')addText(details,'Margen de revisión de ±'+p.registration_proxy_m.toFixed(1)+' m. El oleaje y la marea también pueden afectar la posición.');
     }

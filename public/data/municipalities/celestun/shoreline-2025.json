@@ -6,7 +6,7 @@
     "reference-2011-20261217.json",
     "visible-shore-review.json"
   ],
-  "method": "Contacto del agua con la arena húmeda sobre el eje orientado al mar. Se revisaron las imágenes Wayback originales en niveles 17 y 18, antes de la corrección de color. Gradiente de rojo menos 0.54 verde más 0.05 azul en perfiles separados 0.5 m, mediana central y correcciones visuales. Fecha consultada en el extremo de cada perfil en capas 6 y 5. Se conservaron los puntos de partida y se proyectó el extremo sobre su eje en WGS84.",
+  "method": "Contacto del agua con la arena húmeda sobre el eje orientado al mar. Se revisaron las imágenes Wayback originales en niveles 17 y 18, antes de la corrección de color. Gradiente de rojo menos 0.54 verde más 0.05 azul en perfiles separados 0.5 m, mediana central y correcciones visuales. Fecha consultada en el extremo de cada perfil en capas 6 y 5. Se conservaron los puntos de partida y se proyectó el extremo sobre su eje en WGS84. En las capturas marcadas se conserva el centro del punto rojo por desplazamiento en Web Mercator desde la referencia fija, verificado con la imagen de nivel 18. Si se desvía lateralmente más de medio píxel de la toma original (0,30 m), se conserva como guía pendiente. Las marcas que coinciden con la referencia dentro de un píxel de registro se representan con distancia cero.",
   "uncertainty": "El margen de trazado conserva como mínimo el del registro previo. La precisión nominal y el trazado se combinan en cuadratura. El desplazamiento aparente incluye efectos de oleaje, marea y registro. Las guías no se cuentan como medición.",
   "sources": [
     {
@@ -6367,15 +6367,36 @@
         20.9496085115
       ],
       "endpoint": [
-        -90.3707291698,
-        20.9496070672
+        -90.3706862491,
+        20.9495988368
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "8082dad7",
+        "zoom": 20,
+        "white_px": [
+          260,
+          128
+        ],
+        "red_px": [
+          149.5,
+          106.5
+        ],
+        "previous_endpoint": [
+          -90.3707291698,
+          20.9496070672
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-422",
@@ -6471,15 +6492,36 @@
         20.9461181749
       ],
       "endpoint": [
-        -90.3716842181,
-        20.946115146
+        -90.3716421293,
+        20.9461049249
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "1ce38c1c",
+        "zoom": 20,
+        "white_px": [
+          305,
+          166
+        ],
+        "red_px": [
+          236.5,
+          152.5
+        ],
+        "previous_endpoint": [
+          -90.3716842181,
+          20.946115146
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-426",
@@ -6705,15 +6747,36 @@
         20.9382162271
       ],
       "endpoint": [
-        -90.3737198077,
-        20.9382212947
+        -90.3736890466,
+        20.9382139409
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 12,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "7c3076c2",
+        "zoom": 20,
+        "white_px": [
+          197,
+          131
+        ],
+        "red_px": [
+          326.5,
+          161.5
+        ],
+        "previous_endpoint": [
+          -90.3737198077,
+          20.9382212947
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-435",
@@ -6783,15 +6846,36 @@
         20.9356110186
       ],
       "endpoint": [
-        -90.3745445773,
-        20.9356089038
+        -90.3745577549,
+        20.9356120463
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "e0c726ac",
+        "zoom": 20,
+        "white_px": [
+          133,
+          158
+        ],
+        "red_px": [
+          231.5,
+          187.5
+        ],
+        "previous_endpoint": [
+          -90.3745445773,
+          20.9356089038
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-438",
@@ -6965,15 +7049,36 @@
         20.9295666888
       ],
       "endpoint": [
-        -90.3766434191,
-        20.9295810046
+        -90.3766146176,
+        20.9295653603
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Se conserva la posición marcada como guía visual.",
+      "pending": "La marca queda a 0,635 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+      "mark": {
+        "capture": "d7e58a69",
+        "zoom": 20,
+        "white_px": [
+          202,
+          146
+        ],
+        "red_px": [
+          299.5,
+          185.5
+        ],
+        "previous_endpoint": [
+          -90.3766434191,
+          20.9295810046
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-445",
@@ -7277,15 +7382,36 @@
         20.9192270751
       ],
       "endpoint": [
-        -90.3800342607,
-        20.9192320209
+        -90.3800513122,
+        20.9192372013
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "a12e9782",
+        "zoom": 20,
+        "white_px": [
+          212,
+          140
+        ],
+        "red_px": [
+          154.5,
+          117.5
+        ],
+        "previous_endpoint": [
+          -90.3800342607,
+          20.9192320209
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-457",
@@ -7329,15 +7455,36 @@
         20.9175390465
       ],
       "endpoint": [
-        -90.3807403927,
-        20.9175442329
+        -90.3807274285,
+        20.9175386281
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "d0c72eff",
+        "zoom": 20,
+        "white_px": [
+          210,
+          103
+        ],
+        "red_px": [
+          119.5,
+          73.5
+        ],
+        "previous_endpoint": [
+          -90.3807403927,
+          20.9175442329
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-459",
@@ -7355,15 +7502,36 @@
         20.9166997726
       ],
       "endpoint": [
-        -90.3811283783,
-        20.9167292665
+        -90.3810964555,
+        20.9167156827
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "f988d16a",
+        "zoom": 20,
+        "white_px": [
+          245,
+          146
+        ],
+        "red_px": [
+          131.5,
+          99.5
+        ],
+        "previous_endpoint": [
+          -90.3811283783,
+          20.9167292665
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-460",
@@ -7381,15 +7549,36 @@
         20.9158533963
       ],
       "endpoint": [
-        -90.3814429991,
-        20.9158725192
+        -90.381416241,
+        20.9158600639
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "ab3e788e",
+        "zoom": 20,
+        "white_px": [
+          269,
+          149
+        ],
+        "red_px": [
+          183.5,
+          118.5
+        ],
+        "previous_endpoint": [
+          -90.3814429991,
+          20.9158725192
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-461",
@@ -7485,15 +7674,36 @@
         20.9123690793
       ],
       "endpoint": [
-        -90.382436304,
-        20.9123830386
+        -90.3823975548,
+        20.9123721499
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "d1fe68d9",
+        "zoom": 20,
+        "white_px": [
+          115,
+          106
+        ],
+        "red_px": [
+          207.5,
+          133.5
+        ],
+        "previous_endpoint": [
+          -90.382436304,
+          20.9123830386
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-465",
@@ -7511,15 +7721,36 @@
         20.911497084
       ],
       "endpoint": [
-        -90.3826949714,
-        20.9115056322
+        -90.3826636396,
+        20.9114875268
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Se conserva la posición marcada como guía visual.",
+      "pending": "La marca queda a 0,846 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+      "mark": {
+        "capture": "a0ff6c26",
+        "zoom": 20,
+        "white_px": [
+          118,
+          110
+        ],
+        "red_px": [
+          246.5,
+          160.5
+        ],
+        "previous_endpoint": [
+          -90.3826949714,
+          20.9115056322
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-466",
@@ -7537,15 +7768,36 @@
         20.9106383029
       ],
       "endpoint": [
-        -90.3829979638,
-        20.9106435081
+        -90.382982506,
+        20.9106347227
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Se conserva la posición marcada como guía visual.",
+      "pending": "La marca queda a 0,330 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+      "mark": {
+        "capture": "6cff600e",
+        "zoom": 20,
+        "white_px": [
+          116,
+          83
+        ],
+        "red_px": [
+          229.5,
+          129.5
+        ],
+        "previous_endpoint": [
+          -90.3829979638,
+          20.9106435081
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-467",
@@ -7563,15 +7815,36 @@
         20.9097892254
       ],
       "endpoint": [
-        -90.3832994987,
-        20.9098144861
+        -90.3832592817,
+        20.9098063176
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "f41eb980",
+        "zoom": 20,
+        "white_px": [
+          121,
+          124
+        ],
+        "red_px": [
+          285.5,
+          161.5
+        ],
+        "previous_endpoint": [
+          -90.3832994987,
+          20.9098144861
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-468",
@@ -7589,15 +7862,36 @@
         20.908934061
       ],
       "endpoint": [
-        -90.3836158615,
-        20.9089286264
+        -90.3835850176,
+        20.9089158024
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "fc8fc9bc",
+        "zoom": 20,
+        "white_px": [
+          51,
+          51
+        ],
+        "red_px": [
+          228.5,
+          128.5
+        ],
+        "previous_endpoint": [
+          -90.3836158615,
+          20.9089286264
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-469",
@@ -7615,15 +7909,36 @@
         20.9080997092
       ],
       "endpoint": [
-        -90.3839649009,
-        20.908113903
+        -90.383919506,
+        20.9080985069
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Se conserva la posición marcada como guía visual.",
+      "pending": "La marca queda a 0,342 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+      "mark": {
+        "capture": "94d7a0a5",
+        "zoom": 20,
+        "white_px": [
+          203,
+          95
+        ],
+        "red_px": [
+          338.5,
+          136.5
+        ],
+        "previous_endpoint": [
+          -90.3839649009,
+          20.908113903
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-470",
@@ -7641,15 +7956,36 @@
         20.907224038
       ],
       "endpoint": [
-        -90.3841422463,
-        20.90724476
+        -90.3841193038,
+        20.907238755
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 12,
       "visual_adjustment": true,
-      "note": "Se descartó el contraste de la vegetación.",
-      "pending": null
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "16a87cff",
+        "zoom": 20,
+        "white_px": [
+          91,
+          84
+        ],
+        "red_px": [
+          304.5,
+          130.5
+        ],
+        "previous_endpoint": [
+          -90.3841422463,
+          20.90724476
+        ],
+        "previous_pending": null,
+        "previous_note": "Se descartó el contraste de la vegetación.",
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-471",
@@ -7667,15 +8003,36 @@
         20.9063625084
       ],
       "endpoint": [
-        -90.3844589261,
-        20.9063510967
+        -90.3844222945,
+        20.9063426723
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Se conserva la posición marcada como guía visual.",
+      "pending": "La marca queda a 0,519 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+      "mark": {
+        "capture": "cec4e21a",
+        "zoom": 20,
+        "white_px": [
+          110,
+          63
+        ],
+        "red_px": [
+          327.5,
+          144.5
+        ],
+        "previous_endpoint": [
+          -90.3844589261,
+          20.9063510967
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-472",
@@ -7693,15 +8050,36 @@
         20.9055194306
       ],
       "endpoint": [
-        -90.3848260987,
-        20.905528802
+        -90.3847797434,
+        20.9055132138
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "8eadefcc",
+        "zoom": 20,
+        "white_px": [
+          159,
+          120
+        ],
+        "red_px": [
+          358.5,
+          187.5
+        ],
+        "previous_endpoint": [
+          -90.3848260987,
+          20.905528802
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-473",
@@ -7745,15 +8123,36 @@
         20.9037860141
       ],
       "endpoint": [
-        -90.3853362249,
-        20.9037897982
+        -90.3853405751,
+        20.9037894299
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 12,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "8d2fdb5b",
+        "zoom": 20,
+        "white_px": [
+          82,
+          120
+        ],
+        "red_px": [
+          307.5,
+          187.5
+        ],
+        "previous_endpoint": [
+          -90.3853362249,
+          20.9037897982
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-475",
@@ -7771,15 +8170,36 @@
         20.9029151705
       ],
       "endpoint": [
-        -90.3856112238,
-        20.9029298659
+        -90.3855950515,
+        20.9029231534
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 12,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "3aeaecf2",
+        "zoom": 20,
+        "white_px": [
+          137,
+          160
+        ],
+        "red_px": [
+          348.5,
+          217.5
+        ],
+        "previous_endpoint": [
+          -90.3856112238,
+          20.9029298659
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-476",
@@ -7797,15 +8217,36 @@
         20.902042065
       ],
       "endpoint": [
-        -90.3858793162,
-        20.9020548455
+        -90.3858643532,
+        20.9020534926
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "ea33cec6",
+        "zoom": 20,
+        "white_px": [
+          161,
+          103
+        ],
+        "red_px": [
+          318.5,
+          146.5
+        ],
+        "previous_endpoint": [
+          -90.3858793162,
+          20.9020548455
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-477",
@@ -7823,15 +8264,36 @@
         20.901158183
       ],
       "endpoint": [
-        -90.386125197,
-        20.901164462
+        -90.3861103061,
+        20.901158044
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "d6cdd01f",
+        "zoom": 20,
+        "white_px": [
+          188,
+          140
+        ],
+        "red_px": [
+          317.5,
+          196.5
+        ],
+        "previous_endpoint": [
+          -90.386125197,
+          20.901164462
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-478",
@@ -7849,15 +8311,36 @@
         20.9003159914
       ],
       "endpoint": [
-        -90.3864375494,
-        20.9003291987
+        -90.386406917,
+        20.900316716
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "8222a121",
+        "zoom": 20,
+        "white_px": [
+          189,
+          107
+        ],
+        "red_px": [
+          248.5,
+          131.5
+        ],
+        "previous_endpoint": [
+          -90.3864375494,
+          20.9003291987
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-479",
@@ -7953,15 +8436,36 @@
         20.8968832239
       ],
       "endpoint": [
-        -90.3876246563,
-        20.8968953946
+        -90.387592398,
+        20.8968872673
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "38dba62e",
+        "zoom": 20,
+        "white_px": [
+          164,
+          79
+        ],
+        "red_px": [
+          120.5,
+          67.5
+        ],
+        "previous_endpoint": [
+          -90.3876246563,
+          20.8968953946
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-483",
@@ -8005,15 +8509,36 @@
         20.8951529759
       ],
       "endpoint": [
-        -90.3881726961,
-        20.8951750673
+        -90.3881562828,
+        20.8951691345
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "909318e9",
+        "zoom": 20,
+        "white_px": [
+          176,
+          108
+        ],
+        "red_px": [
+          88.5,
+          72.5
+        ],
+        "previous_endpoint": [
+          -90.3881726961,
+          20.8951750673
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-485",
@@ -8057,15 +8582,36 @@
         20.8934698876
       ],
       "endpoint": [
-        -90.3888782697,
-        20.893463064
+        -90.3888355383,
+        20.8934503608
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "d84fc43c",
+        "zoom": 20,
+        "white_px": [
+          397,
+          198
+        ],
+        "red_px": [
+          121.5,
+          129.5
+        ],
+        "previous_endpoint": [
+          -90.3888782697,
+          20.893463064
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-487",
@@ -8109,15 +8655,36 @@
         20.8917485037
       ],
       "endpoint": [
-        -90.3894406066,
-        20.8917787557
+        -90.3894038555,
+        20.8917638647
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "5635637b",
+        "zoom": 20,
+        "white_px": [
+          397,
+          164
+        ],
+        "red_px": [
+          140.5,
+          75.5
+        ],
+        "previous_endpoint": [
+          -90.3894406066,
+          20.8917787557
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-489",
@@ -8135,15 +8702,36 @@
         20.8908934958
       ],
       "endpoint": [
-        -90.3897565029,
-        20.8909076386
+        -90.3897213092,
+        20.8908946695
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Se conserva la posición marcada como guía visual.",
+      "pending": "La marca queda a 0,335 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+      "mark": {
+        "capture": "36b0f3f5",
+        "zoom": 20,
+        "white_px": [
+          421,
+          176
+        ],
+        "red_px": [
+          129.5,
+          91.5
+        ],
+        "previous_endpoint": [
+          -90.3897565029,
+          20.8909076386
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-490",
@@ -8187,15 +8775,36 @@
         20.8891206405
       ],
       "endpoint": [
-        -90.3901390083,
-        20.8891054936
+        -90.3901011204,
+        20.8890977959
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "572b9065",
+        "zoom": 20,
+        "white_px": [
+          276,
+          109
+        ],
+        "red_px": [
+          125.5,
+          86.5
+        ],
+        "previous_endpoint": [
+          -90.3901390083,
+          20.8891054936
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-492",
@@ -8213,15 +8822,36 @@
         20.88823635
       ],
       "endpoint": [
-        -90.3903442378,
-        20.888249996
+        -90.3903213116,
+        20.8882444961
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "a55ce68c",
+        "zoom": 20,
+        "white_px": [
+          274,
+          114
+        ],
+        "red_px": [
+          147.5,
+          79.5
+        ],
+        "previous_endpoint": [
+          -90.3903442378,
+          20.888249996
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-493",
@@ -8239,15 +8869,36 @@
         20.8873567467
       ],
       "endpoint": [
-        -90.3905659285,
-        20.8873723271
+        -90.3905388132,
+        20.8873648849
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "9b2a72cb",
+        "zoom": 20,
+        "white_px": [
+          399,
+          160
+        ],
+        "red_px": [
+          266.5,
+          126.5
+        ],
+        "previous_endpoint": [
+          -90.3905659285,
+          20.8873723271
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-494",
@@ -8265,15 +8916,36 @@
         20.8864848015
       ],
       "endpoint": [
-        -90.390821946,
-        20.8865334888
+        -90.3908012088,
+        20.886524187
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "cddb113c",
+        "zoom": 20,
+        "white_px": [
+          276,
+          191
+        ],
+        "red_px": [
+          147.5,
+          138.5
+        ],
+        "previous_endpoint": [
+          -90.390821946,
+          20.8865334888
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-495",
@@ -8343,15 +9015,36 @@
         20.8838903533
       ],
       "endpoint": [
-        -90.391575549,
-        20.883851434
+        -90.3915530636,
+        20.8838475631
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "bce101d2",
+        "zoom": 20,
+        "white_px": [
+          326,
+          168
+        ],
+        "red_px": [
+          164.5,
+          152.5
+        ],
+        "previous_endpoint": [
+          -90.391575549,
+          20.883851434
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-498",
@@ -8369,15 +9062,36 @@
         20.882994507
       ],
       "endpoint": [
-        -90.3916823903,
-        20.8829542793
+        -90.3916447549,
+        20.8829511306
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "c0e8c4d8",
+        "zoom": 20,
+        "white_px": [
+          299,
+          106
+        ],
+        "red_px": [
+          223.5,
+          99.5
+        ],
+        "previous_endpoint": [
+          -90.3916823903,
+          20.8829542793
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-499",
@@ -8421,15 +9135,36 @@
         20.8812388191
       ],
       "endpoint": [
-        -90.3921280166,
-        20.8812077895
+        -90.3920963359,
+        20.8812005151
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "09a2f21e",
+        "zoom": 20,
+        "white_px": [
+          239,
+          128
+        ],
+        "red_px": [
+          162.5,
+          113.5
+        ],
+        "previous_endpoint": [
+          -90.3921280166,
+          20.8812077895
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-501",
@@ -8447,15 +9182,36 @@
         20.8803585743
       ],
       "endpoint": [
-        -90.3923592026,
-        20.8803396274
+        -90.3923187395,
+        20.8803270635
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "79eae218",
+        "zoom": 20,
+        "white_px": [
+          207,
+          121
+        ],
+        "red_px": [
+          137.5,
+          101.5
+        ],
+        "previous_endpoint": [
+          -90.3923592026,
+          20.8803396274
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-502",
@@ -8473,15 +9229,36 @@
         20.8794922
       ],
       "endpoint": [
-        -90.392622033,
-        20.8794653634
+        -90.3925811077,
+        20.879453607
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "617f2a01",
+        "zoom": 20,
+        "white_px": [
+          203,
+          130
+        ],
+        "red_px": [
+          162.5,
+          120.5
+        ],
+        "previous_endpoint": [
+          -90.392622033,
+          20.8794653634
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-503",
@@ -8499,15 +9276,41 @@
         20.8786121882
       ],
       "endpoint": [
-        -90.3928649204,
-        20.8785891007
+        -90.3928275486,
+        20.8785806211
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "El centro rojo coincide con la referencia de 2011 dentro de un píxel de registro. No se distingue desplazamiento en la captura.",
+      "pending": null,
+      "mark": {
+        "capture": "92d4b3d3",
+        "zoom": 20,
+        "white_px": [
+          111,
+          87
+        ],
+        "red_px": [
+          111.5,
+          87.5
+        ],
+        "previous_endpoint": [
+          -90.3928649204,
+          20.8785891007
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14,
+        "coincident": true,
+        "raw_endpoint": [
+          -90.392826878,
+          20.8785799946
+        ]
+      }
     },
     {
       "profile": "SC-4-0-504",
@@ -8577,15 +9380,36 @@
         20.875980887
       ],
       "endpoint": [
-        -90.3935560923,
-        20.8759532243
+        -90.3935163436,
+        20.8759437082
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 12,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "f991e69d",
+        "zoom": 20,
+        "white_px": [
+          137,
+          91
+        ],
+        "red_px": [
+          239.5,
+          117.5
+        ],
+        "previous_endpoint": [
+          -90.3935560923,
+          20.8759532243
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-507",
@@ -8655,15 +9479,36 @@
         20.8734485999
       ],
       "endpoint": [
-        -90.3945757461,
-        20.8734062639
+        -90.3945846202,
+        20.8734093689
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
       "visual_adjustment": true,
-      "note": "Se distingue el agua de la línea oscura de arribazón.",
-      "pending": null
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "7ea4c5ea",
+        "zoom": 20,
+        "white_px": [
+          166,
+          93
+        ],
+        "red_px": [
+          229.5,
+          112.5
+        ],
+        "previous_endpoint": [
+          -90.3945757461,
+          20.8734062639
+        ],
+        "previous_pending": null,
+        "previous_note": "Se distingue el agua de la línea oscura de arribazón.",
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-510",
@@ -8707,15 +9552,36 @@
         20.8717340387
       ],
       "endpoint": [
-        -90.3952393871,
-        20.8716903777
+        -90.3952082878,
+        20.8716779482
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "1e436ae9",
+        "zoom": 20,
+        "white_px": [
+          114,
+          73
+        ],
+        "red_px": [
+          296.5,
+          152.5
+        ],
+        "previous_endpoint": [
+          -90.3952393871,
+          20.8716903777
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-512",
@@ -8785,15 +9651,36 @@
         20.8693102507
       ],
       "endpoint": [
-        -90.3965918124,
-        20.8692634056
+        -90.3965371026,
+        20.8692418401
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Se conserva la posición marcada como guía visual.",
+      "pending": "La marca queda a 0,89 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+      "mark": {
+        "capture": "c62fbc6a",
+        "zoom": 20,
+        "white_px": [
+          308,
+          274
+        ],
+        "red_px": [
+          428.5,
+          339.5
+        ],
+        "previous_endpoint": [
+          -90.3965918124,
+          20.8692634056
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-515",
@@ -8941,15 +9828,36 @@
         20.8645506511
       ],
       "endpoint": [
-        -90.3993746616,
-        20.8645038668
+        -90.3993486642,
+        20.8644902538
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "b17dedf0",
+        "zoom": 20,
+        "white_px": [
+          147,
+          119
+        ],
+        "red_px": [
+          128.5,
+          109.5
+        ],
+        "previous_endpoint": [
+          -90.3993746616,
+          20.8645038668
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-521",
@@ -9097,15 +10005,36 @@
         20.8597847221
       ],
       "endpoint": [
-        -90.4021059198,
-        20.8597310176
+        -90.4021004154,
+        20.8597288547
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "4175a36a",
+        "zoom": 20,
+        "white_px": [
+          193,
+          133
+        ],
+        "red_px": [
+          72.5,
+          53.5
+        ],
+        "previous_endpoint": [
+          -90.4021059198,
+          20.8597310176
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-4-0-527",
@@ -9227,15 +10156,36 @@
         20.8549298439
       ],
       "endpoint": [
-        -90.4032716913,
-        20.8553762641
+        -90.4032569498,
+        20.8553757386
       ],
       "date": "2025-03-06",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "9ffe7060",
+        "zoom": 20,
+        "white_px": [
+          361,
+          131
+        ],
+        "red_px": [
+          107.5,
+          83.5
+        ],
+        "previous_endpoint": [
+          -90.4032716913,
+          20.8553762641
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-30-0-5",
@@ -9383,15 +10333,36 @@
         20.8502772723
       ],
       "endpoint": [
-        -90.4052799406,
-        20.8505137426
+        -90.4052458794,
+        20.8504903975
       ],
       "date": "2025-03-06",
       "release": 22252,
       "tracing_uncertainty_m": 8,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "5ee1e841",
+        "zoom": 20,
+        "white_px": [
+          311,
+          233
+        ],
+        "red_px": [
+          129.5,
+          91.5
+        ],
+        "previous_endpoint": [
+          -90.4052799406,
+          20.8505137426
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-30-0-11",
@@ -9461,15 +10432,36 @@
         20.8461675822
       ],
       "endpoint": [
-        -90.4045991367,
-        20.8462823792
+        -90.4046072066,
+        20.8462804277
       ],
       "date": "2025-03-06",
       "release": 22252,
       "tracing_uncertainty_m": 12,
-      "visual_adjustment": false,
-      "note": null,
-      "pending": null
+      "visual_adjustment": true,
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "c5c00e2c",
+        "zoom": 20,
+        "white_px": [
+          253,
+          111
+        ],
+        "red_px": [
+          123.5,
+          155.5
+        ],
+        "previous_endpoint": [
+          -90.4045991367,
+          20.8462823792
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-3-0-2",
@@ -9510,15 +10502,36 @@
       ],
       "previous": null,
       "endpoint": [
-        -90.4038624011,
-        20.8447102779
+        -90.4040049644,
+        20.8448148981
       ],
       "date": "2025-03-06",
       "release": 22252,
       "tracing_uncertainty_m": 20,
       "visual_adjustment": true,
-      "note": "En la bocana el agua toca vegetación. No se distingue una franja de arena continua.",
-      "pending": "En la bocana el agua toca vegetación. No se distingue una franja de arena continua."
+      "note": "Marca de 2025 conservada como guía visual en la bocana.",
+      "pending": "La marca de la bocana queda a 10,49 m del eje de 2011. No se distingue arena continua en el cruce con ese eje.",
+      "mark": {
+        "capture": "dd5d739a",
+        "zoom": 20,
+        "white_px": [
+          160,
+          153
+        ],
+        "red_px": [
+          274.5,
+          85.5
+        ],
+        "previous_endpoint": [
+          -90.4038624011,
+          20.8447102779
+        ],
+        "previous_pending": "En la bocana el agua toca vegetación. No se distingue una franja de arena continua.",
+        "previous_note": "En la bocana el agua toca vegetación. No se distingue una franja de arena continua.",
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-6-0-1",
@@ -9533,15 +10546,36 @@
       ],
       "previous": null,
       "endpoint": [
-        -90.4033240502,
-        20.8442040475
+        -90.4033196875,
+        20.8441507636
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 12,
       "visual_adjustment": true,
-      "note": "Se tomó el borde de arena junto a la vegetación de la bocana.",
-      "pending": null
+      "note": "Marca de 2025 conservada como guía visual en la bocana.",
+      "pending": "La marca de la bocana queda a 4,84 m del eje de 2011. Falta confirmar el cruce sobre ese eje.",
+      "mark": {
+        "capture": "bcdcec16",
+        "zoom": 20,
+        "white_px": [
+          126,
+          263
+        ],
+        "red_px": [
+          229.5,
+          222.5
+        ],
+        "previous_endpoint": [
+          -90.4033240502,
+          20.8442040475
+        ],
+        "previous_pending": null,
+        "previous_note": "Se tomó el borde de arena junto a la vegetación de la bocana.",
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.14
+      }
     },
     {
       "profile": "SC-6-0-2",
@@ -9689,15 +10723,36 @@
         20.8386326378
       ],
       "endpoint": [
-        -90.4043760364,
-        20.8387992035
+        -90.4043908937,
+        20.8388022704
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 12,
       "visual_adjustment": true,
-      "note": null,
-      "pending": null
+      "note": "Contacto entre agua y arena marcado en la captura de 2025.",
+      "pending": null,
+      "mark": {
+        "capture": "228900dc",
+        "zoom": 19,
+        "white_px": [
+          129,
+          119
+        ],
+        "red_px": [
+          284.5,
+          171.5
+        ],
+        "previous_endpoint": [
+          -90.4043760364,
+          20.8387992035
+        ],
+        "previous_pending": null,
+        "previous_note": null,
+        "reference_release": 27946,
+        "registration_uncertainty_px": 1,
+        "registration_uncertainty_m": 0.28
+      }
     },
     {
       "profile": "SC-6-0-9",

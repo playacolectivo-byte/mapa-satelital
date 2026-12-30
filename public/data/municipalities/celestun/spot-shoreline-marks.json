@@ -1,0 +1,1017 @@
+{
+  "reference_date": "2011-04-23",
+  "reference_source": "SPOT 5 HRG-2 J MX",
+  "method": "Marcas de orilla en las capturas del mosaico. La posición se registra desde el centro blanco de SPOT 5 hasta el centro rojo. El error de registro en pantalla es adicional a la incertidumbre de las tomas. Las guías pendientes quedan fuera del balance.",
+  "profiles": [
+    {
+      "profile": "SC-4-0-188",
+      "reference": [
+        -90.2090106119,
+        21.0867770297
+      ],
+      "axis": [
+        -0.54870047,
+        0.83601901
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2089073469,
+        21.086603099
+      ],
+      "capture": "c7f2977b",
+      "zoom": 19,
+      "white_px": [
+        188,
+        115
+      ],
+      "red_px": [
+        226.5,
+        184.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.28,
+      "pending": "La barra cruza dos tomas. El punto blanco cae en la del 13 ene 2025 y la marca en la del 30 mar 2024."
+    },
+    {
+      "profile": "SC-4-0-189",
+      "reference": [
+        -90.2098016811,
+        21.0862626757
+      ],
+      "axis": [
+        -0.53333867,
+        0.8459018
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2096930516,
+        21.0861187757
+      ],
+      "capture": "4abe0912",
+      "zoom": 19,
+      "white_px": [
+        593,
+        72
+      ],
+      "red_px": [
+        633.5,
+        129.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.28,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-190",
+      "reference": [
+        -90.2105870506,
+        21.0857406885
+      ],
+      "axis": [
+        -0.55569224,
+        0.83138808
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2105132899,
+        21.0856143063
+      ],
+      "capture": "4abe0912",
+      "zoom": 19,
+      "white_px": [
+        300,
+        280
+      ],
+      "red_px": [
+        327.5,
+        330.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.28,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025.",
+      "earlier_mark": {
+        "capture": "b3261ba8",
+        "white_px": [
+          241,
+          92
+        ],
+        "red_px": [
+          269.5,
+          144.5
+        ],
+        "zoom": 19,
+        "endpoint": [
+          -90.2105106076,
+          21.0856093011
+        ]
+      }
+    },
+    {
+      "profile": "SC-4-0-191",
+      "reference": [
+        -90.2114035905,
+        21.0852626866
+      ],
+      "axis": [
+        -0.49108987,
+        0.87110891
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2113164187,
+        21.085136304
+      ],
+      "capture": "de33eede",
+      "zoom": 19,
+      "white_px": [
+        140,
+        104
+      ],
+      "red_px": [
+        172.5,
+        154.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.28,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-192",
+      "reference": [
+        -90.2122182149,
+        21.0847818185
+      ],
+      "axis": [
+        -0.49108987,
+        0.87110891
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2121310431,
+        21.0846203986
+      ],
+      "capture": "1d5402bf",
+      "zoom": 19,
+      "white_px": [
+        321,
+        125
+      ],
+      "red_px": [
+        353.5,
+        189.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.28,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-193",
+      "reference": [
+        -90.2130144308,
+        21.084274522
+      ],
+      "axis": [
+        -0.51645891,
+        0.85631197
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2129567633,
+        21.0841756676
+      ],
+      "capture": "72218c20",
+      "zoom": 19,
+      "white_px": [
+        199,
+        78
+      ],
+      "red_px": [
+        220.5,
+        117.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.28,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-194",
+      "reference": [
+        -90.2138747027,
+        21.0838696977
+      ],
+      "axis": [
+        -0.52808315,
+        0.84919267
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2137714377,
+        21.0837082768
+      ],
+      "capture": "73f1cba6",
+      "zoom": 19,
+      "white_px": [
+        160,
+        81
+      ],
+      "red_px": [
+        198.5,
+        145.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.28,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-195",
+      "reference": [
+        -90.214633373,
+        21.083314031
+      ],
+      "axis": [
+        -0.52808315,
+        0.84919267
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2145971632,
+        21.0832477106
+      ],
+      "capture": "df4bdfdb",
+      "zoom": 19,
+      "white_px": [
+        183,
+        161
+      ],
+      "red_px": [
+        196.5,
+        187.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.28,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-196",
+      "reference": [
+        -90.2154852698,
+        21.0828939057
+      ],
+      "axis": [
+        -0.47889093,
+        0.87787441
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2154195557,
+        21.0828050611
+      ],
+      "capture": "7fec9a66",
+      "zoom": 19,
+      "white_px": [
+        176,
+        147
+      ],
+      "red_px": [
+        200.5,
+        182.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.28,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-197",
+      "reference": [
+        -90.2162940667,
+        21.0824044681
+      ],
+      "axis": [
+        -0.47889093,
+        0.87787441
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2162498103,
+        21.0823306392
+      ],
+      "capture": "9d4b6ef4",
+      "zoom": 19,
+      "white_px": [
+        390,
+        119
+      ],
+      "red_px": [
+        406.5,
+        148.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.28,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-198",
+      "reference": [
+        -90.2170846288,
+        21.0818894588
+      ],
+      "axis": [
+        -0.47711634,
+        0.87884015
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2170698767,
+        21.0818556726
+      ],
+      "capture": "9d4b6ef4",
+      "zoom": 19,
+      "white_px": [
+        95,
+        325
+      ],
+      "red_px": [
+        100.5,
+        338.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.28,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-199",
+      "reference": [
+        -90.2179449624,
+        21.0814847756
+      ],
+      "axis": [
+        -0.47711634,
+        0.87884015
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2178973532,
+        21.0814015612
+      ],
+      "capture": "5762708f",
+      "zoom": 20,
+      "white_px": [
+        308,
+        149
+      ],
+      "red_px": [
+        343.5,
+        215.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-200",
+      "reference": [
+        -90.2188183584,
+        21.0811055443
+      ],
+      "axis": [
+        -0.47711634,
+        0.87884015
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2187506326,
+        21.0809522542
+      ],
+      "capture": "92212deb",
+      "zoom": 20,
+      "white_px": [
+        169,
+        112
+      ],
+      "red_px": [
+        219.5,
+        234.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-202",
+      "reference": [
+        -90.220409386,
+        21.0800967749
+      ],
+      "axis": [
+        -0.48563023,
+        0.87416433
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2204274909,
+        21.0801286845
+      ],
+      "capture": "39972e65",
+      "zoom": 20,
+      "white_px": [
+        243,
+        216
+      ],
+      "red_px": [
+        229.5,
+        190.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-203",
+      "reference": [
+        -90.2212916878,
+        21.0797361773
+      ],
+      "axis": [
+        -0.48563023,
+        0.87416433
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.221249443,
+        21.0796529619
+      ],
+      "capture": "7f9d2e75",
+      "zoom": 20,
+      "white_px": [
+        194,
+        105
+      ],
+      "red_px": [
+        225.5,
+        171.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-207",
+      "reference": [
+        -90.2245609469,
+        21.0778382672
+      ],
+      "axis": [
+        -0.52067795,
+        0.85375317
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.224542842,
+        21.0778001003
+      ],
+      "capture": "adf21a0a",
+      "zoom": 20,
+      "white_px": [
+        139,
+        109
+      ],
+      "red_px": [
+        152.5,
+        139.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-208",
+      "reference": [
+        -90.2254351906,
+        21.0774608036
+      ],
+      "axis": [
+        -0.52067795,
+        0.85375317
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2253808759,
+        21.077341297
+      ],
+      "capture": "0a89ad9d",
+      "zoom": 20,
+      "white_px": [
+        190,
+        160
+      ],
+      "red_px": [
+        230.5,
+        255.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-209",
+      "reference": [
+        -90.2263250591,
+        21.0771170102
+      ],
+      "axis": [
+        -0.52067795,
+        0.85375317
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2262197824,
+        21.0768923872
+      ],
+      "capture": "e1df82da",
+      "zoom": 20,
+      "white_px": [
+        197,
+        110
+      ],
+      "red_px": [
+        275.5,
+        289.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-210",
+      "reference": [
+        -90.2271884892,
+        21.0767182308
+      ],
+      "axis": [
+        -0.42955213,
+        0.90304206
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2270476732,
+        21.0764491829
+      ],
+      "capture": "a49ebb3e",
+      "zoom": 19,
+      "white_px": [
+        163,
+        91
+      ],
+      "red_px": [
+        215.5,
+        198.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.28,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-211",
+      "reference": [
+        -90.2280389468,
+        21.076295611
+      ],
+      "axis": [
+        -0.42955213,
+        0.90304206
+      ],
+      "release": 26334,
+      "date": "2024-03-30",
+      "previous_endpoint": null,
+      "endpoint": [
+        -90.2279081891,
+        21.0760547186
+      ],
+      "capture": "110e6fc6",
+      "zoom": 20,
+      "white_px": [
+        226,
+        94
+      ],
+      "red_px": [
+        323.5,
+        286.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": "La orilla marcada es del 30 mar 2024. Falta una toma de 2025."
+    },
+    {
+      "profile": "SC-4-0-213",
+      "reference": [
+        -90.2297323639,
+        21.0754373509
+      ],
+      "axis": [
+        -0.46876521,
+        0.8833228
+      ],
+      "release": 26334,
+      "date": "2025-09-11",
+      "previous_endpoint": [
+        -90.2296547232,
+        21.0753000331
+      ],
+      "endpoint": [
+        -90.2296472038,
+        21.0752865577
+      ],
+      "capture": "5adabdf0",
+      "zoom": 20,
+      "white_px": [
+        190,
+        198
+      ],
+      "red_px": [
+        253.5,
+        318.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": null
+    },
+    {
+      "profile": "SC-4-0-216",
+      "reference": [
+        -90.2320681151,
+        21.0738539786
+      ],
+      "axis": [
+        -0.4925468,
+        0.87028596
+      ],
+      "release": 26334,
+      "date": "2025-09-11",
+      "previous_endpoint": [
+        -90.2320276861,
+        21.0737869308
+      ],
+      "endpoint": [
+        -90.2320191648,
+        21.073777017
+      ],
+      "capture": "b8bb0ac8",
+      "zoom": 20,
+      "white_px": [
+        173,
+        69
+      ],
+      "red_px": [
+        209.5,
+        130.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": "Referencia SPOT 5 de 2011 provisional. Desacuerdo entre bandas."
+    },
+    {
+      "profile": "SC-4-0-219",
+      "reference": [
+        -90.2345035691,
+        21.0724106062
+      ],
+      "axis": [
+        -0.4925468,
+        0.87028596
+      ],
+      "release": 26334,
+      "date": "2025-09-11",
+      "previous_endpoint": [
+        -90.2343829368,
+        21.0722105464
+      ],
+      "endpoint": [
+        -90.234392928,
+        21.0722285244
+      ],
+      "capture": "59e064a3",
+      "zoom": 20,
+      "white_px": [
+        147,
+        109
+      ],
+      "red_px": [
+        229.5,
+        254.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": null
+    },
+    {
+      "profile": "SC-4-0-223",
+      "reference": [
+        -90.2377622506,
+        21.0705062585
+      ],
+      "axis": [
+        -0.50398403,
+        0.86371297
+      ],
+      "release": 26334,
+      "date": "2025-09-11",
+      "previous_endpoint": [
+        -90.2378046152,
+        21.0705744048
+      ],
+      "endpoint": [
+        -90.2378098598,
+        21.0705857247
+      ],
+      "capture": "a956a9e0",
+      "zoom": 20,
+      "white_px": [
+        312,
+        165
+      ],
+      "red_px": [
+        276.5,
+        101.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": "Referencia SPOT 5 de 2011 provisional. Saturación o dato ausente."
+    },
+    {
+      "profile": "SC-4-0-224",
+      "reference": [
+        -90.2386024272,
+        21.0700659543
+      ],
+      "axis": [
+        -0.55924551,
+        0.82900209
+      ],
+      "release": 26334,
+      "date": "2025-09-11",
+      "previous_endpoint": [
+        -90.238631206,
+        21.0701059962
+      ],
+      "endpoint": [
+        -90.2386138266,
+        21.0700928603
+      ],
+      "capture": "d96f5b68",
+      "zoom": 20,
+      "white_px": [
+        222,
+        132
+      ],
+      "red_px": [
+        213.5,
+        110.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": "La marca queda a 0,684 m del eje de 2011. Falta confirmar el cruce sobre ese eje."
+    },
+    {
+      "profile": "SC-4-0-227",
+      "reference": [
+        -90.2410606949,
+        21.0686479074
+      ],
+      "axis": [
+        -0.5529814,
+        0.83319359
+      ],
+      "release": 26334,
+      "date": "2025-09-11",
+      "previous_endpoint": [
+        -90.2410949593,
+        21.068696366
+      ],
+      "endpoint": [
+        -90.2411029397,
+        21.068703597
+      ],
+      "capture": "a93ddee6",
+      "zoom": 20,
+      "white_px": [
+        245,
+        165
+      ],
+      "red_px": [
+        213.5,
+        120.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": null
+    },
+    {
+      "profile": "SC-4-0-229",
+      "reference": [
+        -90.2427559198,
+        21.0677932635
+      ],
+      "axis": [
+        -0.53635411,
+        0.84399305
+      ],
+      "release": 26334,
+      "date": "2025-09-11",
+      "previous_endpoint": [
+        -90.2426028267,
+        21.0675671437
+      ],
+      "endpoint": [
+        -90.2425969989,
+        21.0675586147
+      ],
+      "capture": "ad23121d",
+      "zoom": 20,
+      "white_px": [
+        77,
+        66
+      ],
+      "red_px": [
+        195.5,
+        253.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": "Referencia SPOT 5 de 2011 provisional. Brillo irregular sobre el agua."
+    },
+    {
+      "profile": "SC-4-0-231",
+      "reference": [
+        -90.2443564384,
+        21.0667952911
+      ],
+      "axis": [
+        -0.50671832,
+        0.86211168
+      ],
+      "release": 26334,
+      "date": "2025-09-11",
+      "previous_endpoint": [
+        -90.2442070971,
+        21.0665567984
+      ],
+      "endpoint": [
+        -90.2441948353,
+        21.0665356113
+      ],
+      "capture": "f614957f",
+      "zoom": 20,
+      "white_px": [
+        161,
+        157
+      ],
+      "red_px": [
+        281.5,
+        364.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": null
+    },
+    {
+      "profile": "SC-4-0-234",
+      "reference": [
+        -90.2468371997,
+        21.0654318768
+      ],
+      "axis": [
+        -0.50671832,
+        0.86211168
+      ],
+      "release": 26334,
+      "date": "2025-09-11",
+      "previous_endpoint": [
+        -90.2468154569,
+        21.065397154
+      ],
+      "endpoint": [
+        -90.2468123893,
+        21.0653924552
+      ],
+      "capture": "9989ff0a",
+      "zoom": 20,
+      "white_px": [
+        274,
+        231
+      ],
+      "red_px": [
+        292.5,
+        262.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": "Referencia SPOT 5 de 2011 provisional. Contraste bajo."
+    },
+    {
+      "profile": "SC-4-0-235",
+      "reference": [
+        -90.2476502199,
+        21.0649487818
+      ],
+      "axis": [
+        -0.50671832,
+        0.86211168
+      ],
+      "release": 26334,
+      "date": "2025-09-11",
+      "previous_endpoint": [
+        -90.2475907001,
+        21.0648537296
+      ],
+      "endpoint": [
+        -90.2475891996,
+        21.0648480374
+      ],
+      "capture": "d0069f02",
+      "zoom": 20,
+      "white_px": [
+        275,
+        113
+      ],
+      "red_px": [
+        320.5,
+        193.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": "Referencia SPOT 5 de 2011 provisional. Borde fuera de la ventana."
+    },
+    {
+      "profile": "SC-4-0-245",
+      "reference": [
+        -90.2558785581,
+        21.0603688375
+      ],
+      "axis": [
+        -0.52320471,
+        0.85220704
+      ],
+      "release": 26334,
+      "date": "2025-09-11",
+      "previous_endpoint": [
+        -90.2558561257,
+        21.0603345396
+      ],
+      "endpoint": [
+        -90.2558497244,
+        21.0603244085
+      ],
+      "capture": "7b896462",
+      "zoom": 20,
+      "white_px": [
+        155,
+        161
+      ],
+      "red_px": [
+        176.5,
+        196.5
+      ],
+      "registration_uncertainty_px": 1,
+      "registration_uncertainty_m": 0.14,
+      "pending": null
+    }
+  ]
+}

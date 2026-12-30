@@ -23,6 +23,25 @@ class FakeLayer {
  fail(){this.handlers.get('tileerror')?.();}
 }
 const frame=(key:string):RasterFrame=>({key,url:'https://example.test/'+key,options:{maxNativeZoom:18}});
+void test('progressive first mosaic shows on the first tile but year changes stay atomic',async()=>{
+ const map=new FakeMap(),layers:FakeLayer[]=[],displayed:string[]=[];
+ const cache=new RasterFrameCache(map as unknown as Leaflet.Map,()=>{
+   const layer=new FakeLayer();layers.push(layer);return layer as unknown as Leaflet.TileLayer;
+ },()=>{},0,600,12000,(key,zoom)=>displayed.push(key+'@'+zoom));
+ cache.select({...frame('2011'),progressiveFirstFrame:true});await tick();
+ layers[0].handlers.get('tileload')!();
+ assert.equal(layers[0].opacity,1);
+ assert.deepEqual(displayed,['2011@undefined']);
+ layers[0].finish();
+ cache.select({...frame('2025'),progressiveFirstFrame:true});await tick();
+ layers[1].handlers.get('tileload')!();
+ assert.equal(layers[1].opacity,0);
+ assert.equal(displayed.at(-1),'2011@15');
+ layers[1].finish();
+ assert.equal(displayed.at(-1),'2025@15');
+ assert.equal(layers[0].opacity,0);
+ cache.dispose();
+});
 void test('transient missing metadata hides, then reuses a fully decoded year without redownloading',async()=>{
  const map=new FakeMap(),layers:FakeLayer[]=[],states:string[]=[];
  const cache=new RasterFrameCache(map as unknown as Leaflet.Map,()=>{const l=new FakeLayer();layers.push(l);return l as unknown as Leaflet.TileLayer;},s=>states.push(s),0,0);

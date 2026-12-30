@@ -139,18 +139,36 @@ export function applyCoastal100mGrid(layer:CoastalAnalysisData,grid:Coastal100mG
  const protectedIds=new Set(layer.features.filter(f=>f.properties.photo_audit_preserve_control===true||isDatedReviewProfile(String(f.properties.profile_id),String(f.properties.municipality))).map(f=>String(f.properties.profile_id)));
  // Approval of a photographed control cannot be transferred to a new point
  // on the chord between its neighbours. Preserve the observed geometry.
- const eligibleGrid={...grid,segments:grid.segments.map(segment=>({...segment,stations:segment.stations.filter(station=>!protectedIds.has(station.left_profile_id)&&!protectedIds.has(station.right_profile_id)&&!isDatedReviewProfile(station.left_profile_id,segment.municipality)&&!isDatedReviewProfile(station.right_profile_id,segment.municipality))}))};
+ // The 2025 Yobaín review identifies its own measurements by station ID.
+ // Keep the same slots as in 2011, but never transfer a protected control
+ // to those slots. Only the subsequent station review can fill them.
+ const yobainReview = grid.segments.some(s=>s.municipality==='Yobaín' && s.id.startsWith('grid100-yobain-')) &&
+  layer.features.some(f=>f.properties.municipality==='Yobaín' && f.properties.year===2025);
+ const reviewedGrid = (municipality:string) => yobainReview && municipality==='Yobaín';
+ const isProtected = (station:CoastalGridStation,municipality:string) =>
+  [station.left_profile_id,station.right_profile_id].some(id=>protectedIds.has(id)||isDatedReviewProfile(id,municipality));
+ const eligibleGrid={...grid,segments:grid.segments.map(segment=>reviewedGrid(segment.municipality) ? segment :
+  {...segment,stations:segment.stations.filter(station=>!isProtected(station,segment.municipality))})};
  const byId=new Map(layer.features.map(f=>[String(f.properties.profile_id),f]));
  const scopes=new Set(eligibleGrid.segments.filter(s=>s.stations.some(t=>byId.has(t.left_profile_id)||byId.has(t.right_profile_id))).map(s=>s.municipality));
  // Legacy locators without a real 2011 base are retained in the archive,
  // rather than inserted as extra stations outside the 100 m display grid.
- const untouched=layer.features.filter(f=>protectedIds.has(String(f.properties.profile_id))||!scopes.has(String(f.properties.municipality)));
+ const untouched=layer.features.filter(f=>!scopes.has(String(f.properties.municipality)) ||
+  (protectedIds.has(String(f.properties.profile_id)) && !reviewedGrid(String(f.properties.municipality))));
  const sampled:CoastalAnalysisData['features']=[];
  for(const segment of eligibleGrid.segments){
   if(!scopes.has(segment.municipality))continue;
   const fallback=layer.features.find(f=>String(f.properties.municipality)===segment.municipality)!;
   const methodUrl=segment.method_url??'/data/shorelines/photo-alignment/coastal-100m-grid-method.md';
   for(const station of segment.stations){
+   if (isProtected(station,segment.municipality)) {
+    sampled.push({type:'Feature',id:station.id,geometry:{type:'Point',coordinates:station.coordinate},
+     properties:{profile_id:station.id,municipality:segment.municipality,year:fallback.properties.year,
+      grid_segment:segment.id,grid_chainage_m:station.chainage_m,grid_spacing_m:100,
+      baseline_coordinate:station.coordinate,baseline_year:2011,baseline_fixed:true,
+      photo_review_pending:true,photo_review_reason:'grid_control_pending',photo_interpretation:false,delta_m:null}});
+    continue;
+   }
    const rightExact=station.fraction>1-1e-9;
    const leftControl=byId.get(rightExact?station.right_profile_id:station.left_profile_id),rightControl=byId.get(rightExact?station.left_profile_id:station.right_profile_id);
    const left=leftControl??fallback,right=rightControl??fallback;

@@ -38,9 +38,9 @@ import {
 import { RasterFrameCache, type RasterFrame } from '@/lib/raster-frame-cache';
 import { resilientTileLayer } from '@/lib/resilient-tile-layer';
 import { celestunCloudLayer } from '@/lib/celestun-clouds';
-import { celestunRaster } from '@/lib/celestun-color';
+import { CelestunTiles, celestunRaster } from '@/lib/celestun-color';
 import { onMapSettled } from '@/lib/map-settled';
-import { mountFixedCoastalReferences } from '@/lib/fixed-coastal-references';
+import { coastalBarPixels, coastalDotRadius, mountFixedCoastalReferences } from '@/lib/fixed-coastal-references';
 import { guardMapDragRelease } from '@/lib/map-drag-release';
 import {keepMapPopupsVisible} from '@/lib/popup-viewport';
 import {
@@ -217,6 +217,8 @@ function coastalReferenceAnchor(feature: GeoJSON.Feature): GeoJSON.Position | nu
 function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisData,color:string,bars:boolean,continuousBars=false,onStationEdition?:TerritoryMapProps['onStationEdition'],spacingOffsetPx=13,hasFixedReferences=false){
   // Keep the popup target, but paint each fixed dot only once across zoom levels.
   const pointStyle = hasFixedReferences ? { ...REFERENCE_POINT_STYLE, opacity: 0, fillOpacity: 0 } : REFERENCE_POINT_STYLE;
+  const barWeight = () => hasFixedReferences ? Math.min(4, coastalDotRadius(m.getZoom()) * .7 + 1) : 4;
+  const solidBars = () => continuousBars || (hasFixedReferences && m.getZoom() <= 16);
   const pane=m.getPane('coastal-observed')??m.createPane('coastal-observed');pane.style.zIndex='645';
   const linesPane=m.getPane('coastal-observed-lines')??m.createPane('coastal-observed-lines');linesPane.style.zIndex='644';
   const locator=(feature:GeoJSON.Feature):GeoJSON.Position|null=>feature.geometry.type==='Point'?feature.geometry.coordinates:feature.geometry.type==='LineString'?feature.geometry.coordinates.at(-1)??null:null;
@@ -255,6 +257,7 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
           spacing.width=Math.round(size.x*ratio);spacing.height=Math.round(size.y*ratio);
           spacing.style.width=size.x+'px';spacing.style.height=size.y+'px';
           L.DomUtil.setPosition(spacing,m.containerPointToLayerPoint([0,0]));
+          if(hasFixedReferences && m.getZoom() < 15) return;
           const context=spacing.getContext('2d');if(!context)return;
           context.scale(ratio,ratio);let pills=0,labels=0;
           for(const link of spacingLinks){
@@ -290,7 +293,7 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
             const review = feature?.properties?.context_review === true;
             // The round caps fill a four-pixel gap on a four-pixel line.
             const dash = feature?.properties?.municipality === 'Celestún' && feature.properties.visual_guide ? '3 7' : '4 4';
-            return { color:paint(feature), weight: bars ? 4 : 2.5, opacity: .96, dashArray: !continuousBars && (estimated || review) ? dash : undefined, bubblingMouseEvents:false };
+            return { color:paint(feature), weight: bars ? barWeight() : 2.5, opacity: .96, dashArray: !solidBars() && (estimated || review) ? dash : undefined, bubblingMouseEvents:false };
           },
           pointToLayer: (feature, latlng) => {
             if(bars&&coastalReferenceAnchor(feature)){
@@ -336,8 +339,9 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
               const delta=m.project([b[1],b[0]],zoom).subtract(anchor);
               const pixels=Math.hypot(delta.x,delta.y);
               // Keep the direction legible past the white reference marker at small scales.
-              if(pixels>0&&pixels<14){
-                const tip=m.unproject(anchor.add(delta.multiplyBy(14/pixels)),zoom);
+              const length=hasFixedReferences?coastalBarPixels(pixels,zoom):14;
+              if(pixels>0&&pixels<length){
+                const tip=m.unproject(anchor.add(delta.multiplyBy(length/pixels)),zoom);
                 return {...feature,geometry:{type:'LineString' as const,coordinates:[a,[tip.lng,tip.lat]]}};
               }
             }
@@ -377,7 +381,7 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
               });
               const props=group[0].feature.properties;
               const dash=props?.municipality==='Celestún' && props.visual_guide ? '3 7' : '4 4';
-              const batch=L.polyline(pairs,{pane:'coastal-observed',color:paint(group[0].feature),weight:5,lineCap:'round',dashArray:!continuousBars && props?.estimated===true?dash:undefined,opacity:props?.spatial_estimate===true ? .65 : .95,bubblingMouseEvents:false}).addTo(overview);
+              const batch=L.polyline(pairs,{pane:'coastal-observed',color:paint(group[0].feature),weight:hasFixedReferences?barWeight():5,lineCap:'round',dashArray:!solidBars() && props?.estimated===true?dash:undefined,opacity:props?.spatial_estimate===true ? .65 : .95,bubblingMouseEvents:false}).addTo(overview);
               const nearest=(point:Leaflet.Point,candidates=group)=>{
                 let chosen:typeof group[number]|null=null,best=Infinity;
                 for(const entry of candidates){const p=locator(requested.get(entry.index)??entry.feature);if(!p)continue;const distance=m.latLngToLayerPoint([p[1],p[0]]).distanceTo(point);if(distance<best){chosen=entry;best=distance;}}
@@ -400,6 +404,7 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
             const item=live.get(index);
             if(!item){addingIndex=index;layer.addData(feature);addingIndex=-1;continue;}
             if(item.shape instanceof L.Polyline && feature.geometry.type==='LineString'){
+              if(hasFixedReferences)layer.resetStyle(item.shape);
               item.shape.setLatLngs(feature.geometry.coordinates.map(p=>[p[1],p[0]] as Leaflet.LatLngTuple));
             }
           }
@@ -421,6 +426,7 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
     const vectorContents=useRef<Record<string,unknown>>({});
     const rasters = useRef<Record<string, Leaflet.TileLayer>>({});
     const frameCache = useRef<RasterFrameCache | null>(null);
+    const celestunTiles = useRef<CelestunTiles | null>(null);
     const caseMarkers = useRef<Leaflet.LayerGroup | null>(null);
     const labels = useRef<Leaflet.LayerGroup | null>(null);
     const selection = useRef<Leaflet.GeoJSON | null>(null);
@@ -479,6 +485,7 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
         item: NonNullable<TerritoryMapProps['satellite']>,
       ): RasterFrame => ({
         key: 'esri:' + item.releaseNum,
+        progressiveFirstFrame: props.celestunColor,
         url: item.itemURL
           .replace('{level}', '{z}')
           .replace('{row}', '{y}')
@@ -534,6 +541,7 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
       props.sentinelWarm,
       props.satelliteDetail.nativeZoom,
       props.satelliteTileZoomLimits,
+      props.celestunColor,
       props.studyFlight,
       props.history,
       props.epoch,
@@ -1002,17 +1010,26 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
         interactive: false,
       });
       layer.once('load', () => latest.current.onHistoricalInsetLoaded?.(inset.image));
+      layer.once('error', () => latest.current.onHistoricalInsetLoaded?.(null));
       layer.addTo(m);
       return () => {
         layer.remove();
         layer.off();
+        latest.current.onHistoricalInsetLoaded?.(null);
       };
     }, [props.historicalInset, loaded]);
     useEffect(() => {
+      if (!loaded || !props.celestunColor) return;
+      const processor = new CelestunTiles(() =>
+        new Worker(new URL('../lib/celestun-grade.worker.ts', import.meta.url), { type: 'module' }));
+      celestunTiles.current = processor;
+      return () => { processor.dispose(); celestunTiles.current = null; };
+    }, [loaded, props.celestunColor]);
+    useEffect(() => {
       const m = map.current, L = api.current;
-      if (!loaded || !m || !L || !props.celestunClouds) return;
-      return celestunCloudLayer(L, m, visible => latest.current.onCelestunCloudVisible?.(visible));
-    }, [props.celestunClouds, loaded]);
+      if (!loaded || !m || !L || !props.celestunClouds || !celestunTiles.current) return;
+      return celestunCloudLayer(L, m, celestunTiles.current, visible => latest.current.onCelestunCloudVisible?.(visible));
+    }, [props.celestunClouds, props.celestunColor, loaded]);
     useEffect(() => {
       const m = map.current;
       if (!loaded || !m) return;
@@ -1164,17 +1181,18 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
       const m = map.current,
         L = api.current;
       if (!loaded || !m || !L) return;
+      const processor = celestunTiles.current;
       const cache = new RasterFrameCache(
         m,
-        (frame) => props.celestunColor && frame.key.startsWith('esri:')
-          ? celestunRaster(L, frame)
+        (frame) => processor && frame.key.startsWith('esri:')
+          ? celestunRaster(L, frame, processor)
           : resilientTileLayer(frame.wms
           ? L.tileLayer.wms(frame.url, { ...frame.options, ...frame.wms, transparent: true, crs: L.CRS.EPSG3857 })
           : L.tileLayer(frame.url, frame.options)),
         (status) => latest.current.epoch
           ? latest.current.onHistoryStatus(status)
           : latest.current.onSatelliteStatus(status),
-        60,600,12000,
+        processor ? 0 : 60,600,12000,
         (key, tileZoom) => latest.current.onRasterFrameDisplayed?.(key, tileZoom),
         ()=>latest.current.keepRasterReference!==false&&!latest.current.epoch,
       );

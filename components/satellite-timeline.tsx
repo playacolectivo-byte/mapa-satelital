@@ -276,7 +276,7 @@ export function SatelliteTimeline({ firstYear=ESRI_PROJECT_FIRST_YEAR,lastYear=n
     label={photoLocation?'Años de '+projectCoastLabel(photoLocation.municipality):'Elige un municipio'} availability={sourceAvailability} status={imageStatus}
     emptyLabel={photoLocation?'Sin comparación compatible en este periodo':'Selecciona un municipio'}
     caption={(photoLocation?projectCoastLabel(photoLocation.municipality)+' · ':'')+(comparisonPeriod?'Estudio '+comparisonPeriod+' · '+referenceNote:referenceNote)}
-    notice={pointMismatch && ['Dzidzantún','Celestún'].includes(photoLocation?.municipality ?? '') && year === 2025
+    notice={!historicalInsetVisible && pointMismatch && ['Dzidzantún','Celestún'].includes(photoLocation?.municipality ?? '') && year === 2025
       ? `La foto al centro es de ${pointYear}. Las líneas de esta toma son guías visuales. La medición de 2025 sigue pendiente.`
       : notice}
     onDate={value=>{

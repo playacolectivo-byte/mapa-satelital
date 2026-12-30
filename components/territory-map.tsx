@@ -45,7 +45,7 @@ export type TerritoryMapProps = {
   onPlaceSelect: (id: string) => void;
   studyFlight: StudyFlight | null;
   historicalInset?: { image: string; bounds: Bounds; attribution: string } | null;
-  onHistoricalInsetLoaded?: (image: string) => void;
+  onHistoricalInsetLoaded?: (image: string | null) => void;
   celestunClouds?: boolean;
   celestunColor?: boolean;
   onCelestunCloudVisible?: (visible: boolean) => void;

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applyCelestunReferenceReview, applyCelestunAuxiliaryReview, celestunAuxiliaryLocation, celestunBalance, celestunReferences, celestunReviewLocation, nearestCelestunStation, celestunReviewPhotos, celestunSpotReference, inCelestunSpot } from '../lib/celestun-reference-review.ts';
 import mx from '../public/data/municipalities/celestun/spot-mx-2011.json' with { type: 'json' };
+import spotMarks from '../public/data/municipalities/celestun/spot-shoreline-marks.json' with { type: 'json' };
 import { coastalGridSpacingLinks } from '../lib/coastal-spacing.ts';
 import { celestunCloudOpacity } from '../lib/celestun-clouds.ts';
 import { photoCoastDistance } from '../lib/photo-coast.ts';
@@ -9,6 +10,7 @@ import grid from '../public/data/municipalities/celestun/reference-2011-20261217
 import shoreline from '../public/data/municipalities/celestun/visible-shore-review.json' with { type: 'json' };
 import survey from '../public/data/municipalities/celestun/shoreline-2025.json' with { type: 'json' };
 import { coastalLocalVector } from '../lib/coastal-100m-grid.ts';
+import { project } from '../lib/view.ts';
 import { coastalApparentDirection } from '../lib/coastal-direction.ts';
 import { celestunTileParts } from '../lib/celestun-color.ts';
 import type { WaybackItem } from '@esri/wayback-core';
@@ -119,7 +121,7 @@ test('Celestún north starts at the reviewed 263 and follows the visible shore e
     const f = recent.layer.features.find(row => row.id === id)!;
     const distance = photoCoastDistance(location(n+1),location(n));
     assert.ok(Math.abs(distance-100)<0.001,id);
-    const pending = n===179 || (n>=188 && n<=211);
+    const pending = n===179 || (n>=188 && n<=211) || [216,223,224,229,234,235].includes(n);
     assert.equal(f.properties.photo_review_pending,pending,id);
     assert.equal(f.properties.delta_m===null,pending,id);
     assert.equal(f.properties.baseline_date,n<258 ? '2011-04-23' : '2011-11-14',id);
@@ -247,7 +249,8 @@ test('Celestún resolves both editions at the actual station, with no false meas
       assert.equal(base.properties.delta_m, null);
     }
     const spot = mx.profiles.find(r=>r.profile===row.profile);
-    if (spot?.endpoint) {
+    const mark = spotMarks.profiles.find(m=>m.profile===p.profile);
+    if (spot?.endpoint && !mark?.pending) {
       assert.equal(recent.properties.baseline_date, mx.date);
       assert.equal(recent.properties.photo_review_pending,false);
       assert.equal(typeof recent.properties.delta_m,'number');
@@ -267,9 +270,10 @@ test('2025 mosaic uses the correct edition, geometry and apparent direction for 
   const south = frame(2025,22252,true);
   const single = [frame(2025,26334),frame(2025,22252)];
   assert.deepEqual(north.layer, south.layer);
-  assert.equal(north.summary.photoComparisons,348);
-  assert.equal(north.summary.pendingPositions,26);
-  assert.deepEqual(celestunBalance(north),{gain:161,loss:187,unchanged:0,pending:26,uncertain:248,provisional:27});
+  assert.equal(north.summary.photoComparisons,334);
+  assert.equal(north.summary.pendingPositions,40);
+  assert.deepEqual(celestunBalance(north),{gain:157,loss:176,unchanged:1,pending:40,uncertain:236,provisional:22});
+  assert.equal(new Set(spotMarks.profiles.map(m=>m.profile)).size,31);
   assert.equal(mx.profiles.filter(p=>p.review_reason).length,35);
   assert.equal(mx.profiles.filter(p=>p.review_reason && p.endpoint).length,27);
   assert.equal(survey.profiles.filter(p => p.date.startsWith('2024-')).length,24);
@@ -280,10 +284,11 @@ test('2025 mosaic uses the correct edition, geometry and apparent direction for 
     const spot=mx.profiles.find(r=>r.profile===row.profile);
     assert.deepEqual(start,spot?.reference??row.reference);
     assert.deepEqual(row.previous,grid.profiles[i].recent_endpoint);
-    const end = spot ? spot.endpoint : row.endpoint;
+    const manual = spotMarks.profiles.find(m=>m.profile===row.profile);
+    const end = manual?.endpoint ?? (spot ? spot.endpoint : row.endpoint);
     assert.deepEqual(f.geometry,end ? {type:'LineString',coordinates:[start,end]} : {type:'Point',coordinates:start});
     assert.equal(p.photo_date,row.date);
-    const pending=spot ? !!spot.pending : !!row.pending;
+    const pending=spot ? !!(spot.pending || manual?.pending) : !!row.pending;
     assert.equal(p.photo_review_pending,pending);
     assert.equal(p.photo_interpretation,!pending);
     if (spot?.review_reason) assert.equal(p.direction_unresolved,true);
@@ -296,7 +301,57 @@ test('2025 mosaic uses the correct edition, geometry and apparent direction for 
     }
     const [e,n]=coastalLocalVector(start,(end??start) as [number,number]);
     const [a,b]=row.axis;
-    assert.ok(Math.abs(e*b-n*a)<.001,row.profile);
+    const lateral = Math.abs(e*b-n*a);
+    if (manual) {
+      assert.ok(spot);
+      assert.deepEqual(manual.reference,start);
+      assert.deepEqual(manual.previous_endpoint,spot.endpoint);
+      assert.deepEqual(manual.axis,row.axis);
+      assert.equal(manual.date,row.date);
+      assert.equal(manual.release,row.release);
+      const source = survey.sources.find(s=>s.release===row.release && s.date===row.date)!;
+      assert.equal(!!manual.pending,!!spot.review_reason || !row.date.startsWith('2025-') || lateral>source.resolution_m/2);
+      const origin = project(start);
+      for (const mark of [manual, manual.earlier_mark]) {
+        if (!mark) continue;
+        const tip = project(mark.endpoint as [number,number]);
+        for (const j of [0,1]) {
+          const px = (tip[j]-origin[j])*256*2**mark.zoom + mark.white_px[j];
+          assert.ok(Math.abs(px-mark.red_px[j]) < .01, row.profile);
+        }
+      }
+      if (pending) {
+        assert.equal(p.visual_guide,true);
+        assert.equal(p.visual_guide_direction,undefined);
+        assert.equal(p.visual_guide_distance_m,Math.hypot(e,n));
+        assert.equal(p.marked_pending_reason,manual.pending);
+      } else {
+        assert.equal(p.spot_manual_endpoint,true);
+        assert.equal(p.spot_interpolated_endpoint,false);
+      }
+    } else if (row.mark) {
+      const source = survey.sources.find(s=>s.release===row.release && s.date===row.date)!;
+      assert.equal(pending, lateral > source.resolution_m / 2, row.profile);
+      assert.equal(row.mark.reference_release, grid.profiles[i].release);
+      const mark = row.mark;
+      const offset = Math.hypot(...mark.red_px.map((v,j)=>v-mark.white_px[j]));
+      assert.equal(!!mark.coincident, offset <= mark.registration_uncertainty_px, row.profile);
+      if (mark.coincident) {
+        assert.deepEqual(row.endpoint,start);
+        assert.equal(p.delta_m,0);
+        assert.equal(p.photo_review_pending,false);
+      }
+      const origin = project(start), tip = project((mark.raw_endpoint ?? row.endpoint) as [number,number]);
+      for (const j of [0,1]) {
+        const px = (tip[j]-origin[j])*256*2**row.mark.zoom + row.mark.white_px[j];
+        assert.ok(Math.abs(px-row.mark.red_px[j]) < .01, row.profile);
+      }
+      if (pending) {
+        assert.equal(p.automatic_shore_proposal, false);
+        assert.equal(p.marked_pending_reason, row.pending);
+        assert.equal(p.visual_guide_distance_m, Math.hypot(e,n));
+      }
+    } else assert.ok(lateral<.001,row.profile);
     const d=e*a+n*b;
     const direction=d>0?'toward-water':d<0?'toward-land':'unchanged';
     if (pending) {
@@ -308,7 +363,8 @@ test('2025 mosaic uses the correct edition, geometry and apparent direction for 
       }
     } else {
       assert.equal(coastalApparentDirection(p),direction);
-      assert.ok(Math.abs(Number(p.delta_m)-d)<.001);
+      const expected = row.mark || manual ? Math.sign(d)*Math.hypot(e,n) : d;
+      assert.ok(Math.abs(Number(p.delta_m)-expected)<.001);
       assert.equal(p.baseline_date,spot ? mx.date : row.reference_date);
     }
     const wrong = single[row.release===22252?0:1].layer.features[i];

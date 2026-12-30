@@ -55,11 +55,16 @@ p { text-wrap: pretty; }
 .raster-map { z-index: 0; font: inherit; }
 .raster-map .leaflet-control-scale { font: .75rem var(--sans); }
 .coastal-fixed-dot {
+  pointer-events: none;
+}
+.coastal-fixed-dot::before {
+  content: '';
+  position: absolute;
+  inset: calc(6px - var(--dot-radius, 6px));
   box-sizing: border-box;
-  border: 2px solid #565d63;
+  border: clamp(1px, calc(var(--dot-radius, 6px) - 3px), 2px) solid #565d63;
   border-radius: 50%;
   background: #f1f7f5;
-  pointer-events: none;
 }
 .raster-map .leaflet-control-scale-line { background: #f7f4edbb; color: #102b2d; border-color: #102b2d; }
 .raster-map .leaflet-bottom.leaflet-right { bottom: 44px; right: 24px; }

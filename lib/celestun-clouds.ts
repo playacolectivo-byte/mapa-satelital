@@ -1,7 +1,7 @@
 import type * as Leaflet from 'leaflet';
 import { project, type Point } from './view.ts';
 import { celestunSpotReference } from './celestun-reference-review.ts';
-import { gradeCelestun } from './celestun-color.ts';
+import type { CelestunTiles } from './celestun-color.ts';
 
 // Alongshore limits from inspection of Wayback 11019. Use the auxiliary
 // edition only in cloud/shadow gaps. The adjoining stations stay untouched.
@@ -44,7 +44,8 @@ export function celestunCloudOpacity(center: Point) {
 }
 
 const url = 'https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/6984/';
-export function celestunCloudLayer(L: typeof Leaflet, map: Leaflet.Map, report: (visible: boolean) => void) {
+export function celestunCloudLayer(L: typeof Leaflet, map: Leaflet.Map, processor: CelestunTiles, report: (visible: boolean) => void) {
+  const requests = new WeakMap<HTMLElement, HTMLImageElement>();
   // Match the original water and land palettes separately. Only RGB values
   // change, never the projected pixel coordinates or measurement data.
   class ClearTiles extends L.GridLayer {
@@ -64,14 +65,27 @@ export function celestunCloudLayer(L: typeof Leaflet, map: Leaflet.Map, report: 
         return tile;
       }
       const image = new Image();
+      requests.set(tile,image);
+      const finish = (pixels: ImageData) => {
+        if (!requests.has(tile)) return;
+        tile.getContext('2d')!.putImageData(pixels,0,0);
+        tile.dataset.clear = 'true';
+        done(undefined,tile);
+      };
+      const cached = processor.read(coords,6984);
+      if (cached) {
+        queueMicrotask(() => finish(cached));
+        return tile;
+      }
       image.crossOrigin = 'anonymous';
+      image.decoding = 'async';
       image.onerror = () => done(new Error('Foto de apoyo no disponible'), tile);
       image.onload = () => {
         const ctx = tile.getContext('2d')!;
         ctx.drawImage(image, 0, 0);
         const frame = ctx.getImageData(0, 0, 256, 256);
         const p = frame.data;
-        gradeCelestun(p, coords, 6984);
+        ctx.clearRect(0,0,256,256);
         for (let j=0; j<256; j++) for (let i=0; i<256; i++) {
           const index = 4*(256*j+i);
           const u = (x+(i+.5)/256)/size, v = (y+(j+.5)/256)/size;
@@ -81,9 +95,7 @@ export function celestunCloudLayer(L: typeof Leaflet, map: Leaflet.Map, report: 
           }
           p[index+3] = 255*opacity;
         }
-        ctx.putImageData(frame,0,0);
-        tile.dataset.clear = 'true';
-        done(undefined, tile);
+        processor.grade(image,{source:{x,y,z},edition:6984,pixels:frame,finish});
       };
       image.src = url + z + '/' + y + '/' + x;
       return tile;
@@ -106,7 +118,15 @@ export function celestunCloudLayer(L: typeof Leaflet, map: Leaflet.Map, report: 
   layer.on('tileload', (event: Leaflet.TileEvent) => {
     if (event.tile.dataset.clear) { loaded.add(key(event.coords)); status(); }
   });
-  layer.on('tileunload', (event: Leaflet.TileEvent) => loaded.delete(key(event.coords)));
+  layer.on('tileunload', (event: Leaflet.TileEvent) => {
+    loaded.delete(key(event.coords));
+    const image = requests.get(event.tile);
+    if (!image) return;
+    requests.delete(event.tile);
+    processor.cancel(image);
+    image.onload = image.onerror = null;
+    image.removeAttribute('src');
+  });
   map.on('moveend',status);
   layer.addTo(map);
   return () => { map.off('moveend',status); layer.remove(); report(false); };
