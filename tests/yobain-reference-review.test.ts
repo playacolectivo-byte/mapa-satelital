@@ -139,6 +139,23 @@ test('re-stationed Yobaín points form one 100 m series without the old near-dup
   }
 });
 
+test('the audited controls cannot replace Yobaín stations or transfer their metres to them', () => {
+  const baseline = griddedFrame(2011, 11019);
+  const recent = griddedFrame(2025, 26334);
+  assert.deepEqual(recent.layer.features.map(f=>f.id), baseline.layer.features.map(f=>f.id));
+  const controls = new Set(alignment.read(2025, 26334, 17).layer.features
+    .filter(f=>f.properties.photo_audit_preserve_control).map(f=>f.properties.profile_id));
+  assert.ok(controls.size);
+  const slots = new Set(grid.segments.flatMap((s: {stations: {id:string, left_profile_id:string, right_profile_id:string}[]}) =>
+    s.stations.filter(t=>controls.has(t.left_profile_id)||controls.has(t.right_profile_id)).map(t=>t.id)));
+  assert.ok(slots.size);
+  for (const f of recent.layer.features.filter(f=>slots.has(f.id))) {
+    assert.equal(f.properties.delta_m,null);
+    assert.equal(f.properties.photo_review_pending,true);
+    assert.equal(f.geometry.type,'Point');
+  }
+});
+
 test('later image marks move the existing origins and keep their grid stationing', () => {
   const frames = [griddedFrame(2011, 11019), griddedFrame(2025, 26334)].map(frame =>
     new Map(applyYobainReferenceReview(frame).layer.features.map(feature => [feature.id, feature])),
