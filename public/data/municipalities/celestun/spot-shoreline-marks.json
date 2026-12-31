@@ -1,7 +1,7 @@
 {
   "reference_date": "2011-04-23",
   "reference_source": "SPOT 5 HRG-2 J MX",
-  "method": "Marcas de orilla en las capturas del mosaico. La posición se registra desde el centro blanco de SPOT 5 hasta el centro rojo. El error de registro en pantalla es adicional a la incertidumbre de las tomas. Las guías pendientes quedan fuera del balance.",
+  "method": "Marcas de orilla en las capturas del mosaico. La posición se registra desde el centro blanco de SPOT 5 hasta el centro rojo. El error de registro en pantalla es adicional a la incertidumbre de las tomas. Las guías pendientes quedan fuera del balance. La revisión posterior sobre el eje conserva la marca original en raw_endpoint. En la foto de nivel 18 se siguió desde el mar la transición a arena húmeda próxima a la marca (mediana de rojo menos verde en ±2 m, al menos −5 durante 1 m). Verificación visual y de huellas en niveles 5 y 6. La guía de vegetación de la bocana usa la caída de brillo en 3 m y no cuenta como playa. Para las referencias provisionales se midió el primer cruce del nivel medio local en SPOT 5 entre agua (20 a 35 m mar adentro) y playa (10 a 20 m hacia tierra), por banda, con contraste mayor de 18 niveles. spot_offsets_m recoge los percentiles 10, 50 y 90 de los cruces en 41 transectos de ±20 m respecto al punto fijo. La estimación conserva la incertidumbre de 2011.",
   "profiles": [
     {
       "profile": "SC-4-0-188",
@@ -690,8 +690,8 @@
         21.0737869308
       ],
       "endpoint": [
-        -90.2320191648,
-        21.073777017
+        -90.2320216659,
+        21.0737769468
       ],
       "capture": "b8bb0ac8",
       "zoom": 20,
@@ -705,7 +705,32 @@
       ],
       "registration_uncertainty_px": 1,
       "registration_uncertainty_m": 0.14,
-      "pending": "Referencia SPOT 5 de 2011 provisional. Desacuerdo entre bandas."
+      "pending": null,
+      "raw_endpoint": [
+        -90.2320191648,
+        21.073777017
+      ],
+      "axis_review": {
+        "original_pending": "Referencia SPOT 5 de 2011 provisional. Desacuerdo entre bandas.",
+        "offset_m": 0.23,
+        "along_m": -9.8,
+        "metadata_levels": [
+          5,
+          6
+        ],
+        "spot_offsets_m": {
+          "nir": [
+            1.0,
+            3.0,
+            9.0
+          ],
+          "swir": [
+            11.0,
+            12.0,
+            15.0
+          ]
+        }
+      }
     },
     {
       "profile": "SC-4-0-219",
@@ -758,8 +783,8 @@
         21.0705744048
       ],
       "endpoint": [
-        -90.2378098598,
-        21.0705857247
+        -90.237813172,
+        21.0705881692
       ],
       "capture": "a956a9e0",
       "zoom": 20,
@@ -773,7 +798,32 @@
       ],
       "registration_uncertainty_px": 1,
       "registration_uncertainty_m": 0.14,
-      "pending": "Referencia SPOT 5 de 2011 provisional. Saturación o dato ausente."
+      "pending": null,
+      "raw_endpoint": [
+        -90.2378098598,
+        21.0705857247
+      ],
+      "axis_review": {
+        "original_pending": "Referencia SPOT 5 de 2011 provisional. Saturación o dato ausente.",
+        "offset_m": 0.161,
+        "along_m": 10.5,
+        "metadata_levels": [
+          5,
+          6
+        ],
+        "spot_offsets_m": {
+          "nir": [
+            1.0,
+            1.0,
+            2.0
+          ],
+          "swir": [
+            -1.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
     },
     {
       "profile": "SC-4-0-224",
@@ -792,8 +842,8 @@
         21.0701059962
       ],
       "endpoint": [
-        -90.2386138266,
-        21.0700928603
+        -90.2386180333,
+        21.0700876681
       ],
       "capture": "d96f5b68",
       "zoom": 20,
@@ -807,7 +857,20 @@
       ],
       "registration_uncertainty_px": 1,
       "registration_uncertainty_m": 0.14,
-      "pending": "La marca queda a 0,684 m del eje de 2011. Falta confirmar el cruce sobre ese eje."
+      "pending": null,
+      "raw_endpoint": [
+        -90.2386138266,
+        21.0700928603
+      ],
+      "axis_review": {
+        "original_pending": "La marca queda a 0,684 m del eje de 2011. Falta confirmar el cruce sobre ese eje.",
+        "offset_m": 0.684,
+        "along_m": 2.9,
+        "metadata_levels": [
+          5,
+          6
+        ]
+      }
     },
     {
       "profile": "SC-4-0-227",
@@ -860,8 +923,8 @@
         21.0675671437
       ],
       "endpoint": [
-        -90.2425969989,
-        21.0675586147
+        -90.2425959271,
+        21.0675569532
       ],
       "capture": "ad23121d",
       "zoom": 20,
@@ -875,7 +938,32 @@
       ],
       "registration_uncertainty_px": 1,
       "registration_uncertainty_m": 0.14,
-      "pending": "Referencia SPOT 5 de 2011 provisional. Brillo irregular sobre el agua."
+      "pending": null,
+      "raw_endpoint": [
+        -90.2425969989,
+        21.0675586147
+      ],
+      "axis_review": {
+        "original_pending": "Referencia SPOT 5 de 2011 provisional. Brillo irregular sobre el agua.",
+        "offset_m": 0.005,
+        "along_m": -31.0,
+        "metadata_levels": [
+          5,
+          6
+        ],
+        "spot_offsets_m": {
+          "nir": [
+            2.0,
+            7.0,
+            11.0
+          ],
+          "swir": [
+            2.0,
+            7.0,
+            10.0
+          ]
+        }
+      }
     },
     {
       "profile": "SC-4-0-231",
@@ -928,8 +1016,8 @@
         21.065397154
       ],
       "endpoint": [
-        -90.2468123893,
-        21.0653924552
+        -90.2468113579,
+        21.065390608
       ],
       "capture": "9989ff0a",
       "zoom": 20,
@@ -943,7 +1031,32 @@
       ],
       "registration_uncertainty_px": 1,
       "registration_uncertainty_m": 0.14,
-      "pending": "Referencia SPOT 5 de 2011 provisional. Contraste bajo."
+      "pending": null,
+      "raw_endpoint": [
+        -90.2468123893,
+        21.0653924552
+      ],
+      "axis_review": {
+        "original_pending": "Referencia SPOT 5 de 2011 provisional. Contraste bajo.",
+        "offset_m": 0.011,
+        "along_m": -5.3,
+        "metadata_levels": [
+          5,
+          6
+        ],
+        "spot_offsets_m": {
+          "nir": [
+            -2.0,
+            0.0,
+            1.0
+          ],
+          "swir": [
+            5.0,
+            5.0,
+            8.0
+          ]
+        }
+      }
     },
     {
       "profile": "SC-4-0-235",
@@ -962,8 +1075,8 @@
         21.0648537296
       ],
       "endpoint": [
-        -90.2475891996,
-        21.0648480374
+        -90.2475897601,
+        21.0648522284
       ],
       "capture": "d0069f02",
       "zoom": 20,
@@ -977,7 +1090,32 @@
       ],
       "registration_uncertainty_px": 1,
       "registration_uncertainty_m": 0.14,
-      "pending": "Referencia SPOT 5 de 2011 provisional. Borde fuera de la ventana."
+      "pending": null,
+      "raw_endpoint": [
+        -90.2475891996,
+        21.0648480374
+      ],
+      "axis_review": {
+        "original_pending": "Referencia SPOT 5 de 2011 provisional. Borde fuera de la ventana.",
+        "offset_m": -0.185,
+        "along_m": -12.4,
+        "metadata_levels": [
+          5,
+          6
+        ],
+        "spot_offsets_m": {
+          "nir": [
+            -3.0,
+            1.0,
+            3.0
+          ],
+          "swir": [
+            2.0,
+            3.0,
+            7.0
+          ]
+        }
+      }
     },
     {
       "profile": "SC-4-0-245",

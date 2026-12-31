@@ -1,5 +1,5 @@
 """From repo root: python scripts/celestun_sentinel.py (numpy, rasterio, Pillow).
-Regenerate only the 20 crossings lost to the 2024 Wayback tile footprints.
+Rebuild the 24 profiles with 2024 imagery and the cloud-covered 179.
 """
 from pathlib import Path
 import json, math, functools, urllib.request
@@ -15,9 +15,9 @@ def read(p): return json.loads(p.read_text(encoding="utf8"))
 scene = "S2B_15QYD_20250312_0_L2A"
 mx = read(D/"spot-mx-2011.json")
 profiles = {p["profile"]:p for p in mx["profiles"]}
-marks = [p for p in read(D/"spot-shoreline-marks.json")["profiles"] if p["date"]=="2024-03-30" and p["profile"] in profiles]
-assert len(marks)==20
-pts=np.array([m[k] for m in marks for k in ("reference","endpoint")])
+marks = [p for p in mx["profiles"] if p["date"]=="2024-03-30" or p["profile"]=="SC-4-0-179"]
+assert len(marks)==25
+pts=np.array([m["reference"] for m in marks])
 
 def axis_point(p, a, d):
     phi = math.radians(p[1])
@@ -35,12 +35,12 @@ assert f["id"]==scene and f["properties"]["earthsearch:boa_offset_applied"]
 assert f["properties"]["datetime"][:10]=="2025-03-12"
 @functools.lru_cache(None)
 def load(k):
-    stem=W/(scene+k)
+    stem=W/(scene+"-north-"+k)
     if not stem.with_suffix(".npy").exists():
         with rio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"):
             with rio.open("/vsicurl/"+f["assets"][k]["href"]) as src:
                 x,y=np.array(transform("EPSG:4326",src.crs,*pts.T))
-                win=from_bounds(x.min()-160,y.min()-160,x.max()+160,y.max()+160,src.transform).round_offsets().round_lengths()
+                win=from_bounds(x.min()-200,y.min()-200,x.max()+200,y.max()+200,src.transform).round_offsets().round_lengths()
                 vals=src.read(window=win)
                 stem.with_suffix(".json").write_text(json.dumps(dict(crs=str(src.crs),bbox=src.window_bounds(win))))
                 np.save(stem.with_suffix(".npy"),vals)
@@ -99,7 +99,7 @@ for m in marks:
                      b08_m=distance,b11_m=swir,ndwi_m=ndwi,spread_m=round(max(abs(distance-swir),abs(distance-ndwi)),2)))
     print(m['profile'],distance,swir,ndwi)
 
-# One transparent Web Mercator raster. Only the marked profiles receive the
+# One transparent Web Mercator raster. Only the affected profiles receive the
 # new photograph. Keep the immediately adjacent, unmarked transects clear.
 red,box=load("red")
 left,bottom,right,top=box
@@ -111,10 +111,11 @@ v=np.nan_to_num(rgb,nan=0)
 v=(v/(v+.19))**.77
 level=np.mean(v,axis=0)
 color=(level+.55*(v-level))*272+np.array([18,21,17])[:,None,None]
-scl,_=load("scl")
-valid=(~np.isin(np.repeat(np.repeat(scl,2,0),2,1),[0,1,3,8,9,10,11]))
+scl,scl_box=load("scl")
 alpha=np.zeros((h,w))
-alpha[:valid.shape[0],:valid.shape[1]]=valid
+reproject((~np.isin(scl,[0,1,3,8,9,10,11])).astype(float),alpha,
+          src_transform=affine(*scl_box,scl.shape[1],scl.shape[0]),src_crs='EPSG:32615',
+          dst_transform=affine(*box,w,h),dst_crs='EPSG:32615',resampling=Resampling.nearest)
 alpha*=np.isfinite(rgb).all(axis=0)
 # Project before rendering, to match the map at every zoom.
 x,y=transform("EPSG:32615","EPSG:3857",[left,right,left,right],[bottom,bottom,top,top])

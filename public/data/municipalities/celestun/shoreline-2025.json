@@ -6,7 +6,7 @@
     "reference-2011-20261217.json",
     "visible-shore-review.json"
   ],
-  "method": "Contacto del agua con la arena húmeda sobre el eje orientado al mar. Se revisaron las imágenes Wayback originales en niveles 17 y 18, antes de la corrección de color. Gradiente de rojo menos 0.54 verde más 0.05 azul en perfiles separados 0.5 m, mediana central y correcciones visuales. Fecha consultada en el extremo de cada perfil en capas 6 y 5. Se conservaron los puntos de partida y se proyectó el extremo sobre su eje en WGS84. En las capturas marcadas se conserva el centro del punto rojo por desplazamiento en Web Mercator desde la referencia fija, verificado con la imagen de nivel 18. Si se desvía lateralmente más de medio píxel de la toma original (0,30 m), se conserva como guía pendiente. Las marcas que coinciden con la referencia dentro de un píxel de registro se representan con distancia cero.",
+  "method": "Contacto del agua con la arena húmeda sobre el eje orientado al mar. Se revisaron las imágenes Wayback originales en niveles 17 y 18, antes de la corrección de color. Gradiente de rojo menos 0.54 verde más 0.05 azul en perfiles separados 0.5 m, mediana central y correcciones visuales. Fecha consultada en el extremo de cada perfil en capas 6 y 5. Se conservaron los puntos de partida y se proyectó el extremo sobre su eje en WGS84. En las capturas marcadas se conserva el centro del punto rojo por desplazamiento en Web Mercator desde la referencia fija, verificado con la imagen de nivel 18. Si se desvía lateralmente más de medio píxel de la toma original (0,30 m), se conserva como guía pendiente. Las marcas que coinciden con la referencia dentro de un píxel de registro se representan con distancia cero. La revisión posterior sobre el eje conserva la marca original en raw_endpoint. En la foto de nivel 18 se siguió desde el mar la transición a arena húmeda próxima a la marca (mediana de rojo menos verde en ±2 m, al menos −5 durante 1 m). Verificación visual y de huellas en niveles 5 y 6. La guía de vegetación de la bocana usa la caída de brillo en 3 m y no cuenta como playa.",
   "uncertainty": "El margen de trazado conserva como mínimo el del registro previo. La precisión nominal y el trazado se combinan en cuadratura. El desplazamiento aparente incluye efectos de oleaje, marea y registro. Las guías no se cuentan como medición.",
   "sources": [
     {
@@ -7049,15 +7049,15 @@
         20.9295666888
       ],
       "endpoint": [
-        -90.3766146176,
-        20.9295653603
+        -90.3766130296,
+        20.9295709198
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
       "visual_adjustment": true,
-      "note": "Se conserva la posición marcada como guía visual.",
-      "pending": "La marca queda a 0,635 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+      "note": "Orilla de 2025 revisada sobre el eje fijo de 2011 a partir de la marca y la transición de agua a arena húmeda.",
+      "pending": null,
       "mark": {
         "capture": "d7e58a69",
         "zoom": 20,
@@ -7077,7 +7077,20 @@
         "previous_note": null,
         "reference_release": 27946,
         "registration_uncertainty_px": 1,
-        "registration_uncertainty_m": 0.14
+        "registration_uncertainty_m": 0.14,
+        "raw_endpoint": [
+          -90.3766146176,
+          20.9295653603
+        ]
+      },
+      "axis_review": {
+        "original_pending": "La marca queda a 0,635 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+        "offset_m": -0.635,
+        "along_m": -14.6,
+        "metadata_levels": [
+          5,
+          6
+        ]
       }
     },
     {
@@ -7721,15 +7734,15 @@
         20.911497084
       ],
       "endpoint": [
-        -90.3826636396,
-        20.9114875268
+        -90.3826831177,
+        20.9115018357
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
       "visual_adjustment": true,
-      "note": "Se conserva la posición marcada como guía visual.",
-      "pending": "La marca queda a 0,846 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+      "note": "Orilla de 2025 revisada sobre el eje fijo de 2011 a partir de la marca y la transición de agua a arena húmeda.",
+      "pending": null,
       "mark": {
         "capture": "a0ff6c26",
         "zoom": 20,
@@ -7749,7 +7762,20 @@
         "previous_note": null,
         "reference_release": 27946,
         "registration_uncertainty_px": 1,
-        "registration_uncertainty_m": 0.14
+        "registration_uncertainty_m": 0.14,
+        "raw_endpoint": [
+          -90.3826636396,
+          20.9114875268
+        ]
+      },
+      "axis_review": {
+        "original_pending": "La marca queda a 0,846 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+        "offset_m": -0.846,
+        "along_m": -16.8,
+        "metadata_levels": [
+          5,
+          6
+        ]
       }
     },
     {
@@ -7768,15 +7794,15 @@
         20.9106383029
       ],
       "endpoint": [
-        -90.382982506,
-        20.9106347227
+        -90.3829893968,
+        20.9106404092
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
       "visual_adjustment": true,
-      "note": "Se conserva la posición marcada como guía visual.",
-      "pending": "La marca queda a 0,330 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+      "note": "Orilla de 2025 revisada sobre el eje fijo de 2011 a partir de la marca y la transición de agua a arena húmeda.",
+      "pending": null,
       "mark": {
         "capture": "6cff600e",
         "zoom": 20,
@@ -7796,7 +7822,20 @@
         "previous_note": null,
         "reference_release": 27946,
         "registration_uncertainty_px": 1,
-        "registration_uncertainty_m": 0.14
+        "registration_uncertainty_m": 0.14,
+        "raw_endpoint": [
+          -90.382982506,
+          20.9106347227
+        ]
+      },
+      "axis_review": {
+        "original_pending": "La marca queda a 0,330 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+        "offset_m": -0.33,
+        "along_m": -16.2,
+        "metadata_levels": [
+          5,
+          6
+        ]
       }
     },
     {
@@ -7909,15 +7948,15 @@
         20.9080997092
       ],
       "endpoint": [
-        -90.383919506,
-        20.9080985069
+        -90.3839514973,
+        20.908110305
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
       "visual_adjustment": true,
-      "note": "Se conserva la posición marcada como guía visual.",
-      "pending": "La marca queda a 0,342 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+      "note": "Orilla de 2025 revisada sobre el eje fijo de 2011 a partir de la marca y la transición de agua a arena húmeda.",
+      "pending": null,
       "mark": {
         "capture": "94d7a0a5",
         "zoom": 20,
@@ -7937,7 +7976,20 @@
         "previous_note": null,
         "reference_release": 27946,
         "registration_uncertainty_px": 1,
-        "registration_uncertainty_m": 0.14
+        "registration_uncertainty_m": 0.14,
+        "raw_endpoint": [
+          -90.383919506,
+          20.9080985069
+        ]
+      },
+      "axis_review": {
+        "original_pending": "La marca queda a 0,342 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+        "offset_m": -0.342,
+        "along_m": -16.2,
+        "metadata_levels": [
+          5,
+          6
+        ]
       }
     },
     {
@@ -8003,15 +8055,15 @@
         20.9063625084
       ],
       "endpoint": [
-        -90.3844222945,
-        20.9063426723
+        -90.3844454082,
+        20.9063461318
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
       "visual_adjustment": true,
-      "note": "Se conserva la posición marcada como guía visual.",
-      "pending": "La marca queda a 0,519 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+      "note": "Orilla de 2025 revisada sobre el eje fijo de 2011 a partir de la marca y la transición de agua a arena húmeda.",
+      "pending": null,
       "mark": {
         "capture": "cec4e21a",
         "zoom": 20,
@@ -8031,7 +8083,20 @@
         "previous_note": null,
         "reference_release": 27946,
         "registration_uncertainty_px": 1,
-        "registration_uncertainty_m": 0.14
+        "registration_uncertainty_m": 0.14,
+        "raw_endpoint": [
+          -90.3844222945,
+          20.9063426723
+        ]
+      },
+      "axis_review": {
+        "original_pending": "La marca queda a 0,519 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+        "offset_m": 0.519,
+        "along_m": -30.0,
+        "metadata_levels": [
+          5,
+          6
+        ]
       }
     },
     {
@@ -8702,15 +8767,15 @@
         20.8908934958
       ],
       "endpoint": [
-        -90.3897213092,
-        20.8908946695
+        -90.3897339488,
+        20.8909013485
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
       "visual_adjustment": true,
-      "note": "Se conserva la posición marcada como guía visual.",
-      "pending": "La marca queda a 0,335 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+      "note": "Orilla de 2025 revisada sobre el eje fijo de 2011 a partir de la marca y la transición de agua a arena húmeda.",
+      "pending": null,
       "mark": {
         "capture": "36b0f3f5",
         "zoom": 20,
@@ -8730,7 +8795,20 @@
         "previous_note": null,
         "reference_release": 27946,
         "registration_uncertainty_px": 1,
-        "registration_uncertainty_m": 0.14
+        "registration_uncertainty_m": 0.14,
+        "raw_endpoint": [
+          -90.3897213092,
+          20.8908946695
+        ]
+      },
+      "axis_review": {
+        "original_pending": "La marca queda a 0,335 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+        "offset_m": -0.335,
+        "along_m": 43.8,
+        "metadata_levels": [
+          5,
+          6
+        ]
       }
     },
     {
@@ -9651,15 +9729,15 @@
         20.8693102507
       ],
       "endpoint": [
-        -90.3965371026,
-        20.8692418401
+        -90.3965628796,
+        20.8692470262
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 8,
       "visual_adjustment": true,
-      "note": "Se conserva la posición marcada como guía visual.",
-      "pending": "La marca queda a 0,89 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+      "note": "Orilla de 2025 revisada sobre el eje fijo de 2011 a partir de la marca y la transición de agua a arena húmeda.",
+      "pending": null,
       "mark": {
         "capture": "c62fbc6a",
         "zoom": 20,
@@ -9679,7 +9757,20 @@
         "previous_note": null,
         "reference_release": 27946,
         "registration_uncertainty_px": 1,
-        "registration_uncertainty_m": 0.14
+        "registration_uncertainty_m": 0.14,
+        "raw_endpoint": [
+          -90.3965371026,
+          20.8692418401
+        ]
+      },
+      "axis_review": {
+        "original_pending": "La marca queda a 0,89 m del eje de 2011. Falta confirmar el cruce de la orilla sobre ese eje.",
+        "offset_m": 0.892,
+        "along_m": -16.5,
+        "metadata_levels": [
+          5,
+          6
+        ]
       }
     },
     {
@@ -10502,15 +10593,15 @@
       ],
       "previous": null,
       "endpoint": [
-        -90.4040049644,
-        20.8448148981
+        -90.4038250163,
+        20.8447077503
       ],
       "date": "2025-03-06",
       "release": 22252,
       "tracing_uncertainty_m": 20,
       "visual_adjustment": true,
-      "note": "Marca de 2025 conservada como guía visual en la bocana.",
-      "pending": "La marca de la bocana queda a 10,49 m del eje de 2011. No se distingue arena continua en el cruce con ese eje.",
+      "note": "Guía del contacto del agua con la vegetación. No se distingue arena continua en el eje de la bocana. Sin medición de playa.",
+      "pending": "Guía del contacto del agua con la vegetación. No se distingue arena continua en el eje de la bocana. Sin medición de playa.",
       "mark": {
         "capture": "dd5d739a",
         "zoom": 20,
@@ -10530,7 +10621,20 @@
         "previous_note": "En la bocana el agua toca vegetación. No se distingue una franja de arena continua.",
         "reference_release": 27946,
         "registration_uncertainty_px": 1,
-        "registration_uncertainty_m": 0.14
+        "registration_uncertainty_m": 0.14,
+        "raw_endpoint": [
+          -90.4040049644,
+          20.8448148981
+        ]
+      },
+      "axis_review": {
+        "original_pending": "La marca de la bocana queda a 10,49 m del eje de 2011. No se distingue arena continua en el cruce con ese eje.",
+        "offset_m": 10.489,
+        "along_m": -34.8,
+        "metadata_levels": [
+          5,
+          6
+        ]
       }
     },
     {
@@ -10546,15 +10650,15 @@
       ],
       "previous": null,
       "endpoint": [
-        -90.4033196875,
-        20.8441507636
+        -90.4033234865,
+        20.8442044837
       ],
       "date": "2025-04-17",
       "release": 22252,
       "tracing_uncertainty_m": 12,
       "visual_adjustment": true,
-      "note": "Marca de 2025 conservada como guía visual en la bocana.",
-      "pending": "La marca de la bocana queda a 4,84 m del eje de 2011. Falta confirmar el cruce sobre ese eje.",
+      "note": "Orilla de 2025 revisada sobre el eje fijo de 2011 a partir de la marca y la transición de agua a arena húmeda.",
+      "pending": null,
       "mark": {
         "capture": "bcdcec16",
         "zoom": 20,
@@ -10574,7 +10678,20 @@
         "previous_note": "Se tomó el borde de arena junto a la vegetación de la bocana.",
         "reference_release": 27946,
         "registration_uncertainty_px": 1,
-        "registration_uncertainty_m": 0.14
+        "registration_uncertainty_m": 0.14,
+        "raw_endpoint": [
+          -90.4033196875,
+          20.8441507636
+        ]
+      },
+      "axis_review": {
+        "original_pending": "La marca de la bocana queda a 4,84 m del eje de 2011. Falta confirmar el cruce sobre ese eje.",
+        "offset_m": -4.843,
+        "along_m": -18.2,
+        "metadata_levels": [
+          5,
+          6
+        ]
       }
     },
     {

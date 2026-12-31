@@ -29,8 +29,11 @@ const mxRows = new Map(mx.profiles.map(p => {
   const mark = spotMarks.profiles.find(m => m.profile === p.profile &&
     spotMarks.reference_date === mx.date && spotMarks.reference_source === mx.source &&
     m.release === p.release && m.date === p.date && matches(m.reference,p.reference) && matches(m.axis,p.axis));
-  const crossing = sentinel.profiles.find(c => c.profile === p.profile && sentinel.reference_date === mx.date &&
-    matches(c.reference,p.reference) && matches(c.axis,p.axis) && mark?.date.startsWith('2024-'));
+  const needsSentinel = p.release === 26334 && (p.date === '2024-03-30' ||
+    (p.profile === 'SC-4-0-179' && p.date === '2025-01-13' && p.pending && !p.endpoint));
+  const crossing = needsSentinel && sentinel.date === '2025-03-12' && sentinel.reference_date === mx.date
+    ? sentinel.profiles.find(c => c.profile === p.profile && matches(c.reference,p.reference) && matches(c.axis,p.axis))
+    : undefined;
   return [p.profile, { ...p, mark, crossing }];
 }));
 // A guide on the visible shore is not proof of a 2011 waterline.
@@ -285,7 +288,9 @@ export function applyCelestunReferenceReview(frame: CoastalAlignedFrame, mosaic 
     const signed = project(end);
     const delta = r.mark ? Math.sign(signed)*Math.hypot(...coastalLocalVector(origin,end)) : signed;
     const recent = sourceFor(r.date,r.release);
-    const margin = mx.registration_m + mx.p90_m + recent.accuracy_m +
+    const check = r.mark?.axis_review?.spot_offsets_m;
+    const historicalSpread = check ? Math.max(...[...check.nir,...check.swir].map(Math.abs)) : 0;
+    const margin = mx.registration_m + mx.p90_m + historicalSpread + recent.accuracy_m +
       row.tracing_uncertainty_m + (r.mark?.registration_uncertainty_m ?? Math.abs(delta-project(r.prior_endpoint as Coordinate)));
     // Check both independent band picks. Continuity estimates never
     // establish a direction, even if the signed distance is large.
@@ -296,7 +301,8 @@ export function applyCelestunReferenceReview(frame: CoastalAlignedFrame, mosaic 
       properties: { ...properties, photo_sources:[source,recent], photo_date:r.date,
         date_before:mx.date, date_after:r.date, photo_interpretation:true, photo_review_pending:false,
         marked_shoreline_comparison:true, direction_unresolved:unresolved, registration_proxy_m:margin,
-        ...(r.mark ? { method_url:markMethod, spot_manual_endpoint:true } : {}),
+        ...(r.mark ? { method_url:markMethod, spot_manual_endpoint:!r.mark.axis_review,
+          spot_axis_review:!!r.mark.axis_review, spot_band_check:!!check } : {}),
         spot_interpolated_endpoint:!r.mark && !!r.neighbour, delta_m:delta } };
   });
   const count = features.filter(f => f.properties.photo_interpretation).length;

@@ -18,19 +18,20 @@ void test('a resolution or edition change preserves the same mosaic, never the o
     for (const key of [null, 'esri:' + wrong, 'archive:2011']) {
       assert.equal(celestunMosaic(year, key), null);
     }
-    assert.equal(initial.summary.photoComparisons, year === 2011 ? 0 : 334);
+    assert.equal(initial.summary.photoComparisons, year === 2011 ? 0 : 348);
   }
 });
 
-void test('only the loaded March 2025 image replaces the twenty 2024 guides on their fixed axes', () => {
+void test('the loaded March 2025 image covers the cloud and all 24 out-of-year profiles on their fixed axes', () => {
   const base = celestunMosaic(2011,'esri:11019')!;
   const fallback = celestunMosaic(2025,'esri:26334')!;
   const frame = celestunMosaic(2025,'esri:26334',true)!;
   const rows = new Map(celestunSentinelInset.profiles.map(p=>[p.profile,p]));
-  assert.equal(rows.size,20);
-  assert.equal(frame.layer.features.filter(f=>f.properties.sentinel_shoreline).length,20);
-  assert.equal(frame.summary.photoComparisons,354);
-  assert.deepEqual(celestunBalance(frame),{gain:158,loss:195,unchanged:1,pending:20,uncertain:256,provisional:28});
+  assert.equal(rows.size,25);
+  assert.equal(frame.layer.features.filter(f=>f.properties.sentinel_shoreline).length,25);
+  assert.equal(frame.summary.photoComparisons,373);
+  assert.deepEqual(celestunBalance(frame),{gain:165,loss:207,unchanged:1,pending:1,uncertain:269,provisional:35});
+  assert.deepEqual(frame.layer.features.filter(f=>f.properties.photo_review_pending).map(f=>f.id),['SC-6-0-0']);
   frame.layer.features.forEach((f,i)=>{
     const prev = fallback.layer.features[i];
     const row = rows.get(String(f.id));
@@ -38,7 +39,7 @@ void test('only the loaded March 2025 image replaces the twenty 2024 guides on t
       assert.deepEqual(f,prev);
       return;
     }
-    assert.equal(prev.properties.photo_date,'2024-03-30');
+    assert.equal(prev.properties.photo_date,f.id==='SC-4-0-179'?'2025-01-13':'2024-03-30');
     assert.equal(prev.properties.delta_m,null);
     assert.equal(f.properties.date_after,'2025-03-12');
     assert.equal(f.properties.direction_unresolved,true);
@@ -57,7 +58,7 @@ void test('only the loaded March 2025 image replaces the twenty 2024 guides on t
     assert.ok(Math.abs(row.b08_m-row.b11_m)<5);
     assert.ok(inCelestunSentinel(origin) && inCelestunSentinel(tip));
   });
-  for(const k of [201,204,205,206]){
+  for(const k of [178,180,187,212]){
     const f=base.layer.features.find(f=>f.id==='SC-4-0-'+k)!;
     assert.ok(f.geometry.type==='Point');
     assert.equal(inCelestunSentinel(f.geometry.coordinates as [number,number]),false);

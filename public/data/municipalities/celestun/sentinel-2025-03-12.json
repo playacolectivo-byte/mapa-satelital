@@ -8,14 +8,33 @@
   "resolution_m": 10,
   "image": "/data/municipalities/celestun/sentinel-2025-03-12.webp",
   "bounds": [
-    -90.22964422166142,
-    21.074350383551216,
-    -90.20736524052154,
-    21.08860984276443
+    -90.2300321859366,
+    21.07404626361416,
+    -90.1997749683243,
+    21.093399345819194
   ],
   "display_note": "Color natural B04, B03 y B02. Orilla estimada con infrarrojo cercano de 10 m por píxel. La marea y el oleaje afectan al borde visible.",
   "method": "Primer cruce sostenido del nivel medio local entre agua y arena en B08 sobre el eje fijo de 2011. Control con B11 y NDWI. Distancias positivas hacia el mar. El margen de revisión no es un intervalo estadístico.",
   "profiles": [
+    {
+      "profile": "SC-4-0-179",
+      "reference": [
+        -90.2016863473,
+        21.0911051404
+      ],
+      "axis": [
+        -0.63246226,
+        0.77459117
+      ],
+      "endpoint": [
+        -90.2018157527,
+        21.0912538766
+      ],
+      "b08_m": 21.26,
+      "b11_m": 18.61,
+      "ndwi_m": 20.0,
+      "spread_m": 2.65
+    },
     {
       "profile": "SC-4-0-188",
       "reference": [
@@ -264,6 +283,25 @@
       "spread_m": 4.32
     },
     {
+      "profile": "SC-4-0-201",
+      "reference": [
+        -90.2195766224,
+        21.080549406
+      ],
+      "axis": [
+        -0.48563023,
+        0.87416433
+      ],
+      "endpoint": [
+        -90.2195507787,
+        21.0805057444
+      ],
+      "b08_m": -5.53,
+      "b11_m": -4.57,
+      "ndwi_m": -9.0,
+      "spread_m": 3.47
+    },
+    {
       "profile": "SC-4-0-202",
       "reference": [
         -90.220409386,
@@ -300,6 +338,63 @@
       "b11_m": -11.0,
       "ndwi_m": -15.0,
       "spread_m": 3.76
+    },
+    {
+      "profile": "SC-4-0-204",
+      "reference": [
+        -90.2220614889,
+        21.0791941891
+      ],
+      "axis": [
+        -0.46922793,
+        0.88307709
+      ],
+      "endpoint": [
+        -90.222068804,
+        21.0792071101
+      ],
+      "b08_m": 1.62,
+      "b11_m": 2.78,
+      "ndwi_m": -2.0,
+      "spread_m": 3.62
+    },
+    {
+      "profile": "SC-4-0-205",
+      "reference": [
+        -90.2228924122,
+        21.0787386005
+      ],
+      "axis": [
+        -0.50757336,
+        0.86160854
+      ],
+      "endpoint": [
+        -90.2229128781,
+        21.0787712071
+      ],
+      "b08_m": 4.19,
+      "b11_m": 5.61,
+      "ndwi_m": 0.0,
+      "spread_m": 4.19
+    },
+    {
+      "profile": "SC-4-0-206",
+      "reference": [
+        -90.2237264418,
+        21.0782880437
+      ],
+      "axis": [
+        -0.50757336,
+        0.86160854
+      ],
+      "endpoint": [
+        -90.2237472007,
+        21.0783211172
+      ],
+      "b08_m": 4.25,
+      "b11_m": 2.47,
+      "ndwi_m": 1.0,
+      "spread_m": 3.25
     },
     {
       "profile": "SC-4-0-207",

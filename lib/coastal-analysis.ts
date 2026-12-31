@@ -182,6 +182,8 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
       if(p.spot_review_reason)addText(el,'Referencia provisional. '+String(p.spot_review_reason)+'.');
       addText(details,'La imagen multiespectral tiene píxeles de 10 m y color natural aproximado. La medición sigue el eje del perfil desde la referencia de 2011.');
       if(p.spot_manual_endpoint)addText(details,'La barra termina en la marca manual de la orilla de 2025.');
+        if(p.spot_axis_review)addText(details,'Se ajustó el cruce de la orilla de 2025 sobre el eje fijo de 2011. Se conserva la marca original en el registro.');
+        if(p.spot_band_check)addText(details,'Se contrastó la referencia de 2011 con los dos infrarrojos en 41 cortes próximos. El margen incluye la dispersión observada y la dirección sigue siendo incierta.');
       if(p.spot_interpolated_endpoint)addText(details,'El cruce de 2025 se estimó con dos puntos de la misma toma sobre la orilla local.');
       if(typeof p.registration_proxy_m==='number')addText(details,'Margen de revisión de ±'+p.registration_proxy_m.toFixed(1)+' m. El oleaje y la marea también pueden afectar la posición.');
     }

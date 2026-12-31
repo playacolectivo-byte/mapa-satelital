@@ -121,7 +121,7 @@ test('Celestún north starts at the reviewed 263 and follows the visible shore e
     const f = recent.layer.features.find(row => row.id === id)!;
     const distance = photoCoastDistance(location(n+1),location(n));
     assert.ok(Math.abs(distance-100)<0.001,id);
-    const pending = n===179 || (n>=188 && n<=211) || [216,223,224,229,234,235].includes(n);
+    const pending = n===179 || (n>=188 && n<=211);
     assert.equal(f.properties.photo_review_pending,pending,id);
     assert.equal(f.properties.delta_m===null,pending,id);
     assert.equal(f.properties.baseline_date,n<258 ? '2011-04-23' : '2011-11-14',id);
@@ -270,9 +270,9 @@ test('2025 mosaic uses the correct edition, geometry and apparent direction for 
   const south = frame(2025,22252,true);
   const single = [frame(2025,26334),frame(2025,22252)];
   assert.deepEqual(north.layer, south.layer);
-  assert.equal(north.summary.photoComparisons,334);
-  assert.equal(north.summary.pendingPositions,40);
-  assert.deepEqual(celestunBalance(north),{gain:157,loss:176,unchanged:1,pending:40,uncertain:236,provisional:22});
+  assert.equal(north.summary.photoComparisons,348);
+  assert.equal(north.summary.pendingPositions,26);
+  assert.deepEqual(celestunBalance(north),{gain:160,loss:187,unchanged:1,pending:26,uncertain:244,provisional:27});
   assert.equal(new Set(spotMarks.profiles.map(m=>m.profile)).size,31);
   assert.equal(mx.profiles.filter(p=>p.review_reason).length,35);
   assert.equal(mx.profiles.filter(p=>p.review_reason && p.endpoint).length,27);
@@ -310,11 +310,17 @@ test('2025 mosaic uses the correct edition, geometry and apparent direction for 
       assert.equal(manual.date,row.date);
       assert.equal(manual.release,row.release);
       const source = survey.sources.find(s=>s.release===row.release && s.date===row.date)!;
-      assert.equal(!!manual.pending,!!spot.review_reason || !row.date.startsWith('2025-') || lateral>source.resolution_m/2);
+      assert.equal(!!manual.pending,!!spot.review_reason && !manual.axis_review?.spot_offsets_m || !row.date.startsWith('2025-') || lateral>source.resolution_m/2);
+      if (manual.axis_review) {
+        assert.ok(lateral<.001 && manual.raw_endpoint);
+        assert.equal(p.spot_axis_review,true);
+        assert.equal(p.spot_band_check,!!spot.review_reason);
+        assert.ok(Math.abs(Number(p.delta_m)-manual.axis_review.along_m)<.001);
+      }
       const origin = project(start);
       for (const mark of [manual, manual.earlier_mark]) {
         if (!mark) continue;
-        const tip = project(mark.endpoint as [number,number]);
+        const tip = project((mark===manual && manual.raw_endpoint || mark.endpoint) as [number,number]);
         for (const j of [0,1]) {
           const px = (tip[j]-origin[j])*256*2**mark.zoom + mark.white_px[j];
           assert.ok(Math.abs(px-mark.red_px[j]) < .01, row.profile);
@@ -326,12 +332,16 @@ test('2025 mosaic uses the correct edition, geometry and apparent direction for 
         assert.equal(p.visual_guide_distance_m,Math.hypot(e,n));
         assert.equal(p.marked_pending_reason,manual.pending);
       } else {
-        assert.equal(p.spot_manual_endpoint,true);
+        assert.equal(p.spot_manual_endpoint,!manual.axis_review);
         assert.equal(p.spot_interpolated_endpoint,false);
       }
     } else if (row.mark) {
       const source = survey.sources.find(s=>s.release===row.release && s.date===row.date)!;
-      assert.equal(pending, lateral > source.resolution_m / 2, row.profile);
+      if (row.axis_review) {
+        assert.ok(lateral<.001 && row.mark.raw_endpoint);
+        assert.ok(Math.abs(e*a+n*b-row.axis_review.along_m)<.001);
+        assert.equal(pending,row.profile==='SC-6-0-0');
+      } else assert.equal(pending, lateral > source.resolution_m / 2, row.profile);
       assert.equal(row.mark.reference_release, grid.profiles[i].release);
       const mark = row.mark;
       const offset = Math.hypot(...mark.red_px.map((v,j)=>v-mark.white_px[j]));
