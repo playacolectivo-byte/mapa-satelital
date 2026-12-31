@@ -145,3 +145,29 @@ void test('reviewed z17 imagery keeps its edition and confirmed results througho
  assert(displayed.slice(settled).every(([key,zoom])=>key===selected.key&&zoom===17));
  cache.dispose();
 });
+
+void test('La primera vista local se pinta por partes y conserva la fuente al alejar el mapa',async()=>{
+ const map=Object.assign(new FakeMap(),{getCenter:()=>({lat:21.5,lng:-87.594})});
+ const layers:FakeLayer[]=[], levels:(number|undefined)[]=[];
+ const local={...frame('esri:11019'),sourceLevel:()=>17,progressive:true};
+ const cache=new RasterFrameCache(map as unknown as Leaflet.Map,()=>{
+   const layer=new FakeLayer(); layers.push(layer); return layer as unknown as Leaflet.TileLayer;
+ },()=>{},0,0,200,(_,zoom)=>levels.push(zoom));
+ try {
+   cache.select(local);await tick();
+   assert.equal(layers[0].opacity,1);
+   assert.deepEqual(levels,[]);
+   layers[0].finish();
+   for(const z of [17,15,13,12,16,18]){
+     map.zoom=z; layers[0].start();map.emit('moveend');layers[0].finish();
+     assert.equal(levels.at(-1),17);
+   }
+   assert.ok(levels.every(level=>level===17));
+   cache.select({...frame('recent'),progressive:true});await tick();
+   assert.equal(layers[1].opacity,0);
+   assert.equal(layers[0].opacity,1);
+   layers[1].finish();
+   assert.equal(layers[1].opacity,1);
+   assert.equal(layers[0].opacity,0);
+ } finally {cache.dispose();}
+});

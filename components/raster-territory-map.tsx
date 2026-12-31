@@ -37,6 +37,8 @@ import {
 } from '@/lib/map-display';
 import { RasterFrameCache, type RasterFrame } from '@/lib/raster-frame-cache';
 import { resilientTileLayer } from '@/lib/resilient-tile-layer';
+import { colorTiziminLayer, localTizimin } from '@/lib/tizimin-color';
+import { tiziminSourceLevel } from '@/lib/tizimin-reference';
 import { onMapSettled } from '@/lib/map-settled';
 import { guardMapDragRelease } from '@/lib/map-drag-release';
 import {keepMapPopupsVisible} from '@/lib/popup-viewport';
@@ -289,7 +291,13 @@ function mountCoastalLayer(m:Leaflet.Map,L:typeof Leaflet,data:CoastalAnalysisDa
           overview.clearLayers();
           referenceMarks.clearLayers();
           const references=entries.flatMap(({feature})=>feature.geometry.type==='LineString'&&feature.properties?.baseline_fixed===true?[feature.geometry.coordinates[0]]:[]);
-          if(references.length){
+          if(references.length && entries[0]?.feature.properties.tizimin_reference===true){
+            for(const p of references){
+              L.circleMarker([p[1],p[0]],{pane:'coastal-fixed-reference',radius:overviewMode?3:5,
+                color:'#505c64',weight:overviewMode?1:2,opacity:1,fillColor:'#f1f7f5',fillOpacity:1,
+                interactive:false,className:'coastal-fixed-reference-marks'}).addTo(referenceMarks);
+            }
+          }else if(references.length){
             const markers=L.polyline(references.map(p=>[[p[1],p[0]],[p[1],p[0]]] as Leaflet.LatLngTuple[]),{pane:'coastal-fixed-reference',color:'#f1f7f5',weight:6,lineCap:'round',opacity:.85,interactive:false,className:'coastal-fixed-reference-marks'}).addTo(referenceMarks);
             markers.getElement()?.setAttribute('data-reference-count',String(references.length));
           }
@@ -397,6 +405,8 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
         item: NonNullable<TerritoryMapProps['satellite']>,
       ): RasterFrame => ({
         key: 'esri:' + item.releaseNum,
+        progressive: props.tiziminColor && item.releaseNum===11019,
+        sourceLevel: props.tiziminColor && item.releaseNum===11019 && localTizimin ? tiziminSourceLevel : undefined,
         url: item.itemURL
           .replace('{level}', '{z}')
           .replace('{row}', '{y}')
@@ -406,12 +416,12 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
           zoomOffset: offset,
           // Every edition uses its own available tile level. The independent
           // date inventory resolves that same level before accepting a date.
-          maxNativeZoom: editionNativeZoom(item) - offset,
+          maxNativeZoom: (props.tiziminColor && item.releaseNum===11019 ? 17 : editionNativeZoom(item)) - offset,
           maxZoom: 20,
           noWrap: true,
           updateWhenIdle: true,
           updateWhenZooming: false,
-          keepBuffer: 1,
+          keepBuffer: props.tiziminColor && item.releaseNum===11019 ? 3 : 1,
           className: 'temporal-raster-frame',
         },
       });
@@ -441,10 +451,11 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
             }
           : {
               selected: props.satellite ? esri(props.satellite) : null,
-              nearby: props.satelliteWarm.map(esri),
+              nearby: props.tiziminColor && props.satellite?.releaseNum===11019 ? [] : props.satelliteWarm.map(esri),
             };
     }, [
       props.fallbackFrame,
+      props.tiziminColor,
       props.satellite,
       props.sentinel,
       props.sentinelMode,
@@ -791,6 +802,7 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
           !p.studyFlight &&
           !p.epoch &&
           (!p.satellite||!!p.referenceUnderlay) &&
+          !(p.tiziminColor && p.referenceUnderlay===false && !p.satellite) &&
           !p.fallbackFrame &&
           !p.sentinelMode,
       );
@@ -1062,9 +1074,14 @@ export const RasterTerritoryMap = forwardRef<MapHandle, TerritoryMapProps>(
       if (!loaded || !m || !L) return;
       const cache = new RasterFrameCache(
         m,
-        (frame) => resilientTileLayer(frame.wms
-          ? L.tileLayer.wms(frame.url, { ...frame.options, ...frame.wms, transparent: true, crs: L.CRS.EPSG3857 })
-          : L.tileLayer(frame.url, frame.options)),
+        (frame) => {
+          if (latest.current.tiziminColor && frame.key === 'esri:11019') {
+            return colorTiziminLayer(resilientTileLayer(L.tileLayer(frame.url, {...frame.options,crossOrigin:'anonymous'})));
+          }
+          return resilientTileLayer(frame.wms
+            ? L.tileLayer.wms(frame.url, { ...frame.options, ...frame.wms, transparent: true, crs: L.CRS.EPSG3857 })
+            : L.tileLayer(frame.url, frame.options));
+        },
         (status) => latest.current.epoch
           ? latest.current.onHistoryStatus(status)
           : latest.current.onSatelliteStatus(status),

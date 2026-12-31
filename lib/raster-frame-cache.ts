@@ -4,6 +4,9 @@ export type RasterFrame = {
   key: string;
   url: string;
   options: Leaflet.TileLayerOptions;
+  // A local pyramid can have a single source level at several display zooms.
+  sourceLevel?: (center: Leaflet.LatLng, tileZoom: number) => number;
+  progressive?: boolean;
   wms?: Pick<Leaflet.WMSOptions, 'layers' | 'version' | 'format'>;
 };
 type Entry = {
@@ -53,7 +56,7 @@ export class RasterFrameCache {
     const visible = this.entries.get(this.displayed ?? '');
     if (visible?.ready && !visible.layer.isLoading()) {
       // Leaflet can reuse decoded tiles at the new zoom without a load event.
-      const tileZoom = this.tileZoom(visible.layer.options);
+      const tileZoom = this.tileZoom(visible);
       if (tileZoom !== this.displayedTileZoom) {
         visible.tileZoom = tileZoom;
         this.displayedTileZoom = tileZoom;
@@ -187,9 +190,12 @@ export class RasterFrameCache {
       used: frame.key === this.requested ? ++this.tick : 0,
     };
     this.entries.set(frame.key, entry);
-    layer.setOpacity(0).setZIndex(1);
+    // Only reveal partial coverage on first paint. During year switches
+    // retain the confirmed layer until its replacement is ready.
+    const firstPaint = frame.progressive && !this.displayed && this.requested === frame.key;
+    layer.setOpacity(firstPaint ? 1 : 0).setZIndex(1);
     layer.on('loading', () => {
-      entry.tileZoom = this.tileZoom(layer.options);
+      entry.tileZoom = this.tileZoom(entry);
       if (this.displayed === frame.key && this.displayedTileZoom !== undefined && this.displayedTileZoom !== entry.tileZoom) {
         // A visible layer can change source pixels without changing editions.
         this.displayedTileZoom = undefined;
@@ -226,15 +232,17 @@ export class RasterFrameCache {
     this.trim();
     return entry;
   }
-  private tileZoom(options: Leaflet.TileLayerOptions) {
+  private tileZoom(entry: Entry) {
+    const options = entry.layer.options;
     const zoom = Math.round(this.map.getZoom());
     const clamped = Math.max(options.minNativeZoom ?? -Infinity, Math.min(options.maxNativeZoom ?? Infinity, zoom));
     const sourceZoom = options.zoomReverse && options.maxZoom !== undefined ? options.maxZoom - clamped : clamped;
-    return sourceZoom + (options.zoomOffset ?? 0);
+    const level = sourceZoom + (options.zoomOffset ?? 0);
+    return entry.frame.sourceLevel?.(this.map.getCenter(), level) ?? level;
   }
   private display(entry: Entry, confirmed: boolean) {
     this.displayed = entry.frame.key;
-    this.displayedTileZoom = confirmed ? entry.tileZoom ?? this.tileZoom(entry.layer.options) : undefined;
+    this.displayedTileZoom = confirmed ? entry.tileZoom ?? this.tileZoom(entry) : undefined;
     for (const other of this.entries.values()) {
       const selected = other === entry;
       other.layer.setOpacity(selected ? 1 : 0).setZIndex(selected ? 2 : 1);

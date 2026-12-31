@@ -82,6 +82,19 @@ export function coastalPopup(feature: Feature, onStationEdition?: (year:number,r
   }
   const el = document.createElement('article'); el.className = 'coastal-analysis-popup';
   const addText = (parent: HTMLElement, text: string) => { const line = document.createElement('p'); line.textContent = text; parent.appendChild(line); };
+  if(p.tizimin_reference===true){
+    const title=document.createElement('strong');
+    title.textContent=`Tizimín · ${p.profile_id}`;
+    el.appendChild(title);
+    addText(el,`Tramo ${p.grid_segment} · ${p.grid_chainage_m} m · referencias cada 100 m`);
+    addText(el,p.baseline_date
+      ? 'Orilla interpretada sobre la toma pancromática WorldView-1 del 7 de mayo de 2011. Color aproximado con Landsat de 2011.'
+      : `Referencia aproximada de 2011. Fondo WorldView-2 del ${p.backdrop_date}. Contraste con Landsat de 2011 a 30 m por píxel (${p.landsat_count} tomas).`);
+    if(p.cloud_gap)addText(el,'Las nubes cubren la orilla. Posición interpolada entre tramos visibles con apoyo infrarrojo.');
+    if(p.guide_date)addText(el,`Guía interpolada del ${p.guide_date}. Requiere revisar el cruce en la nueva posición.`);
+    else if(p.photo_review_pending)addText(el,'Comparación pendiente de lectura sobre el nuevo eje.');
+    return el;
+  }
   const directionLabel=(delta:number)=>{const direction=coastalApparentDirection({delta_m:delta});return direction==='toward-land'?'hacia tierra':direction==='toward-water'?'hacia el agua':'de cambio';};
   const addUserReference=(parent:HTMLElement)=>{
     if(p.sampling_direct===true)addText(parent,`Estación ${Number(p.grid_chainage_m).toLocaleString('es-MX')} m del tramo · cruces leídos en el propio eje de la malla de 100 m.`);

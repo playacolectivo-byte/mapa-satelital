@@ -146,7 +146,9 @@ test('Las capturas de oriente solo modifican la punta en su año y edición, con
         assert.ok(prev.geometry.type === 'LineString' && feature.geometry.type === 'LineString');
         const [a,b] = feature.geometry.coordinates as [[number,number],[number,number]];
         assert.deepEqual(a,prev.geometry.coordinates[0]);
-        assert.deepEqual(a,[mark.longitude,mark.latitude_base]);
+        // Serialized latitude and the reconstructed value may differ by up to two ULPs.
+        assert.equal(a[0],mark.longitude);
+        assert.ok(Math.abs(a[1]-mark.latitude_base)<=2*Number.EPSILON*Math.abs(a[1]),id);
         assert.deepEqual(b,[a[0],mark.latitude_recent]);
         const dy = (mercator(b[1])-mercator(a[1]))*256*2**mark.zoom*east.pixel_ratio/(2*Math.PI);
         assert.ok(Math.abs(dy-(mark.white_px[1]-mark.red_px[1])) < .001,id);

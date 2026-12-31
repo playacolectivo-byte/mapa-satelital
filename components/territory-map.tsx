@@ -21,6 +21,7 @@ import { RasterTerritoryMap } from './raster-territory-map';
 export type Camera = { center: [number, number]; zoom: number; bearing: number };
 export type MapHandle = { home: () => void; coverage: (bounds: Bounds) => void; zoom: (delta: number) => void; detail: (nativeZoom: number) => void; north: () => void; place: (id: string) => void; capture: () => Camera | undefined; restore: (camera: Camera) => void };
 export type TerritoryMapProps = {
+  tiziminColor?: boolean;
   roadSearchSelection?:import('@/lib/road-search').RoadSearchRecord|null;
   onStationEdition?: (year:number,release:number,date:string)=>void;
   onRasterFrameDisplayed?: (key: string, tileZoom?: number) => void;
